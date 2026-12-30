@@ -369,7 +369,7 @@ void QueuedFile::Cancel(BS_TASK_STATE aePreviousState, void* apTaskOwner)
         uint32_t count = pChildren->size;
         for (uint32_t i = 0; i < count; ++i)
         {
-            QueuedFile* child = (QueuedFile*)pChildren->Data()[i];
+            QueuedFile* child = pChildren->Data()[i];
             if (child)
                 pIOManager_2->CancelTask(child, this);
         }
@@ -577,7 +577,7 @@ extern "C" const char* BSFixedString_QString(void* aObj);
 bool QueuedNamedFile::GetName(char* aDest, uint32_t aBufferSize)
 {
     bool named = true;
-    const char* name = BSFixedString_QString((char*)this + 0x60);
+    const char* name = BSFixedString_QString(this + 0x60);
     if (!name) {
         name = "Unnamed QueuedNamedFile";
         named = false;
@@ -1013,7 +1013,7 @@ struct RefHandleArray
 void BSTArray_DestructItems_QueuedFile(RefHandleArray* array, uint32_t startIndex, uint32_t count)
 {
     RefHandleArray* storage = (array->flags & 0x80000000) ? (RefHandleArray*)&array->unk04 : array->unk04;
-    RefCountedObject** slot = (RefCountedObject**)((char*)storage + 0) + startIndex;
+    RefCountedObject** slot = (RefCountedObject**)(storage + 0) + startIndex;
     for (uint32_t i = 0; i < count; ++i)
     {
         RefCountedObject* object = slot[i];

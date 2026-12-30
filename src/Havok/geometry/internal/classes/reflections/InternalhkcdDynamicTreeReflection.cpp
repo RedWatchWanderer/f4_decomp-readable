@@ -916,7 +916,7 @@ Object* hkcdDynamicTree_Tree_scalar_deleting_dtor(Object* apArg1, int apArg2)
     apArg1->mc = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(apArg1, 0x28);
     }
     return apArg1;

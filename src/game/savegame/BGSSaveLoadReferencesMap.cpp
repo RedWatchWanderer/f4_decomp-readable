@@ -119,7 +119,7 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-	T* GetData() { return static_cast<T*>(Allocator::data); }
+	T* GetData() { return Allocator::data; }
 	const T* GetData() const { return static_cast<const T*>(Allocator::data); }
 
 	void Find(const T& item, uint32_t& uiResult) const

@@ -3194,11 +3194,11 @@ unsigned char BGSBodyPartData_ForEachPart_lambda_ccbd8470(__int64 obj, __int64 o
     if (result != 0) {
         ptr = *(__int64*)cursor;
         if (ptr != 0) {
-            value = *(__int64*)((char*)ptr + 0x100);
+            value = *(__int64*)(ptr + 0x100);
             if (value != 0) {
-                if (value == *(__int64*)((char*)obj2 + 0x10)) {
-                    ptr2 = *(__int64*)((char*)obj2 + 8);
-                    if (!(((Callback)*(__int64*)((char*)*(__int64*)((char*)ptr2 + 0x58) + 8))(ptr2 + 88, value) > (float)0)) {
+                if (value == *(__int64*)(obj2 + 0x10)) {
+                    ptr2 = *(__int64*)(obj2 + 8);
+                    if (!(((Callback)*(__int64*)((char*)*(__int64*)(ptr2 + 0x58) + 8))(ptr2 + 88, value) > (float)0)) {
                         *(unsigned char*)*(__int64*)obj2 = 1;
                     }
                 }
@@ -3395,7 +3395,7 @@ extern "C" float TESObjectWEAP_GetFullPowerSeconds(Obj* self, Sub* sub)
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x116.
 uint8_t BGSBodyPart_GetHealthPercent(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x116);
+    return *(static_cast<char*>(object) + 0x116);
 }
 
 // @f4 0x140663480
@@ -3578,7 +3578,7 @@ void* BGSObjectInstanceT_TESObjectWEAP_GetObjectInstanceData_Object::BGSObjectIn
 // src: reasoned name (a small helper whose real name is not known yet). Returns the byte member at offset 0x117.
 uint8_t BGSBodyPart_GetToHitChance(void* object)
 {
-    return *reinterpret_cast<uint8_t*>(static_cast<char*>(object) + 0x117);
+    return *(static_cast<char*>(object) + 0x117);
 }
 
 // @f4 0x140663510

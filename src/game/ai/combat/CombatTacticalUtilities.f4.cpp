@@ -502,7 +502,7 @@ class BSTArray : protected TArrayAllocator, public BSTArrayBase
 {
 public:
     TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(this->QBuffer())[auiIndex]; }
-    const TElement& operator[](unsigned int auiIndex) const { return static_cast<const TElement*>(this->QBuffer())[auiIndex]; }
+    const TElement& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
     TElement& GetLast() { return (*this)[this->size - 1]; }
     const TElement& GetLast() const { return (*this)[this->size - 1]; }
 };

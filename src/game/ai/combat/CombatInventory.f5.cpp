@@ -270,7 +270,7 @@ public:
     {
         if (proxy.handle.iBits) {
             BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(proxy.handle, spObject);
-            pObject = static_cast<T*>(spObject);
+            pObject = spObject;
         } else {
             pObject = proxy.direct;
         }

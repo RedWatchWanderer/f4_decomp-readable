@@ -2319,9 +2319,9 @@ static inline void ReleaseLocal(Variant* value)
     int bitsCopy = value->bits;
     if ((bitsCopy & 0x1f) > 9) {
         if ((uint8_t)((uint32_t)bitsCopy >> 9) & 1)
-            Scaleform_GFx_AS3_Value_ReleaseWeakRef((void*)value);
+            Scaleform_GFx_AS3_Value_ReleaseWeakRef(value);
         else
-            Scaleform_GFx_AS3_Value_ReleaseInternal((void*)value);
+            Scaleform_GFx_AS3_Value_ReleaseInternal(value);
     }
 }
 
@@ -3808,7 +3808,7 @@ public:
 	template <class T>
 	void Pick(Pickable<T> v)
 	{
-		Pick(static_cast<Object*>(v.m_ptr));
+		Pick(v.m_ptr);
 	}
 
 	void Pick(Object* p);
@@ -11043,8 +11043,8 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxyhasProperty(OuterObje
     MidObject* mid = self->mid;
     TargetObject* target = mid->target;
     LocalStruct local;
-    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x82b, (void*)target);
-    Scaleform_GFx_AS3_VM_ThrowError((void*)target, value);
+    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x82b, target);
+    Scaleform_GFx_AS3_VM_ThrowError(target, value);
     RefCounted* object = local.object;
     if (--object->refCount == 0)
         Scaleform_GFx_ASStringNode_ReleaseNode((RefObject*)object);
@@ -11169,8 +11169,8 @@ void Scaleform_GFx_AS3_Instances_fl_utils_Proxy_flash_proxynextName(Source* self
     RefCounted* obj = holder->unk80;
 
     Local local;
-    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x83a, (void*)obj);
-    Scaleform_GFx_AS3_VM_ThrowError((void*)obj, value);
+    void* value = Scaleform_GFx_AS3_VM_Error_ctor((FindResult*)&local, 0x83a, obj);
+    Scaleform_GFx_AS3_VM_ThrowError(obj, value);
 
     RefCounted* released = local.unk08;
     if (--released->refCount == 0)

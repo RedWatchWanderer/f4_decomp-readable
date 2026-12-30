@@ -356,7 +356,7 @@ unsigned int mem_Sound_Play(BSScript::IVirtualMachine* apVM, unsigned int auiSta
             {
                 float fDistance = BSAudioManager_QInstance()->GetListenerDistance(arg1->kLocation);
                 BSSoundHandle hsoundHandle;
-                BSAudioManager_QInstance()->GetSoundHandle(hsoundHandle, *static_cast<BSISoundDescriptor*>(apSelf), fDistance, 0x10, 0);
+                BSAudioManager_QInstance()->GetSoundHandle(hsoundHandle, *apSelf, fDistance, 0x10, 0);
                 hsoundHandle.SetObjectToFollow(p3D);
                 if (hsoundHandle.Play())
                     return hsoundHandle.uiSoundID;

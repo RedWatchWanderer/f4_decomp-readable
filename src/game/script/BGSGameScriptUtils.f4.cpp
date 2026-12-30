@@ -1437,7 +1437,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -3480,7 +3480,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 arVar = BSScript_Variable_QNoneValue_noneVar;
@@ -3825,7 +3825,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 arVar = BSScript_Variable_QNoneValue_noneVar;
@@ -4014,7 +4014,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 arVar = BSScript_Variable_QNoneValue_noneVar;
@@ -4211,7 +4211,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 arVar = BSScript_Variable_QNoneValue_noneVar;
@@ -4380,7 +4380,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 arVar = BSScript_Variable_QNoneValue_noneVar;
@@ -4549,7 +4549,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 arVar = BSScript_Variable_QNoneValue_noneVar;
@@ -4718,7 +4718,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 arVar = BSScript_Variable_QNoneValue_noneVar;
@@ -5177,7 +5177,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 arVar = BSScript_Variable_QNoneValue_noneVar;
@@ -5469,7 +5469,7 @@ namespace GameScript
                 if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
                 {
                     BSScript_Variable_QNoneValue_local_static_guard |= 1;
-                    ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+                    ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
                     atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
                 }
                 arVar = BSScript_Variable_QNoneValue_noneVar;
@@ -5696,7 +5696,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;

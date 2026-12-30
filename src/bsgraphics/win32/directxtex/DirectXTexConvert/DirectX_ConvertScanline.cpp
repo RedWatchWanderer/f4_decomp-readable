@@ -88,8 +88,8 @@ namespace DirectX
             i2 = std::min<uint32_t>(i2, 256 - 2);
 
             float fS = f2 - (float)i2;
-            float fA = ((float*)g_fEncodeGamma22)[i2];
-            float fB = ((float*)g_fEncodeGamma22)[i2 + 1];
+            float fA = (g_fEncodeGamma22)[i2];
+            float fB = (g_fEncodeGamma22)[i2 + 1];
 
             f[i] = fA + fS * (fB - fA);
         }
@@ -110,8 +110,8 @@ namespace DirectX
             i2 = std::min<uint32_t>(i2, 256 - 2);
 
             float fS = f2 - (float)i2;
-            float fA = ((float*)g_fDecodeGamma22)[i2];
-            float fB = ((float*)g_fDecodeGamma22)[i2 + 1];
+            float fA = (g_fDecodeGamma22)[i2];
+            float fB = (g_fDecodeGamma22)[i2 + 1];
 
             f[i] = fA + fS * (fB - fA);
         }

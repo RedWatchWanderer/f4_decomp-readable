@@ -61,7 +61,7 @@ struct hknpDefaultBroadPhaseConfig : hknpBroadPhaseConfig
 hknpDefaultBroadPhaseConfig* hknpDefaultBroadPhaseConfig::hknpDefaultBroadPhaseConfig_ctor_hknpBroadPhaseConfig()
 {
     m_memSizeAndFlags = 0xffff0001u;
-    vftable = (void*)hknpDefaultBroadPhaseConfig_vftable;
+    vftable = hknpDefaultBroadPhaseConfig_vftable;
     m_layers[3].m_collisionFilterInfo = 1u;
     m_layers[3].m_enabled = (uint8_t)0;
     m_layers[0].m_collisionFilterInfo = 1u;

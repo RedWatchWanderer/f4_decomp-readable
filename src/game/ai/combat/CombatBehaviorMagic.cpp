@@ -2278,7 +2278,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -2421,7 +2421,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];

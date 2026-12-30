@@ -89,7 +89,7 @@ void BSPSysScaleModifier_LoadBinary(Object* apArg1, void* apArg2)
     Object2* value5 = (Object2*)result3;
     if (result3 != 0)
     {
-        Object2* result4 = (Object2*)BSTableCurve_ctor(result3);
+        Object2* result4 = BSTableCurve_ctor(result3);
         value5 = result4;
     }
     if ((void*)apArg1->m30 != (void*)value5)
@@ -502,7 +502,7 @@ void* BSPSysScaleModifier_scalar_deleting_dtor(ScaleModifier* object, uint32_t f
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
     }
 

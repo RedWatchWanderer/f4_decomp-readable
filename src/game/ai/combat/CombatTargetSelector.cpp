@@ -291,7 +291,7 @@ void CombatTargetSelector::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
         BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hc, sp);
         struct ActorRef { Actor* p; };
         ActorRef ar = { sp };
-        apSaveGameBuffer->SaveFormID((const TESForm*)ar.p, 0);
+        apSaveGameBuffer->SaveFormID(ar.p, 0);
         if (ar.p)
             releaseRefr(ar.p);
     }
@@ -404,7 +404,7 @@ void* CombatTargetSelectorStandard_ctor(Object* apArg1, void* apArg2, int apArg3
     apArg1->m2c = 0xff7fffff;
     CombatPtr_ctor(&tmp, apArg1);
     void* value = apArg1->m10;
-    tmp.m10 = (void*)CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard;
+    tmp.m10 = CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard;
     CombatEventSource_Register(value, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, &tmp);
     return apArg1;
 }
@@ -1907,7 +1907,7 @@ struct TargetObject {
 
 TargetObject* CombatDelegate_void_cdecl_CombatUnreachableTargetAddedEvent_ctor_CombatTargetSelector(TargetObject* self, void* unk_arg1, void* unk_arg2) {
     CombatPtr_ctor(self);
-    ((TargetObject*)self)->unk_field_2 = unk_arg2;
+    (self)->unk_field_2 = unk_arg2;
     return self;
 }
 

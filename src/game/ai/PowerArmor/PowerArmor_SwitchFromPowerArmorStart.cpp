@@ -198,7 +198,7 @@ public:
             result.Assign(static_cast<T*>(entry.object));
             const unsigned flags = entry.flags;
             if ((flags & 0x4000000) && (flags & 0x3e00000) == generation
-                && (static_cast<const BSHandleRefObject*>(result.m_pObject)->NiRefObject::GetRefCount() >> 11) == index)
+                && (result.m_pObject->NiRefObject::GetRefCount() >> 11) == index)
                 return result.m_pObject != nullptr;
             handle.iBits = 0;
         }

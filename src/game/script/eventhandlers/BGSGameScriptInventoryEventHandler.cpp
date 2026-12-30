@@ -3008,7 +3008,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_8d8b4e27(InventoryFormSetTable const
         kCached.m_values = &kValues;
         kCached.m_vtable = BSScript_Internal_CachedErrorMessageImpl_lambda_5eb4f15b_vftable;
         BSFixedString_ctor(&kCached.m_msg);
-        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger((void*)pSrcLog, &kCached, false);
+        BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(pSrcLog, &kCached, false);
         BSFixedString_dtor(&kCached.m_msg);
         BSScript_ICachedErrorMessage_dtor(&kCached);
 

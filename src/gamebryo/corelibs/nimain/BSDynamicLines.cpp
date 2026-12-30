@@ -40,7 +40,7 @@ void BSDynamicLines::CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCl
     uint32_t v1;
     uint8_t *v2;
 
-    ((BSGeometry *)((uint8_t *)self))->CopyMembers((BSGeometry *)((uint8_t *)a1), *(NiCloningProcess *)(a2));
+    ((BSGeometry *)(self))->CopyMembers((BSGeometry *)(a1), *(NiCloningProcess *)(a2));
     if (*(int64_t *)(a1 + 0x148) != 0) {
         (*(void (**)(int64_t *, int64_t))(*IRendererResourceManager_pInstance + 0x58))(IRendererResourceManager_pInstance,*(int64_t *)(a1 + 0x148));
     }

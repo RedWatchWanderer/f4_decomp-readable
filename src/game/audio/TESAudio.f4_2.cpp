@@ -25,7 +25,7 @@ public:
     };
 
     void* GetData() {
-        return (capacity & 0x80000000) ? static_cast<void*>(inlineData) : heapData;
+        return (capacity & 0x80000000) ? inlineData : heapData;
     }
 };
 

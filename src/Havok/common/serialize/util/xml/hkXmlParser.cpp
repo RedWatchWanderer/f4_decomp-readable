@@ -1203,7 +1203,7 @@ void* hkXmlParserEndElement_VectorDeletingDestructor(hkXmlParserEndElement* self
         {
             value2 = self->m_memSize;
         }
-        hkMemoryRouter* result2 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        hkMemoryRouter* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m_heap->blockFree(self, value2);
         value5 = value2;
     }

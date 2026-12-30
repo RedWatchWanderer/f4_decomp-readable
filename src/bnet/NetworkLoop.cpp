@@ -590,7 +590,7 @@ void bnet_NetworkLoop_DoSetError()
 // @f4 0x142647040
 namespace ns_bnet_NetworkLoop_GetPlatformInfo {
 struct Obj { char m_pad[1]; };
-Obj* bnet_NetworkLoop_GetPlatformInfo(Obj* self) { return (Obj*)((char*)self + 0xd2f4); }
+Obj* bnet_NetworkLoop_GetPlatformInfo(Obj* self) { return (Obj*)(self + 0xd2f4); }
 }   // namespace ns_bnet_NetworkLoop_GetPlatformInfo
 
 // @f4 0x142647080

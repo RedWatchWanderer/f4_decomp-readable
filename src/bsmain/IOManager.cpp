@@ -833,8 +833,8 @@ bool IOManager::AddTask(IOTask* apTask)
                 const unsigned int bucket = 5 * static_cast<unsigned int>(key >> 56) +
                                             static_cast<uint8_t>(key >> 48);
                 _InterlockedIncrement(reinterpret_cast<InterlockedWord*>(&pBucketCounts[bucket]));
-                _InterlockedIncrement(reinterpret_cast<InterlockedWord*>(&uiBucketCountTotal));
-                _InterlockedIncrement(reinterpret_cast<InterlockedWord*>(&uiQueuedCount));
+                _InterlockedIncrement(&uiBucketCountTotal);
+                _InterlockedIncrement(&uiQueuedCount);
                 apTask->eState = kTaskQueued;
 
                 IOManagerThread* thread = pThread;

@@ -108,7 +108,7 @@ void hkbMirrorModifier_modify(uint8_t* self, uint8_t* context, uint8_t* inOut)
     t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x78);
     mirroredSkeleton = hkbCharacterSetup_getMirroredSkeleton((uint8_t*)t1);
     if (((uint64_t)mirroredSkeleton != (uint64_t)0)) {
-        hkbMirrorModifierUtils_modifyInternal(self, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20), mirroredSkeleton, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20) + 0x38), (uint8_t*)((uint64_t)(int64_t)*(int16_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30)) + 0x14) + *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30))), (uint8_t*)inOut);
+        hkbMirrorModifierUtils_modifyInternal(self, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20), mirroredSkeleton, (uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1 + 0x20) + 0x38), (uint8_t*)((uint64_t)(int64_t)*(int16_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30)) + 0x14) + *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(context) + 0x30))), inOut);
     }
 }
 

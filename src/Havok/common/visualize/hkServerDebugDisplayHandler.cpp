@@ -1187,31 +1187,31 @@ hkResult hkServerDebugDisplayHandler::display3dText(const char* text, const hkVe
 {
     StackObj40 tmp;
 
-    EnterCriticalSection(((Object*)((uint8_t*)this - 0x18))->m20);
+    EnterCriticalSection(((Object*)(this - 0x18))->m20);
 
-    if (((Object*)((uint8_t*)this - 0x18))->m0 != 0)
+    if (((Object*)(this - 0x18))->m0 != 0)
     {
         int textLength = hkString_strLen(text);
         int length = 0xffff;
         if (textLength < length)
             length = textLength;
 
-        hkOArchive_write32u(((Object*)((uint8_t*)this - 0x18))->m0, length + 0x1f);
-        hkOArchive_write8u(((Object*)((uint8_t*)this - 0x18))->m0, 0x11);
-        hkOArchive_write16u(((Object*)((uint8_t*)this - 0x18))->m0, (uint16_t)length);
-        hkOArchive_writeRaw(((Object*)((uint8_t*)this - 0x18))->m0, text, length);
-        hkOArchive_write32(((Object*)((uint8_t*)this - 0x18))->m0, color);
-        hkOArchive_write64u(((Object*)((uint8_t*)this - 0x18))->m0, (int64_t)arg1);
-        hkOArchive_write32(((Object*)((uint8_t*)this - 0x18))->m0, arg2);
-        hkOArchive_writeFloat32(((Object*)((uint8_t*)this - 0x18))->m0, pos.x);
-        hkOArchive_writeFloat32(((Object*)((uint8_t*)this - 0x18))->m0, pos.y);
-        hkOArchive_writeFloat32(((Object*)((uint8_t*)this - 0x18))->m0, pos.z);
+        hkOArchive_write32u(((Object*)(this - 0x18))->m0, length + 0x1f);
+        hkOArchive_write8u(((Object*)(this - 0x18))->m0, 0x11);
+        hkOArchive_write16u(((Object*)(this - 0x18))->m0, (uint16_t)length);
+        hkOArchive_writeRaw(((Object*)(this - 0x18))->m0, text, length);
+        hkOArchive_write32(((Object*)(this - 0x18))->m0, color);
+        hkOArchive_write64u(((Object*)(this - 0x18))->m0, (int64_t)arg1);
+        hkOArchive_write32(((Object*)(this - 0x18))->m0, arg2);
+        hkOArchive_writeFloat32(((Object*)(this - 0x18))->m0, pos.x);
+        hkOArchive_writeFloat32(((Object*)(this - 0x18))->m0, pos.y);
+        hkOArchive_writeFloat32(((Object*)(this - 0x18))->m0, pos.z);
     }
 
     bool ok;
-    if (((Object*)((uint8_t*)this - 0x18))->m0 != 0)
+    if (((Object*)(this - 0x18))->m0 != 0)
     {
-        Object3* status = hkOArchive_isOk(((Object*)((uint8_t*)this - 0x18))->m0, &tmp);
+        Object3* status = hkOArchive_isOk(((Object*)(this - 0x18))->m0, &tmp);
         if (status->m0 == 0)
             goto L_e5;
         ok = true;
@@ -1222,7 +1222,7 @@ hkResult hkServerDebugDisplayHandler::display3dText(const char* text, const hkVe
         ok = false;
     }
 
-    LeaveCriticalSection(((Object*)((uint8_t*)this - 0x18))->m20);
+    LeaveCriticalSection(((Object*)(this - 0x18))->m20);
 
     int result = ok ? 0 : 1;
     return hkResult(result);

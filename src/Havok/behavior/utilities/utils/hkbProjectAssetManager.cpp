@@ -1058,7 +1058,7 @@ void hkbProjectAssetManager::init(void* assetLoader, void* physicsInterface, uns
     }
     this->m_behaviorAssetLoader_m_pntr = assetLoader;
     hkbProjectAssetManager_setPhysicsInterface(this, physicsInterface);
-    Object2* result2 = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result3 = result2->m58->vf1(0x30);
     void* value6;
     if (result3 != 0)
@@ -1070,7 +1070,7 @@ void hkbProjectAssetManager::init(void* assetLoader, void* physicsInterface, uns
     {
         value6 = 0;
     }
-    if (this->m_scriptLoader_m_pntr != 0 && (void*)this->m_scriptLoader_m_pntr != (void*)value6)
+    if (this->m_scriptLoader_m_pntr != 0 && this->m_scriptLoader_m_pntr != value6)
     {
         HkRemoveReference(this->m_scriptLoader_m_pntr);
     }
@@ -2830,7 +2830,7 @@ void hkRefPtr<T>::setAndDontIncrementRefCount(T* e)
         {
             old = *packed;
             desired = (old & 0xffff0000u) | ((old - 1) & 0xffffu);
-        } while (_InterlockedCompareExchange((long*)packed, (long)desired, (long)old) != (long)old);
+        } while (_InterlockedCompareExchange(packed, (long)desired, (long)old) != (long)old);
 
         if ((unsigned short)desired == 0)
             owned->deleteThis();

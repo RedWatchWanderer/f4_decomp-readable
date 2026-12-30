@@ -558,10 +558,10 @@ public:
         Root.pNext = Root.pPrev = (ValueType*)&Root;
     }
 
-    const ValueType* GetFirst() const { return (const ValueType*)Root.pNext; }
-    const ValueType* GetLast () const { return (const ValueType*)Root.pPrev; }
-          ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
-          ValueType* GetLast ()       { return (ValueType*)Root.pPrev; }
+    const ValueType* GetFirst() const { return Root.pNext; }
+    const ValueType* GetLast () const { return Root.pPrev; }
+          ValueType* GetFirst()       { return Root.pNext; }
+          ValueType* GetLast ()       { return Root.pPrev; }
 
     bool IsEmpty()                   const { return Root.pVoidNext == (const T*)(const B*)&Root; }
 
@@ -621,7 +621,7 @@ struct DIQueuePage : public ListNode<DIQueuePage>
     {
         UPInt   commandSize = prevCommand->GetSize();
         UByte*  next = ((UByte*)prevCommand) + commandSize;
-        if ((UByte*)next >= (Buffer + Offset))
+        if (next >= (Buffer + Offset))
             return 0;
         return (DICommand*)next;
     }
@@ -1638,7 +1638,7 @@ class List
 public:
     ListNode<B> Root;
 
-    bool IsEmpty() const { return Root.pNext == static_cast<const T*>(&Root); }
+    bool IsEmpty() const { return Root.pNext == &Root; }
     T* GetFirst() { return Root.pNext; }
     T* GetLast() { return Root.pPrev; }
     void Clear() { Root.pNext = Root.pPrev = static_cast<T*>(&Root); }
@@ -1758,13 +1758,13 @@ extern "C" void Scaleform_Render_ExecuteCommandsRTSceneManagement_OpenScene(Cls*
         return;
     }
     void* obj = self->obj;
-    if ((*reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(obj) + 0x10) & 4) != 0) {
+    if ((*(static_cast<uint8_t*>(obj) + 0x10) & 4) != 0) {
         self->unk0a = 1;
         void** vtable = *reinterpret_cast<void***>(obj);
         reinterpret_cast<void(*)(void*)>(vtable[0x50 / 8])(obj);
     }
     obj = self->obj;
-    if ((*reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(obj) + 0x10) & 2) == 0) {
+    if ((*(static_cast<uint8_t*>(obj) + 0x10) & 2) == 0) {
         void** vtable = *reinterpret_cast<void***>(obj);
         reinterpret_cast<void(*)(void*)>(vtable[0x28 / 8])(obj);
         self->unk09 = 0;
@@ -1977,7 +1977,7 @@ void* Scaleform_Render_DICommandQueue_allocPage(Object* apArg1)
     int tmp;
     Object2* sub = (Object2*)&apArg1->md0;
     Object9* value7;
-    if ((void*)sub->m8 != (void*)sub)
+    if (sub->m8 != sub)
     {
         Object3* value2 = apArg1->md8;
         apArg1->md8->m0->m8 = apArg1->md8->m8;
@@ -2233,8 +2233,8 @@ public:
     {
         Root.pNext = Root.pPrev = (ValueType*)&Root;
     }
-          ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
-          ValueType* GetLast ()       { return (ValueType*)Root.pPrev; }
+          ValueType* GetFirst()       { return Root.pNext; }
+          ValueType* GetLast ()       { return Root.pPrev; }
     bool IsEmpty()                   const { return Root.pVoidNext == (const T*)(const B*)&Root; }
     void PushListToBack(List<T>& src)
     {

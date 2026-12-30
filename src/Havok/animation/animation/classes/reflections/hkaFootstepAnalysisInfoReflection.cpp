@@ -124,7 +124,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkaFootstepAnalysisInfo(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 

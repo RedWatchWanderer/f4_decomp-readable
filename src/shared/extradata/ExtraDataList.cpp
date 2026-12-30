@@ -1213,7 +1213,7 @@ void ExtraDataList::RemoveCulledBonesForParent(BSFixedString const & arParentBon
     uint8_t *v2;
 
     v1 = ((ExtraDataList *)(self))->HasExtra(0xc1);
-    if (((v1) && (v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(0xc1))), v2 != (uint8_t *)0x0)) && (((ExtraCulledBone *)((uint8_t *)v2))->RemoveCulledBonesForParent(*(BSFixedString const *)(a1)), *(int *)(v2 + 0x28) == 0)) {
+    if (((v1) && (v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(0xc1))), v2 != (uint8_t *)0x0)) && (((ExtraCulledBone *)(v2))->RemoveCulledBonesForParent(*(BSFixedString const *)(a1)), *(int *)(v2 + 0x28) == 0)) {
         w_this_00.v = (uint8_t *)(self + 0x20);
         ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
         v2 = ((uint8_t *)(((BaseExtraList *)((uint8_t *)(self + 8)))->UnlinkExtra((uint8_t)v2[0x12])));
@@ -3111,7 +3111,7 @@ void ExtraDataList::AddLargeRefOwnerCell(TESObjectCELL* apCell)
     locals.saved = etMemContextS;
     etMemContextS = 0x5e;
     if (apCell) {
-        BSExtraData* data = (BSExtraData*)GetByType(0xa5);
+        BSExtraData* data = GetByType(0xa5);
         if (!data) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -5524,7 +5524,7 @@ void ExtraDataList_GetAttachRef(void* apThis, Object* arspOutRef)
             if (result5 != 0)
             {
                 Object4* result6 = (Object4*)(ExtraDataList_GetExtraData(apThis, 0xb3));
-                Object5* result7 = (Object5*)TESForm_GetFormByNumericID(result6->m34);
+                Object5* result7 = TESForm_GetFormByNumericID(result6->m34);
                 void* value10 = 0;
                 if (result7 != 0)
                 {
@@ -6197,7 +6197,7 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
+    T& operator[](uint32_t index) { return data[index]; }
     uint32_t GetSize() const { return size; }
     void Remove(uint32_t index, uint32_t count);
 

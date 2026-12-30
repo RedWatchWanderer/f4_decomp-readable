@@ -657,7 +657,7 @@ public:
   __forceinline void RemoveFromPool(unsigned uiGeneration,
                                     NiPointer<NiAVObject> &aspAVObject) {
     if (uiGeneration >= m_kPools.m_usESize || !m_kPools[uiGeneration]) {
-      aspAVObject = static_cast<NiAVObject *>(0);
+      aspAVObject = 0;
     } else {
       aspAVObject = m_kPools[uiGeneration]->RemoveEnd();
     }

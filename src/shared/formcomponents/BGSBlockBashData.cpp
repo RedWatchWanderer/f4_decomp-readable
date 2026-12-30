@@ -76,7 +76,7 @@ extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
         void* file = TESForm_GetFile(form, -1);
         TESForm_AddCompileIndex(&idx, file);
         void* result = TESForm_GetFormByNumericID(idx);
-        if (result != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x68) {
+        if (result != nullptr && *(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x68) {
             self->unk08 = result;
         } else {
             self->unk08 = nullptr;
@@ -87,7 +87,7 @@ extern "C" void BGSBlockBashData_InitComponent(Cls* self, void* form)
         void* file = TESForm_GetFile(form, -1);
         TESForm_AddCompileIndex(&idx, file);
         void* result = TESForm_GetFormByNumericID(idx);
-        if (result != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x66) {
+        if (result != nullptr && *(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x66) {
             self->unk10 = result;
         } else {
             self->unk10 = nullptr;

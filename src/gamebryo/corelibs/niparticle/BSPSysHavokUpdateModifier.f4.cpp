@@ -319,7 +319,7 @@ public:
             NiObject* previous = m_pPointer;
             if (p)
                 p->IncRefCount();
-            m_pPointer = static_cast<T*>(p);
+            m_pPointer = p;
             if (previous)
                 previous->DecRefCount();
         }

@@ -34,7 +34,7 @@ public:
         int n = reqNumInOut * SIZE_ELEM;
         void* p = bufAlloc(n);
         reqNumInOut = n / SIZE_ELEM;
-        return static_cast<T*>(p);
+        return p;
     }
 };
 

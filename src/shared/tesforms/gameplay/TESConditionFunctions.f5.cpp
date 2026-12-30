@@ -360,7 +360,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<T*>(spSmartPointerOut)->m_uiRefCount >> 11) != iIndex)
+            || (spSmartPointerOut->m_uiRefCount >> 11) != iIndex)
         {
             spSmartPointerOut = 0;
         }
@@ -369,7 +369,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
     {
         spSmartPointerOut = 0;
     }
-    return static_cast<T*>(spSmartPointerOut) != 0;
+    return spSmartPointerOut != 0;
 }
 extern "C" WorkshopHandleArray* Workshop_QAllWorkshopsArray();
 extern "C" BGSLocation* TESObjectREFR_GetCurrentLocation(TESObjectREFR* apReference);

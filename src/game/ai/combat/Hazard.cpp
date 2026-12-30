@@ -1125,7 +1125,7 @@ struct Hazard : TESObjectREFR {
 void Hazard::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer) // src: PC_PDB_2019 0x140fbbb30
 {
     BGSSaveGameBuffer* buffer = 0;
-    if (&DAT_f4d_fold) { buffer = (BGSSaveGameBuffer*)apSaveGameBuffer; }
+    if (&DAT_f4d_fold) { buffer = apSaveGameBuffer; }
     TESObjectREFR_SaveGame(this, apSaveGameBuffer);
     buffer->WriteFloat(fAge);
     buffer->WriteFloat(fLifetime);
@@ -1735,18 +1735,18 @@ extern void* TaskQueueInterface_pInstance;
 
 // Owner object: only the handler pointer at +0xE0 is used here.
 struct ControllerOwner {
-    void* Handler() const { return *(void* const*)((const char*)this + 0xE0); }
+    void* Handler() const { return *(void* const*)(this + 0xE0); }
 };
 
 // Target object: only the countdown at +0x144 is used here.
 struct TimedTarget {
-    float& Remaining() { return *(float*)((char*)this + 0x144); }
+    float& Remaining() { return *(float*)(this + 0x144); }
 };
 
 // Controller: owner at +0x130, target at +0x138, flags at +0x148.
 struct TimedController {
-    ControllerOwner* Owner() const { return *(ControllerOwner* const*)((const char*)this + 0x130); }
-    TimedTarget** TargetSlot() { return (TimedTarget**)((char*)this + 0x138); }
+    ControllerOwner* Owner() const { return *(ControllerOwner* const*)(this + 0x130); }
+    TimedTarget** TargetSlot() { return (TimedTarget**)(this + 0x138); }
     uint8_t Flags() const { return *((const uint8_t*)this + 0x148); }
 
     void Hazard_UpdateLight(float delta);

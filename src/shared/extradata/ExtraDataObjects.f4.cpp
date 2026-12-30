@@ -541,7 +541,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* QBuffer() { return bLocal ? static_cast<void*>(cLocal) : pHeap; }
+    void* QBuffer() { return bLocal ? cLocal : pHeap; }
 
     union
     {
@@ -2494,7 +2494,7 @@ public:
 
     iterator Erase(iterator aIter)
     {
-        uint32_t index = static_cast<uint32_t>(aIter.pPtr - static_cast<T*>(this->data));
+        uint32_t index = static_cast<uint32_t>(aIter.pPtr - this->data);
         Remove(index, 1);
         return iterator(this->size == 0 ? static_cast<T*>(0) : static_cast<T*>(this->data) + index);
     }
@@ -4083,7 +4083,7 @@ public:
         unsigned int newPosition = iBufferPosition + sizeof(T);
         if (newPosition > iBufferSize)
             ExpandBuffer(newPosition);
-        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aData;
+        *(Buffer.pBuffer + iBufferPosition) = aData;
         iBufferPosition = newPosition;
     }
 
@@ -6211,7 +6211,7 @@ public:
     }
 
     iterator EraseFast(const_iterator aIter) {
-        uint32_t index = static_cast<uint32_t>(aIter.pPtr - static_cast<T*>(this->data));
+        uint32_t index = static_cast<uint32_t>(aIter.pPtr - this->data);
         RemoveFast(index, 1);
         if (this->size == 0)
             return iterator(0);
@@ -6219,7 +6219,7 @@ public:
     }
 
     iterator Erase(const_iterator aIter) {
-        uint32_t index = static_cast<uint32_t>(aIter.pPtr - static_cast<T*>(this->data));
+        uint32_t index = static_cast<uint32_t>(aIter.pPtr - this->data);
         Remove(index, 1);
         if (this->size == 0)
             return iterator(0);
@@ -6489,7 +6489,7 @@ inline T* hkAllocateStackInline(int numElements)
 {
     hkLifoAllocator& allocator = hkStackAllocator();
     int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
-    return static_cast<T*>(allocator.blockAlloc(numBytes));
+    return allocator.blockAlloc(numBytes);
 }
 
 // Frees numElements Ts taken from the thread's Havok stack allocator.  src: modding community (Buffout 4 PDB)

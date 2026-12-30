@@ -1247,7 +1247,7 @@ struct BufferOwner {
 
 void hkSerializeMultiMap_dtor_hkVersionPatchManager(BufferOwner* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc)));
+    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc)));
     hkMapBase_dtor_uint64(&buffer->unk10);
 
     int32_t count = buffer->count;
@@ -1289,7 +1289,7 @@ struct BufferOwner {
 
 void hkSerializeMultiMap_dtor_char(BufferOwner* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc)));
+    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc)));
     hkMapBase_dtor_uint64(&buffer->unk10);
 
     int32_t count = buffer->count;
@@ -1331,7 +1331,7 @@ struct BufferOwner {
 
 void hkSerializeMultiMap_dtor_uint64(BufferOwner* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, reinterpret_cast<Allocator*>(reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc)));
+    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (reinterpret_cast<uint8_t*>(&hkContainerHeapAllocator_s_alloc)));
     hkMapBase_dtor_uint64(&buffer->unk10);
 
     int32_t count = buffer->count;

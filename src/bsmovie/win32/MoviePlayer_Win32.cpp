@@ -645,7 +645,7 @@ extern "C" void MoviePlayer_ThreadLoadMovieWithSettings(Cls* self, void* param, 
 {
     self->unk38 = arg;
     uint32_t threadId;
-    void* h = reinterpret_cast<void*(*)(void*, size_t, void*, void*, uint32_t, uint32_t*)>(__imp_CreateThread)(nullptr, 0, reinterpret_cast<void*>(&MoviePlayer_MovieLoadingThreadWithSettings), param, 4, &threadId);
+    void* h = reinterpret_cast<void*(*)(void*, size_t, void*, void*, uint32_t, uint32_t*)>(__imp_CreateThread)(nullptr, 0, &MoviePlayer_MovieLoadingThreadWithSettings, param, 4, &threadId);
     self->thread = h;
     SetThreadName_ulong_char(threadId, str_MovieLoader);
     reinterpret_cast<uint32_t(*)(void*)>(__imp_ResumeThread)(self->thread);
@@ -1233,7 +1233,7 @@ struct RefPointer {
     RefPointer(RefCounted* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(&object->refCount);
         }
     }
     RefCounted* object;

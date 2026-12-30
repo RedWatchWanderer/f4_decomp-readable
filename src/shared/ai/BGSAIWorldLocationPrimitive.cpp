@@ -303,7 +303,7 @@ public:
 bool Target::BGSAIWorldLocationPrimitive_GetWorldLocation(Result& out)
 {
     Obj* raw = nullptr;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((uint8_t*)this + 8, &raw);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(this + 8, &raw);
     Ptr h(raw);
     Result tmp;
     Result tmp2;
@@ -823,7 +823,7 @@ struct ObjectReference
     {
         const size_t handleReferenceOffset = 0x20;
         return reinterpret_cast<HandleReference*>(
-            reinterpret_cast<char*>(this) + handleReferenceOffset);
+            this + handleReferenceOffset);
     }
 };
 

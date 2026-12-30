@@ -264,7 +264,7 @@ namespace ns_BSTArray_BSVirtualPathingNode_BSTSmallArrayHeapAllocator_112_Add {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return local ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return local ? localData : heapData; }
 
     uint32_t capacity : 31;
     uint32_t local : 1;

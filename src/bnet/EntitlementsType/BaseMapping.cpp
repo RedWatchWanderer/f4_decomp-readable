@@ -232,7 +232,7 @@ Object2* bnet_EntitlementsType_BaseMapping_operator_assign(Object2* apArg1, Obje
     sub->m20 = 0;
     sub->m8 = (&sub->m0)[0];
     void* value3 = apArg2->m10;
-    if ((void*)apArg2->m20 == (void*)apArg2->m10)
+    if (apArg2->m20 == apArg2->m10)
     {
         value3 = &apArg2->m30;
     }
@@ -243,7 +243,7 @@ Object2* bnet_EntitlementsType_BaseMapping_operator_assign(Object2* apArg1, Obje
     sub2->m20 = 0;
     sub2->m8 = (&sub2->m0)[0];
     void* value5 = apArg2->m538;
-    if ((void*)apArg2->m548 == (void*)apArg2->m538)
+    if (apArg2->m548 == apArg2->m538)
     {
         value5 = &apArg2->m558;
     }
@@ -254,7 +254,7 @@ Object2* bnet_EntitlementsType_BaseMapping_operator_assign(Object2* apArg1, Obje
     sub3->m20 = 0;
     sub3->m8 = (&sub3->m0)[0];
     void* value8 = apArg2->m588;
-    if ((void*)apArg2->m598 == (void*)apArg2->m588)
+    if (apArg2->m598 == apArg2->m588)
     {
         value8 = &apArg2->m5a8;
     }
@@ -264,7 +264,7 @@ Object2* bnet_EntitlementsType_BaseMapping_operator_assign(Object2* apArg1, Obje
     sub4->m20 = 0;
     sub4->m8 = (&sub4->m0)[0];
     void* value10 = apArg2->m5d0;
-    if ((void*)apArg2->m5e0 == (void*)apArg2->m5d0)
+    if (apArg2->m5e0 == apArg2->m5d0)
     {
         value10 = &apArg2->m5f0;
     }

@@ -46,7 +46,7 @@ extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 extern "C" bool BSParticleSystemManager_lambda_615dbdd5_operator_call(void** self, void** node)
 {
     void* a = *self;
-    void* fn = reinterpret_cast<void*>(&BSTSmartPointerPrivate_IfHelperDummy);
+    void* fn = &BSTSmartPointerPrivate_IfHelperDummy;
     void* r8 = (*reinterpret_cast<void**>(a) == nullptr) ? nullptr : fn;
     void* r9 = (*node == nullptr) ? nullptr : fn;
     if (r9 == r8) {
@@ -1232,10 +1232,10 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, int va
         value4 = (__int64)&ptr2;
         value5 = value3;
         ptr2 = 0;
-        ((Callback)*(__int64*)((char*)ptr + 0x1e0))(obj, value5, value4);
+        ((Callback)*(__int64*)(ptr + 0x1e0))(obj, value5, value4);
         ptr3 = ptr2;
         if (ptr3 != 0) {
-            interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr3 + 8));
+            interlockedDecrement = _InterlockedDecrement((long*)(ptr3 + 8));
             if (interlockedDecrement == 0) {
                 ((VObject*)ptr3)->Unk_01();
             }

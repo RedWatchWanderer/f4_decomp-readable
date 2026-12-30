@@ -4037,7 +4037,7 @@ namespace BSScript
                         else
                             FormatTextBuffer(sbuffer, sizeof(sbuffer), str_Function_s_in_state_s_on_type_s_does_not, asFunctionName,
                                              asStateName, asObjectName);
-                        rkErrorLogger.PostError(static_cast<char*>(sbuffer), ErrorLogger::Error);
+                        rkErrorLogger.PostError(sbuffer, ErrorLogger::Error);
                     }
                     BSFixedString_dtor(&sfuncFixed);
                     pfunc.Release();
@@ -4050,7 +4050,7 @@ namespace BSScript
                     else
                         FormatTextBuffer(sbuffer, sizeof(sbuffer), str_Type_s_does_not_exist_Function_s_in_stat, asObjectName,
                                          asFunctionName, asStateName);
-                    rkErrorLogger.PostError(static_cast<char*>(sbuffer), ErrorLogger::Error);
+                    rkErrorLogger.PostError(sbuffer, ErrorLogger::Error);
                 }
             }
             objectType.Release();
@@ -5069,7 +5069,7 @@ class BSTScatterTableBase : public BSTScatterTableKernel<Traits>, public Traits:
 public:
     typedef BSTScatterTableKernel<Traits> Kernel;
 
-    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(reinterpret_cast<typename Kernel::Entry*>(BSTScatterTableKernel_deadbeef_TargetList)) { this->entries = 0; }
+    BSTScatterTableBase() : BSTScatterTableKernel<Traits>(BSTScatterTableKernel_deadbeef_TargetList) { this->entries = 0; }
 
     bool GetAtImpl(const typename Kernel::Key& key, typename Kernel::Value& value) const
     {
@@ -5125,7 +5125,7 @@ public:
             // 0x142753550
             void BSTScatterTableBase_KillTable_TargetList(void (*apFunctor)(const BSFixedString&, const BSTSmartPointer<TargetList>&), bool abFree);
 
-            Table() : uiSize(0), uiFreeCount(0), uiLastFree(0), pTerminator(reinterpret_cast<void*>(BSTScatterTableKernel_deadbeef_TargetList)) { entries = 0; }
+            Table() : uiSize(0), uiFreeCount(0), uiLastFree(0), pTerminator(BSTScatterTableKernel_deadbeef_TargetList) { entries = 0; }
             ~Table() { BSTScatterTableBase_KillTable_TargetList(BSTScatterTableKernel_NoOpFunctor_TargetList, true); }
 
             uint32_t unk00;
@@ -7188,7 +7188,7 @@ public:
     BSTArray() {}
     bool Reserve(uint32_t auiCount)
     {
-        BSTArrayAllocatorFunctor<TArrayAllocator> functor(static_cast<TArrayAllocator*>(this));
+        BSTArrayAllocatorFunctor<TArrayAllocator> functor(this);
         size = 0;
         return InitialReserve(functor, auiCount, sizeof(TElement));
     }
@@ -15880,7 +15880,7 @@ bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akSto
     FunctionMessage kcurMsg;
     for (uint32_t i = 0; i < uiNumMsgs && bResult; ++i) {
         bool bmsgValid = true;
-        bResult = kcurMsg.ReadMessage(akStorage, *static_cast<IVMSaveLoadInterface*>(this), *this, bmsgValid);
+        bResult = kcurMsg.ReadMessage(akStorage, *this, *this, bmsgValid);
         if (bResult && bmsgValid) {
             if (!kFuncMsgQueue.TryPush(kcurMsg))
                 kOverflowFuncMsgArray.Add(kcurMsg);

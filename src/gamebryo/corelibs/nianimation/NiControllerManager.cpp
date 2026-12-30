@@ -225,7 +225,7 @@ void NiControllerManager_CopyMembers(Object* apArg1, Object2* apArg2, void* apAr
     }
     if (apArg1->mc0 != 0)
     {
-        Object5* result6 = (Object5*)apArg1->mc0->vf26(apArg3);
+        Object5* result6 = apArg1->mc0->vf26(apArg3);
         if ((void*)apArg2->mc0 != (void*)result6)
         {
             Object6* value12 = apArg2->mc0;

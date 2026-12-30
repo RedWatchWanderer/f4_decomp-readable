@@ -397,7 +397,7 @@ protected:
 
 private:
     bool TryLock() {
-        const bool acquired = _InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 1, 0) == 0;
+        const bool acquired = _InterlockedCompareExchange(&uiLock, 1, 0) == 0;
         if (acquired) {
             _mm_mfence();
         }
@@ -406,7 +406,7 @@ private:
 
     void Unlock() {
         _mm_mfence();
-        _InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 0, 1);
+        _InterlockedCompareExchange(&uiLock, 0, 1);
     }
 
     unsigned int uiLock;

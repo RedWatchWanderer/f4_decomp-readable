@@ -498,7 +498,7 @@ extern uint8_t NiPick_Results_vftable;
 
 inline uint32_t decref_11(int64_t * v1, int64_t * v3)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v3 + 8))(v3);
     }
@@ -523,7 +523,7 @@ void NiPick_Results_dtor(uint8_t *self)
         v2 = (int64_t *)*v2;
         if (v2 != (int64_t *)0x0) {
             v3 = v2 + 1;
-            if (_InterlockedDecrement((long *)&*(int *)v3) == 0) {
+            if (_InterlockedDecrement((long *)&*v3) == 0) {
                 (*(void (**)(int64_t *))(*v2 + 8))(v2);
             }
         }

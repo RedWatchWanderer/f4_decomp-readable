@@ -112,7 +112,7 @@ hkBool hkCommandRouter::consumeCommands(hkDisplaySerializeIStream* stream)
             stream->setStreamReader(replay);
             for (hkMultiMap<hkUint64, hkUint64>::Iterator it = m_commandMap.findKey(command); m_commandMap.isValid(it); it = m_commandMap.getNext(it, command))
             {
-                hkProcess* handler = (hkProcess*)m_commandMap.getValue(it);
+                hkProcess* handler = m_commandMap.getValue(it);
                 if (handler)
                 {
                     commandsConsumed = true;

@@ -495,7 +495,7 @@ namespace Scaleform
                     if (pObject)
                     {
                         if (reinterpret_cast<unsigned __int64>(pObject) & 1)
-                            pObject = reinterpret_cast<T*>(reinterpret_cast<unsigned __int64>(pObject) - 1);
+                            pObject = (reinterpret_cast<unsigned __int64>(pObject) - 1);
                         else
                             pObject->Release();
                     }

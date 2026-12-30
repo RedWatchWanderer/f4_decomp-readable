@@ -7273,12 +7273,12 @@ __int64 Scaleform_Render_Text_StyledText_EnsureTermNull(__int64 obj)
     __int64 value5;
     __int64 ptr2;
     unsigned short value6;
-    value = *(__int64*)((char*)obj + 0x20);
+    value = *(__int64*)(obj + 0x20);
     ptr = obj + 24;
     value2 = value - 1;
     if (ptr != 0) {
         if (value2 >= 0) {
-            if (value2 < *(int*)((char*)ptr + 8)) {
+            if (value2 < *(int*)(ptr + 8)) {
                 result = *(__int64*)((char*)*(__int64*)ptr + value2 * 8);
                 if (result != 0) goto done;
             }
@@ -7287,7 +7287,7 @@ __int64 Scaleform_Render_Text_StyledText_EnsureTermNull(__int64 obj)
     result = Scaleform_Render_Text_StyledText_AppendNewParagraph(obj, 0, ptr);
     if (result == 0) goto done3;
     done:
-    value3 = *(__int64*)((char*)result + 8);
+    value3 = *(__int64*)(result + 8);
     if (value3 != 0) {
         value4 = *(__int64*)result;
         value5 = value3 + -1;
@@ -7303,7 +7303,7 @@ __int64 Scaleform_Render_Text_StyledText_EnsureTermNull(__int64 obj)
         if (value6 == 10) goto done3;
         if (value6 == 13) goto done3;
     }
-    return Scaleform_Render_Text_Paragraph_AppendTermNull(result, *(__int64*)((char*)obj + 0x10), *(__int64*)((char*)obj + 0x38));
+    return Scaleform_Render_Text_Paragraph_AppendTermNull(result, *(__int64*)(obj + 0x10), *(__int64*)(obj + 0x38));
     done3:
     return result;
 }
@@ -9680,7 +9680,7 @@ void Paragraph::InsertString(Allocator* pallocator, wchar_t const* pstr,
         }
         if (--((TextFormat*)pnewFmt)->RefCount == 0)
         {
-            ((TextFormat*)pnewFmt)->~TextFormat();
+            (pnewFmt)->~TextFormat();
             void* alloc = Scaleform_Memory_pGlobalHeap;
             void** vtable = *(void***)alloc;
             ((void (*)(void*, void*))vtable[0xc])(alloc, (TextFormat*)pnewFmt);
@@ -10955,7 +10955,7 @@ struct ConstructorMov
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -10984,7 +10984,7 @@ struct AllocatorDH : ConstructorMov<T>
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -10996,13 +10996,13 @@ struct AllocatorDH_POD
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
     static bool IsMovable() { return true; }
     static void Construct(void* p) {}
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void ConstructArray(void*, UPInt) {}
     static void Destruct(T*) {}
     static void DestructArray(T*, UPInt) {}
@@ -11776,7 +11776,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TextFormat(void* obj, const void*
 // src: PC_PDB_2019 0x14227fbc0
 void Scaleform::ArrayBase<Scaleform::ArrayData<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat> >,Scaleform::AllocatorLH<Scaleform::RangeData<Scaleform::Ptr<Scaleform::Render::Text::TextFormat> >,2>,Scaleform::ArrayDefaultPolicy> >::Resize(unsigned __int64 newSize)
 {
-    unsigned __int64 oldSize = *(unsigned __int64*)((uint8_t*)this + 8);
+    unsigned __int64 oldSize = *(unsigned __int64*)(this + 8);
     Scaleform_ArrayDataBase_ResizeNoConstruct_TextFormat(this, this, newSize);
     if (newSize > oldSize)
     {

@@ -63,7 +63,7 @@ public:
         else {
             v3 = (uint8_t *)0x0;
         }
-        ((::ExtraDataList *)(self))->AddExtra((::BSExtraData *)((uint8_t *)v3));
+        ((::ExtraDataList *)(self))->AddExtra((::BSExtraData *)(v3));
     }
     return (::ExtraLock *)(v3);
 }

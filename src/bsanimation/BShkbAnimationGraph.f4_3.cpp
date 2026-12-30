@@ -355,12 +355,12 @@ class BSTArray : protected StoragePolicy, public BSTArrayBase
 {
 public:
     ElementType* QBuffer() { return static_cast<ElementType*>(StoragePolicy::QBuffer()); }
-    const ElementType* QBuffer() const { return static_cast<const ElementType*>(StoragePolicy::QBuffer()); }
+    const ElementType* QBuffer() const { return StoragePolicy::QBuffer(); }
     unsigned int QAllocSize() const { return StoragePolicy::QAllocSize(); }
 
     void pushBack(ElementType& aValue)
     {
-        BSTArrayAllocatorFunctor<StoragePolicy> allocatorFunctor(static_cast<StoragePolicy*>(this));
+        BSTArrayAllocatorFunctor<StoragePolicy> allocatorFunctor(this);
         const unsigned int uiIndex = AddUninitialized(allocatorFunctor, QAllocSize(), sizeof(ElementType));
         if (uiIndex != 0xFFFFFFFF)
             new (QBuffer() + uiIndex) ElementType(aValue);

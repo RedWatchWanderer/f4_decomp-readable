@@ -334,7 +334,7 @@ public:
             const unsigned int uiAge = uiBits & 0x3e00000;
             const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arSmartPointer = static_cast<T*>(rEntry.pObject);
-            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
+            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
             {
                 arHandle.iBits = 0;
                 arSmartPointer = 0;

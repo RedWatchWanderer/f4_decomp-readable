@@ -1512,7 +1512,7 @@ void Scaleform_RefCountImpl_Release(unsigned __int64);
 unsigned __int64 Scaleform_GFx_Text_EditorKit_CreateCompositionString(Object* apThis)
 {
 	Local8 kLocal8;
-	Type* v0 = (Type*)Scaleform_Memory_pGlobalHeap;
+	Type* v0 = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4a;
 	unsigned __int64 r0 = v0->V14(apThis, 0x100, &kLocal8);
 	unsigned __int64 v1;

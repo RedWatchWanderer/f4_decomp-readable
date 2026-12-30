@@ -84,7 +84,7 @@ public:
 
     void* QBuffer()
     {
-        return Core().local ? static_cast<void*>(Core().inlineIndices) : Core().heapIndices;
+        return Core().local ? Core().inlineIndices : Core().heapIndices;
     }
 
     uint32_t QAllocSize() const

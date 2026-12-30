@@ -52,7 +52,7 @@ class NiStream {
 public:
     void InsertObject(NiObject* pkObject);
     NiTLargeArray<NiPointer<NiObject> >& TopObjects() {
-        return *reinterpret_cast<NiTLargeArray<NiPointer<NiObject> >*>(reinterpret_cast<char*>(this) + 0x358);
+        return *reinterpret_cast<NiTLargeArray<NiPointer<NiObject> >*>(this + 0x358);
     }
 };
 // src: PC_PDB_2019 0x141bb92f0
@@ -408,8 +408,8 @@ public:
 
 class NiStream {
 public:
-    NiBinaryStream* GetStream() const { return *(NiBinaryStream**)((const char*)this + 0x398); }
-    BSFixedString* GetStrings() const { return *(BSFixedString**)((const char*)this + 0x380); }
+    NiBinaryStream* GetStream() const { return *(NiBinaryStream**)(this + 0x398); }
+    BSFixedString* GetStrings() const { return *(BSFixedString**)(this + 0x380); }
 };
 
 void NiStream_LoadFixedString(NiStream* self, BSFixedString& out)

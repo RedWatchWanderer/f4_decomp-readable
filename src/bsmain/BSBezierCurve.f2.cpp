@@ -29,7 +29,7 @@ public:
     BSTArray() {}
 
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PDB 1.10.155 (class BSBezierCurve, the nested class Sample with the members Position and

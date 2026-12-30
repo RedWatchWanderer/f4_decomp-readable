@@ -350,7 +350,7 @@ bool TESFurniture::Load(TESFile* file)
     TESForm_SetInitialized(this, false);
     while (TESFile_GetTESChunk(file)) {
         TESFurniture_LoadFurnitureData(this, file);
-        BGSNavmeshableObject_LoadEmbeddedNavmesh(reinterpret_cast<char*>(this) + 0x120, file);
+        BGSNavmeshableObject_LoadEmbeddedNavmesh(this + 0x120, file);
         if (!TESFile_NextChunk(file))
             break;
     }
@@ -631,8 +631,8 @@ public:
 // src: PC_PDB_2019 0x1403151f0
 bool TESFurniture::IsWorkbench(TESObjectREFR* apRef) const
 {
-    return bWorkbench && ((apRef && !static_cast<const IKeywordFormBase*>(apRef)->HasKeyword(IgnoreWorkbenchData_DO_pForm, 0))
-        || !static_cast<const IKeywordFormBase*>(this)->HasKeyword(IgnoreWorkbenchData_DO_pForm, 0));
+    return bWorkbench && ((apRef && !apRef->HasKeyword(IgnoreWorkbenchData_DO_pForm, 0))
+        || !this->HasKeyword(IgnoreWorkbenchData_DO_pForm, 0));
 }
 }   // namespace ns_TESFurniture_IsWorkbench
 

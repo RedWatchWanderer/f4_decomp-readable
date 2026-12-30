@@ -3009,7 +3009,7 @@ public:
 
 	unsigned int GetSize() const { return size; }
 	T& operator[](unsigned int i) { return static_cast<T*>(this->data)[i]; }
-	const T& operator[](unsigned int i) const { return static_cast<T*>(this->data)[i]; }
+	const T& operator[](unsigned int i) const { return this->data[i]; }
 };
 
 template <class T1, class T2>

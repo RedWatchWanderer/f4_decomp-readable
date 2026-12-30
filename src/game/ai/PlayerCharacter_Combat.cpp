@@ -1889,7 +1889,7 @@ unsigned int PlayerCharacter_Combat_lambda_33a1f69a_operator_call(Object2* a, Ob
     uint32_t tmp = b->id;
     if (ShouldDisplayHUDMarker(&tmp, a->handle, a->inner->value)) {
         Arr* arr = (Arr*)((uint8_t*)a->owner + 0xc80);
-        uint32_t index = arr->AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&Functor((void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arr), arr->capacity, 4);
+        uint32_t index = arr->AddUninitialized(*(BSTArrayBase::IAllocatorFunctor*)&Functor(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, arr), arr->capacity, 4);
         if (index != (uint32_t)-1) {
             uint32_t* slot = (uint32_t*)arr->data + index;
             if (slot) {
@@ -3002,8 +3002,8 @@ static inline bool AcceptGroup(__int64 a1, __int64 group)
     if (!CombatGroup_IsTarget((void*)group, pPlayer_2)) {
         return false;
     }
-    *(int*)((char*)a1 + 4) += *(int*)((char*)group + 0x30);
-    return *(uint32_t*)((char*)group + 0x98) <= 0;
+    *(int*)(a1 + 4) += *(int*)(group + 0x30);
+    return *(uint32_t*)(group + 0x98) <= 0;
 }
 
 void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 self, __int64 arFunctor)
@@ -3016,21 +3016,21 @@ void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 
             if (group != 0) {
                 if (AcceptGroup(arFunctor, group)) {
                     uint32_t j = 0;
-                    if (*(uint32_t*)((char*)group + 0x30) > j) {
+                    if (*(uint32_t*)(group + 0x30) > j) {
                         do {
-                            __int64 members = *(__int64*)((char*)group + 0x20);
-                            uint32_t handle = *(uint32_t*)((char*)members + (__int64)j * 0x18);
+                            __int64 members = *(__int64*)(group + 0x20);
+                            uint32_t handle = *(uint32_t*)(members + (__int64)j * 0x18);
                             int64_t spmember = GetSmartPointer(handle);
                             if (spmember != 0) {
                                 PlayerEvaluateCombatFunctor_operator_call_Actor((void*)arFunctor, (void*)spmember);
                                 __int64 ref = spmember + 0x20;
-                                long n = _InterlockedDecrement((long*)((char*)ref + 8));
+                                long n = _InterlockedDecrement((long*)(ref + 8));
                                 if ((n & 0x3ff) == 0) {
                                     ((vc0*)ref)->s1();
                                 }
                             }
                             j++;
-                        } while (j < *(uint32_t*)((char*)group + 0x30));
+                        } while (j < *(uint32_t*)(group + 0x30));
                     }
                 }
             }

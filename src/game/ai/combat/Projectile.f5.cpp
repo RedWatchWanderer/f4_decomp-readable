@@ -164,7 +164,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
   } else {
     spSmartPointerOut = 0;
   }
-  return static_cast<TESObjectREFR *>(spSmartPointerOut) != 0;
+  return spSmartPointerOut != 0;
 }
 
 class Actor : public TESObjectREFR {
@@ -551,7 +551,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 

@@ -116,7 +116,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 
@@ -149,7 +149,7 @@ template <class TElement, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
-    TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(this->QBuffer())[auiIndex]; }
+    TElement& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PDB 1.10.155 (the class template, its nested class Entry: the members, IsValid, QAge and IsInUse); the
@@ -212,7 +212,7 @@ public:
             const unsigned int uiEntryIndex = aHandle.iBits & 0x1fffff;
             const unsigned int uiEntryAge = aHandle.iBits & 0x3e00000;
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
-            spSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rentry.spPointer));
+            spSmartPointerOut = (static_cast<BSHandleRefObject*>(rentry.spPointer));
             if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
                 spSmartPointerOut = 0;
         }
@@ -880,7 +880,7 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
     }
 
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spacq(pAcquireObject->hRef);
-    if (!pEscortedObject && pAcquireObject && static_cast<TESObjectREFR*>(spacq) == apActor &&
+    if (!pEscortedObject && pAcquireObject && spacq == apActor &&
         apActor->GetInventoryObjectCount(pAcquireObject->pObject) != 0)
         pEscortedObject = pAcquireObject->pObject;
 
@@ -903,7 +903,7 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
                 BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spgenicloc(hGenericLocation);
                 TESObjectREFR* pLocRef = pPackage->pPackLoc->GetLocReference();
                 if (!pLocRef)
-                    pLocRef = static_cast<TESObjectREFR*>(spgenicloc);
+                    pLocRef = spgenicloc;
 
                 if (pLocRef && pLocRef->HasContainer())
                 {
@@ -918,7 +918,7 @@ void AIProcess::ProcessEscort_Low(Actor* apActor)
                     {
                         TESObjectREFR* pGenericLocRef = pPackLoc->GetLocReference();
                         if (!pGenericLocRef)
-                            pGenericLocRef = static_cast<TESObjectREFR*>(spgenicloc);
+                            pGenericLocRef = spgenicloc;
                         if (pGenericLocRef &&
                             (pGenericLocRef->data.pObjectReference == pXMarker ||
                              pGenericLocRef->data.pObjectReference->IsHeadingMarker()))

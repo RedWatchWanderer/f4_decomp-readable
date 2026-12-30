@@ -548,7 +548,7 @@ public:
             poly.setUserData(userData);
 
             // Get edges and mark the last one
-            unsigned int* edges = reinterpret_cast<unsigned int*>(&poly.m_userData);
+            unsigned int* edges = &poly.m_userData;
             edges[numEdges] |= END_PAYLOAD_FLAG;
 
             return polyId;

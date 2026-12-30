@@ -184,7 +184,7 @@ void InvisibilityEffect::FinishLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
     (*(ActorSetAlphaFn**)pActor)[252](pActor, 1.0f);
 
     ActorValueInfo* pInvisibility = ActorValue::QInstance().pINVISIBILITY;
-    float fInvisibility = static_cast<ActorValueOwner*>(pActor)->GetActorValue(*pInvisibility) * 0.01f;
+    float fInvisibility = pActor->GetActorValue(*pInvisibility) * 0.01f;
 
     float fRefraction = 0.0f;
     // Q14: clamp inside the condition so the compiler threads the 1.0f branch past the > 0.0f test and places the upper check after the tail jump

@@ -45,7 +45,7 @@ public:
         NiExtraData_ctor(self);
         *(uint8_t ***)self = (uint8_t **)(&NiStringExtraData_vftable);
         BSFixedString_ctor((uint8_t *)(self + 0x18));
-        return (::NiObject *)((uint8_t *)self);
+        return (::NiObject *)(self);
     }
     return (::NiObject *)((uint8_t *)0x0);
 }

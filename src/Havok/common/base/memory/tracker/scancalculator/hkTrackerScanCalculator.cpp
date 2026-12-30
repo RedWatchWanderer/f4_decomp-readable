@@ -30,7 +30,7 @@ uint64_t hkTrackerScanCalculator_createSnapshot(uint64_t self, uint64_t snapshot
 {
     hkTrackerTypeInit_registerTypes((*reinterpret_cast<Manager**>(&hkMemoryTracker_s_singleton)));
     uint64_t result = hkTrackerScanCalculator_createSnapshot_2(self, snapshot, layoutCalc);
-    if ((*reinterpret_cast<Manager**>(&hkMemoryTracker_s_singleton)) != 0)
+    if ((*&hkMemoryTracker_s_singleton) != 0)
         (*reinterpret_cast<Manager**>(&hkMemoryTracker_s_singleton))->unk38();
     return result;
 }

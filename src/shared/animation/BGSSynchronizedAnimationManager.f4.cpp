@@ -880,7 +880,7 @@ public:
             const unsigned int uiAge = uiBits & 0x3e00000;
             const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arSmartPointer = static_cast<T*>(rEntry.pObject);
-            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
+            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
             {
                 arHandle.iBits = 0;
                 arSmartPointer = 0;
@@ -3078,8 +3078,8 @@ public:
 
 	uint32_t QSize() const { return size; }
 	bool IsEmpty() const { return size == 0; }
-	iterator begin() { return iterator(IsEmpty() ? 0 : (T*)this->data); }
-	iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
+	iterator begin() { return iterator(IsEmpty() ? 0 : this->data); }
+	iterator end() { return iterator(IsEmpty() ? 0 : this->data + QSize()); }
 	const_iterator begin() const { return const_iterator(IsEmpty() ? 0 : (const T*)this->data); }
 	const_iterator end() const { return const_iterator(IsEmpty() ? 0 : (const T*)this->data + QSize()); }
 };
@@ -3197,8 +3197,8 @@ public:
 
 	uint32_t QSize() const { return size; }
 	bool IsEmpty() const { return size == 0; }
-	iterator begin() { return iterator(IsEmpty() ? 0 : (T*)this->data); }
-	iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
+	iterator begin() { return iterator(IsEmpty() ? 0 : this->data); }
+	iterator end() { return iterator(IsEmpty() ? 0 : this->data + QSize()); }
 	const_iterator begin() const { return const_iterator(IsEmpty() ? 0 : (const T*)this->data); }
 	const_iterator end() const { return const_iterator(IsEmpty() ? 0 : (const T*)this->data + QSize()); }
 };
@@ -3552,12 +3552,12 @@ public:
                 (arOut->m_uiRefCount >> 11) != uiIndex)
             {
                 arHandle.uiHandle = 0;
-                arOut = static_cast<T*>(0);
+                arOut = 0;
             }
         }
         else
         {
-            arOut = static_cast<T*>(0);
+            arOut = 0;
         }
         return arOut != 0;
     }
@@ -3638,7 +3638,7 @@ public:
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aIt)
     {
-        uint32_t uiIndex = static_cast<uint32_t>(aIt.pCur - static_cast<T*>(this->data));
+        uint32_t uiIndex = static_cast<uint32_t>(aIt.pCur - this->data);
         Remove(uiIndex, 1);
         if (this->size == 0)
         {
@@ -3649,7 +3649,7 @@ public:
 
     BSTArrayIterator<T> RemoveFast(BSTArrayIterator<T> aIt)
     {
-        uint32_t uiIndex = static_cast<uint32_t>(aIt.pCur - static_cast<T*>(this->data));
+        uint32_t uiIndex = static_cast<uint32_t>(aIt.pCur - this->data);
         Remove(uiIndex, 1);
         if (this->size == 0)
         {
@@ -3992,8 +3992,8 @@ public:
 
 	uint32_t QSize() const { return size; }
 	bool IsEmpty() const { return size == 0; }
-	iterator begin() { return iterator(IsEmpty() ? 0 : (T*)this->data); }
-	iterator end() { return iterator(IsEmpty() ? 0 : (T*)this->data + QSize()); }
+	iterator begin() { return iterator(IsEmpty() ? 0 : this->data); }
+	iterator end() { return iterator(IsEmpty() ? 0 : this->data + QSize()); }
 	const_iterator begin() const { return const_iterator(IsEmpty() ? 0 : (const T*)this->data); }
 	const_iterator end() const { return const_iterator(IsEmpty() ? 0 : (const T*)this->data + QSize()); }
 };
@@ -4952,7 +4952,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -4960,7 +4960,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }

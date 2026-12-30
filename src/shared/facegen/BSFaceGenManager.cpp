@@ -1831,7 +1831,7 @@ int BSFaceGenManager_lambda_b137e7bb_helper_func_cdecl(void* self)
     if (found != NULL) {
         if ((S2_BSFaceGenManager & 1) == 0) {
             S2_BSFaceGenManager |= 1;
-            new ((void*)nodeName) BSFixedString("head_skin");
+            new (nodeName) BSFixedString("head_skin");
             atexit_atonexit(atexit_lambda_b137e7bb_operator_nodeName_address);
         }
         BSClothExtraData_TeleportToMatchBoneTransform(found, (BSFixedString*)nodeName);
@@ -4390,7 +4390,7 @@ void BSQueuedResourceCollection_OnErrorImpl_BSFaceGenDB()
 // @f4 0x14067e290
 namespace ns_BSTObjectArena_PageEnd_BSFaceGenManager {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BSFaceGenManager(Obj* self) { return (Obj*)((char*)self + 0x1c00); }
+Obj* BSTObjectArena_PageEnd_BSFaceGenManager(Obj* self) { return (Obj*)(self + 0x1c00); }
 }   // namespace ns_BSTObjectArena_PageEnd_BSFaceGenManager
 
 // @f4 0x14067e2a0

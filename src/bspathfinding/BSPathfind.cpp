@@ -220,7 +220,7 @@ Object* BSPathing_ctor(Object* apArg1)
     unsigned char* hoist0 = &apArg1->m8;
     if (&apArg1->m8 != 0)
     {
-        BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS = (uint8_t*)hoist0 - 8;
+        BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS = hoist0 - 8;
     }
     else
     {

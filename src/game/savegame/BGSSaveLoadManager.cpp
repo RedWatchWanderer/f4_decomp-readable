@@ -102,7 +102,7 @@ extern void* imp_WaitForSingleObjectEx;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSSaveLoadThread_ThreadProc(char* self, char* arg1)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x50));
+    uint8_t value1 = *((self + 0x50));
     if (value1 != 0) {
         char* m2;
         m2 = self;
@@ -113,7 +113,7 @@ uint32_t BGSSaveLoadThread_ThreadProc(char* self, char* arg1)
             uint32_t value5 = m3 | 0xffffffff;
             reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value4, value5, 0);
             BGSSaveLoadThread_ExecuteTask(self);
-            uint8_t value8 = *reinterpret_cast<uint8_t*>((self + 0x50));
+            uint8_t value8 = *((self + 0x50));
             if (value8 == 0) {
                 break;
             }
@@ -3476,7 +3476,7 @@ void BGSSaveLoadManager_SysUtilDeleteCompleteCallback()
     uint32_t result3 = (*reinterpret_cast<uint32_t (***)(char*, const char*, uint32_t, uint32_t)>(result1))[5](result1, "-SAVE-", 0, 0);
     char* value4 = pSaveLoadManager;
     bool value5 = result3 != 0;
-    *reinterpret_cast<uint8_t*>((value4 + 0x128)) = value5;
+    *((value4 + 0x128)) = value5;
 }
 }   // namespace ns_BGSSaveLoadManager_SysUtilDeleteCompleteCallback
 
@@ -3858,7 +3858,7 @@ extern "C" uint8_t LoadGameJob_Run(void* arManager, void* apFileName, uint32_t a
     args.b38 = aCheckForMods;
     args.b39 = abIgnoreMissingContent;
     args.b3a = 0;
-    BSJobs_JobList_AddJob(LoadGameJob_JList, reinterpret_cast<void*>(LoadGameJob_JobFn), &args, 0);
+    BSJobs_JobList_AddJob(LoadGameJob_JList, LoadGameJob_JobFn, &args, 0);
     BSJobs_JobList_Submit(LoadGameJob_JList, 0, 0);
     if (!BSJobs_JobList_TryWait(LoadGameJob_JList)) {
         do {

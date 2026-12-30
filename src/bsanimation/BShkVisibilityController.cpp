@@ -457,7 +457,7 @@ void init_registerVisController()
         void* result = BSFixedString_ctor_char(&tmp, "hkVis");
         registerVisController = AutoRegisterFactory_vftable_BShkVisibilityController;
         tmp2 = &registerVisController;
-        Object* result2 = (Object*)BSTSingletonImplicit_QInstance_BShkNonTransformController();
+        Object* result2 = BSTSingletonImplicit_QInstance_BShkNonTransformController();
         BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(&result2->m8, result, &tmp2);
         registerVisController = AutoRegisterCreator_vftable_BShkVisibilityController;
         BSFixedString_dtor(&tmp);

@@ -798,9 +798,9 @@ unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, __int64 
         ptr2 = *(__int64 *)&((fields::Projectile *)obj)->pParticles;
         f = *(float *)&((fields::Projectile *)obj)->eCastingSource;
         if (ptr2 != 0) {
-            f2 = *(float*)((char*)ptr2 + 0xfc);
+            f2 = *(float*)(ptr2 + 0xfc);
         } else {
-            f2 = *(float*)((char*)ptr + 0x294);
+            f2 = *(float*)(ptr + 0x294);
         }
         f3 = real_3f800000;
         f4 = (f - f2) / (f3 - f2);

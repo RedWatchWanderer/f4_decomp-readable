@@ -2443,7 +2443,7 @@ void Scaleform_GFx_AS3_Instances_fl_text_TextField_setTextFormat(uint8_t* self, 
             t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t4);
             r6 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x180))(t4);
             Scaleform_Render_Text_TextFormat_ctor_MemoryHeap(((uint8_t*)l58), (uint8_t*)r6);
-            *(uint64_t*)((uint8_t*)l88) = (uint64_t)0;
+            *(uint64_t*)(l88) = (uint64_t)0;
             *(uint32_t*)((uint8_t*)l88 + 0x8) = 1;
             *(uint64_t*)((uint8_t*)l88 + 0x10) = (uint64_t)0;
             *(uint64_t*)((uint8_t*)l88 + 0x18) = (uint64_t)0;

@@ -60,7 +60,7 @@ extern unsigned char std_num_put_id_wchar_t[];
 // src: PDB 1.10.155
 void init_std_num_put_id_char_BSSystemMonitorPCH()
 {
-    new (static_cast<void*>(std_num_put_id_char)) std::locale::id(0);
+    new (std_num_put_id_char) std::locale::id(0);
 }
 
 // @f4 0x142b50640

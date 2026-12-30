@@ -324,7 +324,7 @@ bool ExternalAllocHelper<BSPointerAllocatorPageAllocatorSingleThread>::ExternalD
         do
         {
             char* pStart = BSSmallBlockAllocatorUtil_BlockPage_QBlockStartAddressExternal(pPage);
-            if ((uint8_t*)apPtr >= (uint8_t*)pStart && (uint8_t*)apPtr < (uint8_t*)pStart + 0x2000)
+            if (apPtr >= pStart && apPtr < pStart + 0x2000)
             {
                 if (BSSmallBlockAllocatorUtil_Pool_DeallocateToPage(&arPool, pPage, apPtr))
                 {

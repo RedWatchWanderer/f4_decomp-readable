@@ -1190,11 +1190,11 @@ void TESObjectCELL_KillRefVelocities(void* apThis, Object* arRef)
     value10 = apThis;
     if (arRef->mf0 != 0)
     {
-        result = (Object2*)TESObjectCELL_GetbhkWorld(apThis);
+        result = TESObjectCELL_GetbhkWorld(apThis);
         void* value4;
         if (result != 0)
         {
-            result2 = (Object2*)TESObjectCELL_GetbhkWorld(apThis);
+            result2 = TESObjectCELL_GetbhkWorld(apThis);
             value4 = result2->m60;
         }
         else
@@ -1968,7 +1968,7 @@ public:
     } else {
       unsigned index = value & 0x1fffff;
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
+      spSmartPointerOut.Set(entry.object);
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
           (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
@@ -3029,7 +3029,7 @@ void QueuedCellAttachManager_Clear(Object* object)
 {
     uint32_t* spinLock = &object->lock;
     uint32_t spinCount = 0;
-    while (_InterlockedCompareExchange((long*)spinLock, 1, 0) != 0)
+    while (_InterlockedCompareExchange(spinLock, 1, 0) != 0)
     {
         if (spinCount < 10000)
         {
@@ -3046,7 +3046,7 @@ void QueuedCellAttachManager_Clear(Object* object)
     if (spinLock != 0)
     {
         _mm_mfence();
-        _InterlockedExchange((long*)spinLock, 0);
+        _InterlockedExchange(spinLock, 0);
     }
 }
 }   // namespace ns_QueuedCellAttachManager_Clear
@@ -3144,7 +3144,7 @@ namespace ns_QueuedCellAttachManager_QueueAttachImpl {
 class NiNode : public NiRefObject {
 public:
   void Release() {
-    if (!_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)))
+    if (!_InterlockedDecrement(&m_uiRefCount))
       DeleteThis();
   }
 };
@@ -6476,7 +6476,7 @@ extern "C" uint32_t BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_
     void* result = BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_Reserve(self);
     if (result != nullptr) {
         *reinterpret_cast<uint32_t*>(result) = src->value;
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 4) = src->flag;
+        *(reinterpret_cast<uint8_t*>(result) + 4) = src->flag;
     }
     return self->count - 1;
 }
@@ -7694,7 +7694,7 @@ unsigned char TESForm_GetReflectedByAutoWater(const Record* record)
 // @f4 0x1403e8eb0
 namespace ns_Sky_GetSkyStaticColor {
 struct Obj { char m_pad[1]; };
-Obj* Sky_GetSkyStaticColor(Obj* self) { return (Obj*)((char*)self + 0x144); }
+Obj* Sky_GetSkyStaticColor(Obj* self) { return (Obj*)(self + 0x144); }
 }   // namespace ns_Sky_GetSkyStaticColor
 
 // @f4 0x1403e8ec0

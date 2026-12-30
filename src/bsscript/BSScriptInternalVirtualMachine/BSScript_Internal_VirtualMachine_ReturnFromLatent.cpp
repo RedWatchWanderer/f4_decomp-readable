@@ -342,7 +342,7 @@ public:
     {
         unsigned int uiHash = Hash(arKey);
         typename KernelType::AlwaysMatchFunctor functor;
-        return BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine_2(static_cast<KernelType*>(this), pTable, uiHash, arKey, functor);
+        return BSTScatterTableKernel_ConditionalRemoveAt_BSTSmartPointer_BSScript_Stack_BSScriptInternalVirtualMachine_2(this, pTable, uiHash, arKey, functor);
     }
 
     EntryType* pTable;

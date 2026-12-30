@@ -600,8 +600,8 @@ doCdataSection(XML_Parser parser,
           }
           else
             charDataHandler((parser->m_handlerArg),
-                            (XML_Char *)s,
-                            (int)((XML_Char *)next - (XML_Char *)s));
+                            s,
+                            (int)(next - s));
         }
         else if ((parser->m_defaultHandler))
           reportDefault(parser, enc, s, next);

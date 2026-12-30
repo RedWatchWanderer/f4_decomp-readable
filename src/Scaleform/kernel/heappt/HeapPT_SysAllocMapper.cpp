@@ -533,7 +533,7 @@ UPInt SysAllocMapper::binarySearch(const UByte* ptr) const
     {
         half = len >> 1;
         middle = found + half;
-        if (Segments[middle].Memory < (UByte*)ptr)
+        if (Segments[middle].Memory < ptr)
         {
             found = middle + 1;
             len   = len - half - 1;

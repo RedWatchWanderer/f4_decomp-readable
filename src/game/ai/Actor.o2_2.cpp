@@ -664,7 +664,7 @@ uint32_t Actor_lambda_dd887424_operator_call(char* self, char* apGeom)
             char* value5 = *reinterpret_cast<char**>((value4 + 0x148));
             BSClothExtraData_SetWorld(result3, value5);
             char* value7 = *reinterpret_cast<char**>((self + 0x20));
-            *reinterpret_cast<uint8_t*>(value7) = 1;
+            *value7 = 1;
         }
     }
     char* value10 = *reinterpret_cast<char**>((apGeom + 0x140));
@@ -807,7 +807,7 @@ struct TargetStruct {
 int32_t Actor_lambda_95afeccb_operator_call(TargetStruct* self, TargetStruct* arEquippedWeapon)
 {
     uint32_t val = arEquippedWeapon->unk18;
-    void* target = *(void**)((uint8_t*)self);
+    void* target = *(void**)(self);
     Actor_GetFireNode(target, val);
     return 1;
 }
@@ -1307,7 +1307,7 @@ int Actor_lambda_4a732a31_operator_call(Object* config, Target* target)
     target->subObject->unk1a0(config->unk18);
 
     uint32_t value;
-    bhkNPCollisionObject_GetCollisionFilterInfo((void*)target, &value);
+    bhkNPCollisionObject_GetCollisionFilterInfo(target, &value);
     value = (value & 0xff80) | (config->unk08 << 16) | 0x20;
     target->unk180(value);
 
@@ -1709,7 +1709,7 @@ struct Ref {
 extern "C" int Actor_lambda_b23d0e6b_operator_call(Cls* self, Ref** handle)
 {
     void* local = nullptr;
-    void* obj = *reinterpret_cast<void**>(handle);
+    void* obj = *handle;
     if (obj != nullptr) {
         RefrInteraction_GetActor(obj, &local);
         void* p = local;
@@ -1759,7 +1759,7 @@ struct Ref {
 extern "C" int Actor_lambda_f2f103e8_operator_call(Cls* self, Ref** handle)
 {
     void* local = nullptr;
-    void* obj = *reinterpret_cast<void**>(handle);
+    void* obj = *handle;
     if (obj != nullptr) {
         RefrInteraction_GetActor(obj, &local);
         void* p = local;
@@ -10696,9 +10696,9 @@ void MagicTarget_ForEachActiveEffect_lambda_1f3cc53e(char* self, char* arFunc)
     char* value1 = *reinterpret_cast<char**>(self);
     char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
     if (result2 != 0) {
-        *reinterpret_cast<uint8_t*>((result2 + 0x18)) += 1;
+        *((result2 + 0x18)) += 1;
         BSTArray_ForEach_lambda_1f3cc53e(result2, arFunc);
-        *reinterpret_cast<uint8_t*>((result2 + 0x18)) -= 1;
+        *((result2 + 0x18)) -= 1;
     }
 }
 }   // namespace ns_MagicTarget_ForEachActiveEffect_lambda_1f3cc53e
@@ -13366,8 +13366,8 @@ template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    T* begin() const { return size ? (T*)data : 0; }
-    T* end() const { return size ? (T*)data + size : 0; }
+    T* begin() const { return size ? data : 0; }
+    T* end() const { return size ? data + size : 0; }
 };
 
 // src: PC_PDB_2019 (TESForm, reduced)

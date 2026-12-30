@@ -35,7 +35,7 @@ private:
 template <int N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(Data.cLocal) : Data.pHeap; }
+    void* QBuffer() { return (uiCapacity & 0x80000000) ? Data.cLocal : Data.pHeap; }
 
     unsigned int uiCapacity;
     union {
@@ -120,7 +120,7 @@ public:
         uint8_t local[SIZE];
     } storage;
     __forceinline uint32_t GetCapacity() const { return capacity & 0x7fffffffu; }
-    __forceinline void* GetData() { return (capacity & 0x80000000u) ? static_cast<void*>(storage.local) : storage.heap; }
+    __forceinline void* GetData() { return (capacity & 0x80000000u) ? storage.local : storage.heap; }
 };
 
 struct LocalFunctor {

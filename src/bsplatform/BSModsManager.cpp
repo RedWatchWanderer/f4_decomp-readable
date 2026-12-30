@@ -1687,7 +1687,7 @@ namespace bnet {
 
             pointer allocate(size_type n) { return static_cast<pointer>(::operator new(n * sizeof(T))); }
             void deallocate(pointer p, size_type) { ::operator delete(p); }
-            void construct(pointer p, const T& val) { ::new (static_cast<void*>(p)) T(val); }
+            void construct(pointer p, const T& val) { ::new (p) T(val); }
             void destroy(pointer p) { p->~T(); }
         };
 
@@ -6530,7 +6530,7 @@ protected:
     template<class U, class V>
     static UniquePtr<U> StaticCast(UniquePtr<V>&& ptr, void (*newDeleter)(U*)) {
         UniquePtr<V> owner(static_cast<UniquePtr<V>&&>(ptr));
-        return UniquePtr<U>(static_cast<U*>(owner.Release()), newDeleter);
+        return UniquePtr<U>(owner.Release(), newDeleter);
     }
 };
 template UniquePtr<ResponseCallback> UniquePtr<BoundCallback>::StaticCast<ResponseCallback, BoundCallback>(
@@ -6629,7 +6629,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -6706,7 +6706,7 @@ protected:
     template<class U, class V>
     static UniquePtr<U> StaticCast(UniquePtr<V>&& ptr, void (*newDeleter)(U*)) {
         UniquePtr<V> owner(static_cast<UniquePtr<V>&&>(ptr));
-        return UniquePtr<U>(static_cast<U*>(owner.Release()), newDeleter);
+        return UniquePtr<U>(owner.Release(), newDeleter);
     }
 };
 template UniquePtr<ResponseCallback> UniquePtr<BoundCallback>::StaticCast<ResponseCallback, BoundCallback>(
@@ -6791,7 +6791,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -6888,7 +6888,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -6993,7 +6993,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -7090,7 +7090,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -7187,7 +7187,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -7282,7 +7282,7 @@ public:
 protected:
     template <class To, class From>
     static UniquePtr<To> StaticCast(UniquePtr<From>&& ptr, void (*newDeleter)(To*)) {
-        return UniquePtr<To>(UniquePtr<To>(static_cast<To*>(ptr.Release()), newDeleter));
+        return UniquePtr<To>(UniquePtr<To>(ptr.Release(), newDeleter));
     }
 
 private:
@@ -8394,7 +8394,7 @@ public:
     template <class U, class V>
     static void construct(U *apPtr, V &&arValue)
     {
-        ::new (static_cast<void *>(apPtr)) U(std::forward<V>(arValue));
+        ::new (apPtr) U(std::forward<V>(arValue));
     }
 };
 
@@ -9404,7 +9404,7 @@ template<class T> struct StdAllocator {
     template<class U> StdAllocator(const StdAllocator<U>&) {}
     T* allocate(unsigned __int64 n) { return (T*)::operator new(n * sizeof(T)); }
     void deallocate(T* p, unsigned __int64) { ::operator delete(p); }
-    template<class U, class V> void construct(U* p, const V& v) { ::new((void*)p) U(v); }
+    template<class U, class V> void construct(U* p, const V& v) { ::new(p) U(v); }
     template<class U> void destroy(U* p) { p->~U(); }
 };
 }
@@ -9595,7 +9595,7 @@ namespace bnet
             void construct(U* dest, const U& value)
             {
                 if (dest)
-                    ::new ((void*)dest) U(value);
+                    ::new (dest) U(value);
             }
 
             // Trivial elements need no destruction.
@@ -9987,7 +9987,7 @@ struct FixedString64 {
 
 void std_Wrap_alloc_construct_FixedString_64(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_FixedString_64
 
@@ -10003,7 +10003,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_FixedString_64(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_FixedString_64
 
@@ -15755,7 +15755,7 @@ template<class T> class Optional {
     __forceinline const T &GetRefData() const {
         if (!HasData() && bnet_impl_OnAssertFail(str_HasData, str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 327))
             __debugbreak();
-        return *reinterpret_cast<const T *>(m_data);
+        return *m_data;
     }
     __forceinline T &GetRefData() {
         if (!HasData() && bnet_impl_OnAssertFail(str_HasData, str_Optional_did_not_have_valid_data_fix_the, str_g_f4_code_gamesln_sdk_bethesdanet_bnet_s, 322))

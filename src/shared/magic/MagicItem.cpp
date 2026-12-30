@@ -1717,8 +1717,8 @@ bool MagicItem::HasEffectItem(EffectItem* effect)
 
     FindEqualsFunctor finder(effect);
     MagicItemTraversalFunctor& visitor = finder;
-    BSTArrayHeapAllocator& effects = *(BSTArrayHeapAllocator*)((char*)this + 0x98);
-    BSTArrayBase& effectCount = *(BSTArrayBase*)((char*)this + 0xA8);
+    BSTArrayHeapAllocator& effects = *(BSTArrayHeapAllocator*)(this + 0x98);
+    BSTArrayBase& effectCount = *(BSTArrayBase*)(this + 0xA8);
 
     EffectItem** it = !effectCount.size ? 0 : (EffectItem**)effects.data;
     EffectItem** end = !effectCount.size ? 0 : (EffectItem**)effects.data + effectCount.size;

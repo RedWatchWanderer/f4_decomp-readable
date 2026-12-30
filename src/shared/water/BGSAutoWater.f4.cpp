@@ -813,7 +813,7 @@ typedef void (*AttachChildFn)(void*, void*, bool);
 
 template<class F> inline F VFn(void* apObject, uint32_t auiOffset)
 {
-    return reinterpret_cast<F>((*reinterpret_cast<void***>(apObject))[auiOffset / 8]);
+    return reinterpret_cast<F>((*apObject)[auiOffset / 8]);
 }
 
 class BGSAutoWater

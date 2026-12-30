@@ -482,7 +482,7 @@ struct Controller_141ba68d0 {
 
 Controller_141ba68d0* NiTimeController_ctor(Controller_141ba68d0* controller)
 {
-    NiObject_ctor((void*)controller);
+    NiObject_ctor(controller);
     controller->vtable = &NiTimeController_vftable;
     controller->flags = 0;
     (&controller->unk2c)[0] = 0;

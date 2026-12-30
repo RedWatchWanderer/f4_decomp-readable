@@ -468,7 +468,7 @@ void* TESHitEvent_GetMaterial(Object* apArg1)
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
             atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        if ((void*)apArg1->mf0 == (void*)BSFixedString_QEmptyString_empty)
+        if (apArg1->mf0 == (void*)BSFixedString_QEmptyString_empty)
         {
             Object2* result3 = (Object2*)BGSMaterialType_GetMaterialFromID(apArg1->mcc);
             if (result3 != 0)

@@ -333,24 +333,24 @@ HUDNotificationEvent::HUDNotificationEvent(const BSFixedString& arMessageType, B
         {
             if ((this->pObjective->uiFlags & 1) > 0)
                 BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&finalString, str_s_s_5, sOr_uValue_str,
-                              tempTitleString.pString ? tempTitleString.pString : (const char*)str_empty);
+                              tempTitleString.pString ? tempTitleString.pString : str_empty);
             else
-                BSStringT_char_1_DynamicMemoryManagementPol_Set(&finalString, tempTitleString.pString ? tempTitleString.pString : (const char*)str_empty, 0);
+                BSStringT_char_1_DynamicMemoryManagementPol_Set(&finalString, tempTitleString.pString ? tempTitleString.pString : str_empty, 0);
         }
         else if (this->MessageType.pData == HUDCRC32_HDT_OBJECTIVE_COMPLETED)
         {
             BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&finalString, str_s_s_4, sHUDCompleted_uValue_str,
-                          tempTitleString.pString ? tempTitleString.pString : (const char*)str_empty);
+                          tempTitleString.pString ? tempTitleString.pString : str_empty);
         }
         else
         {
             BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&finalString, str_s_s_4, sHUDFailed_uValue_str,
-                          tempTitleString.pString ? tempTitleString.pString : (const char*)str_empty);
+                          tempTitleString.pString ? tempTitleString.pString : str_empty);
         }
 
         char* messageText = finalString.pString;
         BSFixedStringCS_operator_shl(&this->MessageTitle,
-                      finalString.pString ? messageText : (char*)str_empty);
+                      finalString.pString ? messageText : str_empty);
         if (messageText != nullptr)
         {
             if (MemoryManager_Instance_uiinitFence != 2)

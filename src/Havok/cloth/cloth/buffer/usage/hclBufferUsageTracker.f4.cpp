@@ -79,7 +79,7 @@ void hkArrayUtil_construct_hclBufferUsageTracker_BufferTracker(BufferTracker* t,
 {
     for (int i = 0; i < n; ++i)
     {
-        ::new (reinterpret_cast<hkPlacementNewArg*>(t + i)) BufferTracker;
+        ::new ((t + i)) BufferTracker;
     }
 }
 }   // namespace ns_hkArrayUtil_construct_hclBufferUsageTracker_BufferTracker
@@ -149,7 +149,7 @@ struct hkArrayUtil
     static void construct(T* t, int n)
     {
         for (int i = 0; i < n; ++i)
-            ::new (static_cast<void*>(t + i)) T;
+            ::new ((t + i)) T;
     }
 };
 

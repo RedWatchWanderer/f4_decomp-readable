@@ -7444,7 +7444,7 @@ Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_Point_double(Result* result, uint64_t 
     if (count != 0)
         Scaleform_GFx_AS3_Value_Convert2Number((LocalSlot*)(&slots[0]), &scratch, &result->value18);
     result->value20 = source[1];
-    if (*(uint8_t*)((uint8_t*)a + 0xa8) == 0 && count > 1)
+    if (*(uint8_t*)(a + 0xa8) == 0 && count > 1)
         Scaleform_GFx_AS3_Value_Convert2Number((LocalSlot*)(&slots[1]), &scratch, &result->value20);
     return result;
 }
@@ -7657,7 +7657,7 @@ struct ScriptContext
     bool PropertyReadDisabled() const
     {
         const char* storage = reinterpret_cast<const char*>(this);
-        return *reinterpret_cast<const bool*>(storage + PropertyReadDisabledOffset);
+        return *(storage + PropertyReadDisabledOffset);
     }
 };
 

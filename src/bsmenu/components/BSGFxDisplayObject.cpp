@@ -382,7 +382,7 @@ uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, u
     *(uint32_t*)(a0 + 0x8) = 0;
     string = BSFixedStringCS_QString((a2 + 0xe8));
     string2 = BSFixedStringCS_QString((a2 + 0xe0));
-    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)*(uint64_t*)(a1), (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, string2, (uint8_t*)string, (int32_t)*(uint32_t*)(a2 + 0xf0), (uint8_t*)(a2 + 0xf8));
+    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)*(uint64_t*)(a1), (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, string2, string, (int32_t)*(uint32_t*)(a2 + 0xf0), (uint8_t*)(a2 + 0xf8));
     t2 = *(uint16_t*)(a2 + 0xd4);
     if (((uint16_t)0x0 != (uint16_t)((uint16_t)t2 & (uint16_t)0xfff))) {
         t3 = *(uint64_t*)(a0 + 0x10);

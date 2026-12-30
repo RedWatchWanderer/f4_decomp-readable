@@ -1399,7 +1399,7 @@ void hkArrayUtil::constructWithArray<hkGeometryUtils::Node::Edge>(hkGeometryUtil
                                                                   hkTrait::TraitBool<0> formal)
 {
     for (int i = 0; i < n; ++i) {
-        ::new (static_cast<void*>(&t[i])) hkGeometryUtils::Node::Edge(tcopy[i]);
+        ::new (&t[i]) hkGeometryUtils::Node::Edge(tcopy[i]);
     }
 }
 }   // namespace ns_hkArrayUtil_constructWithArray_hkGeometryUtils_Node_Edge

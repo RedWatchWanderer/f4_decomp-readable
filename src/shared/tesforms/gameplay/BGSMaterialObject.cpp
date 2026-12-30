@@ -988,7 +988,7 @@ uint32_t BSTArrayBase_AddUninitialized(BSTArrayBase* base, HeapAllocatorFunctor*
 uint32_t __fastcall BSTArray_NiPointer_NiProperty_BSTArrayHeapAllocator_Add(PropArray* array, const NiPointer_NiProperty* value)
 {
     HeapAllocatorFunctor functor;
-    functor.vftable = (const void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = array;
     uint32_t index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->iAllocSize, 8u);
     if (index != 0xFFFFFFFFu)

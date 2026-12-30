@@ -144,7 +144,7 @@ void hkbManualSelectorGeneratorInternalState_dtor(ItemArray* array)
         Allocator()->unk20(array->items, (capacity & 0x3fffffff) * 40);
     array->items = 0;
     (&array->capacity)[0] = 0x80000000;
-    array->vptr = reinterpret_cast<uint8_t*>(&hkBaseObject_vftable);
+    array->vptr = &hkBaseObject_vftable;
 }
 }   // namespace ns_hkbManualSelectorGeneratorInternalState_dtor
 

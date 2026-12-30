@@ -214,7 +214,7 @@ __int64 WinProc(HWND ahWnd, unsigned int aiMsg, unsigned __int64 awParam, __int6
             else if (dataA.header.dwType == RIM_TYPEKEYBOARD)
                 BSInputDeviceManager_QKeyboard(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager)->ProcessWinPCRawInput(&dataA);
             if (dwSize > 0x100)
-                delete[] reinterpret_cast<char*>(pInput);
+                delete[] pInput;
             return 0;
         }
         break;

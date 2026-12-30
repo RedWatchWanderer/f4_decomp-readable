@@ -454,7 +454,7 @@ public:
     }
 
     T& operator[](uint32_t index) { return static_cast<T*>(Allocator::data)[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(Allocator::data)[index]; }
+    const T& operator[](uint32_t index) const { return Allocator::data[index]; }
 
     uint32_t AddUninitialized() {
         const BSTArrayAllocatorFunctor<Allocator> allocator(this);

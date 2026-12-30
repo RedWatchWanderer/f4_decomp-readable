@@ -187,7 +187,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         uint32_t currentCapacity = capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        new (&static_cast<T*>(data)[index]) T(item);
+        new (&data[index]) T(item);
     }
 };
 

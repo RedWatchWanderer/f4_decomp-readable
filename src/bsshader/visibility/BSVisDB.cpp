@@ -3532,7 +3532,7 @@ int BSResource_EntryDBBase_DemandEntry_BSPrecomputedVisibility(void* first, cons
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&owned->refCount), desired, seen));
+            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -3574,7 +3574,7 @@ void BSResource_EntryDB_FlushReleases_BSPrecomputedVisibility(void* base)
 {
     char* p = (char*)base + 0x100;
     void* local = p;
-    BSResource_EntryBucketQueue_Process_lambda_30730e65((char*)p + 0x2600, &local);
+    BSResource_EntryBucketQueue_Process_lambda_30730e65(p + 0x2600, &local);
 }
 
 // @f4 0x1427b9540
@@ -4662,7 +4662,7 @@ bool BSResource_Streamer_Request_BSPrecomputedVisibility(Registry* registry, Bin
     if (element != nullptr) {
         BSFixedString_ctor_2(&element->name, &name->name);
     }
-    uint32_t serial = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&registry->counter), 1)) + 1;
+    uint32_t serial = static_cast<uint32_t>(_InterlockedExchangeAdd(&registry->counter, 1)) + 1;
     uint64_t result = binding->provider != nullptr ? binding->provider->Query() : 0;
     uint64_t key = (static_cast<uint64_t>(kind) << 32) | (result >> 32);
     uint64_t value = ((result & 0xffffffff) << 32) | serial;

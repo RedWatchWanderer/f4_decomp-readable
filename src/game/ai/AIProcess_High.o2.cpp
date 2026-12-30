@@ -867,7 +867,7 @@ struct BSHandleRefObject  // src: PDB 1.10.155
 
     void DecRefHandle()  // src: F4SE
     {
-        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };
@@ -2849,7 +2849,7 @@ public:
         BSTArrayBase_InitialReserve(this, kFunctor, auiCount, sizeof(T));
     }
     T* begin() const { return size == 0 ? 0 : (T*)data; }
-    T* end() const { return size == 0 ? 0 : (T*)data + size; }
+    T* end() const { return size == 0 ? 0 : data + size; }
     T& operator[](uint32_t i) { return ((T*)data)[i]; }
 };
 
@@ -3104,7 +3104,7 @@ template <class T, unsigned N> struct BSTSmallArray {
 // @f4-second-body 0x140e6aaf0
 const SubgraphIdentifier &BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_operator_index(const BSTSmallArray<SubgraphIdentifier, 2> *self, unsigned int aiIndex) {
   return static_cast<const SubgraphIdentifier *>(
-      self->a.local ? static_cast<const void *>(self->a.buffer) : self->a.heap)[aiIndex];
+      self->a.local ? self->a.buffer : self->a.heap)[aiIndex];
 }
 
 extern void BGSAnimationSystemUtils_GatherAnimationSubGraph(const Actor &arActorC, const BGSAnimationSubGraphDataSingleton::Role &areRole,
@@ -3216,7 +3216,7 @@ template <class T, unsigned N> struct BSTSmallArray {
 // @f4-second-body 0x140e6aaf0
 const SubgraphIdentifier &BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_operator_index(const BSTSmallArray<SubgraphIdentifier, 2> *self, unsigned int aiIndex) {
   return static_cast<const SubgraphIdentifier *>(
-      self->a.local ? static_cast<const void *>(self->a.buffer) : self->a.heap)[aiIndex];
+      self->a.local ? self->a.buffer : self->a.heap)[aiIndex];
 }
 
 extern void MiddleHighUtil_AddActorWeaponsToTargetKeywords(const Actor &arActor, BSScrapArray<const IKeywordFormBase *> &arKeywordBaseA) throw();
@@ -5399,7 +5399,7 @@ struct BSTArray_ : Allocator, BSTArrayBase {
     }
     T const* end() const {
         if (size == 0) return 0;
-        T const* base = (T const*)((BSTArrayHeapAllocator*)this)->data;
+        T const* base = (T const*)(this)->data;
         return base + size;
     }
 };
@@ -8406,7 +8406,7 @@ namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -9587,7 +9587,7 @@ namespace ns_BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_8_Add {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 
     uint32_t capacity;  // 00
     uint32_t pad04;

@@ -11201,7 +11201,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };

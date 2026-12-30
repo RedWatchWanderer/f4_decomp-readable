@@ -1204,7 +1204,7 @@ struct BGSSaveGameBuffer
         rPosition = iBufferPosition + 1;
         if (rPosition > iBufferSize)
             BGSSaveGameBuffer_ExpandBuffer(this, rPosition);
-        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aData;
+        *(Buffer.pBuffer + iBufferPosition) = aData;
         iBufferPosition = rPosition;
     }
 

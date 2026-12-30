@@ -32,7 +32,7 @@ class BSTArray : protected TAllocator, public BSTArrayBase {
 public:
     BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->pBuffer)); }
     BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->pBuffer) + size); }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->pBuffer)[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->pBuffer[auiIndex]; }
 };
 
 // src: PC_PDB_2019 AnimationBoneTransformData

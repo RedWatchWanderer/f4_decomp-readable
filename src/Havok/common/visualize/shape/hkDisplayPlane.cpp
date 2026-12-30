@@ -96,8 +96,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hkDisplayPlane_buildGeometry(Object4* apArg1)
 {
-    Object* result = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object3* result2 = (Object3*)result->m58->vf1(0x30);
+    Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object3* result2 = result->m58->vf1(0x30);
     Object3* value3;
     if (result2 != 0)
     {

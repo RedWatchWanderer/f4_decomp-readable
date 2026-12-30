@@ -273,8 +273,8 @@ uint32_t scePadInit()
     if (!scePadInit_data) {
         if (&free == 0 || &malloc == 0)
             return 0x80920001;
-        registerMallocFunction((void*)malloc);
-        registerFreeFunction((void*)free);
+        registerMallocFunction(malloc);
+        registerFreeFunction(free);
         uint32_t period = 1;
         TimeCaps caps;
         if (timeGetDevCaps(&caps, period + 7) == 0 && caps.periodMin > period)

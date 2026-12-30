@@ -70,7 +70,7 @@ extern "C" void BSTSmartPointerPrivate_IfHelperDummy();
 extern "C" bool DrawWorld_lambda_466e87fd_operator_call(void** self, void** node)
 {
     void* a = *self;
-    void* fn = reinterpret_cast<void*>(&BSTSmartPointerPrivate_IfHelperDummy);
+    void* fn = &BSTSmartPointerPrivate_IfHelperDummy;
     void* r8 = (*reinterpret_cast<void**>(a) == nullptr) ? nullptr : fn;
     void* r9 = (*node == nullptr) ? nullptr : fn;
     if (r9 == r8) {

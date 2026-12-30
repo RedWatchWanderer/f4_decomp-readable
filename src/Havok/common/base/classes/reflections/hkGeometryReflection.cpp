@@ -102,8 +102,8 @@ void init_hkGeometryTypeInfo()
     void* parent = getVtablehkGeometry();
     hkGeometryTypeInfo.name = "hkGeometry";
     hkGeometryTypeInfo.nameInverted = "!hkGeometry";
-    hkGeometryTypeInfo.construct = (void*)finishLoadedObjecthkGeometry;
-    hkGeometryTypeInfo.destruct = (void*)cleanupLoadedObjecthkGeometry;
+    hkGeometryTypeInfo.construct = finishLoadedObjecthkGeometry;
+    hkGeometryTypeInfo.destruct = cleanupLoadedObjecthkGeometry;
     hkGeometryTypeInfo.parent = parent;
     hkGeometryTypeInfo.size = 0x30;
 }

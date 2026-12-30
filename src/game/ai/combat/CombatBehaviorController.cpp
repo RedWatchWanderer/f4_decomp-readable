@@ -1258,7 +1258,7 @@ public:
 
     void* GetData()
     {
-        return (capacity & InlineFlag) ? (void*)m_storage.buffer : m_storage.data;
+        return (capacity & InlineFlag) ? m_storage.buffer : m_storage.data;
     }
 
 private:
@@ -1304,7 +1304,7 @@ class BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase
 public:
     uint32_t Add(T aValue)
     {
-        BSScrapArrayAllocator* allocator = static_cast<BSScrapArrayAllocator*>(this);
+        BSScrapArrayAllocator* allocator = this;
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(allocator);
         uint32_t index = this->AddUninitialized(functor, allocator->GetCapacity(), static_cast<uint32_t>(sizeof(T)));
 

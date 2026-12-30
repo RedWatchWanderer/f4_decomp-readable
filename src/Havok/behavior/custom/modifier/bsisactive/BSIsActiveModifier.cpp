@@ -94,7 +94,7 @@ namespace ns_BSIsActiveModifier_activate {
 class Actor {
 public:
     bool CheckCondition(uint8_t offset) const {
-        return *(uint8_t*)((uint8_t*)this + offset) == 0;
+        return *(uint8_t*)(this + offset) == 0;
     }
 };
 
@@ -115,7 +115,7 @@ namespace ns_BSIsActiveModifier_update {
 class Actor {
 public:
     bool CheckCondition(uint8_t offset) const {
-        return *(uint8_t*)((uint8_t*)this + offset) == 0;
+        return *(uint8_t*)(this + offset) == 0;
     }
 };
 

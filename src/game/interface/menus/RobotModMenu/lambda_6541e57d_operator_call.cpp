@@ -85,12 +85,12 @@ LAB:
             if (!((v3 == (uint8_t *)0x0) || (*(int64_t *)(v3 + 0x50) == 0))) {
                 v2 = ::BGSMod::Attachment::Mod::CalculateRankForPlayerMadeMod(*(::TESBoundObject const *)(*(uint8_t **)self[3]), *(::BGSMod::Attachment::Mod const *)((uint8_t *)apMod));
                 do {
-                    BSTArray_Add_RobotModMenu ((uint8_t *)(*self + 0x2d0),v3,(uint8_t *)apMod,'\x01', *(uint8_t *)(BuildABot_pCurrentModNode + 0x4c));
+                    BSTArray_Add_RobotModMenu ((uint8_t *)(*self + 0x2d0),v3,apMod,'\x01', *(uint8_t *)(BuildABot_pCurrentModNode + 0x4c));
                     v2 = v2 + 0xff;
                 } while (v2 != '\0');
             }
             else {
-                BSTArray_Add_RobotModMenu ((uint8_t *)(*self + 0x2d0),v3,(uint8_t *)apMod,'\x01',*(uint8_t *)(BuildABot_pCurrentModNode + 0x4c)) ;
+                BSTArray_Add_RobotModMenu ((uint8_t *)(*self + 0x2d0),v3,apMod,'\x01',*(uint8_t *)(BuildABot_pCurrentModNode + 0x4c)) ;
             }
         }
     }

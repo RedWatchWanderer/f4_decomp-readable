@@ -676,8 +676,8 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* GetData() { return bLocal ? static_cast<void*>(&kData) : kData.pHeapBuffer; }
-    const void* GetData() const { return bLocal ? static_cast<const void*>(&kData) : kData.pHeapBuffer; }
+    void* GetData() { return bLocal ? &kData : kData.pHeapBuffer; }
+    const void* GetData() const { return bLocal ? &kData : kData.pHeapBuffer; }
 
     uint32_t uiCapacity : 31;
     uint32_t bLocal : 1;

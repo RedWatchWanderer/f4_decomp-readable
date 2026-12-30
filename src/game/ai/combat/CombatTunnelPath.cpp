@@ -232,11 +232,11 @@ void CombatTunnelPathController_ProcessEvent_CombatPathTeleportEvent(void* __res
         {
             *(uint32_t *)&((fields::CombatTunnelPathController *)ctrl)->UpdateTimer_fTargetTime = 0xbf800000;
         }
-        RefCounted* ref = (RefCounted*)((uint8_t*)spactorValue + 0x20);
+        RefCounted* ref = (RefCounted*)(spactorValue + 0x20);
         long oldCount = _InterlockedExchangeAdd(&ref->refCount, -1);
         if (((oldCount - 1) & 0x3ff) == 0)
         {
-            void** vt = (void**)ref->vtable;
+            void** vt = ref->vtable;
             return ((release_t)vt[1])(ref);
         }
     }

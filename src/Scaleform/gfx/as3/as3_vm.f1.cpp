@@ -2049,7 +2049,7 @@ public:
 
     const ContextImpl::EntryData* GetReadOnlyData() const
     {
-        return (const ContextImpl::EntryData*)Entry::GetReadOnlyDataBase();
+        return Entry::GetReadOnlyDataBase();
     }
     unsigned        GetFlags() const
     {

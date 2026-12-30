@@ -366,7 +366,7 @@ namespace BSStringPool { struct Entry; }
 
 template<class T, class A = BSTArrayHeapAllocator> class BSTArray : public A, public BSTArrayBase {
 public:
-    T& operator[](unsigned i) { return static_cast<T*>(this->data)[i]; }
+    T& operator[](unsigned i) { return this->data[i]; }
     const T& operator[](unsigned i) const { return static_cast<const T*>(this->data)[i]; }
 };
 

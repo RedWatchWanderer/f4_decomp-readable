@@ -2511,7 +2511,7 @@ uint32_t CombatGroup_ForEachTargetT_lambda_e926cdb3(OwnerArray* owner, void* con
         r.found = found;
         if (found)
         {
-            if ((void*)found != skip)
+            if (found != skip)
                 result = CombatBehaviorRangedGrenade_lambda_e926cdb3_operator_call(context, found);
 
             CountedLock* lock = &found->lock;
@@ -3879,7 +3879,7 @@ public:
             Allocator::Deallocate();
             size = 0;
         }
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
+        BSTArrayBase_dtor(this);
     }
 };
 
@@ -4133,7 +4133,7 @@ void FieldOwner::CombatStaticBlackboard_dtor_CombatBehaviorContextGrenade()
         for (uint32_t index = 0; index < fields->count; ++index)
         {
             FieldDescriptor* descriptor = fields->entries[index];
-            descriptor->dispatch->visit(descriptor, reinterpret_cast<unsigned char*>(this) + descriptor->offset);
+            descriptor->dispatch->visit(descriptor, this + descriptor->offset);
         }
     }
 }

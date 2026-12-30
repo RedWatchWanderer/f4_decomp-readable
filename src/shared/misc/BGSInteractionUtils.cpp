@@ -206,7 +206,7 @@ public:
         allocator = 0;
         data = 0;
         capacity = 0;
-        BSTArrayBase_ctor(static_cast<BSTArrayBase*>(this));
+        BSTArrayBase_ctor(this);
         BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(this);
         BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(this), &functor, initialCapacity, sizeof(T));
     }

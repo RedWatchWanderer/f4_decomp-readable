@@ -68,14 +68,14 @@ public:
 
 MovementTweenerArbiter::MovementTweenerArbiter()
 {
-    MovementArbiter_ctor((void*)this);
+    MovementArbiter_ctor(this);
 
     ((void**)this)[0] = (void*)MovementTweenerArbiter_vftable_MovementArbiter;
     ((void**)this)[3] = (void*)MovementTweenerArbiter_vftable_IMovementSetTweener;
-    void* correction = (uint8_t*)this + 0x50;
+    void* correction = this + 0x50;
     ((void**)this)[4] = (void*)MovementTweenerArbiter_vftable_IMovementQueryTweener;
 
-    State* st = (State*)((uint8_t*)this + 0x28);
+    State* st = (State*)(this + 0x28);
     st->a = NiPoint3_ZERO;
     st->b = NiPoint3_ZERO_y;
     st->c = NiPoint3_ZERO_z;
@@ -87,14 +87,14 @@ MovementTweenerArbiter::MovementTweenerArbiter()
     st->i = NiPoint3_ZERO_z;
     st->j = 0;
 
-    void* agents = (uint8_t*)this + 0xe8;
+    void* agents = this + 0xe8;
 
     MovementCorrection_ctor(correction);
-    *(unsigned int*)((uint8_t*)this + 0xe0) = 0;
+    *(unsigned int*)(this + 0xe0) = 0;
     BSTArrayHeapAllocator_ctor(agents);
     BSTArrayBase_ctor((uint8_t*)agents + 0x10);
-    *(void**)((uint8_t*)this + 0x100) = 0;
-    *(void**)((uint8_t*)this + 0x108) = BSTSingletonImplicit_QInstance_IMovementTweenerAgent();
+    *(void**)(this + 0x100) = 0;
+    *(void**)(this + 0x108) = BSTSingletonImplicit_QInstance_IMovementTweenerAgent();
 }
 }   // namespace ns_MovementTweenerArbiter_ctor
 

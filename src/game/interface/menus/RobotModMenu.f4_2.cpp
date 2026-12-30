@@ -616,7 +616,7 @@ void RobotModMenu::BaseBotBuildConfirmed()
     Actor* pActor = obj->formType == 0x41 ? (Actor*)obj : 0;
     char name[260] = { 0, 0 };
     unsigned int suffix = BSRandom::UnsignedInt(0, 999);
-    FormatTextBuffer(name, 260, "%s-%u", ((TESObjectREFR*)pActor)->GetDisplayFullName(), suffix);
+    FormatTextBuffer(name, 260, "%s-%u", (pActor)->GetDisplayFullName(), suffix);
     SetName(name);
     bBaseBotBuilt = true;
     menuObj.SetMember("alternateTextEnabled", Scaleform::GFx::Value(false));

@@ -3407,7 +3407,7 @@ UintScrapBSTArray* BSTArray_ctor_AnimationSpeedInformationTypes_RequestedSpeed_u
     array->heap = nullptr;
     array->data = nullptr;
     array->capacity = 0;
-    BSTArrayBase_ctor(static_cast<BSTArrayBase*>(array));
+    BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(array), &functor, count, sizeof(uint32_t));
     return array;
@@ -4387,9 +4387,9 @@ namespace ns_ActorStance_ctor {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* ActorStance_ctor(char* self, uint8_t aeStance, uint8_t aeStanceModifier, uint8_t abMirrored)
 {
-    *reinterpret_cast<uint8_t*>(self) = aeStance;
+    *self = aeStance;
     *reinterpret_cast<uint8_t*>((self + 0x1)) = aeStanceModifier;
-    *reinterpret_cast<uint8_t*>((self + 0x2)) = abMirrored;
+    *((self + 0x2)) = abMirrored;
     return self;
 }
 }   // namespace ns_ActorStance_ctor
@@ -4478,7 +4478,7 @@ ActorUtils::ArmorRatingVisitor* ActorUtils_ArmorRatingVisitor_ctor(ActorUtils::A
     foundArmor->heap = nullptr;
     foundArmor->data = nullptr;
     foundArmor->capacity = 0;
-    BSTArrayBase_ctor(static_cast<BSTArrayBase*>(foundArmor));
+    BSTArrayBase_ctor(foundArmor);
     foundArmor->size = 0;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> arFunctor(foundArmor);
     BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(foundArmor), &arFunctor, 0x2C, 8);
@@ -10065,7 +10065,7 @@ void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 static inline void freeObject(void* object)
 {
     if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((uint64_t*)(reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer)), &MemoryManager_Instance_uiinitFence);
+        MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate((uint64_t*)(reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer)), (OwnedObject*)object, false);
 }
 
@@ -12061,7 +12061,7 @@ namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00

@@ -3575,7 +3575,7 @@ const void* TES::TES_GetMapNameForLocation(const NiPoint3& arWorldLoc, TESWorldS
         BGSLocalizedString_ctor_char(BGSLocalizedString_QEmptyString_empty, str_empty);
         atexit((void (*)())&atexit_BGSLocalizedString_QEmptyString_empty);
     }
-    return (const void*)BGSLocalizedString_QEmptyString_empty;
+    return BGSLocalizedString_QEmptyString_empty;
 }
 }   // namespace ns_TES_GetMapNameForLocation
 
@@ -3600,7 +3600,7 @@ extern "C" void TES_ToggleCollision()
     }
     if (rcx != nullptr) {
         uint8_t al = (bl == 0) ? 1 : 0;
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rcx) + 0x172) = al;
+        *(reinterpret_cast<uint8_t*>(rcx) + 0x172) = al;
     }
 }
 }   // namespace ns_TES_ToggleCollision
@@ -3620,7 +3620,7 @@ extern "C" void TES_SetCollisionState(void* self, uint8_t flag)
         world = *reinterpret_cast<void**>(BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS);
     }
     if (world != nullptr) {
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(world) + 0x172) = (flag == 0);
+        *(reinterpret_cast<uint8_t*>(world) + 0x172) = (flag == 0);
     }
 }
 
@@ -5168,7 +5168,7 @@ extern int64_t BSShaderManager_St;
 
 inline uint32_t decref_34(int64_t * v1, int64_t * v4)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v4 + 8))(v4);
     }
@@ -6894,7 +6894,7 @@ void TES_AddToPreloadedExtCellBuffer(void*, Item* item)
     }
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&list);
     if (list.BSTArrayBase_InsertUninitialized(functor, list.data, list.capacity, 0, sizeof(Item*))) {
-        new (static_cast<Item**>(list.data)) Item*(item);
+        new (list.data) Item*(item);
     }
 }
 }   // namespace ns_TES_AddToPreloadedExtCellBuffer
@@ -11273,7 +11273,7 @@ void* NiCamera_GetViewFrustum(void* object)
 // @f4 0x14010a020
 namespace ns_TESWorldSpace_GetWaterEnvMapName {
 struct Obj { char m_pad[1]; };
-Obj* TESWorldSpace_GetWaterEnvMapName(Obj* self) { return (Obj*)((char*)self + 0x250); }
+Obj* TESWorldSpace_GetWaterEnvMapName(Obj* self) { return (Obj*)(self + 0x250); }
 }   // namespace ns_TESWorldSpace_GetWaterEnvMapName
 
 // @f4 0x14010a030
@@ -11310,7 +11310,7 @@ uint32_t* CopyDword70To0And74To4And78To8(const uint32_t* src, uint32_t* dest) {
 // @f4 0x14010a070
 namespace ns_NiCamera_GetWorldLocation {
 struct Obj { char m_pad[1]; };
-Obj* NiCamera_GetWorldLocation(Obj* self) { return (Obj*)((char*)self + 0xa0); }
+Obj* NiCamera_GetWorldLocation(Obj* self) { return (Obj*)(self + 0xa0); }
 }   // namespace ns_NiCamera_GetWorldLocation
 
 // @f4 0x14010a080

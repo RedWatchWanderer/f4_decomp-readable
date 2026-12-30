@@ -162,7 +162,7 @@ public:
     }
 
     void _Set(VarFunctionImplBase* _Ptr) { _Impl = _Ptr; }
-    bool _Local() const { return (const void*)_Impl == (const void*)&_Space; }
+    bool _Local() const { return _Impl == (const void*)&_Space; }
 
     union
     {

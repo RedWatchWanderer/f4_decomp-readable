@@ -761,8 +761,8 @@ static bool Scaleform_GFx_ZlibDecodeColorMappedAlpha(const ZlibDecodeParams& par
     for (unsigned y = 0; y < params.Size.Height + 1; ++y)
     {
         UByte* fullData = data.ScanlineWithAlphas[finalScanlineIdx]->GetReadBuffer();
-        reinterpret_cast<UInt32*>(fullData)[0] = 0;
-        reinterpret_cast<UInt32*>(fullData)[params.Size.Width + 1] = 0;
+        fullData[0] = 0;
+        fullData[params.Size.Width + 1] = 0;
         if (y < params.Size.Height)
         {
             UByte* scanline = data.AlphaScanline.GetReadBuffer();
@@ -880,8 +880,8 @@ static bool Scaleform_GFx_ZlibDecodeRGBA(const ZlibDecodeParams& params, ImageDa
     for (unsigned y = 0; y < params.Size.Height + 1; ++y)
     {
         UByte* fullData = data.ScanlineWithAlphas[finalScanlineIdx]->GetReadBuffer();
-        reinterpret_cast<UInt32*>(fullData)[0] = 0;
-        reinterpret_cast<UInt32*>(fullData)[params.Size.Width + 1] = 0;
+        fullData[0] = 0;
+        fullData[params.Size.Width + 1] = 0;
         if (y < params.Size.Height)
         {
             int numBytes = params.Size.Width * 4;

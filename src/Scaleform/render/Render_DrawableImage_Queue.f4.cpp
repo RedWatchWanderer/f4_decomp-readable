@@ -122,7 +122,7 @@ namespace Scaleform
     class List
     {
     public:
-        T* GetFirst() const { return (T*)Root.pNext; }
+        T* GetFirst() const { return Root.pNext; }
         bool IsEmpty() const { return Root.pNext == (const T*)&Root; }
 
         ListNode<B> Root;
@@ -506,10 +506,10 @@ public:
         Root.pNext = Root.pPrev = (ValueType*)&Root;
     }
 
-    const ValueType* GetFirst() const { return (const ValueType*)Root.pNext; }
-    const ValueType* GetLast () const { return (const ValueType*)Root.pPrev; }
-          ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
-          ValueType* GetLast ()       { return (ValueType*)Root.pPrev; }
+    const ValueType* GetFirst() const { return Root.pNext; }
+    const ValueType* GetLast () const { return Root.pPrev; }
+          ValueType* GetFirst()       { return Root.pNext; }
+          ValueType* GetLast ()       { return Root.pPrev; }
 
     bool IsEmpty()                   const { return Root.pVoidNext == (const T*)(const B*)&Root; }
 

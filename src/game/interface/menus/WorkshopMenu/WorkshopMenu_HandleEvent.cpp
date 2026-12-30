@@ -227,7 +227,7 @@ public:
             arPtr = static_cast<T*>(rEntry.pObject);
             if (!((rEntry.uiFlags & (1u << 26)) &&
                   (rEntry.uiFlags & 0x3e00000u) == uiAge &&
-                  ((static_cast<BSHandleRefObject*>(static_cast<T*>(arPtr))->m_uiRefCount >> 11) == uiIndex)))
+                  (((static_cast<T*>(arPtr))->m_uiRefCount >> 11) == uiIndex)))
             {
                 arHandle.iBits = 0;
                 arPtr = 0;
@@ -237,7 +237,7 @@ public:
         {
             arPtr = 0;
         }
-        return static_cast<T*>(arPtr) != 0;
+        return arPtr != 0;
     }
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arPtr);
 };

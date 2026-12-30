@@ -315,7 +315,7 @@ void BSTArrayHeapAllocator_dtor(void* memory);
 
 static inline void DecRef(RefObject* object)
 {
-    long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount));
+    long remaining = _InterlockedDecrement(&object->refCount);
     if (remaining == 0)
         object->Release();
 }
@@ -335,7 +335,7 @@ bool HavokStream_ConvertFileForTargetPlatform(const char* source, const char* de
         if (BSStream_Load_char(&streamA, source)) {
             RefObject* object = *streamA.firstObject;
             if (object != 0) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+                _InterlockedIncrement(&object->refCount);
 
                 Stream streamB;
                 NiStream_ctor(&streamB);

@@ -2360,7 +2360,7 @@ void Scaleform_Render_D3D1x_HAL_dtor(uint8_t* self)
     if (p1)
         Scaleform_RefCountImpl_Release(reinterpret_cast<Interface*>(p1));
 
-    Scaleform_Render_D3D1x_RenderSync_dtor(reinterpret_cast<unsigned char*>(self + 0x388c8));
+    Scaleform_Render_D3D1x_RenderSync_dtor((self + 0x388c8));
     Scaleform_Render_D3D1x_MeshCache_dtor(self + 0x386a8);
 
     RefCounted* p2 = *(RefCounted**)(self + 0x386a0);
@@ -2642,7 +2642,7 @@ void Scaleform_Render_D3D1x_ShaderManager_dtor(__int64 obj)
 {
     __int64 ptr3;
     __int64 ptr5;
-    __int64 ptr = *(__int64*)((char*)obj + 0x37160);
+    __int64 ptr = *(__int64*)(obj + 0x37160);
     if (ptr != 0) {
         ((VObject*)ptr)->Unk_02();
     }
@@ -4552,8 +4552,8 @@ template <class T, class B = T>
 class List
 {
 public:
-    T* GetFirst() const { return static_cast<T*>(Root.pNext); }
-    bool IsEmpty() const { return Root.pNext == static_cast<const T*>(static_cast<const B*>(&Root)); }
+    T* GetFirst() const { return Root.pNext; }
+    bool IsEmpty() const { return Root.pNext == (static_cast<const B*>(&Root)); }
 
 protected:
     ListNode<B> Root;
@@ -8711,7 +8711,7 @@ struct Object
 
 bool Scaleform_List_IsEmpty_FenceFrame(Object* apArg1)
 {
-    return ((void*)apArg1->m8 == (void*)apArg1);
+    return (apArg1->m8 == apArg1);
 }
 }   // namespace ns_Scaleform_List_IsEmpty_FenceFrame
 

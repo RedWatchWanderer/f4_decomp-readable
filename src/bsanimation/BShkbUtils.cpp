@@ -373,7 +373,7 @@ unsigned int BShkbUtils_LinkClipsAndSetupAnimationBindings(char const* apProject
     hkbAnimationBindingSet* result = arCharacter.m_animationBindingSet;
     if (!result)
     {
-        result = arCharacter.m_setup ? (hkbAnimationBindingSet*)arCharacter.m_setup->m_field38 : 0;
+        result = arCharacter.m_setup ? arCharacter.m_setup->m_field38 : 0;
     }
     unsigned int capabilities = result->m_field18;
 

@@ -1034,7 +1034,7 @@ void ActorSounds_PauseAwakeSound(uint8_t* arActor)
     uint64_t t3;
     t0 = real_3f800000;
     t1 = *(uint64_t*)(arActor + 0x100);
-    *(uint32_t*)((uint8_t*)l28) = 0xffffffffu;
+    *(uint32_t*)(l28) = 0xffffffffu;
     *(float*)((uint8_t*)l28 + 0xc) = t0;
     *(uint8_t*)((uint8_t*)l28 + 0x4) = (uint8_t)0x0; *(uint8_t*)(((uint8_t*)l28 + 0x4) + 1) = (uint8_t)0x0;
     *(uint32_t*)((uint8_t*)l28 + 0x8) = 0;

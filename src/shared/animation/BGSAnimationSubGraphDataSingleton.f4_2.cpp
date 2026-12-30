@@ -169,7 +169,7 @@ struct SmallArrayAllocator {
         char inlineItems[8];
     };
 
-    void* GetData() { return local ? static_cast<void*>(inlineItems) : heap; }
+    void* GetData() { return local ? inlineItems : heap; }
 };
 
 struct SmallList {

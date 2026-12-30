@@ -1461,7 +1461,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t QSize() const { return size; }
     bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
+    const T& operator[](uint32_t auiIndex) const { return this->data[auiIndex]; }
 };
 
 namespace ControlMap
@@ -2437,12 +2437,12 @@ bool BSTArray_UserEvents_INPUT_CONTEXT_ID_BSTArrayHeapAllocator_Insert(InputCont
     uint32_t uiAllocSize = pArray->iAllocSize;
     void* pBuffer = pArray->pBuffer;
     InputContextFunctor functor;
-    functor.vftable = (const void*)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    functor.vftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     functor.owner = pArray;
     bool result = BSTArrayBase_InsertUninitialized(&pArray->base, &functor, pBuffer, uiAllocSize, uiIndex, 4u);
     if (result)
     {
-        INPUT_CONTEXT_ID* pDest = &((INPUT_CONTEXT_ID*)pArray->pBuffer)[uiIndex];
+        INPUT_CONTEXT_ID* pDest = &(pArray->pBuffer)[uiIndex];
         if (pDest != nullptr)
         {
             *pDest = *pValue;
@@ -2573,7 +2573,7 @@ public:
         }
     }
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

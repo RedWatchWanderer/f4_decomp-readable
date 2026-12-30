@@ -241,8 +241,8 @@ public:
         if (Find(aValue) == -1)
             Add(aValue);
     }
-    T& operator[](unsigned int auiIndex) { return reinterpret_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return reinterpret_cast<const T*>(this->data)[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->data[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->data[auiIndex]; }
     unsigned int QSize() const { return this->size; }
 };
 

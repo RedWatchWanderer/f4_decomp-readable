@@ -3181,7 +3181,7 @@ struct Object3
 
 bool Scaleform_GFx_ASConstString_IsNull(Object* apArg1)
 {
-    return ((void*)apArg1->m0 == (void*)&apArg1->m0->m8->m68);
+    return (apArg1->m0 == (void*)&apArg1->m0->m8->m68);
 }
 }   // namespace ns_Scaleform_GFx_ASConstString_IsNull
 
@@ -9657,7 +9657,7 @@ void* Scaleform_GFx_AS3_Instances_fl_XML_ctor_AS3_Obj_All(void*, Object2*);
 void* Scaleform_GFx_AS3_XMLSupportImpl_MakeXML(Object* apArg1, Object5* apArg2)
 {
     int tmp;
-    Object2* result = (Object2*)apArg1->vf11(apArg2);
+    Object2* result = apArg1->vf11(apArg2);
     tmp = 0x151;
     void* result2 = result->m80->m30->vf10(result->m68, &tmp);
     if (result2 != 0)

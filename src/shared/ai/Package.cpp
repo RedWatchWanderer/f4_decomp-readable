@@ -4347,7 +4347,7 @@ Arg1* TESPackage_GetSearchLocationCoord(Object* apThis, Arg1* apArg1, unsigned _
 	else
 	{
 	Result2* secondLocationCoord = TESPackage_GetSecondLocationCoord(apThis, &kLocalm28.kc, auiArg2);
-	v0 = (Result2*)secondLocationCoord;
+	v0 = secondLocationCoord;
 	}
 	apArg1->u0 = v0->u0;
 	apArg1->u4 = v0->u4;
@@ -4560,7 +4560,7 @@ class RefPointer
 {
 public:
     RefPointer() : ptr(0) {}
-    void Release() { static_cast<BSHandleRefObject*>(ptr)->DecRefHandle(); }
+    void Release() { ptr->DecRefHandle(); }
     TESObjectREFR* ptr;
 };
 
@@ -5431,7 +5431,7 @@ bool TESPackage::IsTargetAnActor(Actor* apActor)
         case 3:
             if (apActor->GetLinkedRef(0)) {
                 TESObjectREFR* linked = apActor->GetLinkedRef(0);
-                result = (linked->GetFormType() == 0x41 ? static_cast<Actor*>(linked) : 0) != 0;
+                result = (linked->GetFormType() == 0x41 ? linked : 0) != 0;
             }
             break;
         case 2:
@@ -5447,7 +5447,7 @@ bool TESPackage::IsTargetAnActor(Actor* apActor)
             NiPointer<TESObjectREFR> sptarg = GetRefFromHandle(target->GetTargReference());
             TESObjectREFR* ref = sptarg.m_pObject;
             if (ref) {
-                if ((ref->GetFormType() == 0x41 ? static_cast<Actor*>(ref) : 0) != 0)
+                if ((ref->GetFormType() == 0x41 ? ref : 0) != 0)
                     result = true;
                 ref->DecRefHandle();
             }

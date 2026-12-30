@@ -103,7 +103,7 @@ public:
 
     iterator erase(const iterator& arIter)
     {
-        uint32_t uiIndex = static_cast<uint32_t>(arIter.pCurrent - static_cast<T*>(data));
+        uint32_t uiIndex = static_cast<uint32_t>(arIter.pCurrent - data);
         Remove(uiIndex, 1);
         if (!size)
             return iterator(0);
@@ -628,7 +628,7 @@ bool BSPointerHandleManagerInterface<T, M>::GetSmartPointer(const BSPointerHandl
         arSmartPointer = static_cast<T*>(rEntry.pObject);
         unsigned int uiEntryBits = rEntry.uiBits;
         if (!(uiEntryBits & 0x4000000) || (uiEntryBits & 0x3e00000) != uiAge
-            || static_cast<BSHandleRefObject*>(static_cast<T*>(arSmartPointer))->m_uiRefCount >> 11 != uiIndex)
+            || (static_cast<T*>(arSmartPointer))->m_uiRefCount >> 11 != uiIndex)
             arSmartPointer = 0;
     }
     else

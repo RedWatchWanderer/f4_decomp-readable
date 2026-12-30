@@ -982,7 +982,7 @@ extern "C" bool MenuTopicManager_GetSpeakerAsActor(Cls* self, void** out)
     void* rax = result;
     void* rbx = nullptr;
     if (rax != nullptr) {
-        if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(rax) + 0x1a) == 0x41) {
+        if (*(reinterpret_cast<uint8_t*>(rax) + 0x1a) == 0x41) {
             rbx = rax;
         }
     }

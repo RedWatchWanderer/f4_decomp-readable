@@ -84,7 +84,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_bool(Buffer* stream, char* value)
 {
     bool available = stream->HasData(sizeof(char));
     if (available) {
-        *value = *reinterpret_cast<char*>(stream->cursor);
+        *value = *stream->cursor;
         stream->cursor += sizeof(char);
     }
     return available;
@@ -112,7 +112,7 @@ bool BSPathingStreamSimpleBufferRead_DoRead_char(Buffer* stream, unsigned char* 
 {
     bool available = stream->HasData(sizeof(unsigned char));
     if (available) {
-        *value = *reinterpret_cast<unsigned char*>(stream->cursor);
+        *value = *stream->cursor;
         stream->cursor += sizeof(unsigned char);
     }
     return available;

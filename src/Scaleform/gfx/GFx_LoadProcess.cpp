@@ -3042,7 +3042,7 @@ struct AllocatorGH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -3061,7 +3061,7 @@ struct AllocatorDH
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -3070,7 +3070,7 @@ struct AllocatorDH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -3095,7 +3095,7 @@ struct AllocatorLH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }

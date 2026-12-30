@@ -718,7 +718,7 @@ void Scaleform__Mutex__dtor(Scaleform__Mutex *pThis) // src: PC_PDB_2019 0x14203
         ((GlobalHeap *)Scaleform_Memory_pGlobalHeap)->Free(pImpl);
     }
     pThis->AcquireInterface.pVtbl = (void *)Scaleform_AcquireInterface_vftable;
-    Scaleform_Waitable_dtor((Scaleform__Waitable *)pThis);
+    Scaleform_Waitable_dtor(pThis);
 }
 }   // namespace ns_Scaleform_Mutex_dtor
 
@@ -1429,7 +1429,7 @@ AcquireInterface* MutexImpl::GetAcquireInterface(Mutex* pmutex)
         if (acquired)
             return &AreadyLockedAcquire;
     }
-    return pmutex ? static_cast<AcquireInterface*>(pmutex) : 0;
+    return pmutex ? pmutex : 0;
 }
 
 // src: PC_PDB_2019 0x14203f7c0
@@ -1506,7 +1506,7 @@ AcquireInterface* MutexImpl::GetAcquireInterface(Mutex* pmutex)
         if (acquired)
             return &AreadyLockedAcquire;
     }
-    return pmutex ? static_cast<AcquireInterface*>(pmutex) : 0;
+    return pmutex ? pmutex : 0;
 }
 
 }
@@ -1777,7 +1777,7 @@ bool Scaleform::Thread::Scaleform_MutexImpl_IsSignaled() const
 {
     // The suspension word is the atom at 0x0c of the thread object; its layout
     // is not part of this unit.
-    return ((const Scaleform::AtomicInt<long>*)((const char*)this + 0xc))->Get() == 0;
+    return ((const Scaleform::AtomicInt<long>*)(this + 0xc))->Get() == 0;
 }
 }   // namespace ns_Scaleform_MutexImpl_IsSignaled
 
@@ -2463,7 +2463,7 @@ struct AtomicOpsRaw_4ByteImpl
 
     static bool CompareAndSet_NoSync(volatile T* p, T c, T val)
     {
-        return _InterlockedCompareExchange((long*)p, val, c) == c;
+        return _InterlockedCompareExchange(p, val, c) == c;
     }
 };
 

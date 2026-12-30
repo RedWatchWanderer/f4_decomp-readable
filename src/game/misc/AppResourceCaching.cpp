@@ -2692,7 +2692,7 @@ extern "C" void AppResourceCaching_Manager_RegisterForEvents(void* self)
     void* obj = self;
     BSResource_RegisterNameFoundEventSink(obj);
     void* arg = nullptr;
-    void* p = (obj != nullptr) ? reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(obj) + 8) : nullptr;
+    void* p = (obj != nullptr) ? (reinterpret_cast<uint8_t*>(obj) + 8) : nullptr;
     BSResource_RegisterArchiveRegisteredEventSink(p);
     if (obj != nullptr) {
         arg = reinterpret_cast<uint8_t*>(obj) + 0x10;

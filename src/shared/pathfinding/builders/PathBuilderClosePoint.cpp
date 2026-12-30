@@ -123,7 +123,7 @@ extern const void* AutoRegisterPathBuilderFactory_vftable_PathingRequestClosePoi
 // Registers a close-point path builder factory under its type id, growing the registry until the insert succeeds.
 void** AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint(void** self, unsigned int typeId)
 {
-    *self = (void*)AutoRegisterPathBuilderFactory_vftable_PathingRequestClosePoint;
+    *self = AutoRegisterPathBuilderFactory_vftable_PathingRequestClosePoint;
     const unsigned int key = typeId;
     void* factory = self;
     char* registry = BSTSingletonImplicit_QInstance_IPathBuilderFactoryBase() + 8;

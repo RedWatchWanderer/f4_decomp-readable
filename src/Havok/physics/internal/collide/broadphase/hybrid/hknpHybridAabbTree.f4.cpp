@@ -38,7 +38,7 @@ public:
     HK_FORCE_INLINE T* _bufAlloc(int& reqNumInOut)
     {
         int n = reqNumInOut * (int)sizeof(T);
-        T* p = static_cast<T*>(bufAlloc(n));
+        T* p = bufAlloc(n);
         reqNumInOut = n / (int)sizeof(T);
         return p;
     }

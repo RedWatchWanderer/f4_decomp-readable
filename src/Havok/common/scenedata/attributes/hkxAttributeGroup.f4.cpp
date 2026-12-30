@@ -274,7 +274,7 @@ public:
     static __forceinline void constructWithArray(T* t, int n, const T* tcopy)
     {
         for (int i = 0; i < n; ++i)
-            new (reinterpret_cast<hkPlacementNewArg*>(t + i)) T(tcopy[i]);
+            new ((t + i)) T(tcopy[i]);
     }
 
     // Replaces numdel elements at index with numtoinsert copies from p.

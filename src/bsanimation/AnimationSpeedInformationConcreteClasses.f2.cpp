@@ -478,7 +478,7 @@ BSTArrayIterator<T> End(const BSTArray<T, BSTArrayHeapAllocator>& a)
 template <class TupleT, class T1, class T2>
 uint32_t Add(BSTArray<TupleT, BSTArrayHeapAllocator>& a, T1 aFirst, T2 aSecond)
 {
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(static_cast<BSTArrayHeapAllocator*>(&a));
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(&a);
     uint32_t uiIndex = a.AddUninitialized(functor, a.capacity, sizeof(TupleT));
     reinterpret_cast<const void**>(&functor)[0] = BSTArrayBase_IAllocatorFunctor_vftable;
     if (uiIndex != 0xFFFFFFFF)

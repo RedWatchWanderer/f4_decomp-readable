@@ -1489,7 +1489,7 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(Object5* apArg1, Object* apA
     StackObj20 tmp;
     int tmp2;
     Object3* result = (Object3*)(apArg2->m8->vf61(apArg2, apArg3));
-    Object4* result2 = (Object4*)result->vf15();
+    Object4* result2 = result->vf15();
     tmp.m10 = apArg3;
     tmp.m8 = 0;
     tmp.m18 = 0;

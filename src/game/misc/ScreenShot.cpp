@@ -242,7 +242,7 @@ void * ScreenShot_GetScreenShotData(uint32_t auiSourceRenderTarget, uint32_t aui
         if (2 != MemoryManager_Instance_uiinitFence) {
             MemoryManager_UpdateInitState((uint64_t)(&MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
         }
-        _Dst = (void *)MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer), (uint64_t)(_DstSize), (int)(0), (int)(0));
+        _Dst = MemoryManager_Allocate((uint64_t)(&MemoryManager_Instance_cbuffer), (uint64_t)(_DstSize), (int)(0), (int)(0));
         auto t1 = textureAccess.m0;
         imp_memcpy_s(_Dst, _DstSize, t1, _DstSize);
         BSGraphics_Renderer_UnmapTexture((uint64_t)(&BSGraphics_gRenderer), *(pl1 + 7));

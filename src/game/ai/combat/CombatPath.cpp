@@ -462,7 +462,7 @@ void CombatPath_Queue(__int64 obj)
         value6 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(value4, value3);
         ptr = locals.first;
         if (ptr != 0) {
-            value7 = *(__int64*)((char*)ptr + 0x328);
+            value7 = *(__int64*)(ptr + 0x328);
             if (value7 != 0) {
                 value6 = (unsigned int)((fields::CombatPath *)obj)->Flags_Flags >> 4;
                 if (((unsigned char)value6 & 1) == 0) {

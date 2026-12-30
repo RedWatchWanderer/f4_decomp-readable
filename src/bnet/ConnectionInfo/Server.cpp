@@ -72,7 +72,7 @@ void* bnet_ConnectionInfo_Server_GetUrl(void* value)
 // @f4 0x142620180
 uint32_t bnet_ConnectionInfo_Server_IsSecure(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x242);
+    return *(static_cast<const unsigned char*>(self) + 0x242);
 }
 
 // @f4 0x142643f80

@@ -259,7 +259,7 @@ void hknpStaticCompoundShape::castRayImpl(hknpCollisionQueryContext* queryContex
         }
 
         RayCastVisitor visitor;
-        visitor.m_scaleAndTransformCollector.m_vtable = (const void*)hknpCompoundShapeInternals_ScaleAndTransformCollector_vftable_hknpStaticCompoundShapeInternals;
+        visitor.m_scaleAndTransformCollector.m_vtable = hknpCompoundShapeInternals_ScaleAndTransformCollector_vftable_hknpStaticCompoundShapeInternals;
         visitor.m_mask = targetShapeInfo.m_shapeKeyMaskStorage;
         visitor.m_scaleAndTransformCollector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
         visitor.m_collector = collector;
@@ -276,7 +276,7 @@ void hknpStaticCompoundShape::castRayImpl(hknpCollisionQueryContext* queryContex
         else
             hkcdTreeQueries_rayCastExternal_hknpStaticCompoundShapeTree_1(&m_boundingVolumeData->m_aabbTree, &query.m_ray, &visitor);
 
-        visitor.m_scaleAndTransformCollector.m_vtable = (const void*)hkBaseObject_vftable;
+        visitor.m_scaleAndTransformCollector.m_vtable = hkBaseObject_vftable;
         cursor = stream->m_cursor;
         if (cursor < stream->m_end)
         {
@@ -297,7 +297,7 @@ void hknpStaticCompoundShape::castRayImpl(hknpCollisionQueryContext* queryContex
         }
 
         RayCastVisitor visitor;
-        visitor.m_scaleAndTransformCollector.m_vtable = (const void*)hknpCompoundShapeInternals_ScaleAndTransformCollector_vftable_hknpStaticCompoundShapeInternals;
+        visitor.m_scaleAndTransformCollector.m_vtable = hknpCompoundShapeInternals_ScaleAndTransformCollector_vftable_hknpStaticCompoundShapeInternals;
         visitor.m_mask = targetShapeInfo.m_shapeKeyMaskStorage;
         visitor.m_scaleAndTransformCollector.m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
         visitor.m_collector = collector;
@@ -314,7 +314,7 @@ void hknpStaticCompoundShape::castRayImpl(hknpCollisionQueryContext* queryContex
         else
             hkcdTreeQueries_rayCastExternal_hknpStaticCompoundShapeTree_hknpStaticCompoundShapeInternals(&m_boundingVolumeData->m_aabbTree, &query.m_ray, &visitor);
 
-        visitor.m_scaleAndTransformCollector.m_vtable = (const void*)hkBaseObject_vftable;
+        visitor.m_scaleAndTransformCollector.m_vtable = hkBaseObject_vftable;
         cursor = stream->m_cursor;
         if (cursor < stream->m_end)
         {
@@ -52603,7 +52603,7 @@ public:
             {
                 oldValue = m_memSizeAndRefCount;
                 newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
                                                  static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
             if ((newValue & 0xffff) == 0)
             {
@@ -52819,7 +52819,7 @@ public:
             {
                 oldValue = m_memSizeAndRefCount;
                 newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&m_memSizeAndRefCount),
+            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
                                                  static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
             if ((newValue & 0xffff) == 0)
             {

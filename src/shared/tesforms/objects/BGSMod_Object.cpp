@@ -2748,7 +2748,7 @@ uint32_t Mod::Attach3D(LoadData& arData, const char* apSuffix) const
             NiNode* a = pchild->GetAsNode();
             if (a)
             {
-                materialSwap.SwapMaterials((NiAVObject*)a);
+                materialSwap.SwapMaterials(a);
                 uiattached = Attach3D(arData.pRoot, a, apSuffix);
                 if (!uiattached)
                 {
@@ -6533,7 +6533,7 @@ void* BGSMod_Attachment_LoadDataT_100_QOwner(Obj* self) { return self->m_value; 
 // @f4 0x1402f6f90
 namespace ns_BGSMod_Attachment_LoadDataT_100_QParent {
 struct Obj { char m_pad[1]; };
-Obj* BGSMod_Attachment_LoadDataT_100_QParent(Obj* self) { return (Obj*)((char*)self + 0x338); }
+Obj* BGSMod_Attachment_LoadDataT_100_QParent(Obj* self) { return (Obj*)(self + 0x338); }
 }   // namespace ns_BGSMod_Attachment_LoadDataT_100_QParent
 
 // @f4 0x1402f6fa0

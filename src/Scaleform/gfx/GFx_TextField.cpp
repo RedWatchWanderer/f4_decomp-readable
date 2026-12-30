@@ -288,7 +288,7 @@ namespace Scaleform
             UPInt operator()(const String& data) const
             {
                 UPInt size = data.GetSize();
-                return String::BernsteinHashFunctionCIS((const char*)data, size);
+                return String::BernsteinHashFunctionCIS(data, size);
             }
         };
 
@@ -2487,7 +2487,7 @@ HandleSlot* Scaleform_StringLH_HashNode_operator_assign_Ptr(HandleSlot* self, co
 
     HandleObject* previous = self->object;
     if (previous)
-        Scaleform_RefCountNTSImpl_Release((void*)previous);
+        Scaleform_RefCountNTSImpl_Release(previous);
 
     self->object = source->object;
     return self;
@@ -6115,7 +6115,7 @@ void* Scaleform_GFx_TextField_GetCompositionString(Root* root)
     if (result) {
         Scaleform_RefCountImpl_AddRef(result);
         void* value = result->unk18();
-        Scaleform_RefCountImpl_Release((void*)result);
+        Scaleform_RefCountImpl_Release(result);
         return value;
     }
     return 0;
@@ -6278,7 +6278,7 @@ int64_t Scaleform_GFx_TextField_GetCompositionStringPosition(Root* root)
         if (object != 0) {
             Scaleform_RefCountImpl_AddRef((Result*)object);
             int64_t value = object->unk08();
-            Scaleform_RefCountImpl_Release((void*)object);
+            Scaleform_RefCountImpl_Release(object);
             return value;
         }
     }
@@ -6766,7 +6766,7 @@ void* Scaleform_GFx_TextField_GetHtml(Holder* self, void** out)
         (*reinterpret_cast<Global**>(&Scaleform_Memory_pGlobalHeap))->unk60(ref);
     }
 
-    return (void*)out;
+    return out;
 }
 }   // namespace ns_Scaleform_GFx_TextField_GetHtml
 
@@ -8432,7 +8432,7 @@ class TextField {
     const Render::Text::DocView* GetDocView() const
     {
         return *reinterpret_cast<Render::Text::DocView* const*>(
-            reinterpret_cast<const char*>(this) + 0xe0);
+            this + 0xe0);
     }
 
 public:
@@ -10628,7 +10628,7 @@ class TextField : public InteractiveObject {
     Render::Text::DocView* GetDocView() const
     {
         return *reinterpret_cast<Render::Text::DocView* const*>(
-            reinterpret_cast<const char*>(this) + 0xe0);
+            this + 0xe0);
     }
 
     Render::TreeText* GetTextNode() const { return static_cast<Render::TreeText*>(GetRenderNode()); }

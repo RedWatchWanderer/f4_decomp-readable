@@ -158,13 +158,13 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
         do {
             index2 = 0;
             flag = 0;
-            if (*(int*)((char*)ptr + 0x48) > (int)index2) {
+            if (*(int*)(ptr + 0x48) > (int)index2) {
                 index3 = 0;
                 do {
-                    ptr2 = *(__int64*)((char*)ptr + 0x40);
+                    ptr2 = *(__int64*)(ptr + 0x40);
                     value2 = *(__int64 *)&((fields::hkaSkeleton *)obj)->m_bones_m_data;
-                    value3 = *(__int64*)((char*)ptr2 + index3 + 32);
-                    value4 = *(__int64*)((char*)cursor + value2);
+                    value3 = *(__int64*)(ptr2 + index3 + 32);
+                    value4 = *(__int64*)(cursor + value2);
                     value5 = value3 & -2;
                     value6 = value4 & -2;
                     if (value6 != 0) {
@@ -177,7 +177,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
                         if (flag != 0) {
                             hkErrStream_ctor((__int64)&locals, (__int64)&locals.second, 512);
                             value8 = (int)index2;
-                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)str_Some_bodies_have_duplicated_names), ((value8 + (value8 << 1)) << 5) + *(__int64*)((char*)ptr + 0x40) + 32);
+                            hkOstream_operator_shl_hkStringPtr(hkOstream_operator_shl_char_2((__int64)&locals, (__int64)str_Some_bodies_have_duplicated_names), ((value8 + (value8 << 1)) << 5) + *(__int64*)(ptr + 0x40) + 32);
                             hkError_messageWarning((unsigned int)-1413834582, (__int64)&locals.second, (__int64)str_RagdollUtils_hknpRagdollUtils_cpp, 269);
                             hkErrStream_dtor((__int64)&locals);
                             goto done;
@@ -188,7 +188,7 @@ int hknpRagdollUtils_getNumMatchingBodies(__int64 obj, __int64 obj2)
                     done:
                     ++index2;
                     index3 += 96;
-                } while ((int)index2 < *(int*)((char*)ptr + 0x48));
+                } while ((int)index2 < *(int*)(ptr + 0x48));
                 result = value;
             }
             ++result;

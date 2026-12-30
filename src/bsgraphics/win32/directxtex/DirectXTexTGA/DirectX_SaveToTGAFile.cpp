@@ -92,8 +92,8 @@ inline static int _EncodeTGAHeader(const ::Image& image, TGA_HEADER& header, uns
   memset(&header, 0, sizeof(TGA_HEADER));
   if ((image.width > 0xFFFF) || (image.height > 0xFFFF))
     return HRESULT_FROM_WIN32(ERROR_NOT_SUPPORTED);
-  *reinterpret_cast<uint16_t*>(&header.wWidthLo) = static_cast<uint16_t>(image.width);
-  *reinterpret_cast<uint16_t*>(&header.wHeightLo) = static_cast<uint16_t>(image.height);
+  *&header.wWidthLo = static_cast<uint16_t>(image.width);
+  *&header.wHeightLo = static_cast<uint16_t>(image.height);
   switch (image.format) {
   case DXGI_FORMAT_R8G8B8A8_UNORM:
   case DXGI_FORMAT_R8G8B8A8_UNORM_SRGB:
@@ -212,7 +212,7 @@ HRESULT SaveToTGAFile( const Image& image, LPCWSTR szFile )
             return E_FAIL;
 
         // Write pixels
-        const uint8_t* pPixels = reinterpret_cast<const uint8_t*>( image.pixels );
+        const uint8_t* pPixels = image.pixels;
 
         for( size_t y = 0; y < image.height; ++y )
         {

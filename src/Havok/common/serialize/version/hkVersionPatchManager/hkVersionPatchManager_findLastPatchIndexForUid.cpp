@@ -36,7 +36,7 @@ int hkVersionPatchManager::findLastPatchIndexForUid(unsigned __int64 uid, unsign
         if (((allowRenames == 0) && ((char *)v1[1] != (char *)0x0)) && (v3 = ::hkString::strCmp((char const *)((char *)*v1), (char const *)((char *)v1[1])), v3 != 0)) {
             return v2;
         }
-        _Var4 = ((::hkVersionPatchManager::UidFromClassVersion *)(*(uint8_t **)(self + 0x10)))->get((char const *)((char *)v1[1]), *(int *)((int64_t)v1 + 0x14));
+        _Var4 = ((::hkVersionPatchManager::UidFromClassVersion *)(*(uint8_t **)(self + 0x10)))->get((char const *)(v1[1]), *(int *)((int64_t)v1 + 0x14));
         _Var4 = hkMapBase_getWithDefault_uint64((uint8_t *)(self + 0x28),_Var4,0xffffffffffffffff);
         v2 = (int)_Var4;
         _Var4 = _Var4 & 0xffffffff;

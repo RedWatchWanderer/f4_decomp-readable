@@ -550,8 +550,8 @@ template<class T> struct ListNode {
 template<class T, class B = T> class List {
 public:
     ListNode<B> Root;
-    T* GetFirst() const { return (T*)Root.pNext; }
-    T* GetNext(const T* p) const { return (T*)p->pNext; }
+    T* GetFirst() const { return Root.pNext; }
+    T* GetNext(const T* p) const { return p->pNext; }
     bool IsNull(const T* p) const { return (p == (const T*)&Root); }
     void PushBack(T* p)
     {
@@ -725,7 +725,7 @@ public:
         while (!EntryPages.IsNull(ppage))
         {
             plist->PushBack(ppage->pSnapshotPage);
-            ppage = (EntryPage*)ppage->pNext;
+            ppage = ppage->pNext;
         }
     }
     void NextSnapshot(Snapshot* pnewSnapshot);
@@ -1718,8 +1718,8 @@ template<class T> struct ListNode {
 template<class T, class B = T> class List {
 public:
     ListNode<B> Root;
-    T* GetFirst() const { return (T*)Root.pNext; }
-    T* GetNext(const T* p) const { return (T*)p->pNext; }
+    T* GetFirst() const { return Root.pNext; }
+    T* GetNext(const T* p) const { return p->pNext; }
     bool IsNull(const T* p) const { return (p == (const T*)&Root); }
     void PushBack(T* p)
     {
@@ -1893,7 +1893,7 @@ public:
         while (!EntryPages.IsNull(ppage))
         {
             plist->PushBack(ppage->pSnapshotPage);
-            ppage = (EntryPage*)ppage->pNext;
+            ppage = ppage->pNext;
         }
     }
     void NextSnapshot(Snapshot* pnewSnapshot);

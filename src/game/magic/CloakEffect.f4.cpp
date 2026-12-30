@@ -419,7 +419,7 @@ void CloakEffect::FindTargets(float afSecondsElapsed) {
           MagicTarget_IPostCreationModification_dtor(&callback);
         }
         if (actor)
-          static_cast<BSHandleRefObject *>(actor)->DecRefCount();
+          actor->DecRefCount();
       }
       unsigned __int64 now = GetTickCount64();
       uiNextTargetCheck = now + static_cast<unsigned __int64>(fCloakEffectUpdateInterval_uValue_str) * 1000;

@@ -30,7 +30,7 @@ FloatData* hkaPredictiveCompressedAnimation_TrackCompressionParams_ctor(FloatDat
     data->f04 = 0.0001f;
     data->f08 = 0.0001f;
     data->f0c = 0.0001f;
-    *reinterpret_cast<uint64_t*>(&data->f10) = 0x38d1b717;
+    *&data->f10 = 0x38d1b717;
     data->f18 = 0.0001f;
     data->f1c = 0.0001f;
     return data;
@@ -892,7 +892,7 @@ extern "C" void hkLocalBuffer_unsigned_char_dtor(hkLocalBuffer<unsigned char>* p
     const int iAligned = (iSize + 0x0F) & ~0x0F;
 
     if (iSize <= pAllocator->m_maxSize &&
-        reinterpret_cast<char*>(pData) + iAligned == pAllocator->m_lastFreedBlock &&
+        pData + iAligned == pAllocator->m_lastFreedBlock &&
         pAllocator->m_lastAllocedBlock != pData) {
         pAllocator->m_lastFreedBlock = pData;
     } else {

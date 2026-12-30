@@ -1058,7 +1058,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -1509,7 +1509,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -2422,15 +2422,15 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
-        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
+        return BSTArrayIterator<T>(size == 0 ? 0 : Allocator::data + uiIndex);
     }
 
     // Removes the elements the functor marks, until the functor stops.
@@ -2877,7 +2877,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -3513,7 +3513,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -3762,7 +3762,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -4187,7 +4187,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -5120,7 +5120,7 @@ class BGSInventoryList;
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T>
 struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
+    T& operator[](uint32_t index) { return data[index]; }
 };
 
 // An intrusive smart pointer.  src: PC_PDB_2019 BSTSmartPointer<T,BSTSmartPointerIntrusiveRefCount>
@@ -5260,7 +5260,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -5584,7 +5584,7 @@ class BGSInventoryList;
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T>
 struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
+    T& operator[](uint32_t index) { return data[index]; }
 };
 
 // An intrusive smart pointer.  src: PC_PDB_2019 BSTSmartPointer<T,BSTSmartPointerIntrusiveRefCount>
@@ -5719,7 +5719,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -6300,7 +6300,7 @@ int Lambda::Workshop_lambda_9dd53f43_operator_call(Object2* apGrid) const
                 BSTBTreePolicy_SetAtImpl_TESObjectREFR_BSTScrapSet(&poweredBeforeSet, &form, &form);
             }
         }
-        functor.m0 = (void*)std_Func_impl_vftable_lambda_8ecb0e8b;
+        functor.m0 = std_Func_impl_vftable_lambda_8ecb0e8b;
         apGrid->fCapacity = 0.0f;
         apGrid->fLoad = 0.0f;
         functor.m8 = apGrid;
@@ -7292,9 +7292,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = static_cast<T*>(rEntry.pObject);
+        arspPointer = rEntry.pObject;
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -7316,7 +7316,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -8292,13 +8292,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -11735,9 +11735,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = static_cast<T*>(rEntry.pObject);
+        arspPointer = rEntry.pObject;
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -11759,7 +11759,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -12732,9 +12732,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = static_cast<T*>(rEntry.pObject);
+        arspPointer = rEntry.pObject;
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -12756,7 +12756,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;

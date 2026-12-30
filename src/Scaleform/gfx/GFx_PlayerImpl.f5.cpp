@@ -1138,8 +1138,8 @@ bool MovieImpl::ReleaseLevelMovie(int level)
         ShutdownTimers();
 
         Ptr<InteractiveObject> level0 = (MovieLevels.GetSize()) ?
-            static_cast<InteractiveObject*>(MovieLevels[0].pSprite.GetPtr()) :
-            static_cast<InteractiveObject*>(0);
+            MovieLevels[0].pSprite.GetPtr() :
+            0;
 
         while (MovieLevels.GetSize())
         {

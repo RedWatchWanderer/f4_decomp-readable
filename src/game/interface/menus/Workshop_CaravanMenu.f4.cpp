@@ -919,7 +919,7 @@ template <int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-	void* QBuffer() { return uiLocal ? static_cast<void*>(Buffer.cLocal) : Buffer.pHeap; }
+	void* QBuffer() { return uiLocal ? Buffer.cLocal : Buffer.pHeap; }
 
 	uint32_t uiCapacity : 31;
 	uint32_t uiLocal : 1;

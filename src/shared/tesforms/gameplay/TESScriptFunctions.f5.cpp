@@ -865,7 +865,7 @@ public:
         }
     }
     T* QBuffer() { return (T*)this->data; }
-    const T* QBuffer() const { return (const T*)this->data; }
+    const T* QBuffer() const { return this->data; }
     T& operator[](unsigned int uiIndex) { return QBuffer()[uiIndex]; }
     const T& operator[](unsigned int uiIndex) const { return QBuffer()[uiIndex]; }
 };

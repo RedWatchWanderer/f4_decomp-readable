@@ -3094,7 +3094,7 @@ struct SmallArr {
     };
     uint32_t size;
 
-    void* Data() { return local ? (void*)inlineBuf : buf; }
+    void* Data() { return local ? inlineBuf : buf; }
     void Clear();
 };
 
@@ -3642,7 +3642,7 @@ template <uint32_t N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
     uint32_t GetCapacity() const { return capacity & ~0x80000000; }
 
     uint32_t capacity;
@@ -4148,7 +4148,7 @@ public:
 struct Anonymous_namespace_ContactListenerDataArraySmall1760 : BSTSmallArrayHeapAllocator<1760>, BSTArrayBase {
     void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 };
 
 // Moves count items from srcIndex to destIndex inside the block.

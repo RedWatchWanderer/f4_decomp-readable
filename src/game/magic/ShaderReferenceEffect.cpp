@@ -379,7 +379,7 @@ bool ShaderReferenceEffect::Init() throw() {
         initialized = true;
         if (pEffectData->pAmbientSound && !sptarget.pObject->IsDisabled() && sptarget.pObject->Get3D()) {
             float distance = BSAudioManager_QInstance().GetListenerDistance(sptarget.pObject->location);
-            BSAudioManager_QInstance().GetSoundHandle(hSoundHandle, *static_cast<BSISoundDescriptor*>(pEffectData->pAmbientSound), distance, 16, 0);
+            BSAudioManager_QInstance().GetSoundHandle(hSoundHandle, *pEffectData->pAmbientSound, distance, 16, 0);
             hSoundHandle.SetObjectToFollow(sptarget.pObject->Get3D());
             hSoundHandle.Play();
         }

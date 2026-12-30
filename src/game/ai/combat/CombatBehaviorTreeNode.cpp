@@ -196,7 +196,7 @@ extern "C" void* CombatBehaviorTreeNode_FindChild(CombatBehaviorTreeNode_FindChi
         uint64_t key = *keyPtr;
         uint64_t* item = items;
         do {
-            if (*(uint64_t*)(*(uint64_t*)item + 8) == key) {
+            if (*(uint64_t*)(*item + 8) == key) {
                 if (index != 0xFFFFFFFF) {
                     return (void*)items[index];
                 }
@@ -968,7 +968,7 @@ Object* CombatBehaviorTreeNode_scalar_deleting_dtor(Object* object, uint32_t fla
     if (flags & 1)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((void*)reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
     }
     return object;

@@ -75,7 +75,7 @@ public:
         return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
     }
 
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
 };
 
 

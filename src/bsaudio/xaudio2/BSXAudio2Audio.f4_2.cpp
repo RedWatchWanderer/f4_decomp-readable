@@ -82,11 +82,11 @@ struct ScrapFloats : BSScrapArrayAllocator, BSTArrayBase {
     pool = 0;
     data = 0;
     capacity = 0;
-    BSTArrayBase_ctor(static_cast<BSTArrayBase *>(this));
+    BSTArrayBase_ctor(this);
     size = 0;
     Functor reserve = {BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable,
-                       static_cast<BSScrapArrayAllocator *>(this)};
-    if (BSTArrayBase_InitialReserve(static_cast<BSTArrayBase *>(this), &reserve, count,
+                       this};
+    if (BSTArrayBase_InitialReserve(this, &reserve, count,
                       sizeof(float)) &&
         count)
       size = count;
@@ -97,7 +97,7 @@ struct ScrapFloats : BSScrapArrayAllocator, BSTArrayBase {
       Deallocate();
       size = 0;
     }
-    BSTArrayBase_dtor(static_cast<BSTArrayBase *>(this));
+    BSTArrayBase_dtor(this);
   }
 };
 struct MonitorArray {

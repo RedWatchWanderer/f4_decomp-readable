@@ -595,7 +595,7 @@ unsigned int* std_Uninit_copy_int_int_bnet_impl_StdAllocator_int_Nonscalar_ptr_i
     try
     {
         for (; first != last; ++dest, ++first)
-            ::new ((void*)dest) unsigned int(*first);
+            ::new (dest) unsigned int(*first);
     }
     catch (...)
     {
@@ -957,7 +957,7 @@ struct NamedValue {
 };
 
 void std_Wrap_alloc_construct_bnet_BNetErrorResult(void*, NamedValue* dest, const NamedValue* src) {
-    ::new (static_cast<void*>(dest)) NamedValue(*src);
+    ::new (dest) NamedValue(*src);
 }
 }   // namespace ns_std_Wrap_alloc_construct_bnet_BNetErrorResult
 
@@ -1029,7 +1029,7 @@ struct Alloc {
 
 void Alloc::std_Wrap_alloc_construct_bnet_BNetErrorResult_2(Pair* p, const Pair& v)
 {
-    ::new((void*)p) Pair(v);
+    ::new(p) Pair(v);
 }
 }   // namespace ns_std_Wrap_alloc_construct_bnet_BNetErrorResult_2
 

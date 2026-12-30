@@ -900,7 +900,7 @@ pcre_callout_block cb;
 cb.version = 2;
 cb.callout_number = ecode[2 +2];
 cb.offset_vector = md->offset_vector;
-cb.subject = (const char *)md->start_subject;
+cb.subject = md->start_subject;
 cb.subject_length = (int)(md->end_subject - md->start_subject);
 cb.start_match = (int)(mstart - md->start_subject);
 cb.current_position = (int)(eptr - md->start_subject);
@@ -941,7 +941,7 @@ uschar *slotB = slotA;
 while (slotB > md->name_table)
 {
 slotB -= md->name_entry_size;
-if (strcmp((char *)slotA + 2, (char *)slotB + 2) == 0)
+if (strcmp(slotA + 2, slotB + 2) == 0)
 {
 condition = (((slotB)[0] << 8) | (slotB)[(0)+1]) == md->recursive->group_num;
 if (condition) break;
@@ -954,7 +954,7 @@ slotB = slotA;
 for (i++; i < md->name_count; i++)
 {
 slotB += md->name_entry_size;
-if (strcmp((char *)slotA + 2, (char *)slotB + 2) == 0)
+if (strcmp(slotA + 2, slotB + 2) == 0)
 {
 condition = (((slotB)[0] << 8) | (slotB)[(0)+1]) == md->recursive->group_num;
 if (condition) break;
@@ -986,7 +986,7 @@ uschar *slotB = slotA;
 while (slotB > md->name_table)
 {
 slotB -= md->name_entry_size;
-if (strcmp((char *)slotA + 2, (char *)slotB + 2) == 0)
+if (strcmp(slotA + 2, slotB + 2) == 0)
 {
 offset = (((slotB)[0] << 8) | (slotB)[(0)+1]) << 1;
 condition = offset < offset_top &&
@@ -1001,7 +1001,7 @@ slotB = slotA;
 for (i++; i < md->name_count; i++)
 {
 slotB += md->name_entry_size;
-if (strcmp((char *)slotA + 2, (char *)slotB + 2) == 0)
+if (strcmp(slotA + 2, slotB + 2) == 0)
 {
 offset = (((slotB)[0] << 8) | (slotB)[(0)+1]) << 1;
 condition = offset < offset_top &&
@@ -1161,7 +1161,7 @@ pcre_callout_block cb;
 cb.version = 2;
 cb.callout_number = ecode[1];
 cb.offset_vector = md->offset_vector;
-cb.subject = (const char *)md->start_subject;
+cb.subject = md->start_subject;
 cb.subject_length = (int)(md->end_subject - md->start_subject);
 cb.start_match = (int)(mstart - md->start_subject);
 cb.current_position = (int)(eptr - md->start_subject);

@@ -84,7 +84,7 @@ public:
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
-    void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(&pHeap) : pHeap; }
+    void* QBuffer() { return (uiCapacity & 0x80000000) ? &pHeap : pHeap; }
 
     void* pHeap;
     void* unk10;

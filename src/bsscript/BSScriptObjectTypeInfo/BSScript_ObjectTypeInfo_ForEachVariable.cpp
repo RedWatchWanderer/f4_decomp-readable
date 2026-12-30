@@ -80,7 +80,7 @@ public:
     }
     const void* QVariableUserFlags() const {
         // Sizes below are in words of the packed type-data buffer.
-        return reinterpret_cast<const uint64_t*>(QVariables() + uiVariableCount)
+        return (QVariables() + uiVariableCount)
             + 3 * uiInitialValueCount + 9 * uiPropertyCount + uiStaticFunctionCount
             + uiEmptyStateMemberFunctionCount + 2 * uiNamedStateCount;
     }

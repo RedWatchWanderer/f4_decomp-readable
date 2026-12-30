@@ -75,7 +75,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 void* hkDataWorldNative_getContents(Object4* apArg1, Object5* apArg2)
 {
     Object* result = (Object*)(TlsGetValue(hkMemoryRouter_s_memoryRouter, apArg2));
-    Object3* result2 = (Object3*)result->m58->vf1(0x30);
+    Object3* result2 = result->m58->vf1(0x30);
     Object3* value5;
     if (result2 != 0)
     {
@@ -419,8 +419,8 @@ void* hkDataWorldNative_findClass(Object* apArg1, void* apArg2)
     {
         value3 = 0;
     }
-    Object3* result3 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object5* result4 = (Object5*)result3->m58->vf1(0x20);
+    Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object5* result4 = result3->m58->vf1(0x20);
     Object5* value7;
     if (result4 != 0)
     {
@@ -1677,7 +1677,7 @@ public:
         : m_world(world), m_address(address), m_arraySize(arraySize), m_elementStride(elementStride),
           m_nativeType(type), m_nativeSubType(subType), m_class(klass), m_tupleCount(tupleCount), m_arrayObject(0)
     {
-        m_dataType = (hkTypeManager_Type*)world->getTypeFromMemberType(type, subType, klass, tupleCount);
+        m_dataType = world->getTypeFromMemberType(type, subType, klass, tupleCount);
     }
     virtual hkDataArrayImpl* swizzleObjectMember(const char* name) const;
     virtual hkDataArrayImpl* asArray(int index) const;
@@ -1799,7 +1799,7 @@ public:
 template <typename T>
 static inline T* hkAddByteOffset(T* base, intptr_t offset)
 {
-    return reinterpret_cast<T*>(reinterpret_cast<char*>(base) + offset);
+    return (reinterpret_cast<char*>(base) + offset);
 }
 
 // src: PC_PDB_2019 0x1417da300

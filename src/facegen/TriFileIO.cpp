@@ -1664,7 +1664,7 @@ struct Arr : public BSTArrayHeapAllocator {
 bool Arr::SetSize(uint32_t auiNewSize) {
     bool bResult = true;
     if (auiNewSize == 0) {
-        if (reinterpret_cast<Elem*>(data)) {
+        if (data) {
             uiSize = 0;
         }
     } else if (auiNewSize == uiSize) {

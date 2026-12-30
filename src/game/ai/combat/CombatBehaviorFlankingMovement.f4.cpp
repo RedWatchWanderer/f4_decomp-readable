@@ -1504,7 +1504,7 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
   } else {
     spSmartPointerOut = 0;
   }
-  return static_cast<Actor *>(spSmartPointerOut) != 0;
+  return spSmartPointerOut != 0;
 }
 
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
@@ -3226,7 +3226,7 @@ template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T& operator[](uint32_t aIndex) { return static_cast<T*>(this->data)[aIndex]; }
-    const T& operator[](uint32_t aIndex) const { return static_cast<const T*>(this->data)[aIndex]; }
+    const T& operator[](uint32_t aIndex) const { return this->data[aIndex]; }
 
     template<class A1, class A2>
     uint32_t Add(A1 aFirst, A2 aSecond);

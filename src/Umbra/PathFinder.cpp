@@ -294,7 +294,7 @@ public:
     inline void getElem(T& elem, int idx) const
     {
         const void* addr = m_ofs.getAddrNoCheck(m_base);
-        elem = *((const T*)addr + idx);
+        elem = *(addr + idx);
     }
 
     const void* m_base;
@@ -424,15 +424,15 @@ private:
 uint32_t Block::GetEnd() const
 {
     if (numTotalPortals)
-        return ((const uint32_t*)((const char*)this + totalPortalsOfs))[totalPortalsIndex];
-    Umbra::ClusterNode last = ((const Umbra::ClusterNode*)((const char*)this + m_clusters.getOffset()))[m_numClusters - 1];
+        return ((const uint32_t*)(this + totalPortalsOfs))[totalPortalsIndex];
+    Umbra::ClusterNode last = ((const Umbra::ClusterNode*)(this + m_clusters.getOffset()))[m_numClusters - 1];
     return (uint32_t)(last.getPortalIndex() + last.getPortalCount());
 }
 
 Umbra::Vector3 Block::Umbra_ImpTome_getClusterPortalCenter(const Umbra::Portal& portal) const
 {
     if (portal.isUser())
-        return ((const Umbra::Vector3*)((const char*)this + gateCentreOfs))[portal.ymn_ymx >> 12];
+        return ((const Umbra::Vector3*)(this + gateCentreOfs))[portal.ymn_ymx >> 12];
     const float scale = 1.0f / 65535.0f;
     float lo[3] = { 0.0f, 0.0f, 0.0f };
     float hi[3] = { 0.0f, 0.0f, 0.0f };

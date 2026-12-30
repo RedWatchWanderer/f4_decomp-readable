@@ -2157,7 +2157,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_PipboyManager;
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void PipboyMenu_SetShowingModalMessage(char* self, uint8_t abShow)
 {
-    *reinterpret_cast<uint8_t*>((self + 0x25A)) = abShow;
+    *((self + 0x25A)) = abShow;
     PipboyMenu_RefreshCursor(self);
     char* value2 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
     PipboyManager_TriggerScreenEffect(value2, 3);

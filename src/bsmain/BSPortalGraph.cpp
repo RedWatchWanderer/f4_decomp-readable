@@ -399,7 +399,7 @@ void BSPortalGraphEntry_ClearVisibility(BSPortalGraphEntry* entry)
         long remaining = _InterlockedDecrement(&room->m_uiRefCount);
         if (remaining == 0)
         {
-            void** vtable = (void**)room->pVtable;
+            void** vtable = room->pVtable;
             ((void(__fastcall*)(BSMultiBoundRoom*))vtable[1])(room);
         }
     }
@@ -461,7 +461,7 @@ void BSPortalGraphEntry::AddVisibilityToMap(void* apSpace, BSCompoundFrustum* ap
         uint8_t scratch;
     uint64_t space = (uint64_t)(uintptr_t)apSpace;
     BSReadWriteLock_LockForWrite(&VisMapLock);
-    Map* map = (Map*)((uint8_t*)this + 0x40);
+    Map* map = (Map*)(this + 0x40);
     BSCRC32_GenerateCRC_uint64(&crc, space, 0);
     uint32_t hash = crc;
     void* entries = map->entries;
@@ -1127,7 +1127,7 @@ struct BSPortalGraph
 void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* pGraph, NiAVObject* pkChild)
 {
     unsigned int spinCount = 0;
-    while (_InterlockedCompareExchange(reinterpret_cast<long*>(&kAlwaysQueueCrit), 1, 0) != 0)
+    while (_InterlockedCompareExchange(&kAlwaysQueueCrit, 1, 0) != 0)
     {
         if (spinCount < 0x2710)
         {
@@ -1170,7 +1170,7 @@ void BSPortalGraph_DetachAlwaysRenderChild(BSPortalGraph* pGraph, NiAVObject* pk
         BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveFast_uint(&attachQueue, foundIndex, 1);
 
     _mm_mfence();
-    _InterlockedExchange(reinterpret_cast<long*>(&kAlwaysQueueCrit), 0);
+    _InterlockedExchange(&kAlwaysQueueCrit, 0);
 }
 }   // namespace ns_BSPortalGraph_DetachAlwaysRenderChild
 
@@ -1315,8 +1315,8 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(data)[index]; }
-    T* GetData() const { return static_cast<T*>(data); }
+    const T& operator[](uint32_t index) const { return data[index]; }
+    T* GetData() const { return data; }
 };
 
 
@@ -1701,7 +1701,7 @@ struct RefPointer {
     RefPointer(RefCounted* source) : object(source)
     {
         if (object) {
-            _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
+            _InterlockedIncrement(&object->refCount);
         }
     }
     RefCounted* object;

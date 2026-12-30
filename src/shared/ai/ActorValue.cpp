@@ -1622,7 +1622,7 @@ ActorValueInfo::~ActorValueInfo()
     Object5* value12 = (Object5*)&this->m48;
     if (this->pModifiedCallback__Impl != 0)
     {
-        this->pModifiedCallback__Impl->vf4(((void*)this->pModifiedCallback__Impl != (void*)&this->m48));
+        this->pModifiedCallback__Impl->vf4((this->pModifiedCallback__Impl != (void*)&this->m48));
         Object5* sub2 = (Object5*)&this->m48;
         sub2->m18 = 0;
         value12 = sub2;
@@ -1947,7 +1947,7 @@ bool ActorValueInfo::Load(TESFile* file)
         {
             switch (chunk) {
             case 'CSED':
-                TESDescription_LoadDescriptionData(static_cast<AVDescription*>(this), file);
+                TESDescription_LoadDescriptionData(this, file);
                 break;
             case '1MAN':
                 {

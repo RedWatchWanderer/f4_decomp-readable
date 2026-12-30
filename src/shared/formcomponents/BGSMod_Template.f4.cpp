@@ -529,7 +529,7 @@ public:
     unsigned int QSize() const { return this->size; }
     bool QEmpty() const { return this->size == 0; }
     T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
-    const T& operator[](unsigned int index) const { return static_cast<const T*>(this->data)[index]; }
+    const T& operator[](unsigned int index) const { return this->data[index]; }
 
     unsigned int Add(const T& item)
     {

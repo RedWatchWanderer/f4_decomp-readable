@@ -158,9 +158,9 @@ void BSScaleformRenderer::BeginScene()
 
     RenderState* st;
     if (BSGraphics_pCurContext)
-        st = (RenderState*)((char*)BSGraphics_pCurContext + 0x1b70);
+        st = (RenderState*)(BSGraphics_pCurContext + 0x1b70);
     else
-        st = (RenderState*)((char*)BSGraphics_pDefaultContext + 0x1b70);
+        st = (RenderState*)(BSGraphics_pDefaultContext + 0x1b70);
     if (st->field_ac != 0 || st->field_b4 != 0xff) {
         st->flags |= 4u;
         st->field_ac = 0;

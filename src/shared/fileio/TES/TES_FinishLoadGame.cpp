@@ -295,7 +295,7 @@ void TES::FinishLoadGame(BGSLoadGameBuffer*) {
                 if (!actor || !actor->pCurrentProcess) {
                     continue;
                 }
-                IAnimationGraphManagerHolder_RevertAnimationGraphManager(static_cast<IAnimationGraphManagerHolder*>(actor), true);
+                IAnimationGraphManagerHolder_RevertAnimationGraphManager(actor, true);
                 BGSAnimationSystemUtils::InitializeActorInstant(*actor, true);
                 AIProcess_InitActorAnimPose(actor->pCurrentProcess, actor);
             }

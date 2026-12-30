@@ -38,7 +38,7 @@ uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *aData)
     uint64_t v3;
     char *v4;
 
-    TESRegionData_ctor_2((uint8_t *)self,(uint8_t *)aData);
+    TESRegionData_ctor_2(self,aData);
     *(uint8_t ***)self = (uint8_t **)(&TESRegionDataLandscape_vftable);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);

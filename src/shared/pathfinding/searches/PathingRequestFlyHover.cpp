@@ -360,7 +360,7 @@ public:
     }
 
     T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
+    const T& operator[](unsigned int aiIndex) const { return this->QBuffer()[aiIndex]; }
 
     unsigned int QAllocSize() const { return TAllocator::QAllocSize(); }
 

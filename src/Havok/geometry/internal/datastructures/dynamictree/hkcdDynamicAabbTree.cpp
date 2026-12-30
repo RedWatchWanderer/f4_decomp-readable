@@ -409,8 +409,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void* hkcdDynamicAabbTree_rebuild(Object3* apArg1, Object5* apArg2)
 {
     int tmp;
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "TtREBUILD";
@@ -431,7 +431,7 @@ void* hkcdDynamicAabbTree_rebuild(Object3* apArg1, Object5* apArg2)
         apArg2->m0 = 0;
         value6 = (Object6*)value5;
     }
-    if ((void*)value6 < (void*)result->m18)
+    if (value6 < result->m18)
     {
         value6->m0 = "Et";
         value6->m8 = (int)__rdtsc();
@@ -3905,13 +3905,13 @@ namespace hkcdDynamicTree
 
 		__forceinline void releaseNode(Handle idx)
 		{
-			*reinterpret_cast<Handle*>(&m_nodes[(int)idx]) = m_firstFree;
+			*&m_nodes[(int)idx] = m_firstFree;
 			m_firstFree = idx;
 		}
 
 		__forceinline Handle getNextFreeNode(Handle node) const
 		{
-			return *reinterpret_cast<const Handle*>(&m_nodes[(int)node]);
+			return *&m_nodes[(int)node];
 		}
 
 		__forceinline Handle allocateNode()
@@ -4769,13 +4769,13 @@ namespace hkcdDynamicTree
 
 		__forceinline void releaseNode(Handle idx)
 		{
-			*reinterpret_cast<Handle*>(&m_nodes[(int)idx]) = m_firstFree;
+			*&m_nodes[(int)idx] = m_firstFree;
 			m_firstFree = idx;
 		}
 
 		__forceinline Handle getNextFreeNode(Handle node) const
 		{
-			return *reinterpret_cast<const Handle*>(&m_nodes[(int)node]);
+			return *&m_nodes[(int)node];
 		}
 
 		__forceinline Handle allocateNode()

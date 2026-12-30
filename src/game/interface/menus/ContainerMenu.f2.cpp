@@ -48,12 +48,12 @@ public:
     }
     __forceinline void DestructItems(uint32_t start, uint32_t count)
     {
-        T* item = static_cast<T*>(data) + start;
+        T* item = data + start;
         for (uint32_t i = 0; i < count; ++i, ++item) {
             item->~T();
         }
     }
-    T* GetData() const { return static_cast<T*>(data); }
+    T* GetData() const { return data; }
     T* begin() const { return size == 0 ? 0 : GetData(); }
     T* end() const { return size == 0 ? 0 : GetData() + size; }
 
@@ -98,8 +98,8 @@ class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public B
 public:
     typedef BSTSmallArrayHeapAllocator<sizeof(T) * N> Allocator;
     T* GetItems() const { return static_cast<T*>(Allocator::GetData()); }
-    T* begin() const { return size == 0 ? 0 : static_cast<T*>(Allocator::GetData()); }
-    T* end() const { return size == 0 ? 0 : static_cast<T*>(Allocator::GetData()) + size; }
+    T* begin() const { return size == 0 ? 0 : Allocator::GetData(); }
+    T* end() const { return size == 0 ? 0 : Allocator::GetData() + size; }
     __forceinline ~BSTSmallArray()
     {
         if (Allocator::GetData()) {

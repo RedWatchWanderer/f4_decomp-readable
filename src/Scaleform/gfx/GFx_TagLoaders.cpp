@@ -1671,7 +1671,7 @@ void Scaleform_GFx_GFx_RemoveObjectLoader(Object* apArg1)
             Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(&apArg1->m20, str_GFx_RemoveObjectLoader_AS2_support_is_no);
             return;
         }
-        Object8* result = (Object8*)apArg1->m18->m48->vf9(apArg1);
+        Object8* result = apArg1->m18->m48->vf9(apArg1);
         value9 = result;
     }
     else
@@ -7990,7 +7990,7 @@ struct AllocatorDH
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }

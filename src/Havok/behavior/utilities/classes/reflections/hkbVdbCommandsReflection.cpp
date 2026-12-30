@@ -1494,7 +1494,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkbAuxiliaryNodeInfo(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -1521,7 +1521,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkbBehaviorGraph(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -1889,7 +1889,7 @@ void hkbAuxiliaryNodeInfo_dtor(LocalObject* object)
     object->data = 0;
     object->capacity = 0x80000000;
     hkStringPtr_dtor(&object->unk18);
-    object->vtable = reinterpret_cast<uint8_t*>(&hkBaseObject_vftable);
+    object->vtable = &hkBaseObject_vftable;
 }
 }   // namespace ns_hkbAuxiliaryNodeInfo_dtor
 
@@ -1993,7 +1993,7 @@ void hkbCharacterSkinInfo_dtor(hkbBlenderGeneratorInternalState_x* self)
 {
     hkArrayClear(self->weights, 8);
     hkArrayClear(self->children, 8);
-    new ((void*)self) hkBaseObject();
+    new (self) hkBaseObject();
 }
 }   // namespace ns_hkbCharacterSkinInfo_dtor
 

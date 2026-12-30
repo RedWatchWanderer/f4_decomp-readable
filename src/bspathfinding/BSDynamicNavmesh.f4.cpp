@@ -93,13 +93,13 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 
     static void Release(T* apPtr)
     {
-        if (apPtr && const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->DecRef() == 0)
+        if (apPtr && const_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef() == 0)
             delete apPtr;
     }
 };
@@ -179,10 +179,10 @@ public:
     BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
     BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size); }
 
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer()); }
     BSTArrayConstIterator<T> end() const
     {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer() + size);
     }
 };
 
@@ -1631,8 +1631,8 @@ public:
     uint8_t pad0c[0x34];          // +0x0c..+0x3f
     BSTArray<BSNavmeshExternalConnection> ExternalConnectionsA; // +0x40 (NavMesh +0x68)
 
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    uint32_t DecRefCount() { return static_cast<uint32_t>(_InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount))); }
+    void IncRefCount() { _InterlockedIncrement(&uiRefCount); }
+    uint32_t DecRefCount() { return static_cast<uint32_t>(_InterlockedDecrement(&uiRefCount)); }
     BSNavmeshInfo* QNavmeshInfo() { return BSNavmesh_QNavmeshInfo(this); }
 };
 
@@ -1833,7 +1833,7 @@ void DynamicNavmesh::BuildThread::Finish() {
 
         NavMeshInfo* pInfo = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavmeshInfo(rIt.spNavmesh->iFormID);
         if (pInfo) {
-            pInfo->BSNavmeshInfo::SetNavMesh(static_cast<BSNavmesh*>(rIt.spNavmesh.get()));
+            pInfo->BSNavmeshInfo::SetNavMesh(rIt.spNavmesh.get());
             rIt.spNavmesh->SetNavMeshInfo(pInfo);
             NavMeshInfoMap* pMap = static_cast<NavMeshInfoMap*>(BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS);
             pMap->RemoveNavMeshInfo(pInfo->uiNavmeshID);
@@ -2010,7 +2010,7 @@ public:
     ~NavmeshPointer() {
         T* p = ptr;
         if (p) {
-            long remaining = _InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount));
+            long remaining = _InterlockedDecrement(&p->uiRefCount);
             if (!remaining)
                 delete p;
         }
@@ -2182,9 +2182,9 @@ void DynamicNavmesh::BuildThread::CreateRecordsForOverlappedNavmeshes() {
                 NavMeshRef navmeshRef;
                 navmeshRef.ptr = pNavmesh;
                 if (pNavmesh)
-                    _InterlockedIncrement(reinterpret_cast<long*>(&pNavmesh->uiRefCount));
+                    _InterlockedIncrement(&pNavmesh->uiRefCount);
                 NavmeshReplacementRecord& record = DynamicNavmesh_BuildThread_GetOrCreateNavmeshReplacementRecord(this, &navmeshRef);
-                if (pNavmesh && _InterlockedDecrement(reinterpret_cast<long*>(&pNavmesh->uiRefCount)) == 0)
+                if (pNavmesh && _InterlockedDecrement(&pNavmesh->uiRefCount) == 0)
                     delete pNavmesh;
                 record.spOriginalNavmesh->ApplyActivePrecuts(BSTSingletonSDMBase_pinstanceS_DynamicNavmesh->ActivePrecuts);
             }
@@ -2603,7 +2603,7 @@ void BuildThread::InjectNewNavmeshes() {
     HeapSort(injectionsA, DynamicNavmesh_BuildThread_InjectNewNavmeshes_NavmeshInjection_CompareScores);
     for (auto &injection : injectionsA) {
       for (auto &spobstacle : injection.pRequest->ObstaclesA)
-        cutter.CutNavmesh(*static_cast<BSNavmesh *>(spcollectorNavmesh.pPtr),
+        cutter.CutNavmesh(*spcollectorNavmesh.pPtr,
                           spobstacle, true, false);
       AppendNavmeshToNavmesh(injection.pRequest->spNavmesh,
                              injection.pRequest->ucLayer,
@@ -2705,8 +2705,8 @@ namespace ns_DynamicNavmesh_BuildThread_CutInjectedNavmeshes {
 // src: PDB 1.10.155 (base, IncRef and DecRef)
 struct BSIntrusiveRefCounted
 {
-    unsigned int IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+    unsigned int IncRef() { return _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
     unsigned int uiRefCount;
 };
@@ -2717,13 +2717,13 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) static_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
+        if (apPtr) apPtr->IncRef();
         return apPtr;
     }
 
     static void Release(T* apPtr)
     {
-        if (apPtr && static_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef() == 0)
+        if (apPtr && apPtr->DecRef() == 0)
             delete apPtr;
     }
 };
@@ -3000,7 +3000,7 @@ public:
     }
 
     T& operator[](unsigned index) { return static_cast<T*>(this->QBuffer())[index]; }
-    const T& operator[](unsigned index) const { return static_cast<const T*>(this->QBuffer())[index]; }
+    const T& operator[](unsigned index) const { return this->QBuffer()[index]; }
     iterator begin() { return iterator(FirstElement()); }
     iterator end() { return iterator(PastLastElement()); }
     const_iterator begin() const { return const_iterator(FirstElementConst()); }
@@ -3033,7 +3033,7 @@ private:
         return size == 0 ? nullptr : static_cast<T*>(this->data);
     }
     const T* FirstElementConst() const {
-        return size == 0 ? nullptr : static_cast<const T*>(this->data);
+        return size == 0 ? nullptr : this->data;
     }
     T* PastLastElement() const {
         return size == 0 ? nullptr : static_cast<T*>(this->data) + size;
@@ -3049,7 +3049,7 @@ namespace BSTArrayInternal {
 
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
-    static void Acquire(T* object) { _InterlockedIncrement(reinterpret_cast<long*>(&static_cast<BSIntrusiveRefCounted*>(object)->uiRefCount)); }
+    static void Acquire(T* object) { _InterlockedIncrement((&static_cast<BSIntrusiveRefCounted*>(object)->uiRefCount)); }
 };
 
 template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -3680,7 +3680,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -3688,7 +3688,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }

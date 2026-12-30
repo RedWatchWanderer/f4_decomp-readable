@@ -105,7 +105,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != uint32_t(-1)) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -616,7 +616,7 @@ static inline void loadTexture(BSScaleformExternalTexture& target, NiPointer<NiT
     }
 }
 void LevelUpMenu::LevelUpMenu_InitTextures() const {
-    MenuContents& menu = *(MenuContents*)((uint8_t*)this + 0xe8);
+    MenuContents& menu = *(MenuContents*)(this + 0xe8);
     if ((menu.GridObj.Type & 0x8f) == 10 && !menu.GridTopTexture.BSScaleformExternalTexture_QGamebryoTexture() && !menu.GridBottomTexture.BSScaleformExternalTexture_QGamebryoTexture()) {
         ScopedMemoryContext memoryContext(0x43);
         {

@@ -314,16 +314,16 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
             result = 2;
             goto done;
         }
-        ptr2 = *(__int64*)((char*)ptr + 0x50);
+        ptr2 = *(__int64*)(ptr + 0x50);
         if (ptr2 != 0) {
             *(__int64*)ptr2 = *(__int64*)((char*)ptr + 0x58);
         }
-        ptr3 = *(__int64*)((char*)ptr + 0x58);
+        ptr3 = *(__int64*)(ptr + 0x58);
         if (ptr3 != 0) {
-            *(__int64*)((char*)ptr3 + 0x50) = *(__int64*)((char*)ptr + 0x50);
+            *(__int64*)(ptr3 + 0x50) = *(__int64*)(ptr + 0x50);
         }
-        *(__int64*)((char*)ptr + 0x50) = 0;
-        *(__int64*)((char*)ptr + 0x58) = 0;
+        *(__int64*)(ptr + 0x50) = 0;
+        *(__int64*)(ptr + 0x58) = 0;
         *(float*)*(__int64*)obj2 = x;
         result = (unsigned int)0 + 1;
         goto done;
@@ -331,15 +331,15 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
     ptr4 = BSTObjectArena_Reserve_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(*(__int64*)obj);
     if (ptr4 != 0) {
         *(__int64*)ptr4 = 0;
-        *(__int64*)((char*)ptr4 + 0x40) = 0;
-        *(__int64*)((char*)ptr4 + 0x48) = 0;
-        *(__int64*)((char*)ptr4 + 0x50) = 0;
-        *(__int64*)((char*)ptr4 + 0x58) = 0;
+        *(__int64*)(ptr4 + 0x40) = 0;
+        *(__int64*)(ptr4 + 0x48) = 0;
+        *(__int64*)(ptr4 + 0x50) = 0;
+        *(__int64*)(ptr4 + 0x58) = 0;
     } else {
         ptr4 = 0;
     }
     *(__int64*)obj2 = ptr4;
-    *(__int64*)((char*)ptr4 + 0x40) = value2;
+    *(__int64*)(ptr4 + 0x40) = value2;
     ptr5 = *(__int64*)obj2;
     value4 = value3;
     *(float*)ptr5 = x;

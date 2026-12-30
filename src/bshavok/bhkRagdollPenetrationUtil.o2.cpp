@@ -73,7 +73,7 @@ public:
     BSTArray() {}
 
     T& operator[](uint32_t index) { return static_cast<T*>(this->QBuffer())[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->QBuffer())[index]; }
+    const T& operator[](uint32_t index) const { return this->QBuffer()[index]; }
 };
 
 // src: PDB 1.10.155 (class bhkRagdollPenetrationUtil: the bases, the nested constrained system and the active systems array)

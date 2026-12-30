@@ -30,7 +30,7 @@ void* Scaleform_Lock_ctor(void* criticalSection, unsigned long spinCount)
         void* module = LoadLibraryA("kernel32.dll");
         initialize = (InitializeCriticalSectionAndSpinCountFn)GetProcAddress(module, "InitializeCriticalSectionAndSpinCount");
         initTried = 1;
-        pInitFn = (void*)initialize;
+        pInitFn = initialize;
     }
     else
     {

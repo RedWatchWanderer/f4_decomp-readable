@@ -315,7 +315,7 @@ public:
 
     void DestructItems(unsigned int auiStartIndex, unsigned int auiCount)
     {
-        TElement* pItems = static_cast<TElement*>(QBuffer()) + auiStartIndex;
+        TElement* pItems = QBuffer() + auiStartIndex;
         for (unsigned int i = 0; i < auiCount; ++i)
             pItems[i].~TElement();
     }
@@ -331,7 +331,7 @@ public:
         }
     }
 
-    TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(QBuffer())[auiIndex]; }
+    TElement& operator[](unsigned int auiIndex) { return QBuffer()[auiIndex]; }
 };
 
 template <class TElement> class BSScrapArray : public BSTArray<TElement, BSScrapArrayAllocator>
@@ -368,7 +368,7 @@ class BSTSmallArrayHeapAllocatorCore
 {
 public:
     void Deallocate();
-    void* QBuffer() { return (uiAllocSize & 0x80000000) ? static_cast<void*>(&pHeapBuffer) : pHeapBuffer; }
+    void* QBuffer() { return (uiAllocSize & 0x80000000) ? &pHeapBuffer : pHeapBuffer; }
 
     unsigned int uiAllocSize;
     void* pHeapBuffer;

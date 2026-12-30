@@ -157,7 +157,7 @@ public:
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, size_t count)
     {
-        T* items = static_cast<T*>(p);
+        T* items = p;
         for (size_t i = 0; i < count; ++i)
             ::new (items + i) T;
     }
@@ -209,10 +209,10 @@ struct ArrayDataBase
             if (Data)
             {
                 if (AllocType::IsMovable())
-                    Data = static_cast<T*>(AllocType::Realloc(Data, sizeof(T) * newCapacity, 0, 0));
+                    Data = (AllocType::Realloc(Data, sizeof(T) * newCapacity, 0, 0));
                 else
                 {
-                    T* newData = static_cast<T*>(AllocType::Alloc(pheapAddr, sizeof(T) * newCapacity, 0, 0));
+                    T* newData = (AllocType::Alloc(pheapAddr, sizeof(T) * newCapacity, 0, 0));
                     size_t i, s;
                     s = (Size < newCapacity) ? Size : newCapacity;
                     for (i = 0; i < s; ++i)
@@ -227,7 +227,7 @@ struct ArrayDataBase
                 }
             }
             else
-                Data = static_cast<T*>(AllocType::Alloc(pheapAddr, sizeof(T) * newCapacity, 0, 0));
+                Data = (AllocType::Alloc(pheapAddr, sizeof(T) * newCapacity, 0, 0));
             Policy.SetCapacity(newCapacity);
         }
     }

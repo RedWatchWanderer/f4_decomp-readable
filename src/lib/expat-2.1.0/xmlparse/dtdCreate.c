@@ -124,7 +124,7 @@ poolInit(STRING_POOL *pool, const XML_Memory_Handling_Suite *ms)
 DTD *
 dtdCreate(const XML_Memory_Handling_Suite *ms)
 {
-  DTD *p = (DTD *)ms->malloc_fcn(sizeof(DTD));
+  DTD *p = ms->malloc_fcn(sizeof(DTD));
   if (p == NULL)
     return p;
   poolInit(&(p->pool), ms);

@@ -1753,7 +1753,7 @@ extern uint8_t *std_Tree_buy_Buynode0_char_double(void *owner);
 void *AppendResetPointerPair(void *owner, const PairedPointers &value) {
   uint8_t *record = std_Tree_buy_Buynode0_char_double(owner);
   PairedPointers *pair = reinterpret_cast<PairedPointers *>(record + 0x20);
-  *reinterpret_cast<bool *>(record + 0x18) = false;
+  *(record + 0x18) = false;
   *reinterpret_cast<bool *>(record + 0x19) = false;
   new (pair) PairedPointers(value);
   return record;

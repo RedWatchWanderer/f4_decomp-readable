@@ -66,7 +66,7 @@ __declspec(dllexport) void normalizeLines(char *s)
 int reportProcessingInstruction(void *parserObject, const Encoding *encoding,
                                   const char *start, const char *end)
 {
-   Parser *parser = (Parser *)parserObject;
+   Parser *parser = parserObject;
    const char *target;
    const char *data;
    const char *tem;
@@ -87,7 +87,7 @@ int reportProcessingInstruction(void *parserObject, const Encoding *encoding,
        encoding->skipS(encoding, tem), end - encoding->minBytesPerChar * 2);
    if (!data)
       return 0;
-   normalizeLines((char *)data);
+   normalizeLines(data);
    parser->processingInstructionHandler(parser->handlerArg, target, data);
    poolClear(&parser->tempPool);
    return 1;

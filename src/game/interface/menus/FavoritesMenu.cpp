@@ -407,7 +407,7 @@ void FavoritesManager_dtor(Manager* manager)
     BSTValueEventSink_QuickContainerStateEvent_dtor(&manager->unk1f0);
 
     Buffer* buffer = &manager->buffer;
-    void* data = (buffer->flags & 0x80000000u) ? static_cast<void*>(&buffer->storage) : buffer->storage;
+    void* data = (buffer->flags & 0x80000000u) ? &buffer->storage : buffer->storage;
     if (data) {
         BSTSmallArrayHeapAllocatorCore_Deallocate(buffer);
         buffer->count = 0;

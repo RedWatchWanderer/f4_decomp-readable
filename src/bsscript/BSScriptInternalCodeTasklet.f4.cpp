@@ -1701,7 +1701,7 @@ public:
     }
     void SetFloat(float v) {
         if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = *reinterpret_cast<uint32_t*>(&v);
+            value.u = *&v;
         }
     }
     void SetInt(int32_t v) {
@@ -3013,7 +3013,7 @@ public:
     }
     void SetFloat(float v) {
         if (varType.GetRawType() == TypeInfo::kFloat) {
-            value.u = *reinterpret_cast<uint32_t*>(&v);
+            value.u = *&v;
         }
     }
     void SetInt(int32_t v) {
@@ -5125,7 +5125,7 @@ public:
     BSTThreadScrapFunction() : impl(0) {}
     ~BSTThreadScrapFunction() {
         if (impl) {
-            impl->Destroy(impl != reinterpret_cast<Impl*>(storage));
+            impl->Destroy(impl != storage);
         }
     }
 };
@@ -5365,7 +5365,7 @@ public:
     BSTThreadScrapFunction() : impl(0) {}
     ~BSTThreadScrapFunction() {
         if (impl) {
-            impl->Destroy(impl != reinterpret_cast<Impl*>(storage));
+            impl->Destroy(impl != storage);
         }
     }
 };

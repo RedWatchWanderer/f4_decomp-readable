@@ -721,7 +721,7 @@ class CombatStaticBlackboardMember
 {
 public:
     template <class TContext>
-    T& Get(TContext* apContext) const { return *reinterpret_cast<T*>(uiOffset + reinterpret_cast<char*>(apContext)); }
+    T& Get(TContext* apContext) const { return *(uiOffset + reinterpret_cast<char*>(apContext)); }
 
     unsigned int uiOffset;
 };

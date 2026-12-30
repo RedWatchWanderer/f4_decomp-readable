@@ -1044,7 +1044,7 @@ void BSTScatterTableBase_KillTable_PlayerCharacter_2(
                     if (MemoryManager_Instance_uiinitFence != 2) {
                         MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
-                    MemoryManager_Deallocate((void*)MemoryManager_Instance_cbuffer, pPtr, false);
+                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pPtr, false);
                 }
             }
             pEntry += 1;
@@ -1413,7 +1413,7 @@ extern "C" bool RemoveFirstEqual_NiLight(Cls* self, void* key)
         for (; i < count && idx == 0xFFFFFFFF; ++i, offset += 0x10) {
             uint8_t* base = static_cast<uint8_t*>(self->data);
             if (*reinterpret_cast<uint64_t*>(base + offset) == *reinterpret_cast<uint64_t*>(key)) {
-                if (base[offset + 8] == *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(key) + 8)) {
+                if (base[offset + 8] == *(static_cast<uint8_t*>(key) + 8)) {
                     idx = i;
                 }
             }
@@ -6968,7 +6968,7 @@ namespace ns_BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12676,7 +12676,7 @@ unsigned int BSTArray_BSTTuple_NiPointer_NiLight_bool_BSTArrayHeapAllocator_Add(
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Type3_0* v3 = (Type3_0*)apArg1->p0;
+	Type3_0* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);

@@ -1378,7 +1378,7 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
     TElement& operator[](unsigned int aiIndex) { return static_cast<TElement*>(QBuffer())[aiIndex]; }
-    const TElement& operator[](unsigned int aiIndex) const { return static_cast<const TElement*>(QBuffer())[aiIndex]; }
+    const TElement& operator[](unsigned int aiIndex) const { return QBuffer()[aiIndex]; }
 };
 
 
@@ -1884,11 +1884,11 @@ template <class T, class TCompare, class TAllocator>
 bool BSTBinaryHeap<T, TCompare, TAllocator>::PushImpl(const T & arElement)
 {
     ArrayAllocatorFunctor arrayFunctor;
-    arrayFunctor.pVftable = (const void *)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+    arrayFunctor.pVftable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     arrayFunctor.pAllocator = &this->HeapArray;
     uint32_t uiIndex = this->HeapArray.AddUninitialized(
         reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(arrayFunctor), this->HeapArray.capacity, 8);
-    arrayFunctor.pVftable = (const void *)BSTArrayBase_IAllocatorFunctor_vftable;
+    arrayFunctor.pVftable = BSTArrayBase_IAllocatorFunctor_vftable;
 
     if (uiIndex != 0xFFFFFFFFu)
     {

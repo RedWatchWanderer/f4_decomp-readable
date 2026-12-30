@@ -1098,7 +1098,7 @@ struct BufferOwner {
 
 void hkSerializeMultiMap_dtor_hkPackfileWriter(BufferOwner* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, reinterpret_cast<Allocator*>(&hkContainerHeapAllocator_s_alloc));
+    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, &hkContainerHeapAllocator_s_alloc);
     hkMapBase_dtor_uint64(&buffer->unk10);
 
     int32_t count = buffer->count;

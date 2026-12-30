@@ -106,7 +106,7 @@ public:
             const unsigned int uiIndex = uiHandle & 0x1fffff;
             const unsigned int uiAge = uiHandle & 0x3e00000;
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            arSmartPointer = static_cast<TObject*>(rEntry.pObject);
+            arSmartPointer = rEntry.pObject;
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
                 || (arSmartPointer->m_uiRefCount >> 11) != uiIndex)
                 arSmartPointer = 0;

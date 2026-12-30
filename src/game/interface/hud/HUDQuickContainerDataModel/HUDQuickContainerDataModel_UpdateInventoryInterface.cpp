@@ -157,7 +157,7 @@ public:
             const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arSmartPointer = static_cast<T*>(rEntry.pObject);
             if (!((rEntry.uiBits >> 26) & 1) || (rEntry.uiBits & 0x3e00000) != uiAge
-                || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
+                || (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
             {
                 arHandle.iHandle = 0;
                 arSmartPointer = 0;

@@ -2693,7 +2693,7 @@ extern char PipboyPrimitiveValue_char_vftable[];
 char* PipboyPrimitiveValue_char_ctor(char* self, uint8_t aValue, void* apParent)
 {
     PipboyValue_ctor(self, apParent);
-    *reinterpret_cast<uint8_t*>((self + 0x18)) = aValue;
+    *((self + 0x18)) = aValue;
     *reinterpret_cast<char**>(self) = PipboyPrimitiveValue_char_vftable;
     return self;
 }
@@ -2793,10 +2793,10 @@ void BSTGlobalEvent_EventSource_PerkPointIncreaseEvent_dtor(RegisteredObject* se
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* PipboyPrimitiveValue_char_operator_assign(char* self, uint8_t aValue)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x18));
+    uint8_t value1 = *((self + 0x18));
     if (value1 != aValue) {
         char* value2 = *reinterpret_cast<char**>(self);
-        *reinterpret_cast<uint8_t*>((self + 0x18)) = aValue;
+        *((self + 0x18)) = aValue;
         (*reinterpret_cast<void (***)(char*)>(self))[5](self);
     }
     return self;

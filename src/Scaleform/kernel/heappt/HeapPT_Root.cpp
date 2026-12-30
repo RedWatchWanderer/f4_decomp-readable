@@ -830,7 +830,7 @@ uint8_t * Scaleform_HeapPT_HeapRoot_GetSysAlloc(uint8_t *self,uint64_t arena)
         self = *(uint8_t **)(*(int64_t *)(self + 0x8b0) + -8 + arena * 8);
     }
     LeaveCriticalSection(w_lpCriticalSection.v);
-    return (uint8_t *)self;
+    return self;
 }
 
 // @f4 0x1422f44c0

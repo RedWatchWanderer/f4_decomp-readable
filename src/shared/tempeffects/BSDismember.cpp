@@ -4248,19 +4248,19 @@ int BSDismember_lambda_1047db3c_operator_call(__int64 arg1, __int64 pobj)
     vtable = *(__int64*)arg1;
     target = pobj;
     self = arg1;
-    if (pobj != *(__int64*)((char*)vtable + 80)) {
+    if (pobj != *(__int64*)(vtable + 80)) {
         if (pobj != 0) {
             objVtable = *(__int64*)pobj;
             obj = pobj;
-            virtualResult = ((__int64 (*)(__int64))(*(__int64*)((char*)objVtable + 16)))(obj);
+            virtualResult = ((__int64 (*)(__int64))(*(__int64*)(objVtable + 16)))(obj);
             tagAddress = (__int64)BSFlattenedBoneTree_ms_RTTI;
             if (virtualResult == tagAddress) goto done;
         }
-        field10 = *(__int64*)((char*)self + 16);
+        field10 = *(__int64*)(self + 16);
         targetCopy = target;
         limbNode = *(__int64*)field10;
-        field8 = *(__int64*)((char*)self + 8);
-        limbIndex = *(unsigned char*)((char*)limbNode + 288);
+        field8 = *(__int64*)(self + 8);
+        limbIndex = *(unsigned char*)(limbNode + 288);
         actor = *(__int64*)field8;
         skinned = (unsigned char)Actor_IsSkinnedToLimb(actor, targetCopy, (int)limbIndex);
         if (skinned != 0) {
@@ -4687,7 +4687,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -4774,8 +4774,8 @@ int BSDismember_lambda_9eb2dc37_operator_call(Object* apArg1, Object4* apArg2)
         const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hActorHandle = apArg1->m10->m40;
         NiPointer<TESObjectREFR> spactorhandle;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hActorHandle, spactorhandle);
-        BSDismember_GetReferencePoseForBone_Actor((spactorhandle->cFormType == 0x41 ? (void*)spactorhandle.m_pObject : 0), &apArg1->m10->m50->m10, apArg1->m10);
-        BSHandleRefObject* sub = static_cast<BSHandleRefObject*>(spactorhandle.m_pObject);
+        BSDismember_GetReferencePoseForBone_Actor((spactorhandle->cFormType == 0x41 ? spactorhandle.m_pObject : 0), &apArg1->m10->m50->m10, apArg1->m10);
+        BSHandleRefObject* sub = spactorhandle.m_pObject;
         sub->DecRefCount();
         return 1;
     }
@@ -13798,25 +13798,25 @@ void* BSTObjectArena_PageEnd_NiAVObject(void* rcx)
 // @f4 0x1402bf750
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEnd(Obj* self) { return (Obj*)((char*)self + 0x380); }
+Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEnd(Obj* self) { return (Obj*)(self + 0x380); }
 }   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEnd
 
 // @f4 0x1402bf760
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* self) { return (Obj*)((char*)self + 0x700); }
+Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* self) { return (Obj*)(self + 0x700); }
 }   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x1402bf770
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEnd(Obj* self) { return (Obj*)((char*)self + 0x80); }
+Obj* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEnd(Obj* self) { return (Obj*)(self + 0x80); }
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEnd
 
 // @f4 0x1402bf780
 namespace ns_BSTObjectArena_PageEnd_BGSBodyPartDefs {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_BGSBodyPartDefs(Obj* self) { return (Obj*)((char*)self + 0x80); }
+Obj* BSTObjectArena_PageEnd_BGSBodyPartDefs(Obj* self) { return (Obj*)(self + 0x80); }
 }   // namespace ns_BSTObjectArena_PageEnd_BGSBodyPartDefs
 
 // @f4 0x1402bf790
@@ -13830,19 +13830,19 @@ void* BSTObjectArena_PageEndT_NiAVObject(void* rcx)
 // @f4 0x1402bf7a0
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEndT(Obj* self) { return (Obj*)((char*)self + 0x380); }
+Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEndT(Obj* self) { return (Obj*)(self + 0x380); }
 }   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_PageEndT
 
 // @f4 0x1402bf7b0
 namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* self) { return (Obj*)((char*)self + 0x700); }
+Obj* BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* self) { return (Obj*)(self + 0x700); }
 }   // namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x1402bf7c0
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEndT(Obj* self) { return (Obj*)((char*)self + 0x80); }
+Obj* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEndT(Obj* self) { return (Obj*)(self + 0x80); }
 }   // namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaHeapAlloc_16_PageEndT
 
 // @f4 0x1402bf7d0

@@ -223,8 +223,8 @@ void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void*, Object5*, void*);
 
 void PauseMenu_dtor(PauseMenu* apThis)
 {
-    apThis->m0 = (void*)PauseMenu_vftable_SWFToCodeFunctionHandler;
-    apThis->m10 = (void*)PauseMenu_vftable_BSInputEventUser;
+    apThis->m0 = PauseMenu_vftable_SWFToCodeFunctionHandler;
+    apThis->m10 = PauseMenu_vftable_BSInputEventUser;
     Inventory3DManager_SetAllRenderingDisabled(0);
     BackgroundScreenModel_Hide(BSTSingletonSDMBase_pinstanceS_BackgroundScreenModel);
     if (apThis->VATSWasEnabled != 0)
@@ -713,7 +713,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void PauseMenu_DoLoadGame(char* self, uint32_t aiSaveIndex)
 {
-    *reinterpret_cast<uint8_t*>((self + 0x261)) = 0x0;
+    *((self + 0x261)) = 0x0;
     IMenu_SetMenuCanBeVisible(self, 0);
     char* value2 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
     UISaveLoadManager_LoadSavedGame(value2, aiSaveIndex);

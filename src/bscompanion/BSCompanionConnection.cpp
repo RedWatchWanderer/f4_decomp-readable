@@ -326,7 +326,7 @@ BSCompanionConnection::~BSCompanionConnection()
     if (impl != nullptr)
     {
         CallbackVtbl* vtbl = *(CallbackVtbl**)impl;
-        bool local = (impl != (void*)callback);
+        bool local = (impl != callback);
         vtbl->DeleteThis(impl, local);
         callback->_Impl = nullptr;
     }
@@ -334,7 +334,7 @@ BSCompanionConnection::~BSCompanionConnection()
     if (impl != nullptr)
     {
         CallbackVtbl* vtbl = *(CallbackVtbl**)impl;
-        bool local = (impl != (void*)callback);
+        bool local = (impl != callback);
         vtbl->DeleteThis(impl, local);
         callback->_Impl = nullptr;
     }

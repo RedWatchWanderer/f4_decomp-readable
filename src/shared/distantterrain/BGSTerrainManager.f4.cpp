@@ -161,7 +161,7 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     BSTArray() {}
     explicit BSTArray(unsigned int auiReserve) {
-        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(static_cast<BSTArrayHeapAllocator*>(this));
+        BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(this);
         InitialReserve(functor, auiReserve, sizeof(T));
     }
 };
@@ -297,7 +297,7 @@ BGSTerrainManager::BGSTerrainManager(TESWorldSpace* apWorld)
 
     if (settings.bHasLOD) {
         unsigned char* pNodeMemory = InitChildNodeBuffer(); // Q14: holds the child-buffer memory (or null) for the fallback allocation and construction (the PDB lists no such local); 1912 B with it, 1921 B spelled through the node's allocation operator
-        pRootNode = new (pNodeMemory ? pNodeMemory : static_cast<unsigned char*>(MemoryManager::Instance().Allocate(sizeof(BGSTerrainNode), 0, false))) BGSTerrainNode(this, 0, settings.sMinX, settings.sMinY, settings.uiDimension);
+        pRootNode = new (pNodeMemory ? pNodeMemory : (MemoryManager::Instance().Allocate(sizeof(BGSTerrainNode), 0, false))) BGSTerrainNode(this, 0, settings.sMinX, settings.sMinY, settings.uiDimension);
         bHasLOD = true;
     } else {
         pRootNode = 0;
@@ -413,13 +413,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -997,7 +997,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -1005,7 +1005,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }

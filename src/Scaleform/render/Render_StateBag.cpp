@@ -84,7 +84,7 @@ public:
 
 const Scaleform::Render::State& Scaleform::Render::StateBag::GetAt(unsigned long long index) const {
     if (*(const unsigned char*)this & 1) return *(const State*)this;
-    return *(State*)((char*)m_states + 4 + (index << 4));
+    return *(State*)(m_states + 4 + (index << 4));
 }
 }   // namespace ns_Scaleform_Render_StateBag_GetAt
 

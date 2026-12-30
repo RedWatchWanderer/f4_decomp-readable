@@ -1023,7 +1023,7 @@ void CombatBehaviorTreeCreateContextNode::LoadGame(CombatBehaviorThread* apThrea
     CombatBehaviorStack_CheckBuffer(stack, newSize);
     unsigned int position = stack->uiSize;
     stack->uiSize = newSize;
-    StaticBlackboard* blackboard = (StaticBlackboard*)((char*)stack->pBuffer + position);
+    StaticBlackboard* blackboard = (StaticBlackboard*)(stack->pBuffer + position);
     if (blackboard) {
         CombatStaticBlackboard_ctor_CombatBehaviorContextFlee(blackboard);
         blackboard->worldLocation.x = NiPoint3_ZERO;
@@ -3651,7 +3651,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
     const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
     void Clear()

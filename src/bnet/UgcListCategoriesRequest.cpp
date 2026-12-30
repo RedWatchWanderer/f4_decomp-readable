@@ -83,7 +83,7 @@ public:
     size_t size() const { return m_uiSize; }
     bool UsesFixed() const { return m_pFirst == m_pLast; }
     T* Fixed() { return reinterpret_cast<T*>(m_acFixed); }
-    const T* Fixed() const { return reinterpret_cast<const T*>(m_acFixed); }
+    const T* Fixed() const { return m_acFixed; }
     T& operator[](size_t auiIndex) { return !UsesFixed() ? m_pFirst[auiIndex] : Fixed()[auiIndex]; }
     const T& operator[](size_t auiIndex) const { return !UsesFixed() ? m_pFirst[auiIndex] : Fixed()[auiIndex]; }
 

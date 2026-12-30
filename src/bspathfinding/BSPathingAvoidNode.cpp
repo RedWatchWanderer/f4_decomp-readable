@@ -93,9 +93,9 @@ class BSTArrayRefCounted : public Allocator, public BSTArrayBase
 {
 public:
     uint32_t GetSize() const { return size; }
-    const T& operator[](uint32_t index) const { return ((const T*)data)[index]; }
+    const T& operator[](uint32_t index) const { return (data)[index]; }
     const T* begin() const { return (const T*)data; }
-    const T* end() const { return (const T*)data + size; }
+    const T* end() const { return data + size; }
 };
 
 class BSPathingAvoidNodeArray : public BSTArrayRefCounted<BSPathingAvoidNode, BSTArrayHeapAllocator>

@@ -197,7 +197,7 @@ void* hkLifoAllocator::blockAlloc(int numBytesIn)
     char* cur = (char*)m_cur;
     int aligned = (numBytesIn + 15) & ~15;
     char* newCur = cur + aligned;
-    if (aligned > m_slabSize || newCur > (char*)m_end)
+    if (aligned > m_slabSize || newCur > m_end)
         return allocateFromNewSlab(aligned);
     m_cur = newCur;
     return cur;
@@ -255,7 +255,7 @@ public:
         int rounded = (numBytes + 15) & ~15;
         char* p = (char*)m_cur;
         char* next = p + rounded;
-        if (rounded <= m_slabSize && next <= (char*)m_end)
+        if (rounded <= m_slabSize && next <= m_end)
         {
             m_cur = next;
             return p;

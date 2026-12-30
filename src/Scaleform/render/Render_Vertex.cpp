@@ -87,7 +87,7 @@ void Scaleform_Render_ConvertVertexData_ARGB_RGBA(const VertexElement* psourceEl
     for (; psource < psourceEnd; pdest += destSize, psource += sourceSize)
     {
         unsigned char* psrc = psource + sourceOffset;
-        uint32_t color = *reinterpret_cast<uint32_t*>(psrc);
+        uint32_t color = *psrc;
         *reinterpret_cast<uint32_t*>(pdest + destOffset) =
             ((*reinterpret_cast<uint32_t*>(psrc) & 0xFF) << 16) | psrc[2] | (*reinterpret_cast<uint32_t*>(psrc) & 0xFF00FF00);
     }

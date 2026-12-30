@@ -138,7 +138,7 @@ void BGSExplosion_dtor(uint8_t *self)
     TESModel_dtor((uint8_t *)(self + 0x78));
     BSFixedStringCS_dtor((uint8_t *)(self + 0x70));
     *(uint8_t ***)(self + 0x68) = (uint8_t **)(&BaseFormComponent_vftable);
-    TESBoundObject_dtor((uint8_t *)self);
+    TESBoundObject_dtor(self);
     return;
 }
 }   // namespace ns_BGSExplosion_dtor

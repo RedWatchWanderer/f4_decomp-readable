@@ -521,7 +521,7 @@ void ExtraDataList_CopyBendableSplineInfo(void* apThis, Object* arSource)
                 Object3* value8;
                 if (result5 != 0)
                 {
-                    Object3* result6 = (Object3*)ExtraBendableSplineParams_ctor(result5);
+                    Object3* result6 = ExtraBendableSplineParams_ctor(result5);
                     value8 = result6;
                 }
                 else
@@ -2685,7 +2685,7 @@ void* GetOrCreatePortalLinkedRefData(Owner* arExtra) {
         }
         obj = (ExtraPortalRefData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
         if (obj != 0) {
-            new ((void*)obj) ExtraPortalRefData();
+            new (obj) ExtraPortalRefData();
         } else {
             obj = 0;
         }
@@ -3286,7 +3286,7 @@ struct ObjectReference
     {
         const size_t extraDataOffset = 0x100;
         return *reinterpret_cast<ExtraDataList* const*>(
-            reinterpret_cast<const char*>(this) + extraDataOffset);
+            this + extraDataOffset);
     }
 };
 
@@ -10520,7 +10520,7 @@ inline SavedIdleArray::~SavedIdleArray()
         BSTArrayHeapAllocator_Deallocate(this);
         size = 0;
     }
-    BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
+    BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
 }
 
@@ -10555,7 +10555,7 @@ struct ArraySize {
 template <uint32_t N>
 struct SmallStorage {
     __forceinline void* Data() {
-        return (capacityFlags & 0x80000000) ? static_cast<void*>(local) : heap;
+        return (capacityFlags & 0x80000000) ? local : heap;
     }
 
     void BSTArray_SubGraphData_BSTSmallArrayHeapAllocator_112_DestructItems(uint32_t start, uint32_t count);

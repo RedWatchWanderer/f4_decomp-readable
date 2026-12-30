@@ -7588,7 +7588,7 @@ uint64_t BSScript_NativeFunction2_MarshallAndDispatch_Object_int(Source* source,
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
             BSFixedString_QEmptyString_local_static_guard |= 1;
             BSFixedString_ctor_char(reinterpret_cast<TextValue*>(name), reinterpret_cast<const char*>(&str_empty));
-            atexit_atonexit(reinterpret_cast<Global*>(&atexit_BSFixedString_QEmptyString_empty_address));
+            atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty_address);
         }
     }
 

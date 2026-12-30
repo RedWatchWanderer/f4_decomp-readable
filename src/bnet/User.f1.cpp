@@ -41,5 +41,5 @@ void bnet_User_Logout(int64_t* a1)
     {
         Request(a1, 0, bnet_MakeCallback_lambda_c211967a(&s498));
     }
-    bnet_InternalUser_Logout((void*)(uintptr_t)a1[0], (void*)a1);
+    bnet_InternalUser_Logout((void*)(uintptr_t)a1[0], a1);
 }

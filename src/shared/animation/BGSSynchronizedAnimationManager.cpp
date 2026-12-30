@@ -226,7 +226,7 @@ struct HandleSmallArray {
   void *data;
   unsigned size;
   void Clear() throw() {
-    void *items = (capacity & 0x80000000u) ? static_cast<void *>(&data) : data;
+    void *items = (capacity & 0x80000000u) ? &data : data;
     if (items) {
       BSTSmallArrayHeapAllocatorCore_Deallocate(this);
       size = 0;
@@ -9682,7 +9682,7 @@ void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(O
     Object7* value8;
     if (apArg1->m18 != 0)
     {
-        if ((void*)apArg1->m28 != (void*)&apArg1->m18->m2a00)
+        if (apArg1->m28 != (void*)&apArg1->m18->m2a00)
         {
             goto L_7b;
         }

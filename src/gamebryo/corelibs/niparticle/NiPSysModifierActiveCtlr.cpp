@@ -316,7 +316,7 @@ public:
 
 void NiPSysModifierActiveCtlr::GetTargetBoolValue(bool& value) const
 {
-    value = static_cast<NiPSysModifier*>(modifier)->active;
+    value = modifier->active;
 }
 
 // @f4 0x141c750d0

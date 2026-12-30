@@ -2026,7 +2026,7 @@ bool MagicTarget_IsEnchantmentTarget(MagicTarget* target, TESBoundObject* apEnch
             return bfound;
         };
 
-        TESEnchantableForm* form = dynamic_cast<TESEnchantableForm*>(static_cast<TESForm*>(apEnchantmentSource));
+        TESEnchantableForm* form = dynamic_cast<TESEnchantableForm*>(apEnchantmentSource);
         if (form != nullptr)
         {
             if (instanceData != nullptr || (apExtra != nullptr && (instanceData = apExtra->GetInstanceData()) != nullptr))
@@ -4037,7 +4037,7 @@ void MagicTarget_AdjustResistedEffects(char* self, uint64_t arAffectedAV)
     if (result2 != 0) {
         *reinterpret_cast<uint8_t*>((result2 + 0x18)) += 1;
         BSTArray_ForEach_lambda_4204faf8(result2, &out1);
-        *reinterpret_cast<uint8_t*>((result2 + 0x18)) -= 1;
+        *((result2 + 0x18)) -= 1;
     }
 }
 }   // namespace ns_MagicTarget_AdjustResistedEffects
@@ -11237,7 +11237,7 @@ extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(Cls* self, Ar
                     void** vtbl = *reinterpret_cast<void***>(q);
                     void* r = reinterpret_cast<void*(*)(void*)>(vtbl[7])(q);
                     if (r != nullptr) {
-                        ++*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x18);
+                        ++*(reinterpret_cast<uint8_t*>(r) + 0x18);
                         BSTArray_ForEach_KeywordDispelFunctor(r, arg);
                         --*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x18);
                     }
@@ -12031,7 +12031,7 @@ uint32_t KeywordDispelFunctor_operator_call_BGSKeyword(char* arg0, char* arg1)
                 char* value5 = *reinterpret_cast<char**>(value4);
                 char* result6 = (*reinterpret_cast<char* (***)(char*)>(value4))[7](value4);
                 if (result6 != 0) {
-                    *reinterpret_cast<uint8_t*>((result6 + 0x18)) += 1;
+                    *((result6 + 0x18)) += 1;
                     BSTArray_ForEach_KeywordDispelFunctor(result6, arg0);
                     *reinterpret_cast<uint8_t*>((result6 + 0x18)) -= 1;
                 }
@@ -12774,7 +12774,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

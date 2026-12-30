@@ -1941,10 +1941,10 @@ namespace BSSkin {
 // src: PC_PDB_2019 0x141bb3c10
 bool BSSkin::Instance::NeedClone(NiCloningProcess& arProcess) const
 {
-    bool bNeed = arProcess.m_kCloneMap.Contains(reinterpret_cast<NiObject*>(const_cast<NiAVObject*>(pRootParent)));
+    bool bNeed = arProcess.m_kCloneMap.Contains((const_cast<NiAVObject*>(pRootParent)));
     if (!bNeed) {
         for (auto iter = BoneA.begin(), last = BoneA.end(); iter != last; ++iter) {
-            bNeed = arProcess.m_kCloneMap.Contains(reinterpret_cast<NiObject*>(const_cast<NiAVObject*>(*iter)));
+            bNeed = arProcess.m_kCloneMap.Contains((const_cast<NiAVObject*>(*iter)));
             if (bNeed) {
                 break;
             }

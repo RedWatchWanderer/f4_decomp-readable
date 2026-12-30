@@ -1363,7 +1363,7 @@ struct AllocatorGH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -1382,7 +1382,7 @@ struct AllocatorDH
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -1391,7 +1391,7 @@ struct AllocatorDH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -1416,7 +1416,7 @@ struct AllocatorLH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -2826,7 +2826,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }
@@ -3870,7 +3870,7 @@ struct NativeTextureFormat {
 class TextureManager {
     void initTextureFormats();
     ID3D11Device* Device() const { return *reinterpret_cast<ID3D11Device* const*>(reinterpret_cast<const char*>(this) + 0xb0); }
-    ArrayDataBase<TextureFormat*,AllocatorLH<TextureFormat*,2>,ArrayDefaultPolicy>& Formats() { return *reinterpret_cast<ArrayDataBase<TextureFormat*,AllocatorLH<TextureFormat*,2>,ArrayDefaultPolicy>*>(reinterpret_cast<char*>(this) + 0x68); }
+    ArrayDataBase<TextureFormat*,AllocatorLH<TextureFormat*,2>,ArrayDefaultPolicy>& Formats() { return *reinterpret_cast<ArrayDataBase<TextureFormat*,AllocatorLH<TextureFormat*,2>,ArrayDefaultPolicy>*>(this + 0x68); }
 };
 }}}
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;

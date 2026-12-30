@@ -155,11 +155,11 @@ static __forceinline bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHan
             (static_cast<unsigned>(out->m_uiRefCount) >> 11) != index)
         {
             handle.iBits = 0;
-            out = static_cast<T*>(0);
+            out = 0;
         }
     }
     else
-        out = static_cast<T*>(0);
+        out = 0;
     return out != 0;
 }
 
@@ -307,7 +307,7 @@ NiAVObject* BipedAnim::LoadAndAttachAddOn(TESModel* apModel, BIPED_OBJECT aeAtta
         NiPointer<TESObjectREFR> spactorRef;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(apBiped.pPtr->hActorRef, spactorRef);
         TESObjectREFR* ref = spactorRef;
-        if (ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0)
+        if (ref->cFormType == 0x41 ? ref : 0)
         {
             Actor* actor = ref && ref->cFormType == 0x41 ? static_cast<Actor*>(ref) : 0;
             const BGSObjectInstanceExtra* extra =

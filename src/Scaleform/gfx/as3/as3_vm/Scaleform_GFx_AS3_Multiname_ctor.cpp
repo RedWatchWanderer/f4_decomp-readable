@@ -420,7 +420,7 @@ namespace Scaleform
                 Release();
                 if (v.IsNull())
                 {
-                    value = static_cast<ASStringNode*>(0);
+                    value = 0;
                     SetKind(kObject);
                 }
                 else

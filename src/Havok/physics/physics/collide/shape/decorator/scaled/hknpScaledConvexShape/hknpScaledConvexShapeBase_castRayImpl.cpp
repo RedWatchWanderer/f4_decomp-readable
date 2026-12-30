@@ -168,13 +168,13 @@ struct hkRelArray
 
     T& operator [](int index)
     {
-        T* ptr = reinterpret_cast<T*>(reinterpret_cast<char*>(this) + m_offset);
+        T* ptr = (reinterpret_cast<char*>(this) + m_offset);
         return ptr[index];
     }
 
     hkUint16 getSize() const { return m_size; }
     const T* begin() const { return reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset); }
-    T* begin() { return reinterpret_cast<T*>(reinterpret_cast<char*>(this) + m_offset); }
+    T* begin() { return (reinterpret_cast<char*>(this) + m_offset); }
 
     hkUint16 m_size;
     hkUint16 m_offset;

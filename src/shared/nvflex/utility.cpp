@@ -2373,7 +2373,7 @@ template <typename T>
 struct hkRelArray
 {
     __forceinline T* begin() { return reinterpret_cast<T*>(reinterpret_cast<char*>(this) + m_offset); }
-    __forceinline const T* begin() const { return reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset); }
+    __forceinline const T* begin() const { return (reinterpret_cast<const char*>(this) + m_offset); }
 
     hkUint16 m_size;
     hkUint16 m_offset;

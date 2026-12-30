@@ -644,12 +644,12 @@ storeAtts(XML_Parser parser, const ENCODING *enc,
   const XML_Char *localPart;
 
   /* lookup the element type name */
-  elementType = (ELEMENT_TYPE *)lookup(parser, &dtd->elementTypes, tagNamePtr->str,0);
+  elementType = lookup(parser, &dtd->elementTypes, tagNamePtr->str,0);
   if (!elementType) {
     const XML_Char *name = poolCopyString(&dtd->pool, tagNamePtr->str);
     if (!name)
       return XML_ERROR_NO_MEMORY;
-    elementType = (ELEMENT_TYPE *)lookup(parser, &dtd->elementTypes, name,
+    elementType = lookup(parser, &dtd->elementTypes, name,
                                          sizeof(ELEMENT_TYPE));
     if (!elementType)
       return XML_ERROR_NO_MEMORY;
@@ -664,7 +664,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc,
     int oldAttsSize = attsSize;
     ATTRIBUTE *temp;
     attsSize = n + nDefaultAtts + INIT_ATTS_SIZE;
-    temp = (ATTRIBUTE *)REALLOC((void *)atts, attsSize * sizeof(ATTRIBUTE));
+    temp = REALLOC(atts, attsSize * sizeof(ATTRIBUTE));
     if (temp == NULL)
       return XML_ERROR_NO_MEMORY;
     atts = temp;
@@ -672,7 +672,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc,
       XmlGetAttributes(enc, attStr, n, atts);
   }
 
-  appAtts = (const XML_Char **)atts;
+  appAtts = atts;
   for (i = 0; i < n; i++) {
     ATTRIBUTE *currAtt = &atts[i];
     /* add the name and value to the attribute list */
@@ -799,7 +799,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc,
       if (nsAttsPower < 3)
         nsAttsPower = 3;
       nsAttsSize = (int)1 << nsAttsPower;
-      temp = (NS_ATT *)REALLOC(nsAtts, nsAttsSize * sizeof(NS_ATT));
+      temp = REALLOC(nsAtts, nsAttsSize * sizeof(NS_ATT));
       if (!temp)
         return XML_ERROR_NO_MEMORY;
       nsAtts = temp;
@@ -821,7 +821,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc,
         const BINDING *b;
         unsigned long uriHash = hash_secret_salt;
         ((XML_Char *)s)[-1] = 0;  /* clear flag */
-        id = (ATTRIBUTE_ID *)lookup(parser, &dtd->attributeIds, s, 0);
+        id = lookup(parser, &dtd->attributeIds, s, 0);
         b = id->prefix->binding;
         if (!b)
           return XML_ERROR_UNBOUND_PREFIX;
@@ -930,7 +930,7 @@ storeAtts(XML_Parser parser, const ENCODING *enc,
   n = i + binding->uriLen + prefixLen;
   if (n > binding->uriAlloc) {
     TAG *p;
-    uri = (XML_Char *)MALLOC((n + EXPAND_SPARE) * sizeof(XML_Char));
+    uri = MALLOC((n + EXPAND_SPARE) * sizeof(XML_Char));
     if (!uri)
       return XML_ERROR_NO_MEMORY;
     binding->uriAlloc = n + EXPAND_SPARE;
@@ -1030,7 +1030,7 @@ addBinding(XML_Parser parser, PREFIX *prefix, const ATTRIBUTE_ID *attId,
   if (freeBindingList) {
     b = freeBindingList;
     if (len > b->uriAlloc) {
-      XML_Char *temp = (XML_Char *)REALLOC(b->uri,
+      XML_Char *temp = REALLOC(b->uri,
                           sizeof(XML_Char) * (len + EXPAND_SPARE));
       if (temp == NULL)
         return XML_ERROR_NO_MEMORY;
@@ -1040,10 +1040,10 @@ addBinding(XML_Parser parser, PREFIX *prefix, const ATTRIBUTE_ID *attId,
     freeBindingList = b->nextTagBinding;
   }
   else {
-    b = (BINDING *)MALLOC(sizeof(BINDING));
+    b = MALLOC(sizeof(BINDING));
     if (!b)
       return XML_ERROR_NO_MEMORY;
-    b->uri = (XML_Char *)MALLOC(sizeof(XML_Char) * (len + EXPAND_SPARE));
+    b->uri = MALLOC(sizeof(XML_Char) * (len + EXPAND_SPARE));
     if (!b->uri) {
       FREE(b);
       return XML_ERROR_NO_MEMORY;
@@ -1183,7 +1183,7 @@ doContent(XML_Parser parser,
                                 next - enc->minBytesPerChar);
         if (!name)
           return XML_ERROR_NO_MEMORY;
-        entity = (ENTITY *)lookup(parser, &dtd->generalEntities, name, 0);
+        entity = lookup(parser, &dtd->generalEntities, name, 0);
         poolDiscard(&dtd->pool);
         /* First, determine if a check for an existing declaration is needed;
            if yes, check that the entity exists, and that it is internal,
@@ -1250,10 +1250,10 @@ doContent(XML_Parser parser,
           freeTagList = freeTagList->parent;
         }
         else {
-          tag = (TAG *)MALLOC(sizeof(TAG));
+          tag = MALLOC(sizeof(TAG));
           if (!tag)
             return XML_ERROR_NO_MEMORY;
-          tag->buf = (char *)MALLOC(INIT_TAG_BUF_SIZE);
+          tag->buf = MALLOC(INIT_TAG_BUF_SIZE);
           if (!tag->buf) {
             FREE(tag);
             return XML_ERROR_NO_MEMORY;
@@ -1271,37 +1271,37 @@ doContent(XML_Parser parser,
         {
           const char *rawNameEnd = tag->rawName + tag->rawNameLength;
           const char *fromPtr = tag->rawName;
-          toPtr = (XML_Char *)tag->buf;
+          toPtr = tag->buf;
           for (;;) {
             int bufSize;
             int convLen;
             XmlConvert(enc,
                        &fromPtr, rawNameEnd,
-                       (ICHAR **)&toPtr, (ICHAR *)tag->bufEnd - 1);
-            convLen = (int)(toPtr - (XML_Char *)tag->buf);
+                       (ICHAR **)&toPtr, tag->bufEnd - 1);
+            convLen = (int)(toPtr - tag->buf);
             if (fromPtr == rawNameEnd) {
               tag->name.strLen = convLen;
               break;
             }
             bufSize = (int)(tag->bufEnd - tag->buf) << 1;
             {
-              char *temp = (char *)REALLOC(tag->buf, bufSize);
+              char *temp = REALLOC(tag->buf, bufSize);
               if (temp == NULL)
                 return XML_ERROR_NO_MEMORY;
               tag->buf = temp;
               tag->bufEnd = temp + bufSize;
-              toPtr = (XML_Char *)temp + convLen;
+              toPtr = temp + convLen;
             }
           }
         }
-        tag->name.str = (XML_Char *)tag->buf;
+        tag->name.str = tag->buf;
         *toPtr = XML_T('\0');
         result = storeAtts(parser, enc, s, &(tag->name), &(tag->bindings));
         if (result)
           return result;
         if (startElementHandler)
           startElementHandler(handlerArg, tag->name.str,
-                              (const XML_Char **)atts);
+                              atts);
         else if (defaultHandler)
           reportDefault(parser, enc, s, next);
         poolClear(&tempPool);
@@ -1326,7 +1326,7 @@ doContent(XML_Parser parser,
           return result;
         poolFinish(&tempPool);
         if (startElementHandler) {
-          startElementHandler(handlerArg, name.str, (const XML_Char **)atts);
+          startElementHandler(handlerArg, name.str, atts);
           noElmHandlers = XML_FALSE;
         }
         if (endElementHandler) {
@@ -1379,10 +1379,10 @@ doContent(XML_Parser parser,
                tag->name.str, since this points to the binding->uri
                buffer which gets re-used; so we have to add them again
             */
-            uri = (XML_Char *)tag->name.str + tag->name.uriLen;
+            uri = tag->name.str + tag->name.uriLen;
             /* don't need to check for space - already done in storeAtts() */
             while (*localPart) *uri++ = *localPart++;
-            prefix = (XML_Char *)tag->name.prefix;
+            prefix = tag->name.prefix;
             if (ns_triplets && prefix) {
               *uri++ = namespaceSeparator;
               while (*prefix) *uri++ = *prefix++;
@@ -1413,7 +1413,7 @@ doContent(XML_Parser parser,
           return XML_ERROR_BAD_CHAR_REF;
         if (characterDataHandler) {
           XML_Char buf[XML_ENCODE_MAX];
-          characterDataHandler(handlerArg, buf, XmlEncode(n, (ICHAR *)buf));
+          characterDataHandler(handlerArg, buf, XmlEncode(n, buf));
         }
         else if (defaultHandler)
           reportDefault(parser, enc, s, next);
@@ -1468,15 +1468,15 @@ doContent(XML_Parser parser,
       }
       if (characterDataHandler) {
         if (MUST_CONVERT(enc, s)) {
-          ICHAR *dataPtr = (ICHAR *)dataBuf;
-          XmlConvert(enc, &s, end, &dataPtr, (ICHAR *)dataBufEnd);
+          ICHAR *dataPtr = dataBuf;
+          XmlConvert(enc, &s, end, &dataPtr, dataBufEnd);
           characterDataHandler(handlerArg, dataBuf,
-                               (int)(dataPtr - (ICHAR *)dataBuf));
+                               (int)(dataPtr - dataBuf));
         }
         else
           characterDataHandler(handlerArg,
-                               (XML_Char *)s,
-                               (int)((XML_Char *)end - (XML_Char *)s));
+                               s,
+                               (int)(end - s));
       }
       else if (defaultHandler)
         reportDefault(parser, enc, s, end);
@@ -1499,11 +1499,11 @@ doContent(XML_Parser parser,
         if (charDataHandler) {
           if (MUST_CONVERT(enc, s)) {
             for (;;) {
-              ICHAR *dataPtr = (ICHAR *)dataBuf;
-              XmlConvert(enc, &s, next, &dataPtr, (ICHAR *)dataBufEnd);
+              ICHAR *dataPtr = dataBuf;
+              XmlConvert(enc, &s, next, &dataPtr, dataBufEnd);
               *eventEndPP = s;
               charDataHandler(handlerArg, dataBuf,
-                              (int)(dataPtr - (ICHAR *)dataBuf));
+                              (int)(dataPtr - dataBuf));
               if (s == next)
                 break;
               *eventPP = s;
@@ -1511,8 +1511,8 @@ doContent(XML_Parser parser,
           }
           else
             charDataHandler(handlerArg,
-                            (XML_Char *)s,
-                            (int)((XML_Char *)next - (XML_Char *)s));
+                            s,
+                            (int)(next - s));
         }
         else if (defaultHandler)
           reportDefault(parser, enc, s, next);

@@ -391,8 +391,8 @@ template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     typedef BSTArrayIterator<T> iterator;
-    iterator begin() { return iterator(size == 0 ? 0 : static_cast<T*>(data)); }
-    iterator end() { return iterator(size == 0 ? 0 : static_cast<T*>(data) + size); }
+    iterator begin() { return iterator(size == 0 ? 0 : data); }
+    iterator end() { return iterator(size == 0 ? 0 : data + size); }
 
     BSTArray()
     {

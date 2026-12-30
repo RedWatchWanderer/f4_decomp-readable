@@ -442,7 +442,7 @@ extern "C" void* Scaleform_ArrayPagedBase_acquireDataPtr_NodeType(Cls* self)
     if (index >= self->unk10) {
         Scaleform_ArrayPagedBase_allocatePage_NodeType(self, index);
     }
-    uint64_t stride = static_cast<uint64_t>(*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 8));
+    uint64_t stride = static_cast<uint64_t>(*(reinterpret_cast<uint8_t*>(self) + 8));
     return reinterpret_cast<uint8_t*>(self->unk20[index]) + stride * 0x1C;
 }
 }   // namespace ns_Scaleform_ArrayPagedBase_acquireDataPtr_NodeType

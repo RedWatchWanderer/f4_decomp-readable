@@ -50,7 +50,7 @@ public:
     HK_FORCE_INLINE T* _bufAlloc(int& reqNumInOut)
     {
         int n = reqNumInOut * (int)sizeof(T);
-        T* p = static_cast<T*>(bufAlloc(n));
+        T* p = bufAlloc(n);
         reqNumInOut = n / (int)sizeof(T);
         return p;
     }
@@ -63,7 +63,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
@@ -267,14 +267,14 @@ void hknpHBPUpdateDirtyBodiesTask_process(Object3* apArg1)
     Object* result2 = ((Object * (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
     if ((int)result > 0)
     {
-        if ((void*)result2->m8 < (void*)result2->m18)
+        if (result2->m8 < result2->m18)
         {
             Object2* value3 = result2->m8;
             result2->m8->m0 = (const char*)str_TtPhysics;
             value3->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)&value3->m10;
         }
-        if ((void*)result2->m8 < (void*)result2->m18)
+        if (result2->m8 < result2->m18)
         {
             Object2* value4 = result2->m8;
             result2->m8->m0 = (const char*)str_TtCollide;
@@ -282,7 +282,7 @@ void hknpHBPUpdateDirtyBodiesTask_process(Object3* apArg1)
             result2->m8 = (Object2*)&value4->m10;
         }
     }
-    if ((void*)result2->m8 < (void*)result2->m18)
+    if (result2->m8 < result2->m18)
     {
         Object2* value5 = result2->m8;
         result2->m8->m0 = (const char*)str_TtBroadPhase;
@@ -293,7 +293,7 @@ void hknpHBPUpdateDirtyBodiesTask_process(Object3* apArg1)
     hknpHybridBroadPhase_updateDirtyBodies(apArg1->m10->m8, apArg1->m10->m10);
     Object2* cur = result2->m8;
     void* end = result2->m18;
-    if ((void*)cur < end)
+    if (cur < end)
     {
         Object2* value8 = cur;
         result2->m8->m0 = (const char*)str_Et;
@@ -302,14 +302,14 @@ void hknpHBPUpdateDirtyBodiesTask_process(Object3* apArg1)
     }
     if ((int)result > 0)
     {
-        if ((void*)result2->m8 < end)
+        if (result2->m8 < end)
         {
             Object2* value11 = result2->m8;
             result2->m8->m0 = (const char*)str_Et;
             value11->m8 = (int)__rdtsc();
             result2->m8 = (Object2*)&value11->m10;
         }
-        if ((void*)result2->m8 < (void*)result2->m18)
+        if (result2->m8 < result2->m18)
         {
             Object2* value12 = result2->m8;
             result2->m8->m0 = (const char*)str_Et;

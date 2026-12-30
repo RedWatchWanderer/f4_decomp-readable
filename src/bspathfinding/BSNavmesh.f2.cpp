@@ -42,7 +42,7 @@ struct BSNavmeshTriangle {
 
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
-    T& operator[](unsigned int i) { return static_cast<T*>(data)[i]; }
+    T& operator[](unsigned int i) { return data[i]; }
     const T& operator[](unsigned int i) const { return static_cast<const T*>(data)[i]; }
 };
 

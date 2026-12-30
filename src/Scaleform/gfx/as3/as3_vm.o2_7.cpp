@@ -529,7 +529,7 @@ namespace Scaleform
 				{
 					if (pObject) {
 						if (reinterpret_cast<uintptr_t>(pObject) & 1)
-							pObject = reinterpret_cast<T*>(reinterpret_cast<uintptr_t>(pObject) - 1);
+							pObject = (reinterpret_cast<uintptr_t>(pObject) - 1);
 						else
 							pObject->Release();
 					}
@@ -21885,7 +21885,7 @@ __int64 Scaleform_GFx_AS3_VM_exec_pop(__int64 obj)
     __int64 result = value & 31;
     if ((char)(unsigned char)result > 9) {
         if (((unsigned char)(value >> 9) & 1) != 0) {
-            ptr2 = *(__int64*)((char*)ptr + 8);
+            ptr2 = *(__int64*)(ptr + 8);
             *(int*)ptr2 -= 1;
             if (*(int*)ptr2 == 0) {
                 ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0C(ptr2);
@@ -21894,7 +21894,7 @@ __int64 Scaleform_GFx_AS3_VM_exec_pop(__int64 obj)
             *(__int64*)((char*)ptr + 8) = 0;
             *(__int64*)((char*)ptr + 0x10) = 0;
             *(__int64*)((char*)ptr + 0x18) = 0;
-            *(__int64*)((char*)obj + 0x40) += (__int64)-32;
+            *(__int64*)(obj + 0x40) += (__int64)-32;
             return (int)(__int64)(unsigned int)0;
         }
         result = Scaleform_GFx_AS3_Value_ReleaseInternal(ptr);
@@ -24936,7 +24936,7 @@ void MoveLastToOutput(Owner* self)
     ValueArray& a = self->values;
     Value* last = &a.items[a.size - 1];
     Scaleform_GFx_AS3_Tracer_PushNewOpCode_AS3_All(self->node, 0xd6);
-    Scaleform_GFx_AS3_Value_Assign_AS3_All((char*)self->out + 0x40, last);
+    Scaleform_GFx_AS3_Value_Assign_AS3_All(self->out + 0x40, last);
     *self->flags |= 4;
     uint64_t old = a.size;
     a.SetSize(old - 1);

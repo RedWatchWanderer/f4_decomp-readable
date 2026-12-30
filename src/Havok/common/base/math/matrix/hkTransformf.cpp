@@ -160,10 +160,10 @@ public:
 // src: PC_PDB_2019 0x141507d90
 void hkTransformf::get4x4ColumnMajor(double* d) const
 {
-    __m128 c0 = _mm_load_ps((const float*)m_rotation.m_columns[0].m_values);
-    __m128 c1 = _mm_load_ps((const float*)m_rotation.m_columns[1].m_values);
-    __m128 c2 = _mm_load_ps((const float*)m_rotation.m_columns[2].m_values);
-    __m128 t  = _mm_load_ps((const float*)m_translation.m_values);
+    __m128 c0 = _mm_load_ps(m_rotation.m_columns[0].m_values);
+    __m128 c1 = _mm_load_ps(m_rotation.m_columns[1].m_values);
+    __m128 c2 = _mm_load_ps(m_rotation.m_columns[2].m_values);
+    __m128 t  = _mm_load_ps(m_translation.m_values);
 
     c0 = _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(c0), 4), 4));
     c1 = _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(c1), 4), 4));

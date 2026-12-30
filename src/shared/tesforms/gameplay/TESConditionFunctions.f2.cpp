@@ -1048,7 +1048,7 @@ bool Cmd_IsActorRefOwner_Eval(ConditionCheckParams& params, void* param1, void* 
     Actor* actor = (Actor*)param1;
     if (!actor)
         actor = pPlayer_2;
-    if (ref && actor && ref->m_extraList->GetOwnerAsRef() == (TESForm*)actor)
+    if (ref && actor && ref->m_extraList->GetOwnerAsRef() == actor)
         result = 1.0f;
     if (Script_m_bSystemOutput) {
         if (result != 0.0f) {
@@ -3010,7 +3010,7 @@ bool Cmd_GetIntimidateSuccess_Eval(ConditionCheckParams& params, void* param1, v
         if (Script_m_bSystemOutput) {
             const char* state = result != 0.0f ? "Success" : "Fail";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s player intimidate try: %s", TESFullName_GetFullName_TESForm((TESForm*)actor), state);
+            log->ConsoleLog_PrintLine("%s player intimidate try: %s", TESFullName_GetFullName_TESForm(actor), state);
         }
     }
     return true;
@@ -3102,7 +3102,7 @@ bool Cmd_GetArrestingActor_Eval(ConditionCheckParams& params, void* param1, void
         if (Script_m_bSystemOutput) {
             const char* state = result != 0.0f ? "True" : "False";
             ConsoleLog* log = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-            log->ConsoleLog_PrintLine("%s arresting an actor: %s", TESFullName_GetFullName_TESForm((TESForm*)actor), state);
+            log->ConsoleLog_PrintLine("%s arresting an actor: %s", TESFullName_GetFullName_TESForm(actor), state);
         }
     }
     return true;

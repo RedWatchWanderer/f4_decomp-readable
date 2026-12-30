@@ -147,7 +147,7 @@ bool Scaleform::Render::PNG::FileWriter::Write(
     }
 
     context.BitDepth = 8;
-    context.pPng = png_create_write_struct("1.5.13", &context, reinterpret_cast<void*>(&Scaleform_Render_PNG_png_error_handler), NULL);
+    context.pPng = png_create_write_struct("1.5.13", &context, &Scaleform_Render_PNG_png_error_handler, NULL);
     if (!context.pPng) {
         return false;
     }
@@ -157,7 +157,7 @@ bool Scaleform::Render::PNG::FileWriter::Write(
         return false;
     }
 
-    png_set_write_fn(context.pPng, file, reinterpret_cast<void*>(&Scaleform_Render_PNG_png_write_data), NULL);
+    png_set_write_fn(context.pPng, file, &Scaleform_Render_PNG_png_write_data, NULL);
 
     if (setjmp(*png_set_longjmp_fn(context.pPng, longjmp_2, sizeof(jmp_buf)))) {
         return false;

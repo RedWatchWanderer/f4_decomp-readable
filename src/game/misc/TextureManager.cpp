@@ -185,7 +185,7 @@ bool ProcessObjectsCheck::CheckFinished() {
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ProcessObjectsCheck_Run(char* self)
 {
-    *reinterpret_cast<uint8_t*>((self + 0x8)) = 0x1;
+    *((self + 0x8)) = 0x1;
     char* value1 = *reinterpret_cast<char**>(self);
     char* value2 = *reinterpret_cast<char**>(value1);
     (*reinterpret_cast<void (***)(char*)>(value1))[1](value1);
@@ -4610,7 +4610,7 @@ void atexit_DetachedCellIDA()
             ids.base.size = 0;
         }
         BSTArrayBase_dtor(&ids.base);
-        BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(&ids));
+        BSTArrayHeapAllocator_dtor(&ids);
     } while (--i >= 0);
 }
 }   // namespace ns_atexit_DetachedCellIDA

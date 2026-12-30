@@ -301,7 +301,7 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 public:
     unsigned int QSize() const { return size; }
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 };
 
 struct BShkbAnimationGraphSwapData;
@@ -2392,10 +2392,10 @@ template <int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return (uiAllocSize & 0x80000000) ? static_cast<void*>(Buffer.LocalBuffer) : Buffer.pHeapBuffer; }
+    void* QBuffer() { return (uiAllocSize & 0x80000000) ? Buffer.LocalBuffer : Buffer.pHeapBuffer; }
     const void* QBuffer() const
     {
-        return (uiAllocSize & 0x80000000) ? static_cast<const void*>(Buffer.LocalBuffer) : Buffer.pHeapBuffer;
+        return (uiAllocSize & 0x80000000) ? Buffer.LocalBuffer : Buffer.pHeapBuffer;
     }
     unsigned int QAllocSize() const { return uiAllocSize & 0x7FFFFFFF; }
 
@@ -2909,7 +2909,7 @@ template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
     enum { kLocal = 0x80000000 };
-    void* GetBuffer() { return (uiCapacity & kLocal) ? static_cast<void*>(&kData) : kData.pHeap; }
+    void* GetBuffer() { return (uiCapacity & kLocal) ? &kData : kData.pHeap; }
     uint32_t uiCapacity;   // 00
     uint32_t pad04;
     union {

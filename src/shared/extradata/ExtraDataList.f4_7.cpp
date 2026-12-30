@@ -86,7 +86,7 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t GetSize() const { return size; }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
+    T& operator[](uint32_t auiIndex) { return data[auiIndex]; }
 
     uint32_t Find(const T& arItem) const
     {

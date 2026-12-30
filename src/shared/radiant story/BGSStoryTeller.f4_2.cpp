@@ -34,8 +34,8 @@ struct ArrayData : BSTArrayHeapAllocator, BSTArrayBase {
 template <class T> struct SArray : ArrayData {
     ~SArray() {
         this->Clear();
-        BSTArrayBase_dtor(static_cast<BSTArrayBase *>(this));
-        BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator *>(this));
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
     }
 };
 
@@ -110,7 +110,7 @@ BGSStoryTeller::~BGSStoryTeller() {
     }
     t.freeList = t.capacity;
     t.freeCount = t.capacity;
-    TESObjectREFR_Events_UnregisterForQuestStageItemDone(static_cast<SinkBase *>(this));
+    TESObjectREFR_Events_UnregisterForQuestStageItemDone(this);
 }
 }   // namespace ns_BGSStoryTeller_dtor
 

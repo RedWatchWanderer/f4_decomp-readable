@@ -120,5 +120,5 @@ void BGSUnloadedFormBuffer::Initialize(char* apBuffer, unsigned int auiBufferSiz
     pBufferCursor += uiSizeTypeSize;
     SaveGameSizeToBuffer(pBufferCursor, uiCompressedSize ? auiBufferSize : 0, eSizeType);
     pBufferCursor += uiSizeTypeSize;
-    memcpy(pBufferCursor, uiCompressedSize ? static_cast<char*>(compressedBuffer) : apBuffer, uiDataSize);
+    memcpy(pBufferCursor, uiCompressedSize ? compressedBuffer : apBuffer, uiDataSize);
 }

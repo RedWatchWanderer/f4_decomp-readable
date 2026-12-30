@@ -620,7 +620,7 @@ void SoulTrapEffect_Update(Object* apArg1, float delta)
     Object2* value2;
     if (apArg1->m58 != 0)
     {
-        result = (Object2*)MagicTarget_GetTargetAsActor(apArg1->m58);
+        result = MagicTarget_GetTargetAsActor(apArg1->m58);
         value2 = result;
     }
     else

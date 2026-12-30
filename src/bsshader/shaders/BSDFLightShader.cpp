@@ -315,7 +315,7 @@ bool BSDFLightShader::SetupTechnique(uint32_t technique)
     const bool configured = BSShader_BeginTechnique(this, vertexTechnique, 0, 0, pixelTechnique);
     if (configured) {
         ActiveTechnique* activeTechnique = reinterpret_cast<ActiveTechnique*>(
-            reinterpret_cast<unsigned char*>(this) + 0x118);
+            this + 0x118);
         activeTechnique->technique = technique;
         activeTechnique->passIndex = 0;
 

@@ -581,7 +581,7 @@ class BSTSmallArrayHeapAllocator
 public:
     void* QBuffer()
     {
-        return (uiCapacity & 0x80000000u) ? static_cast<void*>(aLocal) : pData;
+        return (uiCapacity & 0x80000000u) ? aLocal : pData;
     }
 
     uint32_t uiCapacity;

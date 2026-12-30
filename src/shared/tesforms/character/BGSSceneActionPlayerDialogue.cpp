@@ -764,7 +764,7 @@ LocalTESTopic* BGSSceneActionPlayerDialogue_GetCurrentTopic(const LocalBGSSceneA
     int response = self->responseType;
     if (response != 4)
     {
-        if (target != (LocalTESObjectREFR*)pPlayer_2)
+        if (target != pPlayer_2)
         {
             if ((self->flags & BGSSceneActionConversationBase_pResponseUsesSubtypeFlagA[response]) != 0)
             {

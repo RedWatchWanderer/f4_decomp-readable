@@ -78,7 +78,7 @@ void* hkbnpCharacterRigidBodyController_ctor(Object* apArg1, void* apArg2, Objec
     apArg1->m0 = hkbnpCharacterRigidBodyController_vftable;
     apArg1->m50 = 0;
     apArg3->m64 = 1;
-    Object3* result2 = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result3 = result2->m58->vf1(0x80);
     void* value5 = 0;
     if (result3 != 0)
@@ -86,7 +86,7 @@ void* hkbnpCharacterRigidBodyController_ctor(Object* apArg1, void* apArg2, Objec
         void* result4 = hknpCharacterRigidBody_ctor(result3, apArg3);
         value5 = result4;
     }
-    if (apArg1->m50 != 0 && (void*)apArg1->m50 != (void*)value5)
+    if (apArg1->m50 != 0 && apArg1->m50 != value5)
     {
         HkRemoveReference(apArg1->m50);
     }

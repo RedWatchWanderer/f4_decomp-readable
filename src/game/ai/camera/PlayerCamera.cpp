@@ -1432,7 +1432,7 @@ void PlayerCamera::ModFreeRotation(const NiPoint2& arMod)
 void PlayerCamera_ToggleAnimatorMode(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x120));
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x12C));
+    uint8_t value2 = *((value1 + 0x12C));
     bool value3 = value2 == 0;
     *reinterpret_cast<uint8_t*>((value1 + 0x12C)) = value3;
 }
@@ -3020,7 +3020,7 @@ void PlayerCamera_StartMountMode(Object* apArg1, Object2* apArg2)
 {
     int tmp;
     void* mount;
-    if ((apArg1->m28 == 0 || (void*)apArg1->m28 != (void*)apArg1->m130) && apArg2->m0 != 0)
+    if ((apArg1->m28 == 0 || apArg1->m28 != (void*)apArg1->m130) && apArg2->m0 != 0)
     {
         int value2;
         if ((apArg2->m0->m28 & 0x3ff) == 0)

@@ -81,13 +81,13 @@ public:
 #endif
 
     T& operator[](uint32_t aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }               // 0x1400ad280
-    const T& operator[](uint32_t aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }   // 0x1400ad290
+    const T& operator[](uint32_t aiIndex) const { return this->QBuffer()[aiIndex]; }   // 0x1400ad290
 
     bool empty() const { return size == 0; }   // unproven name; begin / end need the test
     iterator begin() { return iterator(empty() ? 0 : static_cast<T*>(this->QBuffer())); }             // 0x14007c720
     iterator end() { return iterator(empty() ? 0 : static_cast<T*>(this->QBuffer()) + size); }        // 0x14007c740
-    const_iterator begin() const { return const_iterator(empty() ? 0 : static_cast<const T*>(this->QBuffer())); }
-    const_iterator end() const { return const_iterator(empty() ? 0 : static_cast<const T*>(this->QBuffer()) + size); }
+    const_iterator begin() const { return const_iterator(empty() ? 0 : this->QBuffer()); }
+    const_iterator end() const { return const_iterator(empty() ? 0 : this->QBuffer() + size); }
 
     T& GetLast() { return (*this)[size - 1]; }                                                          // 0x14028a240
 
@@ -271,7 +271,7 @@ BSTARRAY_PROVEN_ACCESS:
         BSTArrayBase::MoveItems(this->QBuffer(), aiDestIndex, aiSrcIndex, aiCount, sizeof(T));
     }
 
-    uint32_t GetIndex(iterator aWhere) { return static_cast<uint32_t>(&*aWhere - static_cast<T*>(this->QBuffer())); }   // 0x140074b70
+    uint32_t GetIndex(iterator aWhere) { return static_cast<uint32_t>(&*aWhere - this->QBuffer()); }   // 0x140074b70
 
     void DestructItems(uint32_t aiStartIndex, uint32_t aiCount)                                         // 0x1400b2c20
     {
@@ -284,7 +284,7 @@ BSTARRAY_PROVEN_ACCESS:
 
     void ConstructDefaultItems(uint32_t aiStartIndex, uint32_t aiCount)                                 // 0x1400b24f0
     {
-        T* pItem = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        T* pItem = this->QBuffer() + aiStartIndex;
         for (uint32_t i = 0; i < aiCount; ++i) {
             new (pItem) T;
             ++pItem;
@@ -294,7 +294,7 @@ BSTARRAY_PROVEN_ACCESS:
     template <class A0>
     void ConstructItems(uint32_t aiStartIndex, uint32_t aiCount, A0 aP0)                                // 0x1400a4820 (A0 = const float&)
     {
-        T* pItem = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        T* pItem = this->QBuffer() + aiStartIndex;
         for (uint32_t i = 0; i < aiCount; ++i) {
             new (pItem) T(aP0);
             ++pItem;
@@ -321,8 +321,8 @@ public:
     BSTSmallArrayHeapAllocator() : uiAllocSize(0), bLocal(1) {}
     ~BSTSmallArrayHeapAllocator() {}
 
-    void* QBuffer() { return bLocal ? static_cast<void*>(cLocalBuffer) : pBuffer; }
-    const void* QBuffer() const { return bLocal ? static_cast<const void*>(cLocalBuffer) : pBuffer; }
+    void* QBuffer() { return bLocal ? cLocalBuffer : pBuffer; }
+    const void* QBuffer() const { return bLocal ? cLocalBuffer : pBuffer; }
     uint32_t QAllocSize() const { return uiAllocSize; }
 
     bool Allocate(uint32_t count, uint32_t itemSize);

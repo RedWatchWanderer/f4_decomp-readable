@@ -5208,7 +5208,7 @@ public:
 
 // Objects allocated in the virtual machine's heap.
 struct HeapObject {
-    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, static_cast<const AllocInfo*>(0)); }
+    static void* operator new(size_t size, MemoryHeap* heap) { return heap->Alloc(size, 0); }
     static void operator delete(void*, MemoryHeap*) {}
 };
 

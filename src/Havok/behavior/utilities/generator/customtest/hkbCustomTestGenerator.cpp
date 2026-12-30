@@ -603,7 +603,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkbCustomIdSelector(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -630,7 +630,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkbModifier(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -1679,14 +1679,14 @@ struct hkArrayUtil {
     template <typename T>
     static __forceinline void constructWithArray(T* t, int n, const T* tcopy) {
         for (int i = 0; i < n; ++i) {
-            ::new (static_cast<void*>(t + i)) T(tcopy[i]);
+            ::new ((t + i)) T(tcopy[i]);
         }
     }
 
     template <typename T>
     static __forceinline void destruct(T* t, int n) {
         for (int i = n - 1; i >= 0; --i) {
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
         }
     }
 };

@@ -124,8 +124,8 @@ public:
     {
         return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
     }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
     void Clear(bool abFreeMemory)
     {
         T* pElement = static_cast<T*>(this->QBuffer());
@@ -143,7 +143,7 @@ public:
     }
     void DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
     {
-        T* pSlot = static_cast<T*>(this->QBuffer()) + aiStartIndex;
+        T* pSlot = this->QBuffer() + aiStartIndex;
         for (unsigned int uiDone = 0; uiDone < aiCount; ++uiDone, ++pSlot)
             pSlot->~T();
     }

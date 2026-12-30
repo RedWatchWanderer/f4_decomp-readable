@@ -223,7 +223,7 @@ public:
     // count and returns hNull or CreateHandle; body as in the verified claim of 0x140d79580)
     static H GetHandle(T* apObject)
     {
-        if (apObject && !(static_cast<BSHandleRefObject*>(apObject)->m_uiRefCount & BSHandleRefObject::REFCOUNT_MASK))
+        if (apObject && !(apObject->m_uiRefCount & BSHandleRefObject::REFCOUNT_MASK))
             return BSUntypedPointerHandle_21_5_hNull;
         return CreateHandle(apObject);
     }
@@ -244,7 +244,7 @@ inline bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const H
 
         // the entry must still be in use, of the handle's age, and the object must still name this entry
         if (!rEntry.IsValid(uiAge) ||
-            static_cast<BSHandleRefObject*>(spSmartPointerOut)->QHandleEntryIndex() != uiIndex)
+            spSmartPointerOut->QHandleEntryIndex() != uiIndex)
         {
             spSmartPointerOut = 0;
         }
@@ -774,7 +774,7 @@ void BGSSceneActionPlayerDialogue::StartAction(BGSScene* apParentScene)
                 {
                     TESObjectREFR* pDialogueRef = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue()
                                                        ? BSTSingletonSDMBase_pinstanceS_MenuTopicManager->GetActorIsInDialogue()
-                                                       : static_cast<TESObjectREFR*>(spitem);
+                                                       : spitem;
                     if (pDialogueRef)
                         sphead = pDialogueRef;
                 }

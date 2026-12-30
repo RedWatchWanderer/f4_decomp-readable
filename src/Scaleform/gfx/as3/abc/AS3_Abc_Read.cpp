@@ -1876,7 +1876,7 @@ struct ConstructorMov
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -1905,7 +1905,7 @@ struct AllocatorDH : ConstructorMov<T>
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -1917,13 +1917,13 @@ struct AllocatorDH_POD
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
     static bool IsMovable() { return true; }
     static void Construct(void* p) {}
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void ConstructArray(void*, UPInt) {}
     static void Destruct(T*) {}
     static void DestructArray(T*, UPInt) {}
@@ -3935,7 +3935,7 @@ namespace Scaleform
                     for (int i = 0; i < count; ++i)
                     {
                         obj_traits.PushBack(static_cast<long>(t.TraitInfos.GetSize()));
-                        t.TraitInfos.PushBack(new (MemAddressPtr(static_cast<void*>(this))) TraitInfo());
+                        t.TraitInfos.PushBack(new (MemAddressPtr(this)) TraitInfo());
 
                         result = result && Read(*t.TraitInfos.Back());
                         if (!result)

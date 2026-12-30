@@ -93,7 +93,7 @@ namespace ns_BSTArray_BSMagicShaderParticles_BSTSmallArrayHeapAllocator_40_Clear
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -248,7 +248,7 @@ namespace ns_BSTArray_ExtraLinkedRef_LinkedRef_BSTSmallArrayHeapAllocator_16_Cle
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -306,7 +306,7 @@ namespace ns_BSTArray_SubgraphIdentifier_BSTSmallArrayHeapAllocator_16_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -2017,7 +2017,7 @@ namespace ns_BSTArray_InitialReserve_BSMagicShaderParticles {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 
     uint32_t capacity;  // 00
     uint32_t pad04;
@@ -2640,7 +2640,7 @@ public:
 struct ExtraLinkedRef_LinkedRefArraySmall16 : BSTSmallArrayHeapAllocator<16>, BSTArrayBase {
     void MoveItems(uint32_t destIndex, uint32_t srcIndex, uint32_t count);  // BSTArray::MoveItems  // src: modding community (Buffout 4 PDB)
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 };
 
 // Moves count items from srcIndex to destIndex inside the block.
@@ -2706,7 +2706,7 @@ void* BSTObjectArena_SubgraphHandle_BSTObjectArenaScrapAlloc_32_PageEnd(void* rc
 // @f4 0x1400dabb0
 namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* self) { return (Obj*)((char*)self + 0xe00); }
+Obj* BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* self) { return (Obj*)(self + 0xe00); }
 }   // namespace ns_BSTObjectArena_SubGraphData_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x1400dabc0
@@ -3817,7 +3817,7 @@ public:
 
 Iter ElemArray::erase(const Iter& it)
 {
-    uint32_t index = (uint32_t)(it.ptr - (Elem*)data);
+    uint32_t index = (uint32_t)(it.ptr - data);
     uint32_t count = 1;
     uint32_t tail = size - index - count;
     uint32_t moveCount = tail < count ? tail : count;
@@ -5091,7 +5091,7 @@ struct Arr {
     };
     uint32_t uiSize;
 
-    void* GetData() { return local ? static_cast<void*>(localBuf) : heapData; }
+    void* GetData() { return local ? localBuf : heapData; }
 
 
     bool SetSize(uint32_t auiNewSize);
@@ -5140,7 +5140,7 @@ struct SmallAlloc {
         uint64_t inlineData[14];
     };
     __forceinline void* Data() {
-        return (capacityAndFlags & 0x80000000u) ? static_cast<void*>(inlineData) : heapData;
+        return (capacityAndFlags & 0x80000000u) ? inlineData : heapData;
     }
     __forceinline uint32_t Capacity() const {
         return capacityAndFlags & 0x7FFFFFFFu;

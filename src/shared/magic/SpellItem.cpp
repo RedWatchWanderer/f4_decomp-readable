@@ -244,7 +244,7 @@ void SpellItem::InitItemImpl()
     uint32_t home_8;
 
     if (!bit_3(*(uint32_t *)(self + 0x10))) {
-        ((MagicItem *)((uint8_t *)self))->MagicItem::InitItemImpl();
+        ((MagicItem *)(self))->MagicItem::InitItemImpl();
         v1 = (*(int64_t (**)(uint8_t *, uint32_t))(*(int64_t *)(self + 0xd0) + 0x38))(self + 0xd0,0);
         if (v1 == 0) {
             (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)(self + 0xd0) + 0x40))(self + 0xd0,SpellEquipSlot_pForm);
@@ -252,7 +252,7 @@ void SpellItem::InitItemImpl()
         v4 = *(uint64_t *)(self + 0x128);
         home_8 = (uint32_t)v4;
         if (home_8 != 0) {
-            v2 = ((uint8_t *)(((TESForm *)((uint8_t *)self))->GetFile(-1)));
+            v2 = ((uint8_t *)(((TESForm *)(self))->GetFile(-1)));
             TESForm::AddCompileIndex(*(unsigned int *)(&home_8), (TESFile *)(v2));
             v3 = ((uint8_t *)(TESForm::GetFormByNumericID(home_8)));
             v4 = RTDynamicCast(v3,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&BGSPerk_RTTI_Type_Descriptor),0);
@@ -1473,7 +1473,7 @@ namespace ns_SpellItem_IsTwoHanded {
 struct VT { char pad[0x38]; void* (*fn)(void*, uint32_t); };
 bool SpellItem_IsTwoHanded(char* self)
 {
-    void* o = (char*)self + 0xd0;
+    void* o = self + 0xd0;
     VT* vt = *(VT**)o;
     void* r = vt->fn(o, 0);
     return r && (*(uint8_t*)((char*)r + 0x38) & 1);

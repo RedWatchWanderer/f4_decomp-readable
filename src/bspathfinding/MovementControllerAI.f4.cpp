@@ -519,8 +519,8 @@ public:
         ap[0]->uiAllocSize = 0;
         uiLocal = 1;
     }
-    __forceinline void* QBuffer() { const void* _q0 = Buffer.local; (void)_q0; const void* _q1 = Buffer.local; (void)_q1; const void* _q2 = Buffer.local; (void)_q2; const void* _q3 = Buffer.local; (void)_q3; const void* _q4 = Buffer.local; (void)_q4; const void* _q5 = Buffer.local; (void)_q5; return uiLocal ? (void*)Buffer.local : Buffer.pHeap; }
-    __forceinline const void* QBuffer() const { const void* _q0 = Buffer.local; (void)_q0; const void* _q1 = Buffer.local; (void)_q1; const void* _q2 = Buffer.local; (void)_q2; const void* _q3 = Buffer.local; (void)_q3; const void* _q4 = Buffer.local; (void)_q4; const void* _q5 = Buffer.local; (void)_q5; return uiLocal ? (const void*)Buffer.local : (const void*)Buffer.pHeap; }
+    __forceinline void* QBuffer() { const void* _q0 = Buffer.local; (void)_q0; const void* _q1 = Buffer.local; (void)_q1; const void* _q2 = Buffer.local; (void)_q2; const void* _q3 = Buffer.local; (void)_q3; const void* _q4 = Buffer.local; (void)_q4; const void* _q5 = Buffer.local; (void)_q5; return uiLocal ? Buffer.local : Buffer.pHeap; }
+    __forceinline const void* QBuffer() const { const void* _q0 = Buffer.local; (void)_q0; const void* _q1 = Buffer.local; (void)_q1; const void* _q2 = Buffer.local; (void)_q2; const void* _q3 = Buffer.local; (void)_q3; const void* _q4 = Buffer.local; (void)_q4; const void* _q5 = Buffer.local; (void)_q5; return uiLocal ? Buffer.local : Buffer.pHeap; }
     unsigned int QAllocSize() const { return uiAllocSize; }
 
     union
@@ -1035,8 +1035,8 @@ template <int ByteCount>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return isLocal ? (void*)inlineBuffer : heapBuffer; }
-    const void* QBuffer() const { return isLocal ? (const void*)inlineBuffer : (const void*)heapBuffer; }
+    void* QBuffer() { return isLocal ? inlineBuffer : heapBuffer; }
+    const void* QBuffer() const { return isLocal ? inlineBuffer : heapBuffer; }
 
     unsigned int allocSize : 31; // the capacity and the in-place flag share the first word (the flag is its top bit)
     unsigned int isLocal : 1;

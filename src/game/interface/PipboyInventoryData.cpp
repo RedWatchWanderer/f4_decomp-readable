@@ -276,7 +276,7 @@ inline bool MatchesSlot(const TESObjectARMO* armor, unsigned slot)
     switch (slot) {
     case 0:
         if ((mask & 0x7c0) != 0 ||
-            (armor && static_cast<const IKeywordFormBase*>(armor)->HasKeyword(PowerArmor_GetFrameKeyword(), nullptr)))
+            (armor && armor->HasKeyword(PowerArmor_GetFrameKeyword(), nullptr)))
             return true;
         break;
     case 1: return (static_cast<unsigned char>(mask >> 14) & 1) != 0;

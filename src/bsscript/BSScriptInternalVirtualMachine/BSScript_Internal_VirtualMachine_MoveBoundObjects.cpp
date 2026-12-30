@@ -165,7 +165,7 @@ namespace BSCRC32
     unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<8>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aData), aInitialValue);
+        GenerateCRC(uiCRC, *&aData, aInitialValue);
         return uiCRC;
     }
 
@@ -239,7 +239,7 @@ public:
     static void NoOpFunctor(const KeyType& aKey, const ValueType& aValue);
 
     BSTScatterTableKernel()
-        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(reinterpret_cast<EntryType*>(&BSTScatterTableKernel_deadbeef_TargetList))
+        : uiSize(0), uiFree(0), uiLastFree(0), pTerminator(&BSTScatterTableKernel_deadbeef_TargetList)
     {
     }
 
@@ -441,12 +441,12 @@ public:
     BSTSmallSharedArray() : uiSize(0) {}
     ~BSTSmallSharedArray()
     {
-        if (uiSize == 1) BSScript_Internal_AttachedScript_scalar_deleting_dtor(reinterpret_cast<T*>(InternalStorage), 0);
+        if (uiSize == 1) BSScript_Internal_AttachedScript_scalar_deleting_dtor(InternalStorage, 0);
     }
     const T& operator[](unsigned int aiIndex) const { return QPtr()[aiIndex]; }
     unsigned int QSize() const { return uiSize; }
     const T* QPtr() const { return uiSize > 1 ? pExternalStorage : reinterpret_cast<const T*>(InternalStorage); }
-    T* QPtr() { return uiSize > 1 ? pExternalStorage : reinterpret_cast<T*>(InternalStorage); }
+    T* QPtr() { return uiSize > 1 ? pExternalStorage : InternalStorage; }
     void Clear();
 
     unsigned int uiSize;

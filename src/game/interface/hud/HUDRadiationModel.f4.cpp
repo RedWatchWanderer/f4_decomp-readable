@@ -974,7 +974,7 @@ protected:
     };
 
     const void* GetData() const {
-        return capacityAndFlags & kInlineStorage ? static_cast<const void*>(inlineStorage) : heapStorage;
+        return capacityAndFlags & kInlineStorage ? inlineStorage : heapStorage;
     }
 };
 
@@ -1404,8 +1404,8 @@ template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(QBuffer())); }
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(QBuffer()) + size); }
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : QBuffer()); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : QBuffer() + size); }
 
     const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(QBuffer())[aiIndex]; }
 
@@ -1773,7 +1773,7 @@ template <int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return uiLocal ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+    void* QBuffer() { return uiLocal ? cLocalBuffer : pHeapBuffer; }
 
     unsigned int uiAllocSize : 31;
     unsigned int uiLocal : 1;
@@ -1799,7 +1799,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pEntry - static_cast<T*>(this->QBuffer()));
+        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pEntry - this->QBuffer());
         Remove(uiIndex, 1);
         return iterator(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + uiIndex);
     }
@@ -1807,7 +1807,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pEntry - static_cast<T*>(this->QBuffer()));
+        const unsigned int uiIndex = static_cast<unsigned int>(aIter.pEntry - this->QBuffer());
         RemoveFast(uiIndex, 1);
         return iterator(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + uiIndex);
     }

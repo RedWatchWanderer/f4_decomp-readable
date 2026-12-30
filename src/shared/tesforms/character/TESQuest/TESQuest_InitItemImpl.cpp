@@ -82,18 +82,18 @@ public:
     }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 
     unsigned int GetIndex(BSTArrayIterator<T> aWhere) const
     {
-        return static_cast<unsigned int>(aWhere.pCurrent - static_cast<const T*>(this->QBuffer()));
+        return static_cast<unsigned int>(aWhere.pCurrent - this->QBuffer());
     }
 
     void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)
     {
         const unsigned int uiRemaining = size - aiIndex - aiHowMany;
         const unsigned int uiMoveCount = uiRemaining < aiHowMany ? uiRemaining : aiHowMany;
-        this->MoveItems(static_cast<T*>(this->QBuffer()), aiIndex, size - uiMoveCount, uiMoveCount, sizeof(T));
+        this->MoveItems(this->QBuffer(), aiIndex, size - uiMoveCount, uiMoveCount, sizeof(T));
         size -= aiHowMany;
     }
 
@@ -101,7 +101,7 @@ public:
     {
         const unsigned int uiIndex = GetIndex(aWhere);
         RemoveFast(uiIndex, 1);
-        aWhere = BSTArrayIterator<T>(size ? static_cast<T*>(this->QBuffer()) + uiIndex : static_cast<T*>(0));
+        aWhere = BSTArrayIterator<T>(size ? this->QBuffer() + uiIndex : 0);
         return aWhere;
     }
 
@@ -114,7 +114,7 @@ public:
         }
         else
         {
-            this->MoveItems(static_cast<T*>(this->QBuffer()), aiIndex, aiIndex + aiHowMany,
+            this->MoveItems(this->QBuffer(), aiIndex, aiIndex + aiHowMany,
                             size - aiIndex - aiHowMany, sizeof(T));
             size -= aiHowMany;
         }

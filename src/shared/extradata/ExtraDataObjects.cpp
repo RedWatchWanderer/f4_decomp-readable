@@ -553,7 +553,7 @@ class BSTArray : public Alloc, public BSTArrayBase {
 public:
     unsigned int GetSize() const { return size; }
     T& operator[](unsigned int auiIndex) { return ((T*)data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return ((const T*)data)[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return (data)[auiIndex]; }
 
     // Forwarding references: Add(arCulledBoneC, arParentBoneC) deduces
     // T1 = T2 = BSFixedString const&, which is what the game's decorated name

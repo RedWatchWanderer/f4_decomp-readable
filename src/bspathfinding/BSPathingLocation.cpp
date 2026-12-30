@@ -827,7 +827,7 @@ void* BSPathingLocation_SetLocationAndCell(Object2* apArg1, Object* apArg2, Obje
             }
         }
     }
-    Object7* result2 = (Object7*)BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->vf1(apArg3->m0);
+    Object7* result2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->vf1(apArg3->m0);
     apArg1->m18 = result2;
     if (result2 != 0 && result2->m10 == 1)
     {

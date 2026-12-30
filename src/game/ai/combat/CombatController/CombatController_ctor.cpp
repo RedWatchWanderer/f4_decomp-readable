@@ -178,7 +178,7 @@ public:
     static H CreateHandle(T* apPtr);
     static H GetHandle(T* apObject)
     {
-        if (apObject && !(static_cast<BSHandleRefObject*>(apObject)->m_uiRefCount & BSHandleRefObject::REFCOUNT_MASK))
+        if (apObject && !(apObject->m_uiRefCount & BSHandleRefObject::REFCOUNT_MASK))
             return BSUntypedPointerHandle_21_5_hNull;
         return CreateHandle(apObject);
     }

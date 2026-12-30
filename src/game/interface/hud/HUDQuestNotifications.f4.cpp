@@ -261,7 +261,7 @@ template <int N>
 class BSTSmallArrayHeapAllocator {
 public:
     BSTSmallArrayHeapAllocator() : capacity(0x80000000) {}
-    void* QBuffer() { return (capacity & 0x80000000) ? static_cast<void*>(buffer.localBuf) : buffer.pHeap; }
+    void* QBuffer() { return (capacity & 0x80000000) ? buffer.localBuf : buffer.pHeap; }
     uint32_t QAllocSize() const { return capacity & 0x7fffffff; }
 
     uint32_t capacity;
@@ -850,7 +850,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != (uint32_t)-1) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -859,7 +859,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         uint32_t currentCapacity = capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        new (&static_cast<T*>(data)[index]) T(static_cast<T&&>(item));
+        new (&data[index]) T(static_cast<T&&>(item));
         return index;
     }
 };

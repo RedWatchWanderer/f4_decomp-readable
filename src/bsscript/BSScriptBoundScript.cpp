@@ -2399,7 +2399,7 @@ void* BSScript_BoundScript_SimpleValue_vector_deleting_dtor(SimpleValue* pObject
     if (uiFlags & 2)
     {
         unsigned __int64* puiBlock = reinterpret_cast<unsigned __int64*>(pObject) - 1;
-        int iCount = *reinterpret_cast<int*>(puiBlock);
+        int iCount = *puiBlock;
         SimpleValue* pElement = pObject + iCount;
         while (--iCount >= 0)
             SimpleValue::Destroy(--pElement);

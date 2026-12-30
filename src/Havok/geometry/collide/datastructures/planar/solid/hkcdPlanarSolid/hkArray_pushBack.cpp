@@ -109,7 +109,7 @@ public:
     static __forceinline void construct(T* t, int n)
     {
         for (int i = 0; i < n; ++i)
-            new (reinterpret_cast<hkPlacementNewArg*>(t + i)) T;
+            new ((t + i)) T;
     }
 
     __forceinline hkResult _reserve(hkMemoryAllocator& alloc, int n)

@@ -399,8 +399,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hkbLookAtModifier_predictiveModify(void* apArg1, Object3* apArg2, void* apArg3, float apArg4)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "TtLookAtModifier";
@@ -408,8 +408,8 @@ void hkbLookAtModifier_predictiveModify(void* apArg1, Object3* apArg2, void* apA
         result->m8 = (Object2*)&value2->m10;
     }
     hkbLookAtModifierUtils_modifyInternal(apArg1, apArg2->m0->m78->m20, apArg3, apArg4);
-    Object* result3 = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result3->m8 < (void*)result3->m18)
+    Object* result3 = TlsGetValue(hkMonitorStream_m_instance);
+    if (result3->m8 < result3->m18)
     {
         Object2* value5 = result3->m8;
         result3->m8->m0 = "Et";

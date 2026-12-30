@@ -16,7 +16,7 @@ public: FixedString(FixedString&& other); ~FixedString(); __int64 data[0x30 / 8]
 typedef bnet::_impl::_detail::FixedString<char, 10, 1, 1, bnet::_impl::StdAllocator<char> > Name;
 struct Value_bnet_Ugc_CreationClubAuthorData_ctor { __int64 data[0x128 / 8]; Value_bnet_Ugc_CreationClubAuthorData_ctor(Value_bnet_Ugc_CreationClubAuthorData_ctor&& other); ~Value_bnet_Ugc_CreationClubAuthorData_ctor(); };
 template <class T> inline T&& LocalMove(T& v) { return static_cast<T&&>(v); }
-inline void construct(Value_bnet_Ugc_CreationClubAuthorData_ctor* where, Value_bnet_Ugc_CreationClubAuthorData_ctor&& value) { ::new ((void*)where) Value_bnet_Ugc_CreationClubAuthorData_ctor(LocalMove(value)); }
+inline void construct(Value_bnet_Ugc_CreationClubAuthorData_ctor* where, Value_bnet_Ugc_CreationClubAuthorData_ctor&& value) { ::new (where) Value_bnet_Ugc_CreationClubAuthorData_ctor(LocalMove(value)); }
 struct Optional {
   union { __int64 storage[0x128 / 8]; };
   bool set;

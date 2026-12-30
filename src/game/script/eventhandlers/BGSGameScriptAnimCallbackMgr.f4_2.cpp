@@ -112,7 +112,7 @@ public:
     void Free()
     {
         if (data) {
-            BSScrapArrayAllocator_Deallocate(static_cast<BSScrapArrayAllocator*>(this));
+            BSScrapArrayAllocator_Deallocate(this);
             size = 0;
         }
     }

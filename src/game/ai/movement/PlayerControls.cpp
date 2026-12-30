@@ -441,7 +441,7 @@ extern "C" int PlayerControls_ProcessEvent_UserEventEnabledEvent(void* self, uin
 {
     if ((flags[4] & 1) != 0 && (flags[0] & 1) == 0) {
         PlayerControls_DoAction(reinterpret_cast<uint8_t*>(self) - 0x28, 0x37, 2);
-        *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x60) = 0;
+        *(reinterpret_cast<uint8_t*>(self) + 0x60) = 0;
     }
     return 0;
 }
@@ -1037,7 +1037,7 @@ public:
         unsigned int newPosition = iBufferPosition + sizeof(T);
         if (newPosition > iBufferSize)
             ExpandBuffer(newPosition);
-        *reinterpret_cast<T*>(Buffer.pBuffer + iBufferPosition) = aData;
+        *(Buffer.pBuffer + iBufferPosition) = aData;
         iBufferPosition = newPosition;
     }
 
@@ -1691,7 +1691,7 @@ extern "C" int PlayerControls_lambda_165fdcca_operator_call(void* self, PlayerCo
 {
     void* ptr = reinterpret_cast<void*>(param->unk00);
     if (ptr != nullptr) {
-        uint8_t v = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(ptr) + 0x2CF);
+        uint8_t v = *(reinterpret_cast<uint8_t*>(ptr) + 0x2CF);
         if (static_cast<uint8_t>(v - 0xA) <= 1) {
             if (Actor_IsAttacking(pPlayer_2, param->unk18)) {
                 return 0;
@@ -1717,7 +1717,7 @@ extern "C" int PlayerControls_lambda_165fdcca_helper_func_cdecl(Cls* self)
 {
     void* p = self->ptr;
     if (p != nullptr) {
-        uint8_t v = *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(p) + 0x2cf);
+        uint8_t v = *(static_cast<uint8_t*>(p) + 0x2cf);
         if (v == 0xa || v == 0xb) {
             if (Actor_IsAttacking(pPlayer_2, self->unk18)) {
                 return 0;
@@ -6549,8 +6549,8 @@ bool MovementHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
         BSFixedString_ctor_char(&UserEvents_QForward_ForwardStr, "Forward");
         atexit_atonexit(atexit_UserEvents_QForward_ForwardStr);
     }
-    Object2* result3 = (Object2*)apArg2->vf2();
-    if ((void*)result3->m0 != (void*)UserEvents_QForward_ForwardStr)
+    Object2* result3 = apArg2->vf2();
+    if (result3->m0 != UserEvents_QForward_ForwardStr)
     {
         if ((UserEvents_QBack_local_static_guard & 1) == 0)
         {
@@ -6558,22 +6558,22 @@ bool MovementHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
             BSFixedString_ctor_char(&UserEvents_QBack_BackStr, "Back");
             atexit_atonexit(atexit_UserEvents_QBack_BackStr);
         }
-        Object2* result6 = (Object2*)apArg2->vf2();
-        if ((void*)result6->m0 != (void*)UserEvents_QBack_BackStr)
+        Object2* result6 = apArg2->vf2();
+        if (result6->m0 != UserEvents_QBack_BackStr)
         {
-            Object3* result7 = (Object3*)UserEvents_QStrafeLeft(UserEvents_QBack_BackStr);
-            Object2* result8 = (Object2*)apArg2->vf2();
+            Object3* result7 = UserEvents_QStrafeLeft(UserEvents_QBack_BackStr);
+            Object2* result8 = apArg2->vf2();
             Object5* value14 = (Object5*)result7;
-            if ((void*)result8->m0 != (void*)result7->m0)
+            if (result8->m0 != result7->m0)
             {
-                Object4* result9 = (Object4*)UserEvents_QStrafeRight(result7->m0);
-                Object2* result10 = (Object2*)apArg2->vf2();
+                Object4* result9 = UserEvents_QStrafeRight(result7->m0);
+                Object2* result10 = apArg2->vf2();
                 Object5* value13 = (Object5*)result9;
-                if ((void*)result10->m0 != (void*)result9->m0)
+                if (result10->m0 != result9->m0)
                 {
-                    Object5* result11 = (Object5*)UserEvents_QMove(result9->m0);
-                    Object2* result12 = (Object2*)apArg2->vf2();
-                    if ((void*)result12->m0 != (void*)result11->m0)
+                    Object5* result11 = UserEvents_QMove(result9->m0);
+                    Object2* result12 = apArg2->vf2();
+                    if (result12->m0 != result11->m0)
                     {
                         return false;
                     }
@@ -6756,7 +6756,7 @@ bool TogglePOVHandler::ShouldHandleEvent(InputEvent *apEvent)
   if ((guard & 1) == 0)
   {
     UserEvents_QTogglePOV_local_static_guard = guard | 1;
-    BSFixedString_ctor_char((void *)&UserEvents_QTogglePOV_TogglePOVStr, (const void *)str_TogglePOV);
+    BSFixedString_ctor_char((void *)&UserEvents_QTogglePOV_TogglePOVStr, str_TogglePOV);
     atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
   }
   void **vtable = *(void ***)apEvent;

@@ -3248,7 +3248,7 @@ template <class T, int SID>
 struct AllocatorDH {
     __forceinline static void* Alloc(void* pheapAddr, size_t size) {
         AllocInfo info(SID);
-        return static_cast<MemoryHeap*>(pheapAddr)->Alloc(size, &info);
+        return pheapAddr->Alloc(size, &info);
     }
     __forceinline static void Free(void* ptr) {
         Scaleform_Memory_pGlobalHeap->Free(ptr);

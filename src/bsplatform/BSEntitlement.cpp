@@ -585,15 +585,15 @@ __int64 std_weak_ptr_HINSTANCE_lock(__int64 obj, __int64 obj2)
     __int64 value;
     unsigned int value2;
     *(__int64*)obj2 = 0;
-    *(__int64*)((char*)obj2 + 8) = 0;
-    ptr = *(__int64*)((char*)obj + 8);
+    *(__int64*)(obj2 + 8) = 0;
+    ptr = *(__int64*)(obj + 8);
     value = *(__int64*)obj;
     if (ptr != 0) {
-        value2 = *(int*)((char*)ptr + 8);
+        value2 = *(int*)(ptr + 8);
         if (value2 != 0) {
             again:
-            if (_InterlockedCompareExchange((long*)((char*)ptr + 8), (long)(int)(value2 + 1), (long)(int)value2) != (int)value2) {
-                value2 = *(int*)((char*)ptr + 8);
+            if (_InterlockedCompareExchange((long*)(ptr + 8), (long)(int)(value2 + 1), (long)(int)value2) != (int)value2) {
+                value2 = *(int*)(ptr + 8);
                 if (value2 != 0) goto again;
                 return obj2;
             }
@@ -1374,7 +1374,7 @@ struct Pair
 
 void std_Alloc_construct_Fn_HttpHeader(void* apAlloc, void* apUnused, Pair* apPtr, const Pair& arValue)
 {
-    ::new ((void*)apPtr) Pair(arValue);
+    ::new (apPtr) Pair(arValue);
 }
 }   // namespace ns_std_Alloc_construct_Fn_HttpHeader
 
@@ -1786,7 +1786,7 @@ unsigned short* std_Uninit_move_wchar_t_wchar_t_bnet_impl_StdAllocator_wchar_t_w
     unsigned short* next = dest;
     try {
         for (; first != last; ++next, ++first)
-            ::new ((void*)next) unsigned short(*first);
+            ::new (next) unsigned short(*first);
     } catch (...) {
         throw;
     }
@@ -1936,7 +1936,7 @@ struct Allocator
 
 void Allocator::std_Wrap_alloc_construct_HttpHeader(Value* p, const Value& value)
 {
-    ::new ((void*)p) Value(value);
+    ::new (p) Value(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_HttpHeader
 
@@ -1975,7 +1975,7 @@ struct Allocator
 
 void Allocator::std_allocator_traits_construct_HttpHeader(Value* p, const Value& value)
 {
-    ::new ((void*)p) Value(value);
+    ::new (p) Value(value);
 }
 }   // namespace ns_std_allocator_traits_construct_HttpHeader
 
@@ -2549,7 +2549,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -3076,7 +3076,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -3151,21 +3151,21 @@ void bnet_CallbackWrapper_Call_helper_2(__int64 obj, __int64 unused, __int64 unu
     *(__int64*)((char*)*(__int64*)((char*)*(__int64*)obj + 0x148) + 0x18) = value;
     __int64 ptr = *(__int64*)obj;
     __int64 value2 = obj2 + 24;
-    __int64 ptr2 = *(__int64*)((char*)ptr + 0x148);
+    __int64 ptr2 = *(__int64*)(ptr + 0x148);
     *(int*)((char*)ptr2 + 0x20) = (unsigned int)*(int*)obj2;
-    unsigned int value3 = *(int*)((char*)obj2 + 4);
+    unsigned int value3 = *(int*)(obj2 + 4);
     __int64 ptr3 = ptr2 + 40;
-    *(int*)((char*)ptr2 + 0x24) = value3;
-    *(__int64*)((char*)ptr3 + 8) = 0;
-    *(unsigned char*)((char*)ptr3 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_char_512_0_uint64(ptr3, value2, *(__int64*)((char*)obj2 + 0x10));
+    *(int*)(ptr2 + 0x24) = value3;
+    *(__int64*)(ptr3 + 8) = 0;
+    *(unsigned char*)(ptr3 + 0x10) = 0;
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(ptr3, value2, *(__int64*)(obj2 + 0x10));
     __int64 ptr4 = ptr2 + 568;
     __int64 value4 = obj2 + 552;
-    *(__int64*)((char*)ptr4 + 8) = 0;
-    *(unsigned char*)((char*)ptr4 + 0x10) = 0;
-    bnet_impl_detail_FixedString_Append_char_512_0_uint64(ptr4, value4, *(__int64*)((char*)obj2 + 0x220));
+    *(__int64*)(ptr4 + 8) = 0;
+    *(unsigned char*)(ptr4 + 0x10) = 0;
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(ptr4, value4, *(__int64*)(obj2 + 0x220));
     __int64 ptr5 = *(__int64*)obj;
-    *(float*)((char*)ptr5 + 0x160) = *(float*)((char*)ptr5 + 0x164) + *(float*)((char*)ptr5 + 0x160);
+    *(float*)(ptr5 + 0x160) = *(float*)(ptr5 + 0x164) + *(float*)(ptr5 + 0x160);
     _InterlockedExchangeAdd((long*)((char*)*(__int64*)obj + 0x168), (long)(int)((unsigned int)ptr5 | -1));
 }
 
@@ -3267,7 +3267,7 @@ unsigned char* std_Uninit_copy_uchar_Nonscalar_ptr_iterator_tag(const unsigned c
     try
     {
         for (; first != last; ++dest, ++first)
-            ::new ((void*)dest) unsigned char(*first);
+            ::new (dest) unsigned char(*first);
     }
     catch (...)
     {
@@ -3332,7 +3332,7 @@ unsigned char* std_Uninit_move_uchar(const unsigned char* first, const unsigned 
     try
     {
         for (; first != last; ++dest, ++first)
-            ::new ((void*)dest) unsigned char(*first);
+            ::new (dest) unsigned char(*first);
     }
     catch (...)
     {
@@ -3444,7 +3444,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -3605,7 +3605,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -3838,7 +3838,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -5575,7 +5575,7 @@ extern "C" void std_Wrap_alloc_destroy_Count(EntryAllocator* allocator, Entry* e
 
 inline void construct(Entry* where, Entry&& entry)
 {
-    ::new (static_cast<void*>(where)) Entry(static_cast<Entry&&>(entry));
+    ::new (where) Entry(static_cast<Entry&&>(entry));
 }
 
 // src: PDB 1.10.155
@@ -6465,7 +6465,7 @@ struct String
 
 struct Allocator
 {
-    void construct(String* p) { ::new ((void*)p) String(); }
+    void construct(String* p) { ::new (p) String(); }
     void destroy(String* p) { std_Wrap_alloc_destroy_FixedString_64(this, p); }
 };
 
@@ -6948,7 +6948,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -7057,7 +7057,7 @@ struct StringAllocator
 // a_where, moved from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_FixedString_32(std::_Wrap_int, StringAllocator&, FixedString32* a_where, FixedString32&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) FixedString32(std::forward<FixedString32>(a_value));
+    ::new (a_where) FixedString32(std::forward<FixedString32>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_FixedString_32
 
@@ -7198,7 +7198,7 @@ public:
 } }
 typedef bnet::_impl::_detail::FixedString<char, 32, true, true, bnet::_impl::StdAllocator<char> > Str;
 void std_Wrap_alloc_destroy_FixedString_32(void* al, Str* p);
-inline void construct(Str* where, Str&& v) { ::new ((void*)where) Str(static_cast<Str&&>(v)); }
+inline void construct(Str* where, Str&& v) { ::new (where) Str(static_cast<Str&&>(v)); }
 
 Str* std_Uninit_move_FixedString_32(Str* first, Str* last, Str* dest, void* al)
 {
@@ -7286,7 +7286,7 @@ public:
 
 void std_allocator_traits_construct_FixedString_32(void*, bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> >* dest,
                    bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> >&& src) {
-    ::new (static_cast<void*>(dest)) bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> >(static_cast<bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> >&&>(src));
+    ::new (dest) bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> >(static_cast<bnet::_impl::_detail::FixedString<char, 32, 1, 1, bnet::_impl::StdAllocator<char> >&&>(src));
 }
 }   // namespace ns_std_allocator_traits_construct_FixedString_32
 
@@ -7615,7 +7615,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -7817,7 +7817,7 @@ public:
     T* allocate(size_t count);
     void deallocate(T* ptr, size_t count);
 
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
     void destroy(T* ptr) { ptr->~T(); }
     size_t max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -8023,7 +8023,7 @@ struct String
 
 struct Allocator
 {
-    void construct(String* p) { ::new ((void*)p) String(); }
+    void construct(String* p) { ::new (p) String(); }
     void destroy(String* p) { std_Wrap_alloc_destroy_FixedString_128(this, p); }
 };
 
@@ -8122,7 +8122,7 @@ struct Element {
 void std_Wrap_alloc_construct_FixedString_128(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_FixedString_128
 
@@ -8138,7 +8138,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_FixedString_128(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_FixedString_128
 
@@ -8456,7 +8456,7 @@ struct FixedStringVector {
     FixedString128* end;
 
     bool Inside(const FixedString128* p) const { return p < last && first <= p; }
-    void Construct(FixedString128* p, FixedString128&& v) { ::new ((void*)p) FixedString128(static_cast<FixedString128&&>(v)); }
+    void Construct(FixedString128* p, FixedString128&& v) { ::new (p) FixedString128(static_cast<FixedString128&&>(v)); }
 
     void std_vector_push_back_FixedString_128(FixedString128&& v);
 };
@@ -8943,7 +8943,7 @@ struct Element {
 
 void std_Alloc_construct_Fn_FixedString_10(void *allocator, void *unused, Element *ptr, Element *value)
 {
-	::new (static_cast<void *>(ptr)) Element(*value);
+	::new (ptr) Element(*value);
 }
 }   // namespace ns_std_Alloc_construct_Fn_FixedString_10
 
@@ -9249,7 +9249,7 @@ Elem* std_Uninit_move_FixedString_10(Elem* first, Elem* last, Elem* dest, Alloc&
     Elem* next = dest;
     try {
         for (; first != last; ++dest, ++first) {
-            ::new (static_cast<void*>(dest)) Elem(*first);
+            ::new (dest) Elem(*first);
         }
     } catch (...) {
         for (; next != dest; ++next) {
@@ -9291,7 +9291,7 @@ struct FixedString64 {
 
 void std_Wrap_alloc_construct_FixedString_10(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_FixedString_10
 
@@ -9307,7 +9307,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_FixedString_10(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_FixedString_10
 
@@ -9970,7 +9970,7 @@ bool std_atomic_compare_exchange_strong_explicit(std::atomic_llong* target, long
     else
         order = std_Memory_order_upper_bound_Upper[successOrder][failureOrder];
 
-    unsigned long long* storage = reinterpret_cast<unsigned long long*>(&target->_My_val);
+    unsigned long long* storage = &target->_My_val;
     int exchanged;
     switch (order) {
     case std::memory_order_relaxed:
@@ -10249,7 +10249,7 @@ Connection *std_Uninit_move_NetworkLoop(Connection *first, Connection *last, Con
     try
     {
         for (; first != last; ++dest, ++first)
-            ::new ((void *)dest) Connection(*first);
+            ::new (dest) Connection(*first);
     }
     catch (...)
     {
@@ -10328,7 +10328,7 @@ public:
 
 void std_allocator_traits_construct_NetworkLoop(void* unused, Object* dest, const Object& source)
 {
-    ::new ((void*)dest) Object(source);
+    ::new (dest) Object(source);
 }
 }   // namespace ns_std_allocator_traits_construct_NetworkLoop
 

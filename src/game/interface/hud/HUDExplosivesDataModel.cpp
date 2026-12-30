@@ -1940,7 +1940,7 @@ void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(__int64 ob
     unsigned int value6;
     ptr = obj + 40;
     BSSpinLock_Lock(ptr, 0);
-    if (*(unsigned char*)((char*)obj + 0x20) != 0) {
+    if (*(unsigned char*)(obj + 0x20) != 0) {
         value = obj + 8;
         value2 = (__int64)&locals;
         locals.fifth = (unsigned char)0;
@@ -1978,14 +1978,14 @@ void BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent(__int64 ob
     BSTArrayHeapAllocator_dtor(value4);
     done:
     if (ptr != 0) {
-        value6 = *(int*)((char*)ptr + 4);
+        value6 = *(int*)(ptr + 4);
         if (value6 + -1 == 0) {
             *(int*)ptr = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((long*)((char*)ptr + 4), (long)0, (long)(int)value6);
+            _InterlockedCompareExchange((long*)(ptr + 4), (long)0, (long)(int)value6);
             return;
         }
-        _InterlockedDecrement((long*)((char*)ptr + 4));
+        _InterlockedDecrement((long*)(ptr + 4));
     }
 }
 }   // namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_BroadcastEvent
@@ -2791,7 +2791,7 @@ struct Arr : public BSTArrayHeapAllocator {
 bool Arr::SetSize(uint32_t auiNewSize) {
     bool bResult = true;
     if (auiNewSize == 0) {
-        if (reinterpret_cast<Elem*>(data)) {
+        if (data) {
             uiSize = 0;
         }
     } else if (auiNewSize == uiSize) {

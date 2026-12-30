@@ -951,7 +951,7 @@ struct SecondInterface {virtual void Second()=0;};
 struct DownloadSource:FirstInterface,SecondInterface {};
 class _bnet_DownloadFlow_ctor {public:_bnet_DownloadFlow_ctor(void*,void*,SecondInterface*,void*,void*,unsigned,void*,void*,void*,void*,void*);};
 // src: allocation and DownloadFlow constructor call, 0x1425e0990
-_bnet_DownloadFlow_ctor* bnet_impl_Memory_New_FixedWorkMemory(void* a,void* const& b,DownloadSource* const& c,void* d,void* e,unsigned const& f,void* const& g,void* const& h,void* const& i,void* j,void* k){return new(bnet_impl_Memory_s_allocator(0x101940)) _bnet_DownloadFlow_ctor(a,b,static_cast<SecondInterface*>(c),d,e,f,g,h,i,j,k);}
+_bnet_DownloadFlow_ctor* bnet_impl_Memory_New_FixedWorkMemory(void* a,void* const& b,DownloadSource* const& c,void* d,void* e,unsigned const& f,void* const& g,void* const& h,void* const& i,void* j,void* k){return new(bnet_impl_Memory_s_allocator(0x101940)) _bnet_DownloadFlow_ctor(a,b,c,d,e,f,g,h,i,j,k);}
 }   // namespace ns_bnet_impl_Memory_New_FixedWorkMemory
 
 // @f4 0x1425e0a90
@@ -4011,7 +4011,7 @@ struct InterfaceB { unsigned __int64 field00; };
 struct ContextB:public PrefixB,public InterfaceB {};
 class _bnet_AccountQuickCreateFlow_ctor { public: _bnet_AccountQuickCreateFlow_ctor(void*,InterfaceA*,void*,unsigned int,InterfaceB*,void*,void*); };
 _bnet_AccountQuickCreateFlow_ctor* bnet_impl_Memory_New_AccountQuickCreateFlow_AccountQuickCreationInfo(void* first,ContextA* const& second,void* third,const unsigned int& fourth,ContextB* fifth,void* sixth,void* seventh) {
- return new(bnet_impl_Memory_s_allocator(0x5c8)) _bnet_AccountQuickCreateFlow_ctor(first,static_cast<InterfaceA*>(second),third,fourth,static_cast<InterfaceB*>(fifth),sixth,seventh);
+ return new(bnet_impl_Memory_s_allocator(0x5c8)) _bnet_AccountQuickCreateFlow_ctor(first,second,third,fourth,fifth,sixth,seventh);
 }
 }   // namespace ns_bnet_impl_Memory_New_AccountQuickCreateFlow_AccountQuickCreationInfo
 
@@ -4140,7 +4140,7 @@ struct InterfaceB { unsigned __int64 field00; };
 struct ContextB:public PrefixB,public InterfaceB {};
 class _bnet_ExternalAuthenticationFlow_ctor { public: _bnet_ExternalAuthenticationFlow_ctor(void*,InterfaceA*,void*,void*,unsigned int,InterfaceB*,void*,void*); };
 _bnet_ExternalAuthenticationFlow_ctor* bnet_impl_Memory_New_ExternalAuthenticationFlow_ExternalAuthInfo_AccountResult(void* first,ContextA* const& second,void* third,void* fourth,const unsigned int& fifth,ContextB* sixth,void* seventh,void* eighth) {
- return new(bnet_impl_Memory_s_allocator(0x5b8)) _bnet_ExternalAuthenticationFlow_ctor(first,static_cast<InterfaceA*>(second),third,fourth,fifth,static_cast<InterfaceB*>(sixth),seventh,eighth);
+ return new(bnet_impl_Memory_s_allocator(0x5b8)) _bnet_ExternalAuthenticationFlow_ctor(first,second,third,fourth,fifth,sixth,seventh,eighth);
 }
 }   // namespace ns_bnet_impl_Memory_New_ExternalAuthenticationFlow_Network_ExternalAuthInfo
 
@@ -4190,7 +4190,7 @@ struct InterfaceB { unsigned __int64 field00; };
 struct ContextB:public PrefixB,public InterfaceB {};
 class _bnet_GameAccountExternalAuthenticationFlow_ctor { public: _bnet_GameAccountExternalAuthenticationFlow_ctor(void*,InterfaceA*,void*,unsigned int,InterfaceB*,void*,void*); };
 _bnet_GameAccountExternalAuthenticationFlow_ctor* bnet_impl_Memory_New_GameAccountExternalAuthenticationFlow_ExternalAuthInfo(void* first,ContextA* const& second,void* third,const unsigned int& fourth,ContextB* fifth,void* sixth,void* seventh) {
- return new(bnet_impl_Memory_s_allocator(0x5b0)) _bnet_GameAccountExternalAuthenticationFlow_ctor(first,static_cast<InterfaceA*>(second),third,fourth,static_cast<InterfaceB*>(fifth),sixth,seventh);
+ return new(bnet_impl_Memory_s_allocator(0x5b0)) _bnet_GameAccountExternalAuthenticationFlow_ctor(first,second,third,fourth,fifth,sixth,seventh);
 }
 }   // namespace ns_bnet_impl_Memory_New_GameAccountExternalAuthenticationFlow_ExternalAuthInfo
 
@@ -4338,7 +4338,7 @@ struct InterfaceB { unsigned __int64 field00; };
 struct ContextB:public PrefixB,public InterfaceB {};
 class _bnet_GameAccountLinkFlow_ctor { public: _bnet_GameAccountLinkFlow_ctor(void*,InterfaceA*,void*,void*,void*,unsigned int,InterfaceB*,void*,void*); };
 _bnet_GameAccountLinkFlow_ctor* bnet_impl_Memory_New_GameAccountLinkFlow_AuthScheme(void* first,ContextA* const& second,void* third,void* fourth,void* const& fifth,const unsigned int& sixth,ContextB* seventh,void* eighth,void* ninth) {
- return new(bnet_impl_Memory_s_allocator(0x180)) _bnet_GameAccountLinkFlow_ctor(first,static_cast<InterfaceA*>(second),third,fourth,fifth,sixth,static_cast<InterfaceB*>(seventh),eighth,ninth);
+ return new(bnet_impl_Memory_s_allocator(0x180)) _bnet_GameAccountLinkFlow_ctor(first,second,third,fourth,fifth,sixth,seventh,eighth,ninth);
 }
 }   // namespace ns_bnet_impl_Memory_New_GameAccountLinkFlow_AuthScheme
 
@@ -4353,7 +4353,7 @@ struct InterfaceB { unsigned __int64 field00; };
 struct ContextB:public PrefixB,public InterfaceB {};
 class _bnet_GameAccountUserCredentialsAuthenticationFlow_ctor { public: _bnet_GameAccountUserCredentialsAuthenticationFlow_ctor(void*,InterfaceA*,void*,void*,unsigned int,InterfaceB*,void*,void*); };
 _bnet_GameAccountUserCredentialsAuthenticationFlow_ctor* bnet_impl_Memory_New_GameAccountUserCredentialsAuthenticationFlow_AccountResult(void* first,ContextA* const& second,void* const& third,void* const& fourth,const unsigned int& fifth,ContextB* sixth,void* seventh,void* eighth) {
- return new(bnet_impl_Memory_s_allocator(0x180)) _bnet_GameAccountUserCredentialsAuthenticationFlow_ctor(first,static_cast<InterfaceA*>(second),third,fourth,fifth,static_cast<InterfaceB*>(sixth),seventh,eighth);
+ return new(bnet_impl_Memory_s_allocator(0x180)) _bnet_GameAccountUserCredentialsAuthenticationFlow_ctor(first,second,third,fourth,fifth,sixth,seventh,eighth);
 }
 }   // namespace ns_bnet_impl_Memory_New_GameAccountUserCredentialsAuthenticationFlow_Network
 
@@ -4500,7 +4500,7 @@ struct InterfaceB { unsigned __int64 field00; };
 struct ContextB:public PrefixB,public InterfaceB {};
 class _bnet_SessionAnonymousCreateFlow_ctor { public: _bnet_SessionAnonymousCreateFlow_ctor(void*,InterfaceA*,InterfaceB*,void*,void*); };
 _bnet_SessionAnonymousCreateFlow_ctor* bnet_impl_Memory_New_SessionAnonymousCreateFlow_AccountResult(void* first,ContextA* const& second,ContextB* third,void* fourth,void* fifth) {
- return new(bnet_impl_Memory_s_allocator(0x180)) _bnet_SessionAnonymousCreateFlow_ctor(first,static_cast<InterfaceA*>(second),static_cast<InterfaceB*>(third),fourth,fifth);
+ return new(bnet_impl_Memory_s_allocator(0x180)) _bnet_SessionAnonymousCreateFlow_ctor(first,second,third,fourth,fifth);
 }
 }   // namespace ns_bnet_impl_Memory_New_SessionAnonymousCreateFlow_Network
 
@@ -4515,7 +4515,7 @@ struct InterfaceB { unsigned __int64 field00; };
 struct ContextB:public PrefixB,public InterfaceB {};
 class _bnet_SessionQuickCreateFlow_ctor { public: _bnet_SessionQuickCreateFlow_ctor(void*,InterfaceA*,void*,unsigned int,InterfaceB*,void*,void*); };
 _bnet_SessionQuickCreateFlow_ctor* bnet_impl_Memory_New_SessionQuickCreateFlow_AccountQuickCreationInfo(void* first,ContextA* const& second,void* third,const unsigned int& fourth,ContextB* fifth,void* sixth,void* seventh) {
- return new(bnet_impl_Memory_s_allocator(0x180)) _bnet_SessionQuickCreateFlow_ctor(first,static_cast<InterfaceA*>(second),third,fourth,static_cast<InterfaceB*>(fifth),sixth,seventh);
+ return new(bnet_impl_Memory_s_allocator(0x180)) _bnet_SessionQuickCreateFlow_ctor(first,second,third,fourth,fifth,sixth,seventh);
 }
 }   // namespace ns_bnet_impl_Memory_New_SessionQuickCreateFlow_AccountQuickCreationInfo
 
@@ -4608,7 +4608,7 @@ struct InterfaceB { unsigned __int64 field00; };
 struct ContextB:public PrefixB,public InterfaceB {};
 class _bnet_UserCredentialsAuthenticationFlow_ctor { public: _bnet_UserCredentialsAuthenticationFlow_ctor(void*,InterfaceA*,void*,void*,unsigned int,InterfaceB*,void*,void*); };
 _bnet_UserCredentialsAuthenticationFlow_ctor* bnet_impl_Memory_New_UserCredentialsAuthenticationFlow_AccountResult(void* first,ContextA* const& second,void* const& third,void* const& fourth,const unsigned int& fifth,ContextB* sixth,void* seventh,void* eighth) {
- return new(bnet_impl_Memory_s_allocator(0x180)) _bnet_UserCredentialsAuthenticationFlow_ctor(first,static_cast<InterfaceA*>(second),third,fourth,fifth,static_cast<InterfaceB*>(sixth),seventh,eighth);
+ return new(bnet_impl_Memory_s_allocator(0x180)) _bnet_UserCredentialsAuthenticationFlow_ctor(first,second,third,fourth,fifth,sixth,seventh,eighth);
 }
 }   // namespace ns_bnet_impl_Memory_New_UserCredentialsAuthenticationFlow_Network
 
@@ -7721,7 +7721,7 @@ struct AllocationInterface { unsigned __int64 field00; };
 struct FactoryContext:public ContextPrefix,public AllocationInterface {};
 class _bnet_FileChunk_ctor { public: _bnet_FileChunk_ctor(AllocationInterface*,void*,void*,void*,void*); };
 _bnet_FileChunk_ctor* bnet_impl_Memory_New_FileChunk_SharedMutex(FactoryContext* const& first,void* const& second,void* const& third,void* const& fourth,void* const& fifth) {
- return new(bnet_impl_Memory_s_allocator(0x30)) _bnet_FileChunk_ctor(static_cast<AllocationInterface*>(first),second,third,fourth,fifth);
+ return new(bnet_impl_Memory_s_allocator(0x30)) _bnet_FileChunk_ctor(first,second,third,fourth,fifth);
 }
 }   // namespace ns_bnet_impl_Memory_New_FileChunk_SharedMutex
 

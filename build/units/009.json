@@ -80088,6 +80088,7 @@
 "??$visit_item@VStructInst@hks@hkbInternal@ns_hkbInternal_hks_Visitor_visit_children_HksObject@@@Visitor@hks@hkbInternal@ns_hkbInternal_hks_Visitor_visit_children_HksObject@@IEAAXPEAVStructInst@123@@Z":"0x141a47740",
 "??$visit_item@VStructInst@hks@hkbInternal@ns_hkbInternal_hks_Visitor_visit_children_StructInst@@@Visitor@hks@hkbInternal@ns_hkbInternal_hks_Visitor_visit_children_StructInst@@IEAAXPEAVStructInst@123@@Z":"0x141a47740",
 "??$visit_item@VUpValue@hks@hkbInternal@ns_hkbInternal_hks_Visitor_visit_children_HksClosure@@@Visitor@hks@hkbInternal@ns_hkbInternal_hks_Visitor_visit_children_HksClosure@@IEAAXPEAVUpValue@123@@Z":"0x141a478b0",
+"??$visit_item@X@Visitor@hks@hkbInternal@ns_hkbInternal_hks_Visitor_visit_children_StructInst@@IEAAXPEAX@Z":"0x141a46b40",
 "??0BytecodeReader@hks@hkbInternal@ns_hkbInternal_hks_CompilerFunc@@QEAA@PEAUlua_State@23@P6APEBD0PEAXPEA_K@Z1PEBD_KPEBUHksCompilerSettings@23@@Z":"0x141a198d0",
 "??0CodeGenerator@hks@hkbInternal@ns_hkbInternal_hks_CompilerFunc@@QEAA@PEAUlua_State@23@PEAVCompilerStateInterface@123@AEBUHksCompilerSettings@23@@Z":"0x141a221f0",
 "??0CompilerLexer@hks@hkbInternal@ns_hkbInternal_hks_CompilerFunc@@QEAA@PEAUlua_State@23@VCompilerReader@123@PEBDPEAVCompilerStateInterface@123@@Z":"0x141a1ebc0",

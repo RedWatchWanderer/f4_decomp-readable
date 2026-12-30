@@ -187,7 +187,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
@@ -626,7 +626,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
@@ -2490,7 +2490,7 @@ template <class T> class ConstructorPOD
 {
 public:
     static void Construct(void* p) {}
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void DestructArray(T* p, UPInt count) {}
 };
 

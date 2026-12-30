@@ -257,7 +257,7 @@ void SendHUDMessage::DisplayQuestStarted(TESQuest& arQuest)
         }
         BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<BSTEventSourceHUDNotificationEvent*>(reinterpret_cast<uint8_t*>(source) + 0x10), result);
     }
-    *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(&event) + 0x38) = 0;
+    *(reinterpret_cast<uint8_t*>(&event) + 0x38) = 0;
     BSFixedStringCS_dtor(reinterpret_cast<BSFixedStringCS*>(reinterpret_cast<uint8_t*>(&event) + 8));
     BSFixedString_dtor(&event.name);
 }
@@ -279,7 +279,7 @@ extern "C" void SendHUDMessage_DisplayQuestFailed(void* a)
 {
     uint8_t buf[0x38];
     void* r = HUDNotificationEvent_ctor_BSFixedString_TESQuest(buf, &HUDCRC32_HDT_QUEST_FAILED, a);
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
+    if (*(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
         void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
             p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -368,7 +368,7 @@ extern "C" void SendHUDMessage_DisplayObjectiveStarted(void* a)
 {
     uint8_t buf[0x38];
     void* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_ADDED, a);
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
+    if (*(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
         void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
             p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -397,7 +397,7 @@ extern "C" void SendHUDMessage_DisplayObjectiveFailed(void* a)
 {
     uint8_t buf[0x38];
     void* r = HUDNotificationEvent_ctor_BGSQuestObjective(buf, &HUDCRC32_HDT_OBJECTIVE_FAILED, a);
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
+    if (*(reinterpret_cast<uint8_t*>(r) + 0x3C) == 0) {
         void* p = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (p == nullptr) {
             p = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -494,7 +494,7 @@ extern "C" void SendHUDMessage_ShowDiscoveryNotification(void* arMarkerData, voi
 {
     uint8_t buf[0x40];
     void* result = HUDNotificationEvent_ctor_MapMarkerData(buf, arMarkerData, arXPChangeData);
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x3C) == 0) {
+    if (*(reinterpret_cast<uint8_t*>(result) + 0x3C) == 0) {
         void* global = BSTSingletonSDMBase_pinstanceS_HUDNotificationEvent;
         if (global == nullptr) {
             global = BSTGlobalEvent_EventSource_HUDNotificationEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDNotificationEvent, reinterpret_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -502,7 +502,7 @@ extern "C" void SendHUDMessage_ShowDiscoveryNotification(void* arMarkerData, voi
         }
         BSTEventSource_HUDNotificationEvent_Notify(reinterpret_cast<uint8_t*>(global) + 0x10, result);
     }
-    reinterpret_cast<uint8_t*>(buf)[0x38] = 0;
+    buf[0x38] = 0;
     BSFixedStringCS_dtor(buf + 8);
     BSFixedString_dtor(buf);
 }

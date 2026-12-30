@@ -226,7 +226,7 @@ static inline bool TestFlagBit(const unsigned int& auiFlags, unsigned int auiBit
 static inline int GetSitSleepState(Actor* apActor)
 {
     __assume(apActor != 0);
-    ActorState* pState = static_cast<ActorState*>(apActor);
+    ActorState* pState = apActor;
     typedef int (__fastcall *Fn)(ActorState*);
     return (*reinterpret_cast<Fn**>(pState))[0x120 / 8](pState);
 }
@@ -344,10 +344,10 @@ void AIProcess::ProcessBuyObject_High(Actor* apActor)
                             spact = spOwner;
                         }
                     }
-                    TESForm* pBase = reinterpret_cast<ExtraDataList*>(apActor->spExtraList.pPtr)->GetLevCreaOriginalBase();
+                    TESForm* pBase = apActor->spExtraList.pPtr->GetLevCreaOriginalBase();
                     if (!pBase)
                         pBase = apActor->data.pObjectReference;
-                    reinterpret_cast<ExtraDataList*>(spref2->spExtraList.pPtr)->SetOwnership(pBase, false);
+                    spref2->spExtraList.pPtr->SetOwnership(pBase, false);
                     TESObjectREFR_ActivateRef(spref2, apActor, pAcquireObject->pObject, 1, false, false, false);
                     if (spact) {
                         if (pAcquireObject->spExtra) {

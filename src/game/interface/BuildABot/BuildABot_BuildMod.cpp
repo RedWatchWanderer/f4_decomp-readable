@@ -107,8 +107,8 @@ public:
             this->size = 0;
         }
     }
-    iterator begin() { return iterator(this->size ? static_cast<T*>(this->data) : 0); }
-    iterator end() { return iterator(this->size ? static_cast<T*>(this->data) + this->size : 0); }
+    iterator begin() { return iterator(this->size ? this->data : 0); }
+    iterator end() { return iterator(this->size ? this->data + this->size : 0); }
 };
 struct ModLambda { NiPointer<TESObjectREFR>* psprobot; BGSObjectInstanceExtra** ppobjectInstanceExtra; };
 struct LooseInner { BGSObjectInstanceExtra** ppobjectInstanceExtra; };

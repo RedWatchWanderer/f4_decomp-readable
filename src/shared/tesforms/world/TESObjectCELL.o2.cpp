@@ -2476,7 +2476,7 @@ void BSTScatterTableBase_KillTable_NiPointer_BSMultiBoundNode(HashTable* table, 
         {
             HashEntry* block = table->buckets;
             if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), block, 0);
             table->count = 0;
             table->buckets = 0;
@@ -4053,14 +4053,14 @@ struct PoolBlock
     {
         const size_t nextOffset = 0x20;
         return *reinterpret_cast<PoolBlock**>(
-            reinterpret_cast<char*>(this) + nextOffset);
+            this + nextOffset);
     }
 
     uint32_t& UsedCount()
     {
         const size_t usedCountOffset = 0x68;
         return *reinterpret_cast<uint32_t*>(
-            reinterpret_cast<char*>(this) + usedCountOffset);
+            this + usedCountOffset);
     }
 };
 
@@ -5582,7 +5582,7 @@ struct RefBase {
 
 struct RefObj : PadBase, RefBase {
     uint32_t DecRef() {
-        RefBase* b = static_cast<RefBase*>(this);
+        RefBase* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
             b->ReleaseThis();
@@ -5817,7 +5817,7 @@ struct RefBase {
 
 struct RefObj : PadBase, RefBase {
     uint32_t DecRef() {
-        RefBase* b = static_cast<RefBase*>(this);
+        RefBase* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
             b->ReleaseThis();
@@ -6313,9 +6313,9 @@ void BSTScatterTableBase_dtor_BGSWaterCollisionManager(Table* table)
             } while (remaining != 0);
         }
         entry = table->buckets;
-        if ((*reinterpret_cast<uint32_t*>(&MemoryManager_Instance_uiinitFence)) != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer), (int*)(reinterpret_cast<uint32_t*>(&MemoryManager_Instance_uiinitFence)));
-        MemoryManager_Deallocate((uint64_t*)(reinterpret_cast<uint8_t*>(&MemoryManager_Instance_cbuffer)), entry, false);
+        if ((*&MemoryManager_Instance_uiinitFence) != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (int*)(&MemoryManager_Instance_uiinitFence));
+        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), entry, false);
         table->count = 0;
         table->unk08 = 0;
         table->buckets = 0;
@@ -8215,7 +8215,7 @@ struct HavokThreadMemory
     {
         const size_t heapOffset = 0x58;
         return *reinterpret_cast<HavokAllocator* const*>(
-            reinterpret_cast<const char*>(this) + heapOffset);
+            this + heapOffset);
     }
 };
 
@@ -8409,7 +8409,7 @@ unsigned int BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add(Obje
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Type3_0* v3 = (Type3_0*)apArg1->p0;
+	Type3_0* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u8);
@@ -9845,7 +9845,7 @@ struct RefBase {
 
 struct RefObj : PadBase, RefBase {
     uint32_t DecRef() {
-        RefBase* b = static_cast<RefBase*>(this);
+        RefBase* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
             b->ReleaseThis();
@@ -10185,7 +10185,7 @@ struct RefBase {
 
 struct RefObj : PadBase, RefBase {
     uint32_t DecRef() {
-        RefBase* b = static_cast<RefBase*>(this);
+        RefBase* b = this;
         uint32_t r = (uint32_t)_InterlockedDecrement(&b->refCount);
         if ((r & 0x3ff) == 0) {
             b->ReleaseThis();
@@ -10407,7 +10407,7 @@ void BSTObjectArena_ClearFront_hknpBodyCinfo(Object* apArg1, unsigned char apArg
     hkStringPtr_dtor(&value2->m20);
     Object3* value4 = apArg1->m8;
     (*(__int64*)&apArg1->m30) += 0x60;
-    if ((void*)apArg1->m30 >= (void*)&value4->mc00)
+    if (apArg1->m30 >= (void*)&value4->mc00)
     {
         BSTObjectArena_RemoveHeadPage_hknpBodyCinfo(apArg1, apArg2);
     }
@@ -11865,7 +11865,7 @@ int64_t * NavMeshArray_GetNavMeshByID(int64_t *a1,int64_t *a2,unsigned int a3)
         l1 = ((int64_t *)*a1)[u4];
         *a2 = l1;
         if (l1 != 0) {
-          _InterlockedIncrement((long *)((uint8_t *)l1 + 0x30));
+          _InterlockedIncrement((long *)(l1 + 0x30));
         }
         {
           BSReadWriteLock_UnlockRead((uint64_t)(&NavMeshArray_ArrayAccessLock));
@@ -12621,13 +12621,13 @@ void* BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEnd(vo
 // @f4 0x1403db9d0
 namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd(Obj* self) { return (Obj*)((char*)self + 0x3000); }
+Obj* BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd(Obj* self) { return (Obj*)(self + 0x3000); }
 }   // namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd
 
 // @f4 0x1403db9e0
 namespace ns_BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* self) { return (Obj*)((char*)self + 0xc00); }
+Obj* BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* self) { return (Obj*)(self + 0xc00); }
 }   // namespace ns_BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
 
 // @f4 0x1403db9f0
@@ -12679,7 +12679,7 @@ void* BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEndT(v
 // @f4 0x1403dba50
 namespace ns_BSTObjectArena_PageEndT_hknpBodyCinfo {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEndT_hknpBodyCinfo(Obj* self) { return (Obj*)((char*)self + 0xc00); }
+Obj* BSTObjectArena_PageEndT_hknpBodyCinfo(Obj* self) { return (Obj*)(self + 0xc00); }
 }   // namespace ns_BSTObjectArena_PageEndT_hknpBodyCinfo
 
 // @f4 0x1403dba60
@@ -13269,7 +13269,7 @@ public:
         }
     }
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -13311,7 +13311,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

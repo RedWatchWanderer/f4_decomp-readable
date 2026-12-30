@@ -1851,13 +1851,13 @@ void hkbInternal_hks_CodeGenerator_onAssignmentStart(void* apArg1, int apArg2)
     if (1 == apArg2)
     {
         int value5;
-        result = (Object*)hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
+        result = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
         if (6 > result->m0) {
             value3 = result;
             L_31: ;
             value5 = 0;
         } else {
-            result2 = (Object*)hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
+            result2 = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
             if (0xa < result2->m0)
             {
                 value3 = result2;
@@ -1866,16 +1866,16 @@ void hkbInternal_hks_CodeGenerator_onAssignmentStart(void* apArg1, int apArg2)
             value5 = 1;
         }
         result3 = hkbInternal_hks_CodeGenerator_checkCondition(apArg1, value5, "syntax error (non-variable on the right hand side of an assignment)");
-        result4 = (Object2*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+        result4 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
         sub = (Object3*)&result4->m1138;
-        result5 = (Object*)hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
+        result5 = hkbInternal_hks_CodeGenerator_getTopExp(apArg1);
         result6 = hkbInternal_hks_CodeGenerator_ExpDescription_operator_assign((sub->m1f8), result5);
         result7 = hkbInternal_hks_HksDynamicVector_increment_ExpDescription_4(sub);
         result8 = hkbInternal_hks_CodeGenerator_getExpStack(apArg1);
         hkbInternal_hks_HksDynamicVector_increment_ExpDescription_8(result8);
         return;
     }
-    result9 = (Object2*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    result9 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     int value19;
     if ((&result9->m1328->m0)[0] < 6) {
         value16 = result9->m1328;
@@ -1883,7 +1883,7 @@ void hkbInternal_hks_CodeGenerator_onAssignmentStart(void* apArg1, int apArg2)
         L_b6: ;
         value19 = 0;
     } else {
-        result10 = (Object2*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+        result10 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
         if (0xa < result10->m1328->m0)
         {
             value15 = result10;
@@ -4059,7 +4059,7 @@ struct CodeGenerator
 // src: PC_PDB_2019 0x141a26ee0
 void CodeGenerator::leaveBlock()
 {
-    Object* result = (Object*)hkbInternal_hks_CodeGenerator_getTopFun(this);
+    Object* result = hkbInternal_hks_CodeGenerator_getTopFun(this);
     Object2* value2 = result->m390;
     hkbInternal_hks_HksDynamicVector_decrement_BlockState(&result->m260);
     hkbInternal_hks_CodeGenerator_removeBlockVars(this, value2->mc);
@@ -4067,8 +4067,8 @@ void CodeGenerator::leaveBlock()
     {
         hkbInternal_hks_CodeGenerator_appendCodeABC(this, 0 + 0x41, value2->mc, 0, 0);
     }
-    Object* result5 = (Object*)hkbInternal_hks_CodeGenerator_getTopFun(this);
-    Object* result6 = (Object*)hkbInternal_hks_CodeGenerator_getTopFun(this);
+    Object* result5 = hkbInternal_hks_CodeGenerator_getTopFun(this);
+    Object* result6 = hkbInternal_hks_CodeGenerator_getTopFun(this);
     result6->mc44 = result5->me88;
     hkbInternal_hks_CodeGenerator_patchJumpsToHere(this, value2->m0);
 }
@@ -7256,7 +7256,7 @@ int CodeGenerator::fixExpressionToAnyRegister(Object* exp)
             return exp->m8;
         }
         int value3 = exp->m8;
-        Object2* result3 = (Object2*)hkbInternal_hks_CodeGenerator_getTopFun(this);
+        Object2* result3 = hkbInternal_hks_CodeGenerator_getTopFun(this);
         if ((unsigned int)value3 >= result3->me88)
         {
             hkbInternal_hks_CodeGenerator_transformJumpyToRegister(this, exp, value3);
@@ -9685,7 +9685,7 @@ void hkbInternal_hks_CodeGenerator_patchJumpsToHere(void*,uint32_t);
 
 void hkbInternal_hks_CodeGenerator_emitGoIfTrue(void* self, Args* args)
 {
-    hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(self, (void*)args);
+    hkbInternal_hks_CodeGenerator_transformToRegister_hkbScriptInternal(self, args);
 
     int32_t value;
     switch (args->kind)
@@ -9906,10 +9906,10 @@ Object* hkbInternal_hks_CodeGenerator_getTopFun(void*);
 
 int hkbInternal_hks_CodeGenerator_emitCurrentLabel(void* apArg1)
 {
-    Object* result = (Object*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
-    Object* result2 = (Object*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object* result = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object* result2 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     result2->mf6c = result->m7e8;
-    Object* result3 = (Object*)hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
+    Object* result3 = hkbInternal_hks_CodeGenerator_getTopFun(apArg1);
     return result3->m7e8;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_emitCurrentLabel
@@ -18370,7 +18370,7 @@ static inline hkbInternal::hks::Metatable* metaFrom(hkbInternal::HksObject value
 template<int Slot>
 static inline hkbInternal::hks::Metatable* metaSlot(hkbInternal::HksObject value)
 {
-    const __m128 raw = _mm_loadu_ps(reinterpret_cast<const float*>(&value));
+    const __m128 raw = _mm_loadu_ps(&value);
     return reinterpret_cast<hkbInternal::hks::Metatable*>(reinterpret_cast<void*>(
         _mm_cvtsi128_si64(_mm_srli_si128(_mm_castps_si128(raw), 8))));
 }
@@ -20405,7 +20405,7 @@ void hkbInternal_hks_Serializer_persistLightUserData(ScriptContext* context)
     ScriptValue* value = (ScriptValue*)((uint8_t*)stack->stackTop - 0x10);
     void* result;
 
-    if ((uint8_t*)value >= (uint8_t*)stack->stackBase) {
+    if (value >= stack->stackBase) {
         uint32_t type = value->type & 0xf;
         if (type == 7)
             result = (uint8_t*)value->payload + 0x20;
@@ -22516,7 +22516,7 @@ void hkbInternal_hks_Visitor_visit_children_cclosure(Object2* apArg1, Object* ap
             uintptr_t base = (uintptr_t)apArg2 + 0x30;
             uint8_t* elem = (uint8_t*)(base + ((uintptr_t)cur << 4));
             value3 = elem;
-            apArg1->vf62((bool*)elem);
+            apArg1->vf62(elem);
             apArg1->vf101(elem);
             apArg1->vf23(elem);
             apArg1->vf140(elem);
@@ -23745,7 +23745,7 @@ void Visitor::visit_children(StructInst* obj)
             if ((unsigned __int64)m & 1)
                 visit_item((StructInst*)((unsigned __int64)m & ~1ull));
             else
-                visit_item((HashTable*)m);
+                visit_item(m);
         }
     }
 }
@@ -25787,23 +25787,23 @@ void hkbInternal_hks_HeapVisualizer_pre_cclosure(__int64 obj, __int64 obj2)
     __int64 cursor;
     unsigned int value;
     hkbInternal_hks_HeapVisualizer_print_object_start(obj, obj2, (__int64)str_c_function);
-    hkbInternal_hks_HeapVisualizer_write(obj, (__int64)str_upvalues_d_upvalues, (int)(unsigned int)*(short*)((char*)obj2 + 0x20));
+    hkbInternal_hks_HeapVisualizer_write(obj, (__int64)str_upvalues_d_upvalues, (int)(unsigned int)*(short*)(obj2 + 0x20));
     unsigned int index = 0;
-    if ((short)(unsigned short)index < (short)*(unsigned short*)((char*)obj2 + 0x20)) {
+    if ((short)(unsigned short)index < (short)*(unsigned short*)(obj2 + 0x20)) {
         cursor = obj2 + 48;
         do {
             if (cursor != 0) {
                 if (hkbInternal_hks_heavy(cursor) != 0) {
-                    hkbInternal_hks_HeapVisualizer_print_field_link(obj, index + 1, *(__int64*)((char*)cursor + 8), 0);
+                    hkbInternal_hks_HeapVisualizer_print_field_link(obj, index + 1, *(__int64*)(cursor + 8), 0);
                 }
             }
-            value = *(short*)((char*)obj2 + 0x20);
+            value = *(short*)(obj2 + 0x20);
             ++index;
             cursor += 16;
         } while ((int)index < (int)value);
     }
-    __int64 value2 = *(__int64*)((char*)obj2 + 0x18);
-    if (value2 != *(__int64*)((char*)*(__int64*)((char*)obj + 0x20) + 0x78)) {
+    __int64 value2 = *(__int64*)(obj2 + 0x18);
+    if (value2 != *(__int64*)((char*)*(__int64*)(obj + 0x20) + 0x78)) {
         hkbInternal_hks_HeapVisualizer_print_link(obj, value2, (__int64)str_environment);
     }
     hkbInternal_hks_HeapVisualizer_write(obj, (__int64)str_object_2);
@@ -28297,7 +28297,7 @@ __int64 hkbInternal_hks_base_assert(Object* apArg1)
     void* result2;
     int result3;
     result = hkbInternal_luaL_checkany(apArg1, 1);
-    if ((void*)apArg1->m50 < (void*)apArg1->m48)
+    if (apArg1->m50 < apArg1->m48)
     {
         if ((apArg1->m50->m0 & 0xf) != 0)
         {
@@ -28386,7 +28386,7 @@ int hkbInternal_hks_base_rawequal(Object* apArg1)
     hkbInternal_luaL_checkany(apArg1, 2);
     int value3;
     void* value4;
-    if ((void*)apArg1->m50 < (void*)apArg1->m48)
+    if (apArg1->m50 < apArg1->m48)
     {
         value3 = 0;
         value4 = apArg1->m50;
@@ -28398,7 +28398,7 @@ int hkbInternal_hks_base_rawequal(Object* apArg1)
     }
     void* value5;
     int value6;
-    if ((void*)&apArg1->m50->m10 < (void*)apArg1->m48)
+    if ((void*)&apArg1->m50->m10 < apArg1->m48)
     {
         value5 = &apArg1->m50->m10;
         value6 = 0;

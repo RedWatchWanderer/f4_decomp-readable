@@ -56,7 +56,7 @@ public:
     explicit CombatHandlePtr(Handle ahHandle)
     {
         BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(ahHandle, spObject);
-        pObject = static_cast<T*>(spObject);
+        pObject = spObject;
     }
     operator T*() const { return pObject; }
     T* operator->() const { return pObject; }

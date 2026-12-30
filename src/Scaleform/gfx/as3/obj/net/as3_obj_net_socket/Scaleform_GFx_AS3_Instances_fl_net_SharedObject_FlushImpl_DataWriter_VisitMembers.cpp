@@ -192,7 +192,7 @@ class ConstructorPOD
 public:
     static void Construct(void* p, const T& source)
     {
-        *(T*)p = source;
+        *p = source;
     }
     static void DestructArray(T*, UPInt) {}
 };
@@ -534,7 +534,7 @@ private:
         void PushBack(const ValueType& val)
         {
             if (Size < SS)
-                * reinterpret_cast<ValueType*>(StaticArray + Size * sizeof(T)) = val;
+                * (StaticArray + Size * sizeof(T)) = val;
             else
                 DynamicArray.PushBack(val);
 

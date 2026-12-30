@@ -455,7 +455,7 @@ struct Object
     uint8_t flag40;
     uint8_t flag41;
 
-    Object() : vtable(reinterpret_cast<uint8_t*>(&hkbSetWordVariableCommand_vftable)), flags(0xffff0001) {}
+    Object() : vtable(&hkbSetWordVariableCommand_vftable), flags(0xffff0001) {}
 };
 void hkStringPtr_ctor(StringHolder*);
 void hkStringPtr_operator_assign_char(StringHolder*, void*);
@@ -1625,7 +1625,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkbClientCharacterState(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 

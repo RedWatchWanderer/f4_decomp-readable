@@ -326,7 +326,7 @@ void Scaleform_RefCountImplCore_dtor(void*);
 
 void Scaleform_Render_Text_FontHandle_dtor(Object* object)
 {
-    object->vtable = reinterpret_cast<void**>(&Scaleform_Render_Text_FontHandle_vftable);
+    object->vtable = &Scaleform_Render_Text_FontHandle_vftable;
 
     if (object->resource != 0)
         Scaleform_RefCountImpl_Release(object->resource);

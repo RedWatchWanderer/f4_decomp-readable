@@ -583,7 +583,7 @@ void CombatCoveredPath_Start(CombatCoveredPath* apThis)
         }
         if (apThis->eState == 2)
         {
-            result2 = (Object2*)apThis->GetRequest();
+            result2 = apThis->GetRequest();
             if (!((((uint8_t)(result2->m144 >> 1) & 1)) == 0 || ((*(unsigned char*)&result2->m144) & 1) == 0))
             {
                 value3 = 2;
@@ -15370,7 +15370,7 @@ struct Arr {
     };
     uint32_t uiSize;
 
-    void* GetData() { return local ? static_cast<void*>(localBuf) : heapData; }
+    void* GetData() { return local ? localBuf : heapData; }
 
 
     bool SetSize(uint32_t auiNewSize);

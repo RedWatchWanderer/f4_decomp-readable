@@ -455,7 +455,7 @@ void* Actor_GetActorHandle(Object2*, void*);
 void DisarmEffect_Update(Object* apArg1, float apArg2)
 {
     auto t1 = apArg1->m58;
-    Object2* target = (Object2*)MagicTarget_GetTargetAsActor(t1);
+    Object2* target = MagicTarget_GetTargetAsActor(t1);
     uint32_t local;
     if (target)
     {

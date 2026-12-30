@@ -451,7 +451,7 @@ public:
 // One 0xA68-byte endpoint record per server.
 struct ServerEndpoint
 {
-    void* GetName() { return (char*)this + 0x120; }
+    void* GetName() { return this + 0x120; }
 };
 
 // reasoned name: fills in the endpoint record of one Bethesda.net server
@@ -459,7 +459,7 @@ void ConnectionInfo::SetServer(BNetServer::Type server, const char* url, const c
 {
     if (!(static_cast< int >( server ) >= 0 && server < BNetServer::Count))
         _wassert(str_static_cast_int_server, str_src_network_ConnectionInfo_cpp, 195);
-    ServerEndpoint* endpoint = (ServerEndpoint*)((char*)this + (ptrdiff_t)server * 0xA68);
+    ServerEndpoint* endpoint = (ServerEndpoint*)(this + (ptrdiff_t)server * 0xA68);
     bnet_impl_FixedWString_128_1_1_bnet_impl_StdAllocator_wchar_t_Set_uint64(endpoint->GetName(), name, bnet_impl_StringUtil_CodePointLength_char(name) + 1);
     bnet_ConnectionInfo_SetServer_2(url, port, extra, endpoint);
 }

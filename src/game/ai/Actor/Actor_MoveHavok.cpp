@@ -175,7 +175,7 @@ public:
         }
     }
 
-    TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(QBuffer())[auiIndex]; }
+    TElement& operator[](unsigned int auiIndex) { return QBuffer()[auiIndex]; }
 };
 
 class BSTArrayIteratorBase
@@ -246,7 +246,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 

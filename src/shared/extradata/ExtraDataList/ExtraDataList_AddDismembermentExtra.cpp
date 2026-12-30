@@ -49,7 +49,7 @@ public:
         else {
             v2 = (uint8_t *)0x0;
         }
-        ((::ExtraDataList *)(self))->AddExtra((::BSExtraData *)((uint8_t *)v2));
+        ((::ExtraDataList *)(self))->AddExtra((::BSExtraData *)(v2));
     }
     return (::ExtraDismemberedLimbs *)(v2);
 }

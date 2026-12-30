@@ -936,7 +936,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     T* QBuffer() const { return (T*)this->data; }
     T& operator[](unsigned int uiIndex) const { return QBuffer()[uiIndex]; }
-    const T& GetAt(unsigned int uiIndex) const { return *((T*)this->data + uiIndex); }
+    const T& GetAt(unsigned int uiIndex) const { return *(this->data + uiIndex); }
 };
 
 template <class T, class RefManager>
@@ -1216,7 +1216,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     T* QBuffer() const { return (T*)this->data; }
     T& operator[](unsigned int uiIndex) const { return QBuffer()[uiIndex]; }
-    const T& GetAt(unsigned int uiIndex) const { return *((T*)this->data + uiIndex); }
+    const T& GetAt(unsigned int uiIndex) const { return *(this->data + uiIndex); }
 };
 
 template <class T, class RefManager>

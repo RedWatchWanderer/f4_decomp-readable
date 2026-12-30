@@ -87,7 +87,7 @@ public:
 
     bool QEmpty() const { return size == 0; }
     uint32_t QSize() const { return size; }
-    T& operator[](uint32_t i) { return static_cast<T*>(this->QBuffer())[i]; }
+    T& operator[](uint32_t i) { return this->QBuffer()[i]; }
 
     BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer())); }
     BSTArrayIterator<T> end() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer()) + size); }

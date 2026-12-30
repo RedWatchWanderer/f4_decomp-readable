@@ -144,7 +144,7 @@ public:
         uint32_t raw = handle.handle;
         if (raw == 0)
         {
-            outPtr = static_cast<T*>(0);
+            outPtr = 0;
             return outPtr.m_pObject != 0;
         }
 
@@ -160,7 +160,7 @@ public:
             (entryFlags & 0x3E00000) != age ||
             outPtr.m_pObject->refObj.GetQSType() != index)
         {
-            outPtr = static_cast<T*>(0);
+            outPtr = 0;
         }
         return outPtr.m_pObject != 0;
     }

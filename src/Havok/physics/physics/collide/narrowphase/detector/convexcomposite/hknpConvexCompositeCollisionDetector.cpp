@@ -162,7 +162,7 @@ public:
   hknpManifoldCollisionCache *reserve() {
     return static_cast<hknpManifoldCollisionCache *>(
         m_currentByteOffset + 384 <= 4064
-            ? static_cast<void *>(m_currentBlock + 32 + m_currentByteOffset)
+            ? (m_currentBlock + 32 + m_currentByteOffset)
             : hkBlockStreamBase_Writer_allocateAndAccessNewBlock(this));
   }
 };

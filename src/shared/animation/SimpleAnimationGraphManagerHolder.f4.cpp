@@ -247,7 +247,7 @@ bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(
     filePathA.pScrapHeap = nullptr;
     filePathA.pBuffer = nullptr;
     filePathA.uiAllocSize = 0;
-    BSTArrayBase_ctor(static_cast<BSTArrayBase*>(&filePathA));
+    BSTArrayBase_ctor(&filePathA);
 
     if (AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(ar3DForInfo, 0, &strPath))
     {
@@ -290,7 +290,7 @@ bool SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_NiAVObject(
         filePathA.size = 0;
     }
 
-    BSTArrayBase_dtor(static_cast<BSTArrayBase*>(&filePathA));
+    BSTArrayBase_dtor(&filePathA);
     BSFixedString_dtor(&strPath);
     return result;
 }

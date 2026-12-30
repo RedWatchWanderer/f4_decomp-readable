@@ -3750,7 +3750,7 @@ template <class T, class TAllocator = BSTArrayHeapAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
 {
 public:
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(data)[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return data[auiIndex]; }
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
 };
 
@@ -4452,8 +4452,8 @@ public:
     bool QEmpty() const { return size == 0; }
     unsigned int QSize() const { return size; }
 
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer())); }
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(QEmpty() ? 0 : static_cast<T*>(this->QBuffer()) + size); }
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(QEmpty() ? 0 : this->QBuffer()); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(QEmpty() ? 0 : this->QBuffer() + size); }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
 };
@@ -4672,7 +4672,7 @@ void TESQuest::OutputAliases()
             {
                 BGSLocation* pLocation = 0;
                 if (pAliasedLocMap.GetAt(pLocAlias->uiAliasID, pLocation) && pLocation)
-                    PrintAliasForm("LOC '%s'-> '%s' (%08X)", pLocAlias->QName().QString(), (TESForm*)pLocation, ((TESForm*)pLocation)->GetFormID());
+                    PrintAliasForm("LOC '%s'-> '%s' (%08X)", pLocAlias->QName().QString(), pLocation, (pLocation)->GetFormID());
                 else
                     PrintAliasNone("LOC '%s'-> NONE", pLocAlias->QName().QString());
             }
@@ -4837,7 +4837,7 @@ public:
 	{
 		unsigned int uiIndex;
 		{
-			BSTArrayAllocatorFunctor<BlockAllocator> kAllocator(static_cast<BlockAllocator*>(this));
+			BSTArrayAllocatorFunctor<BlockAllocator> kAllocator(this);
 			uiIndex = AddUninitialized(kAllocator, this->QAllocSize(), sizeof(T));
 		}
 		if (uiIndex != static_cast<unsigned int>(-1))
@@ -5186,19 +5186,19 @@ public:
 
     __forceinline unsigned int GetIndex(BSTArrayIterator<T> aWhere) const
     {
-        return static_cast<unsigned int>(aWhere.pCurrent - static_cast<const T*>(this->QBuffer()));
+        return static_cast<unsigned int>(aWhere.pCurrent - this->QBuffer());
     }
 
     unsigned int GetIndex(BSTArrayConstIterator<T> aWhere) const
     {
-        return static_cast<unsigned int>(aWhere.pCurrent - static_cast<const T*>(this->QBuffer()));
+        return static_cast<unsigned int>(aWhere.pCurrent - this->QBuffer());
     }
 
     void RemoveFast(unsigned int aiIndex, unsigned int aiHowMany)
     {
         const unsigned int uiRemaining = size - aiIndex - aiHowMany;
         const unsigned int uiMoveCount = uiRemaining < aiHowMany ? uiRemaining : aiHowMany;
-        this->MoveItems(static_cast<T*>(this->QBuffer()), aiIndex, size - uiMoveCount, uiMoveCount, sizeof(T));
+        this->MoveItems(this->QBuffer(), aiIndex, size - uiMoveCount, uiMoveCount, sizeof(T));
         size -= aiHowMany;
     }
 
@@ -5938,7 +5938,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -8559,7 +8559,7 @@ public:
         return uiIndex;
     }
     T& operator[](uint32_t i) { return static_cast<T*>(Allocator::data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(Allocator::data)[i]; }
+    const T& operator[](uint32_t i) const { return Allocator::data[i]; }
     uint32_t QSize() const { return BSTArrayBase::size; }
 };
 
@@ -8649,7 +8649,7 @@ template<class T, unsigned int N>
 class BSTSmallArray : public BSTSmallArrayHeapAllocatorCore, public BSTArrayBase {
 public:
     ~BSTSmallArray() {
-        if (internal ? static_cast<void*>(&heap) : heap) {
+        if (internal ? &heap : heap) {
             Deallocate();
             size = 0;
         }

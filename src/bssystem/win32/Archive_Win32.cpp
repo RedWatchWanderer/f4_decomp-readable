@@ -1508,7 +1508,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree, L_CODES+1, bl_count);
+    gen_codes(static_ltree, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -1705,9 +1705,9 @@ inline void build_tree(deflate_state *s, tree_desc *desc)
 
     s->heap[--(s->heap_max)] = s->heap[SMALLEST];
 
-    gen_bitlen(s, (tree_desc *)desc);
+    gen_bitlen(s, desc);
 
-    gen_codes ((ct_data *)tree, max_code, s->bl_count);
+    gen_codes (tree, max_code, s->bl_count);
 }
 
 inline void scan_tree(deflate_state *s, ct_data *tree, int max_code)
@@ -1795,8 +1795,8 @@ inline int build_bl_tree(deflate_state *s)
 {
     int max_blindex;
 
-    scan_tree(s, (ct_data *)s->dyn_ltree, s->l_desc.max_code);
-    scan_tree(s, (ct_data *)s->dyn_dtree, s->d_desc.max_code);
+    scan_tree(s, s->dyn_ltree, s->l_desc.max_code);
+    scan_tree(s, s->dyn_dtree, s->d_desc.max_code);
 
     build_tree(s, (tree_desc *)(&(s->bl_desc)));
 
@@ -1828,10 +1828,10 @@ inline void send_all_trees(deflate_state *s, int lcodes, int dcodes, int blcodes
     }
     Tracev((stderr, "\nbl tree: sent %ld", s->bits_sent));
 
-    send_tree(s, (ct_data *)s->dyn_ltree, lcodes-1);
+    send_tree(s, s->dyn_ltree, lcodes-1);
     Tracev((stderr, "\nlit tree: sent %ld", s->bits_sent));
 
-    send_tree(s, (ct_data *)s->dyn_dtree, dcodes-1);
+    send_tree(s, s->dyn_dtree, dcodes-1);
     Tracev((stderr, "\ndist tree: sent %ld", s->bits_sent));
 }
 
@@ -2374,12 +2374,12 @@ void _tr_flush_block(deflate_state *s, charf *buf, ulg stored_len, int last)
 
     } else if (s->strategy == Z_FIXED || static_lenb == opt_lenb) {
         send_bits(s, (STATIC_TREES<<1)+last, 3);
-        compress_block(s, (ct_data *)static_ltree_2, (ct_data *)static_dtree);
+        compress_block(s, static_ltree_2, static_dtree);
     } else {
         send_bits(s, (DYN_TREES<<1)+last, 3);
         send_all_trees(s, s->l_desc.max_code+1, s->d_desc.max_code+1,
                        max_blindex+1);
-        compress_block(s, (ct_data *)s->dyn_ltree, (ct_data *)s->dyn_dtree);
+        compress_block(s, s->dyn_ltree, s->dyn_dtree);
     }
     init_block(s);
 
@@ -4680,7 +4680,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -4728,8 +4728,8 @@ int build_bl_tree(deflate_state *s)
 {
     int max_blindex;
 
-    scan_tree_2(s, (ct_data *)s->dyn_ltree, s->l_desc.max_code);
-    scan_tree_2(s, (ct_data *)s->dyn_dtree, s->d_desc.max_code);
+    scan_tree_2(s, s->dyn_ltree, s->l_desc.max_code);
+    scan_tree_2(s, s->dyn_dtree, s->d_desc.max_code);
 
     build_tree_2(s, (tree_desc *)(&(s->bl_desc)));
 
@@ -6230,7 +6230,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -6344,9 +6344,9 @@ void build_tree(deflate_state *s, tree_desc *desc)
 
     s->heap[--(s->heap_max)] = s->heap[SMALLEST];
 
-    gen_bitlen_2(s, (tree_desc *)desc);
+    gen_bitlen_2(s, desc);
 
-    gen_codes ((ct_data *)tree, max_code, s->bl_count);
+    gen_codes (tree, max_code, s->bl_count);
 }
 
 inline void scan_tree(deflate_state *s, ct_data *tree, int max_code)
@@ -6434,8 +6434,8 @@ inline int build_bl_tree(deflate_state *s)
 {
     int max_blindex;
 
-    scan_tree(s, (ct_data *)s->dyn_ltree, s->l_desc.max_code);
-    scan_tree(s, (ct_data *)s->dyn_dtree, s->d_desc.max_code);
+    scan_tree(s, s->dyn_ltree, s->l_desc.max_code);
+    scan_tree(s, s->dyn_dtree, s->d_desc.max_code);
 
     build_tree(s, (tree_desc *)(&(s->bl_desc)));
 
@@ -6467,10 +6467,10 @@ inline void send_all_trees(deflate_state *s, int lcodes, int dcodes, int blcodes
     }
     Tracev((stderr, "\nbl tree: sent %ld", s->bits_sent));
 
-    send_tree(s, (ct_data *)s->dyn_ltree, lcodes-1);
+    send_tree(s, s->dyn_ltree, lcodes-1);
     Tracev((stderr, "\nlit tree: sent %ld", s->bits_sent));
 
-    send_tree(s, (ct_data *)s->dyn_dtree, dcodes-1);
+    send_tree(s, s->dyn_dtree, dcodes-1);
     Tracev((stderr, "\ndist tree: sent %ld", s->bits_sent));
 }
 
@@ -8049,7 +8049,7 @@ extern base_dist[code];
     while (n <= 279) static_ltree_2[n++].Len = 7, bl_count[7]++;
     while (n <= 287) static_ltree_2[n++].Len = 8, bl_count[8]++;
 
-    gen_codes((ct_data *)static_ltree_2, L_CODES+1, bl_count);
+    gen_codes(static_ltree_2, L_CODES+1, bl_count);
 
     for (n = 0; n < D_CODES; n++) {
 extern static_dtree[n].Len;
@@ -8246,9 +8246,9 @@ inline void build_tree(deflate_state *s, tree_desc *desc)
 
     s->heap[--(s->heap_max)] = s->heap[SMALLEST];
 
-    gen_bitlen(s, (tree_desc *)desc);
+    gen_bitlen(s, desc);
 
-    gen_codes ((ct_data *)tree, max_code, s->bl_count);
+    gen_codes (tree, max_code, s->bl_count);
 }
 
 inline void scan_tree(deflate_state *s, ct_data *tree, int max_code)
@@ -8336,8 +8336,8 @@ inline int build_bl_tree(deflate_state *s)
 {
     int max_blindex;
 
-    scan_tree(s, (ct_data *)s->dyn_ltree, s->l_desc.max_code);
-    scan_tree(s, (ct_data *)s->dyn_dtree, s->d_desc.max_code);
+    scan_tree(s, s->dyn_ltree, s->l_desc.max_code);
+    scan_tree(s, s->dyn_dtree, s->d_desc.max_code);
 
     build_tree(s, (tree_desc *)(&(s->bl_desc)));
 
@@ -8369,10 +8369,10 @@ inline void send_all_trees(deflate_state *s, int lcodes, int dcodes, int blcodes
     }
     Tracev((stderr, "\nbl tree: sent %ld", s->bits_sent));
 
-    send_tree(s, (ct_data *)s->dyn_ltree, lcodes-1);
+    send_tree(s, s->dyn_ltree, lcodes-1);
     Tracev((stderr, "\nlit tree: sent %ld", s->bits_sent));
 
-    send_tree(s, (ct_data *)s->dyn_dtree, dcodes-1);
+    send_tree(s, s->dyn_dtree, dcodes-1);
     Tracev((stderr, "\ndist tree: sent %ld", s->bits_sent));
 }
 

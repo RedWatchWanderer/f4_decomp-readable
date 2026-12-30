@@ -1280,7 +1280,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arSmartPointer = static_cast<TESObjectREFR*>(rEntry.pObject);
         if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
-            || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
+            || (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
             arSmartPointer = 0;
     } else {
         arSmartPointer = 0;
@@ -1742,7 +1742,7 @@ public:
     ~BSScopedHandleRef()
     {
         if (this->m_pObject)
-            static_cast<BSHandleRefObject*>(this->m_pObject)->DecRefCount();
+            this->m_pObject->DecRefCount();
     }
 
 private:

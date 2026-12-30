@@ -322,9 +322,9 @@ void Scaleform_Lock_ctor(void*, int);
 
 SemaphoreWaitableIncrement* Scaleform_SemaphoreWaitableIncrement_ctor(SemaphoreWaitableIncrement* self, Semaphore* psemaphore, int count)
 {
-    self->vfptr = (void*)Scaleform_RefCountImplCore_vftable;
+    self->vfptr = Scaleform_RefCountImplCore_vftable;
     self->refCount = 1;
-    self->vfptr = (void*)Scaleform_Waitable_vftable;
+    self->vfptr = Scaleform_Waitable_vftable;
 
     Dispatcher* heap = Scaleform_Memory_pGlobalHeap;
     void* raw = heap->alloc(0x48, 0);
@@ -335,18 +335,18 @@ SemaphoreWaitableIncrement* Scaleform_SemaphoreWaitableIncrement_ctor(SemaphoreW
         lk->p8 = 0;
         (&lk->p10)[0] = 0;
         lk->p18 = 0;
-        Scaleform_Lock_ctor((void*)lk->lockbody, 0);
+        Scaleform_Lock_ctor(lk->lockbody, 0);
         lk->refCount = 1;
     } else {
         lk = (WaitBlock*)raw;
     }
 
-    self->vfptr = (void*)Scaleform_SemaphoreWaitableIncrement_vftable_Waitable;
+    self->vfptr = Scaleform_SemaphoreWaitableIncrement_vftable_Waitable;
     self->pLock = lk;
     self->pSemaphore = psemaphore;
     self->Count = count;
-    self->acquireVtbl = (void*)Scaleform_SemaphoreWaitableIncrement_vftable_AcquireInterface;
-    Scaleform_Waitable_AddWaitHandler((void*)psemaphore, (void*)Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler_address, (void*)self);
+    self->acquireVtbl = Scaleform_SemaphoreWaitableIncrement_vftable_AcquireInterface;
+    Scaleform_Waitable_AddWaitHandler(psemaphore, Scaleform_SemaphoreWaitableIncrement_SemaphoreWaitHandler_address, self);
     return self;
 }
 }   // namespace ns_Scaleform_SemaphoreWaitableIncrement_ctor
@@ -574,7 +574,7 @@ void Scaleform_Event_dtor(Object* obj)
     *(void**)(base + 0x18) = &Scaleform_Event_vftable_AcquireInterface;
     Scaleform_WaitCondition_dtor(reinterpret_cast<Holder*>(base + 0x50));
     Scaleform_Mutex_dtor(base + 0x28);
-    *(void**)(base + 0x18) = reinterpret_cast<uint8_t*>(&Scaleform_AcquireInterface_vftable);
+    *(void**)(base + 0x18) = &Scaleform_AcquireInterface_vftable;
     Scaleform_Waitable_dtor(obj);
 }
 }   // namespace ns_Scaleform_Event_dtor
@@ -646,7 +646,7 @@ void Scaleform_Semaphore_dtor(Object* obj)
     *(void**)(base + 0x18) = &Scaleform_Semaphore_vftable_AcquireInterface;
     Scaleform_WaitCondition_dtor(reinterpret_cast<Holder*>(base + 0x50));
     Scaleform_Mutex_dtor(base + 0x28);
-    *(void**)(base + 0x18) = reinterpret_cast<uint8_t*>(&Scaleform_AcquireInterface_vftable);
+    *(void**)(base + 0x18) = &Scaleform_AcquireInterface_vftable;
     Scaleform_Waitable_dtor(obj);
 }
 }   // namespace ns_Scaleform_Semaphore_dtor

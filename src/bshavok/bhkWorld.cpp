@@ -2008,7 +2008,7 @@ bool bhkWorld::RemoveObjects(NiAVObject* apObject, bool abRecurse, bool abForce)
         int iRemove = 1;
         if (!abForce)
         {
-            BSXFlags* pFlags = BSXFlags::Find((NiObjectNET*)apObject);
+            BSXFlags* pFlags = BSXFlags::Find(apObject);
             iRemove = pFlags ? pFlags->iFlags & 2 : 0;
         }
         if (iRemove)
@@ -3583,7 +3583,7 @@ extern "C" void bhkWorld_SetGlobalWindActivated(void* self, uint8_t value)
     do {
         void* entry = bhkWorld_WindActionPoolA[i];
         if (entry != nullptr) {
-            *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(entry) + 0x58) = value;
+            *(reinterpret_cast<uint8_t*>(entry) + 0x58) = value;
             count = bhkWorld_uiactionPoolSize;
         }
         ++i;
@@ -4604,7 +4604,7 @@ extern "C" int32_t bhkWorld_lambda_d08994a9_operator_call(Object* self, Object* 
     if (obj2 != nullptr && obj2->owner != param) {
         FUN_VTABLE_DETACH detach =
             reinterpret_cast<FUN_VTABLE_DETACH>(
-                reinterpret_cast<void**>(obj2->vtable)[0x140 / 8]);
+                obj2->vtable[0x140 / 8]);
         detach(obj2, param);
     }
     return 0;
@@ -5890,7 +5890,7 @@ static inline void RemoveReference(Job* job)
         do {
             oldValue = job->memSizeAndRefCount;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) - 1) & 0xFFFF);
-        } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&job->memSizeAndRefCount), newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&job->memSizeAndRefCount, newValue, oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0)
             job->DeleteThis();
     }
@@ -5997,7 +5997,7 @@ static inline void RemoveReference(Job* job)
         do {
             oldValue = job->memSizeAndRefCount;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) - 1) & 0xFFFF);
-        } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&job->memSizeAndRefCount), newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&job->memSizeAndRefCount, newValue, oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0)
             job->DeleteThis();
     }
@@ -6104,7 +6104,7 @@ static inline void RemoveReference(Job* job)
         do {
             oldValue = job->memSizeAndRefCount;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) - 1) & 0xFFFF);
-        } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&job->memSizeAndRefCount), newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&job->memSizeAndRefCount, newValue, oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0)
             job->DeleteThis();
     }
@@ -6211,7 +6211,7 @@ static inline void RemoveReference(Job* job)
         do {
             oldValue = job->memSizeAndRefCount;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) - 1) & 0xFFFF);
-        } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&job->memSizeAndRefCount), newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&job->memSizeAndRefCount, newValue, oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0)
             job->DeleteThis();
     }
@@ -6318,7 +6318,7 @@ static inline void RemoveReference(Job* job)
         do {
             oldValue = job->memSizeAndRefCount;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) - 1) & 0xFFFF);
-        } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&job->memSizeAndRefCount), newValue, oldValue) != oldValue);
+        } while (_InterlockedCompareExchange(&job->memSizeAndRefCount, newValue, oldValue) != oldValue);
         if ((newValue & 0xFFFF) == 0)
             job->DeleteThis();
     }
@@ -11765,7 +11765,7 @@ struct MyArray : Alloc, BSTArrayBase {
 // src: PC_PDB_2019 0x141d7a3c0
 uint32_t MyArray::Add(Cmd&& amValue)
 {
-    Functor functor(static_cast<Alloc*>(this));
+    Functor functor(this);
     uint32_t index = this->BSTArrayBase::AddUninitialized(functor, capacity, sizeof(Cmd));
     Cmd* item = (Cmd*)data + index;
     if (item) {
@@ -12204,7 +12204,7 @@ void BSTArray_Clear_hknpBSScaleConvexShapeCommand(int64_t *self,char abFreeMemor
       do {
         pl2 = (int64_t *)*pl3;
         if ((pl2 != (int64_t *)0x0)) {
-          HkRemoveReference((void *)pl2);
+          HkRemoveReference(pl2);
         }
         *pl3 = 0;
         pl3 = pl3 + 8;
@@ -12993,8 +12993,8 @@ void BSTArray<BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllocator>, 
                 item->Deallocate();
                 item->size = 0;
             }
-            BSTArrayBase_dtor(static_cast<BSTArrayBase*>(item));
-            BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(item));
+            BSTArrayBase_dtor(item);
+            BSTArrayHeapAllocator_dtor(item);
             ++item;
         } while (--remaining != 0);
     }

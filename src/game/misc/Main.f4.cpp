@@ -108,7 +108,7 @@ public:
             pDst->pSettingFile[0] = 0;
         }
         if (pDst->Open(true)) {
-            static_cast<INIPrefAccess*>(static_cast<void*>(pDst));
+            (static_cast<void*>(pDst));
             // WriteSettings is protected on SettingCollection; call via helper
             WriteProtected(pDst);
             pDst->Close();
@@ -3949,7 +3949,7 @@ struct BSTOptional {
     }
 
     T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
+    const T& GetValue() const { return *storage; }
 
     // The value's storage (a T only while hasValue is set).  src: reasoned
     union {
@@ -4082,7 +4082,7 @@ struct BSTOptional {
     }
 
     T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
+    const T& GetValue() const { return *storage; }
 
     // The value's storage (a T only while hasValue is set).  src: reasoned
     union {

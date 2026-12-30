@@ -194,7 +194,7 @@ void hkcdPlanarGeometryPolygonCollection::compactStorage()
 		dstPoly.setPosCellId(srcPoly.getPosCellId());
 		dstPoly.setSupportPlaneId(srcPoly.getSupportPlaneId());
 
-		hkUint32* planes = reinterpret_cast<hkUint32*>(&dstPoly.m_supportId);
+		hkUint32* planes = &dstPoly.m_supportId;
 		planes[numBounds] |= END_PAYLOAD_FLAG;
 
 		for (int k = numBounds - 1; k >= 0; k--)

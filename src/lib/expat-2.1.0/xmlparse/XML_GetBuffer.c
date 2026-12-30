@@ -73,7 +73,7 @@ void *XML_GetBuffer(XML_Parser parser, int len)
       do {
         bufferSize *= 2;
       } while (bufferSize < neededSize);
-      newBuf = (char *)parser->malloc_fcn(bufferSize);
+      newBuf = parser->malloc_fcn(bufferSize);
       if (newBuf == 0) {
         parser->errorCode = XML_ERROR_NO_MEMORY;
         return NULL;

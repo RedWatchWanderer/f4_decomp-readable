@@ -435,7 +435,7 @@ struct FanFgResidualS
 void std_Uninit_def_fill_n_FanFgResidualS(FanFgResidualS* first, unsigned __int64 count)
 {
     for (; 0 < count; --count, ++first)
-        ::new ((void*)first) FanFgResidualS();
+        ::new (first) FanFgResidualS();
 }
 }   // namespace ns_std_Uninit_def_fill_n_FanFgResidualS
 
@@ -576,7 +576,7 @@ public:
     template <class _Ty, class _TArg>
     void construct(_Ty* _Ptr, _TArg&& _V0)
     {
-        ::new (static_cast<void*>(_Ptr)) _Ty(static_cast<_TArg&&>(_V0));
+        ::new (_Ptr) _Ty(static_cast<_TArg&&>(_V0));
     }
 };
 
@@ -645,7 +645,7 @@ public:
     template <class _Ty, class _TArg>
     void construct(_Ty* _Ptr, _TArg&& _V0)
     {
-        ::new (static_cast<void*>(_Ptr)) _Ty(static_cast<_TArg&&>(_V0));
+        ::new (_Ptr) _Ty(static_cast<_TArg&&>(_V0));
     }
 };
 
@@ -719,7 +719,7 @@ struct allocator_traits
     static void construct(_Alloc& _Al, _Ty* _Ptr, _TArg&& _V0)
     {
         (void)_Al;
-        ::new (static_cast<void*>(_Ptr)) _Ty(static_cast<_TArg&&>(_V0));
+        ::new (_Ptr) _Ty(static_cast<_TArg&&>(_V0));
     }
 };
 
@@ -1471,7 +1471,7 @@ namespace std
 
 	void allocator<FanFgResidualS>::construct(FanFgResidualS* _Ptr)
 	{
-		new ((void*)_Ptr) FanFgResidualS;
+		new (_Ptr) FanFgResidualS;
 	}
 }
 }   // namespace ns_std_allocator_FanFgResidualS_construct

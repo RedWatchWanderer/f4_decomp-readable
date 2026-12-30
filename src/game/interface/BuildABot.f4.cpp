@@ -437,7 +437,7 @@ void BuildABot::SetEnable(bool abEnabled) {
   NiPointer<TESObjectREFR> sprobot;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ObjectRefHandle(BuildABot_hBuildRobot), sprobot);
   if (sprobot && AsActor(sprobot) &&
-      IAnimationGraphManagerHolder_HasAnimationGraphManager(static_cast<IAnimationGraphManagerHolder *>(sprobot.m_pObject)))
+      IAnimationGraphManagerHolder_HasAnimationGraphManager(sprobot.m_pObject))
     InitializeAnimation(*AsActor(sprobot));
 
   if (!BuildABot_bEnabled) {
@@ -970,12 +970,12 @@ struct WriteGuard {
 };
 struct ExtraDataList {
     void remove(uint8_t kind) { WriteGuard guard(lock()); BaseExtraList_RemoveExtra_uchar(entries(), kind); }
-    void* entries() { return (uint8_t*)this + 8; }
-    void* lock() { return (uint8_t*)this + 0x20; }
+    void* entries() { return this + 8; }
+    void* lock() { return this + 0x20; }
 };
 struct Actor {
-    TESBoundObject* object() { return *(TESBoundObject**)((uint8_t*)this + 0xe0); }
-    ExtraDataList* extra() { return *(ExtraDataList**)((uint8_t*)this + 0x100); }
+    TESBoundObject* object() { return *(TESBoundObject**)(this + 0xe0); }
+    ExtraDataList* extra() { return *(ExtraDataList**)(this + 0x100); }
 };
 struct FormList : BSTArrayHeapAllocator, BSTArrayBase {
     bool empty() const { return size == 0; }
@@ -983,7 +983,7 @@ struct FormList : BSTArrayHeapAllocator, BSTArrayBase {
     TESForm** end() const { return empty() ? 0 : static_cast<TESForm**>(data) + size; }
 };
 struct InstanceData {
-    FormList* items() { return *(FormList**)((uint8_t*)this + 0x10); }
+    FormList* items() { return *(FormList**)(this + 0x10); }
 };
 template<class T> struct BSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
     ~BSScrapArray() {
@@ -1522,7 +1522,7 @@ public:
     const T& operator[](uint32_t auiIndex) const { return QData()[auiIndex]; }
 
     __forceinline iterator insert(iterator aPos, const T& arItem) {
-        uint32_t uiIndex = static_cast<uint32_t>(aPos.pItem - static_cast<T*>(data));
+        uint32_t uiIndex = static_cast<uint32_t>(aPos.pItem - data);
         if (InsertUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), data, capacity, uiIndex, sizeof(T))) {
             new (&static_cast<T*>(data)[uiIndex]) T(arItem);
             return static_cast<T*>(data) + uiIndex;
@@ -1542,7 +1542,7 @@ public:
     }
 
     __forceinline iterator erase(iterator aPos) {
-        uint32_t uiIndex = static_cast<uint32_t>(aPos.pItem - static_cast<T*>(data));
+        uint32_t uiIndex = static_cast<uint32_t>(aPos.pItem - data);
         RemoveAt(uiIndex);
         return !size ? 0 : static_cast<T*>(data) + (uiIndex - 1);
     }

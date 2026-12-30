@@ -193,7 +193,7 @@ public:
             if (m_capacityAndFlags >= 0)
                 Allocator::get().bufFree(m_data, getCapacity() * (int)sizeof(T));
             int n = a.m_size * (int)sizeof(T);
-            m_data = static_cast<T*>(Allocator::get().bufAlloc(n));
+            m_data = Allocator::get().bufAlloc(n);
             m_capacityAndFlags = n / (int)sizeof(T);
         }
         m_size = a.m_size;

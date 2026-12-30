@@ -2604,7 +2604,7 @@ public:
             Remove(found, 1);
         }
     }
-    T& operator[](uint32_t i) { return static_cast<T*>(Allocator::data)[i]; }
+    T& operator[](uint32_t i) { return Allocator::data[i]; }
     void Remove(uint32_t idx, uint32_t count);
 };
 
@@ -2745,7 +2745,7 @@ void NavMeshObstacleManager_RemoveActivationListener(NavMeshObstacleManager* apM
         unsigned int uiRemoved;
         EventHandler method;
         method.adjustor = 0;
-        method.pfn = (void*)NavMeshObstacleManager_onBodyDeactivatedEvent;
+        method.pfn = NavMeshObstacleManager_onBodyDeactivatedEvent;
         hkSignal2_unsubscribe_NavMeshObstacleManager(pSignal, (unsigned char*)&uiRemoved, apManager, method);
         BSCRC32_GenerateCRC_uint64(&uiRemoved, apCollisionObject, 0);
 
@@ -6101,8 +6101,8 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
     flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
     if ((unsigned char)(unsigned int)flag == 0) {
-        if (((Callback)*(__int64*)((char*)*(__int64*)((char*)obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
-            if (((Callback)*(__int64*)((char*)*(__int64*)((char*)obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
+        if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
+            if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
                 if (TESForm_IsCreated(obj) == 0) {
                     flag3 = 0;
                     goto done;
@@ -6124,25 +6124,25 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
         done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(value2, flag4, obj2);
     }
-    value3 = (unsigned int)*(int*)((char*)obj2 + 0x18);
+    value3 = (unsigned int)*(int*)(obj2 + 0x18);
     index = 0;
     index2 = index;
     if (value3 > 0) {
         do {
-            ptr = *(__int64*)((char*)obj2 + 8);
+            ptr = *(__int64*)(obj2 + 8);
             ptr2 = ptr + (index2 << 3);
-            *(unsigned char*)((char*)*(__int64*)((char*)ptr + index2 * 8) + 0x121) = flag2;
+            *(unsigned char*)((char*)*(__int64*)(ptr + index2 * 8) + 0x121) = flag2;
             *(unsigned char*)((char*)*(__int64*)ptr2 + 0x122) = flag3;
             ptr3 = *(__int64*)ptr2;
             ptr4 = NavMeshObstacleCoverManager_GetObstacleCoverData(BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance(), (__int64)&value, index);
-            ptr5 = *(__int64*)((char*)ptr3 + 0x18);
+            ptr5 = *(__int64*)(ptr3 + 0x18);
             if (ptr5 != ptr4) {
                 if (ptr4 != 0) {
-                    _InterlockedIncrement((long*)((char*)ptr4 + 8));
+                    _InterlockedIncrement((long*)(ptr4 + 8));
                 }
-                *(__int64*)((char*)ptr3 + 0x18) = ptr4;
+                *(__int64*)(ptr3 + 0x18) = ptr4;
                 if (ptr5 != 0) {
-                    interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr5 + 8));
+                    interlockedDecrement = _InterlockedDecrement((long*)(ptr5 + 8));
                     if (interlockedDecrement == 0) {
                         ((VObject*)ptr5)->Unk_01();
                     }
@@ -6198,8 +6198,8 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
     flag2 = TESObjectREFR_GetWorldSpace() != 0;
     BSFixedString_ctor_char((__int64)&value, TESObjectREFR_GetModel(obj));
     if ((unsigned char)(unsigned int)flag == 0) {
-        if (((Callback)*(__int64*)((char*)*(__int64*)((char*)obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
-            if (((Callback)*(__int64*)((char*)*(__int64*)((char*)obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
+        if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, PowerArmor_GetFurnitureKeyword(), 0) == 0) {
+            if (((Callback)*(__int64*)((char*)*(__int64*)(obj + 0x50) + 8))(obj + 80, InteractionUtils_GetCutNavmeshWhenLandedKeyword(), 0) == 0) {
                 if (TESForm_IsCreated(obj) == 0) {
                     flag3 = 0;
                     goto done;
@@ -6221,25 +6221,25 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
         done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive(value2, flag4, obj2);
     }
-    value3 = (unsigned int)*(int*)((char*)obj2 + 0x10);
+    value3 = (unsigned int)*(int*)(obj2 + 0x10);
     index = 0;
     index2 = index;
     if (value3 > 0) {
         do {
             ptr = *(__int64*)obj2;
             ptr2 = ptr + (index2 << 3);
-            *(unsigned char*)((char*)*(__int64*)((char*)ptr + index2 * 8) + 0x121) = flag2;
+            *(unsigned char*)((char*)*(__int64*)(ptr + index2 * 8) + 0x121) = flag2;
             *(unsigned char*)((char*)*(__int64*)ptr2 + 0x122) = flag3;
             ptr3 = *(__int64*)ptr2;
             ptr4 = NavMeshObstacleCoverManager_GetObstacleCoverData(BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance(), (__int64)&value, index);
-            ptr5 = *(__int64*)((char*)ptr3 + 0x18);
+            ptr5 = *(__int64*)(ptr3 + 0x18);
             if (ptr5 != ptr4) {
                 if (ptr4 != 0) {
-                    _InterlockedIncrement((long*)((char*)ptr4 + 8));
+                    _InterlockedIncrement((long*)(ptr4 + 8));
                 }
-                *(__int64*)((char*)ptr3 + 0x18) = ptr4;
+                *(__int64*)(ptr3 + 0x18) = ptr4;
                 if (ptr5 != 0) {
-                    interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr5 + 8));
+                    interlockedDecrement = _InterlockedDecrement((long*)(ptr5 + 8));
                     if (interlockedDecrement == 0) {
                         ((VObject*)ptr5)->Unk_01();
                     }
@@ -6936,7 +6936,7 @@ uint8_t ClearObstaclesFtor_operator_call(uint64_t, uint32_t, uint32_t *);
 
 inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v2 + 8))(v2);
     }
@@ -9142,7 +9142,7 @@ unsigned int BSTArray_Add_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCou
 	if (v1)
 	{
 	v1->p0 = apArg1->p0;
-	Type3_0* v2 = (Type3_0*)apArg1->p0;
+	Type3_0* v2 = apArg1->p0;
 	if (v2)
 	{
 	_InterlockedIncrement(&v2->u30);

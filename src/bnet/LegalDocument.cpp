@@ -100,7 +100,7 @@ void* bnet_LegalDocument_DownloadContent(void* a, void* b, void* c)
     ManagerBase* m = bnet_g_bnet;
     Delegate* d = bnet_impl_UniquePtrFactory_Create_bnet_Job(&e.kDelegate, p);
     m->kSink.Process(d);
-    bnet_AsyncOperationProxy_ctor_Observable(b, p ? (void*)p->kField : 0);
+    bnet_AsyncOperationProxy_ctor_Observable(b, p ? p->kField : 0);
     return b;
 }
 }   // namespace ns_bnet_LegalDocument_DownloadContent

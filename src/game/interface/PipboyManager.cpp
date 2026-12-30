@@ -486,9 +486,9 @@ void PipboyManager_PlayPipboyOpenAnim(char* self, char* arMenuToOpen)
         BSFixedString_ctor_char(strpipboyOpened, "pipboyOpened");
         atexit_atonexit(atexit_PipboyManager_PlayPipboyOpenAnim_strpipboyOpened);
     }
-    uint8_t value6 = *reinterpret_cast<uint8_t*>((self + 0x1C6));
+    uint8_t value6 = *((self + 0x1C6));
     if (value6 == 0) {
-        *reinterpret_cast<uint8_t*>((self + 0x1C6)) = 1;
+        *((self + 0x1C6)) = 1;
         BSFixedString_operator_assign((self + 0x190), arMenuToOpen);
         char* value8 = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
         PlayerCamera_StartPipboyMode(value8, 0);
@@ -610,11 +610,11 @@ void PipboyManager_PlayPipboyLoadHolotapeAnim(Object* apArg1, void* apArg2, unsi
         result3 = BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    result5 = (Object2*)BGSNote_GetNoteProgram(apArg2);
+    result5 = BGSNote_GetNoteProgram(apArg2);
     void* value14;
-    if ((void*)result5->m0 != (void*)BSFixedString_QEmptyString_empty)
+    if (result5->m0 != BSFixedString_QEmptyString_empty)
     {
-        result6 = (Object2*)BGSNote_GetNoteProgram(apArg2);
+        result6 = BGSNote_GetNoteProgram(apArg2);
         result7 = BSFixedString_QString(result6);
         result8 = BSstristr_BGSModelMaterialSwap(result7, ".swf");
         if (result8 == 0)
@@ -787,13 +787,13 @@ void* PipboyManager_OnPipboyOpenAnim(Object* apArg1)
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if ((void*)apArg1->m198 == (void*)BSFixedString_QEmptyString_empty)
+    if (apArg1->m198 == BSFixedString_QEmptyString_empty)
     {
         PipboyManager_OnPipboyOpened(apArg1);
     }
-    Object2* result5 = (Object2*)InterfaceStrings_QPipboyMenu();
+    Object2* result5 = InterfaceStrings_QPipboyMenu();
     Object3* sub = (Object3*)&apArg1->m190;
-    if ((void*)sub->m0 == (void*)result5->m0)
+    if (sub->m0 == result5->m0)
     {
         return UIMessageQueue_AddMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, sub, 1);
     }
@@ -2956,17 +2956,17 @@ int PipboyManager_ProcessEvent(Object* apArg1, Object2* apArg2)
         BSFixedString_ctor_char(&strLowerPipboy_S, "pipboyLowered");
         atexit_atonexit(atexit_PipboyManager_ProcessEvent_strLowerPipboy_S);
     }
-    if (apArg1->m1c6 != 0 && (void*)apArg2->m8 == (void*)apArg1->m198)
+    if (apArg1->m1c6 != 0 && apArg2->m8 == apArg1->m198)
     {
         PipboyManager_OnPipboyOpened(apArg1);
         return 0;
     }
-    if ((void*)apArg2->m8 == (void*)apArg1->m1a0)
+    if (apArg2->m8 == apArg1->m1a0)
     {
         PipboyManager_OnPipboyClosed(apArg1);
         return 0;
     }
-    if (apArg1->m1a8 != 0 && (void*)apArg2->m8 == (void*)strLowerPipboy_S)
+    if (apArg1->m1a8 != 0 && apArg2->m8 == strLowerPipboy_S)
     {
         PipboyManager_ProcessLoweringReason(apArg1);
         return 0;

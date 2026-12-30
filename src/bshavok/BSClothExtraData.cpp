@@ -2189,7 +2189,7 @@ void BSClothUtils_BSInstantiationUtil_Mesh_dtor(TargetObject* self) {
         sub_obj->field_18 = 0;
     }
 
-    BSTArrayBase_dtor(reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
+    BSTArrayBase_dtor((reinterpret_cast<uint8_t*>(sub_obj) + 0x18));
 }
 
 // @f4 0x141da95e0
@@ -2471,7 +2471,7 @@ inline void hkReferencedObject::addReference() const
             oldValue = *address;
             newValue = (oldValue & 0xFFFF0000) | (((oldValue & 0xFFFF) + 1) & 0xFFFF);
         }
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(address), static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
+        while (_InterlockedCompareExchange(address, static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
     }
 }
 

@@ -1504,7 +1504,7 @@ public:
 };
 
 BSCullingProcess::BSCullingProcess(NiVisibleArray* apVisibleSet)
-    : NiCullingProcess(apVisibleSet), kRoomSharedMap((void*)BSTScatterTableKernel_deadbeef_NiAVObject_bool), pPortalGraphEntry(0), kCullMode(), iCTStackIndex(0), pCompoundFrustum(0), spAccumulator(), bRecurseToGeometry(true)
+    : NiCullingProcess(apVisibleSet), kRoomSharedMap(BSTScatterTableKernel_deadbeef_NiAVObject_bool), pPortalGraphEntry(0), kCullMode(), iCTStackIndex(0), pCompoundFrustum(0), spAccumulator(), bRecurseToGeometry(true)
 {
 }
 }   // namespace ns_BSCullingProcess_ctor
@@ -5552,7 +5552,7 @@ void BSTSingletonSDM_KillSDM_CullerArenaScrapHeap()
 
     if (val != 0)
     {
-        ScrapHeap_dtor((void*)((uint8_t*)val + 8));
+        ScrapHeap_dtor((void*)(val + 8));
         BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
     }
 }
@@ -5573,7 +5573,7 @@ void BSTSingletonSDM_KillSDM_SubGroupScrapHeap()
 
     if (val != 0)
     {
-        ScrapHeap_dtor((void*)((uint8_t*)val + 8));
+        ScrapHeap_dtor((void*)(val + 8));
         BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     }
 }
@@ -5609,7 +5609,7 @@ void BSTSingletonSDMBase_KillSDM_CullerArenaScrapHeap()
 
     if (val != 0)
     {
-        ScrapHeap_dtor((void*)((uint8_t*)val + 8));
+        ScrapHeap_dtor((void*)(val + 8));
         BSTSingletonSDMBase_pinstanceS_CullerArenaScrapHeap = 0;
     }
 }
@@ -5631,7 +5631,7 @@ void BSTSingletonSDMBase_KillSDM_SubGroupScrapHeap()
 
     if (val != 0)
     {
-        ScrapHeap_dtor((void*)((uint8_t*)val + 8));
+        ScrapHeap_dtor((void*)(val + 8));
         BSTSingletonSDMBase_pinstanceS_SubGroupScrapHeap = 0;
     }
 }
@@ -5656,7 +5656,7 @@ void* BSTObjectArena_PageEnd_CullingJob(void* rcx)
 // @f4 0x141cd2b10
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* self) { return (Obj*)((char*)self + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd(Obj* self) { return (Obj*)(self + 0x3a70); }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEnd
 
 // @f4 0x141cd2b20
@@ -5668,13 +5668,13 @@ void* BSTObjectArena_PageEndT_CullingJob(void* rcx)
 // @f4 0x141cd2b30
 namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT(Obj* self) { return (Obj*)((char*)self + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT(Obj* self) { return (Obj*)(self + 0x3a70); }
 }   // namespace ns_BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_PageEndT
 
 // @f4 0x141cd2b40
 namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT(Obj* self) { return (Obj*)((char*)self + 0x3a70); }
+Obj* BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT(Obj* self) { return (Obj*)(self + 0x3a70); }
 }   // namespace ns_BSTObjectArena_BSCuller_CullingJob_SubGroupAlloc_1_PageEndT
 
 // @f4 0x141cd2b50
@@ -5792,7 +5792,7 @@ void* BSCullingGroup_QCamera(Obj* self) { return self->m_value; }
 // @f4 0x141cd2bd0
 namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess {
 struct Obj { char m_pad[1]; };
-Obj* NiCullingProcess_QCustomCullPlanes_BSCullingProcess(Obj* self) { return (Obj*)((char*)self + 0xac); }
+Obj* NiCullingProcess_QCustomCullPlanes_BSCullingProcess(Obj* self) { return (Obj*)(self + 0xac); }
 }   // namespace ns_NiCullingProcess_QCustomCullPlanes_BSCullingProcess
 
 // @f4 0x141cd2be0
@@ -6154,7 +6154,7 @@ uint8_t BSCuller_QVis(FlagTable* object, uint32_t index)
 // @f4 0x141cd2d80
 namespace ns_BSCombinedTriShape_QWorldDatas {
 struct Obj { char m_pad[1]; };
-Obj* BSCombinedTriShape_QWorldDatas(Obj* self) { return (Obj*)((char*)self + 0x1c0); }
+Obj* BSCombinedTriShape_QWorldDatas(Obj* self) { return (Obj*)(self + 0x1c0); }
 }   // namespace ns_BSCombinedTriShape_QWorldDatas
 
 // @f4 0x141cd2d90

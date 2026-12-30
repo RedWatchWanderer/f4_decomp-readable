@@ -832,7 +832,7 @@ for (;;)
 
     case OP_RECURSE:
     if (!atend) return -3;
-    cs = ce = (uschar *)cd->start_code + GET(cc, 1);   
+    cs = ce = cd->start_code + GET(cc, 1);   
     do ce += GET(ce, 1); while (*ce == OP_ALT);        
     if (cc > cs && cc < ce) return -1;                 
     d = find_fixedlength(cs + 2, utf8, atend, cd);

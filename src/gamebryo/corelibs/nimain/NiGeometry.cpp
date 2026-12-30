@@ -134,7 +134,7 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* kStream)
             NiStream_LoadFixedString(kStream, ((uint8_t*)l20));
             t4 = *(uint64_t*)(kStream + 0x398);
             t5 = *(uint64_t*)((uint8_t*)(uint8_t*)t4);
-            r6 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x28))(t4, ((uint8_t*)h20), 4);
+            r6 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x28))(t4, (h20), 4);
             *(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t4 + 0x8) + r6);
             BSFixedString_dtor(((uint8_t*)l20));
             v1 = t4;
@@ -148,7 +148,7 @@ void NiGeometry_LoadBinary(uint8_t* self, uint8_t* kStream)
     }
     t7 = *(uint64_t*)(kStream + 0x398);
     t8 = *(uint64_t*)((uint8_t*)(uint8_t*)t7);
-    r9 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t8 + 0x28))(t7, ((uint8_t*)l28), 4);
+    r9 = ((uint64_t (*)(uint64_t, uint8_t*, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t8 + 0x28))(t7, (l28), 4);
     *(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0x8) = (*(uint64_t*)((uint8_t*)(uint8_t*)t7 + 0x8) + r9);
     t10 = *(uint64_t*)(kStream + 0x398);
     h10 = (uint8_t)0x0;
@@ -218,7 +218,7 @@ Object2* NiStream_GetObjectFromLinkID(void*);
 void NiGeometry_LinkObject(Object* apArg1, void* apArg2)
 {
     NiAVObject_LinkObject(apArg1, apArg2);
-    Object2* result2 = (Object2*)NiStream_GetObjectFromLinkID(apArg2);
+    Object2* result2 = NiStream_GetObjectFromLinkID(apArg2);
     if ((void*)apArg1->m130 != (void*)result2)
     {
         Object3* value4 = apArg1->m130;
@@ -238,7 +238,7 @@ void NiGeometry_LinkObject(Object* apArg1, void* apArg2)
             }
         }
     }
-    Object2* result4 = (Object2*)NiStream_GetObjectFromLinkID(apArg2);
+    Object2* result4 = NiStream_GetObjectFromLinkID(apArg2);
     if ((void*)apArg1->m138 != (void*)result4)
     {
         Object4* value8 = apArg1->m138;
@@ -257,7 +257,7 @@ void NiGeometry_LinkObject(Object* apArg1, void* apArg2)
             }
         }
     }
-    Object2* result6 = (Object2*)NiStream_GetObjectFromLinkID(apArg2);
+    Object2* result6 = NiStream_GetObjectFromLinkID(apArg2);
     if ((void*)apArg1->m128 != (void*)result6)
     {
         Object5* value12 = apArg1->m128;
@@ -277,7 +277,7 @@ void NiGeometry_LinkObject(Object* apArg1, void* apArg2)
         }
     }
     Object6* value14 = apArg1->m0;
-    Object2* result8 = (Object2*)NiStream_GetObjectFromLinkID(apArg2);
+    Object2* result8 = NiStream_GetObjectFromLinkID(apArg2);
     ((void (*)(void*, Object2*))value14->m150)(apArg1, result8);
 }
 }   // namespace ns_NiGeometry_LinkObject

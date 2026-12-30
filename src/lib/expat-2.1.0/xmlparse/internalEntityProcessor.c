@@ -606,7 +606,7 @@ internalEntityProcessor(XML_Parser parser,
     return XML_ERROR_UNEXPECTED_STATE;
 
   entity = openEntity->entity;
-  textStart = ((char *)entity->textPtr) + entity->processed;
+  textStart = (entity->textPtr) + entity->processed;
   textEnd = (char *)(entity->textPtr + entity->textLen);
 
 #ifdef XML_DTD
@@ -623,7 +623,7 @@ internalEntityProcessor(XML_Parser parser,
   if (result != XML_ERROR_NONE)
     return result;
   else if (textEnd != next && ps_parsing == XML_SUSPENDED) {
-    entity->processed = (int)(next - (char *)entity->textPtr);
+    entity->processed = (int)(next - entity->textPtr);
     return result;
   }
   else {

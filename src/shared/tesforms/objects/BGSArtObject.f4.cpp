@@ -711,7 +711,7 @@ public:
         uint8_t local[SIZE];
     } storage;
     __forceinline uint32_t GetCapacity() const { return capacity & 0x7fffffffu; }
-    __forceinline void* GetData() { return (capacity & 0x80000000u) ? static_cast<void*>(storage.local) : storage.heap; }
+    __forceinline void* GetData() { return (capacity & 0x80000000u) ? storage.local : storage.heap; }
 };
 
 struct LocalFunctor {
@@ -814,7 +814,7 @@ public:
         uint8_t aLocal[N];
     };
     __forceinline void* GetData() {
-        return bLocal ? static_cast<void*>(aLocal) : pHeap;
+        return bLocal ? aLocal : pHeap;
     }
 };
 template <class DBT, uint32_t N>

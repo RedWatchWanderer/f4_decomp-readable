@@ -836,8 +836,8 @@ static inline void HkRemoveReference(void* p)
 // src: PC_PDB_2019 0x141f132d0
 void hkcdPlanarGeometry::copyVerticesCacheFrom(Object5* other)
 {
-    Object* result = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object3* result2 = (Object3*)result->m58->vf1(0x20);
+    Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object3* result2 = result->m58->vf1(0x20);
     Object3* value4;
     if (result2 != 0)
     {
@@ -852,7 +852,7 @@ void hkcdPlanarGeometry::copyVerticesCacheFrom(Object5* other)
     {
         value4 = 0;
     }
-    if (this->m_vertices_m_pntr != 0 && (void*)this->m_vertices_m_pntr != (void*)value4)
+    if (this->m_vertices_m_pntr != 0 && this->m_vertices_m_pntr != value4)
     {
         HkRemoveReference(this->m_vertices_m_pntr);
     }

@@ -351,7 +351,7 @@ template<class T> class BGSObjectInstanceT : public BGSObjectInstance
 public:
     BGSObjectInstanceT(T* apObject, TBO_InstanceData* apInstanceData) : BGSObjectInstance(apObject, apInstanceData) {}
     BGSObjectInstanceT(const BGSObjectInstance& arInstance) : BGSObjectInstance(arInstance) {}
-    T* operator->() const { return static_cast<T*>(pObject); }
+    T* operator->() const { return pObject; }
 };
 
 // src: PC_PDB_2019 (TESObjectWEAP::InstanceData: the impact data set and the weapon type at their offsets)

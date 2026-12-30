@@ -500,7 +500,7 @@ namespace CustomMarkerUpdate
             if ((S28_PlayerCharacter & 1) == 0)
             {
                 S28_PlayerCharacter |= 1;
-                ::new (static_cast<void*>(&evtSource_PlayerCharacter_6)) BSTEventSource<Event>;
+                ::new (&evtSource_PlayerCharacter_6) BSTEventSource<Event>;
                 atexit(atexit_CustomMarkerUpdate_anonymous_namespace_QEventSource_evtSource);
             }
             return evtSource_PlayerCharacter_6;

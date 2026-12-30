@@ -597,7 +597,7 @@ template <class T, class Policy>
 class BSTSmartPointer {
 public:
     BSTSmartPointer() throw() : ptr(0) {}
-    BSTSmartPointer(BSTSmartPointer const& o) throw() : ptr(o.ptr) { if (ptr) _InterlockedIncrement(&((RefCounted*)ptr)->refCount); }
+    BSTSmartPointer(BSTSmartPointer const& o) throw() : ptr(o.ptr) { if (ptr) _InterlockedIncrement(&(ptr)->refCount); }
     template <class U> BSTSmartPointer(BSTSmartPointer<U, Policy> const& o) throw() : ptr((T*)o.ptr) { if (ptr) _InterlockedIncrement(&((RefCounted*)ptr)->refCount); }
     ~BSTSmartPointer() throw() { T* p = ptr; if (p) { if (_InterlockedDecrement(&((RefCounted*)p)->refCount) == 0) ((void(*)(void*, int))((RefCounted*)p)->vtbl[0])(p, 1); } }
     template <class U> BSTSmartPointer& operator=(BSTSmartPointer<U, Policy> const& o) throw() {
@@ -605,7 +605,7 @@ public:
         T* old = ptr;
         if (n) _InterlockedIncrement(&((RefCounted*)n)->refCount);
         ptr = n;
-        if (old) { if (_InterlockedDecrement(&((RefCounted*)old)->refCount) == 0) ((void(*)(void*, int))((RefCounted*)old)->vtbl[0])(old, 1); }
+        if (old) { if (_InterlockedDecrement(&((RefCounted*)old)->refCount) == 0) ((void(*)(void*, int))(old)->vtbl[0])(old, 1); }
         return *this;
     }
     T* ptr;
@@ -5661,7 +5661,7 @@ unsigned char CombatPathBuilderUtilities_ForEachNavmeshEdgeLocation_lambda_4ec4e
     {
         goto rest;
     }
-    if ((void*)apArg1->m0 != (void*)apArg2->m0)
+    if (apArg1->m0 != (void*)apArg2->m0)
     {
         goto rest;
     }
@@ -8583,7 +8583,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

@@ -90,7 +90,7 @@ static inline void ReleaseLocal(LocalObject* object)
     if (!object) return;
     if ((uintptr_t)object & 1) return;
     uint32_t count = object->refCount;
-    if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)object); }
+    if (count & 0x3fffff) { --object->refCount; Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object); }
 }
 static inline void ReleaseHandle(HandleObject* object)
 {
@@ -3431,7 +3431,7 @@ struct SparseHolder
 // src: PC_PDB_2019 0x1420be890
 bool Value::ObjectInterface::PopBack(void* pdata, Value* pval)
 {
-    AS3::MovieRoot* pRoot = ((MovieImpl*)pMovieRoot)->pAS3Root;
+    AS3::MovieRoot* pRoot = (pMovieRoot)->pAS3Root;
     AS3::Impl::SparseArray& arr = ((SparseHolder*)pdata)->array;
     int size = arr.Size;
     if (size <= 0)
@@ -3621,9 +3621,9 @@ __int64 Scaleform_GFx_AS3_VSBase_PopBack(__int64 obj)
                 ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0C(ptr2);
             }
             *(int*)ptr &= -544;
-            *(__int64*)((char*)ptr + 8) = 0;
+            *(__int64*)(ptr + 8) = 0;
             *(__int64*)((char*)ptr + 0x10) = 0;
-            *(__int64*)((char*)ptr + 0x18) = 0;
+            *(__int64*)(ptr + 0x18) = 0;
             *(__int64*)obj += (__int64)-32;
             return (int)(__int64)(unsigned int)0;
         }
@@ -5437,7 +5437,7 @@ void ArrayData<GFx::AS3::Instances::fl_sensors::Accelerometer*,
                AllocatorLH<GFx::AS3::Instances::fl_sensors::Accelerometer*, 2>,
                ArrayDefaultPolicy>::PushBack(GFx::AS3::Instances::fl_sensors::Accelerometer* const& val) {
     ResizeNoConstruct(this, Size + 1);
-    ::new (static_cast<void*>(Data + Size - 1)) GFx::AS3::Instances::fl_sensors::Accelerometer*(val);
+    ::new ((Data + Size - 1)) GFx::AS3::Instances::fl_sensors::Accelerometer*(val);
 }
 
 } // namespace Scaleform
@@ -5613,7 +5613,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }
@@ -10935,7 +10935,7 @@ void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_DisplayObject_Release(Handle* handle)
         handle->value = value - 1;
         return;
     }
-    Scaleform_RefCountNTSImpl_Release((Outer*)((void*)value));
+    Scaleform_RefCountNTSImpl_Release((Outer*)(value));
 }
 }   // namespace ns_Scaleform_GFx_AS3_SPtr_Scaleform_GFx_DisplayObject_Release
 
@@ -14737,7 +14737,7 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int value, __int
     __int64 ptr8;
     ptr = *(__int64*)obj;
     if (ptr != 0) {
-        value3 = *(__int64*)((char*)ptr + 8);
+        value3 = *(__int64*)(ptr + 8);
         value4 = value & value3;
         value5 = ptr + 16;
         value6 = value4;
@@ -14746,7 +14746,7 @@ void Scaleform_GFx_AS3_EventChains_RemoveFromChain(__int64 obj, int value, __int
         if (*(__int64*)ptr2 != -2) {
             if ((*(int*)((char*)ptr2 + 8) & value3) == value4) {
                 again:
-                value8 = *(int*)((char*)ptr2 + 8);
+                value8 = *(int*)(ptr2 + 8);
                 if ((value8 & value3) == value4) {
                     if ((unsigned int)value8 == value) goto done;
                 }
@@ -15690,7 +15690,7 @@ struct AllocatorDH
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -20593,7 +20593,7 @@ extern Object3* Scaleform_Memory_pGlobalHeap;
 void Scaleform_AutoPtr_Reset_ArrayPOD(Object* apArg1, void* apArg2, unsigned char apArg3)
 {
     void* value3 = apArg1->m0;
-    if ((void*)apArg1->m0 != (void*)apArg2)
+    if ((void*)apArg1->m0 != apArg2)
     {
         void* value2 = apArg1->m0;
         if (apArg1->m0 != 0 && apArg1->m8 != 0)
@@ -20764,7 +20764,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_AS3_Value_DestructArray(void*, void*
 void Scaleform_AutoPtr_Scaleform_GFx_AS3_VTable_Reset(Object* apArg1, void* apArg2, unsigned char apArg3)
 {
     void* value3 = apArg1->m0;
-    if ((void*)apArg1->m0 != (void*)apArg2)
+    if ((void*)apArg1->m0 != apArg2)
     {
         void* value2 = apArg1->m0;
         if (apArg1->m0 != 0 && apArg1->m8 != 0)
@@ -21547,7 +21547,7 @@ void Scaleform_ArrayData_Resize_MethodInfo(uint8_t *self,uint64_t newSize)
     uint64_t *v4;
 
     v1 = *(uint64_t *)(self + 8);
-    Scaleform_ArrayDataBase_ResizeNoConstruct_MethodInfo((uint8_t *)self,self,newSize);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_MethodInfo(self,self,newSize);
     if (newSize > v1) {
         v4 = (uint64_t *)(v1 * 0x38 + *(int64_t *)self);
         v3 = newSize - v1;
@@ -21809,7 +21809,7 @@ namespace Scaleform
     {
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T();
         }
@@ -22533,7 +22533,7 @@ struct AllocatorDH
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -25449,7 +25449,7 @@ int64_t Scaleform_GFx_AS3_VM_Resolve2ClassTraits_ASString(int64_t self,uint64_t 
   int64_t *pl1;
   int64_t classTraits;
   int64_t h20;
-  void *domainPtr = *(void **)((char *)appDomain + 0x28);
+  void *domainPtr = *(void **)(appDomain + 0x28);
 
   if ((((domainPtr != 0) && (pl1 = (int64_t *)Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_ASString(domainPtr), pl1 != (int64_t *)0x0)) || (pl1 = (int64_t *)Scaleform_GFx_AS3_MultinameHash_Get_ASString((int64_t *)(appDomain + 0x30),(uint64_t *)(name),ns), pl1 != (int64_t *)0x0 )) && (*pl1)) {
     return *pl1;

@@ -366,7 +366,7 @@ void ExamineMenu_SwitchMod(char*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void CookingMenu_SwitchMod(char* self)
 {
-    *reinterpret_cast<uint8_t*>((self + 0x829)) = 0x1;
+    *((self + 0x829)) = 0x1;
     ExamineMenu_SwitchMod(self);
 }
 

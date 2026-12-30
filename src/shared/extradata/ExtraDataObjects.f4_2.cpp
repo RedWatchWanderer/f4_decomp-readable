@@ -385,7 +385,7 @@ struct BSTSmallArray {
 
     ~BSTSmallArray()
     {
-        void* block = (allocator.uiFlags & kBlockIsInline) ? (void*)allocator.inlineBlock : allocator.data;
+        void* block = (allocator.uiFlags & kBlockIsInline) ? allocator.inlineBlock : allocator.data;
         if (block) {
             allocator.Deallocate();
             base.size = 0;
@@ -635,7 +635,7 @@ static inline bool IsActivateListEmpty(const BSSimpleList<REF_ACTIVATE_DATA*>* a
 
 static inline void AddHeadActivateList(BSSimpleList<REF_ACTIVATE_DATA*>& arList, REF_ACTIVATE_DATA* const& arItem) {
     // Q14: Pointer order check against null preserves the post-assignment null test emitted by the game.
-    if (arItem > static_cast<REF_ACTIVATE_DATA*>(0)) {
+    if (arItem > 0) {
         if (!arList.m_item) {
             arList.m_item = arItem;
         } else {
@@ -1918,7 +1918,7 @@ class LocalBSTArray : public Allocator, public BSTArrayBase
 public:
     ~LocalBSTArray()
     {
-        void* buffer = this->bLocal ? (void*)this->Local : this->pHeap;
+        void* buffer = this->bLocal ? this->Local : this->pHeap;
         if (buffer)
         {
             uint32_t count = this->size;
@@ -2008,7 +2008,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* GetBuffer() { return (uiCapacityAndLocalFlag & 0x80000000) ? static_cast<void*>(acLocal) : pHeap; }
+    void* GetBuffer() { return (uiCapacityAndLocalFlag & 0x80000000) ? acLocal : pHeap; }
 
     union
     {

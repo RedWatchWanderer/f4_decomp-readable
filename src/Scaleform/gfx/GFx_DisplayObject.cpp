@@ -231,8 +231,8 @@ TaskState* Scaleform_GFx_DisplayObjectBase_ctor(TaskState* object, void* owner, 
     object->type = 1;
     object->link = 0;
     object->owner = owner;
-    object->vtable = reinterpret_cast<const char*>(&Scaleform_GFx_DisplayObjectBase_vftable_RefCountBaseWeakSupport);
-    object->handler = reinterpret_cast<const char*>(&Scaleform_GFx_DisplayObjectBase_vftable_LogBase);
+    object->vtable = &Scaleform_GFx_DisplayObjectBase_vftable_RefCountBaseWeakSupport;
+    object->handler = &Scaleform_GFx_DisplayObjectBase_vftable_LogBase;
     object->priority = *priority;
     (&object->index)[0] = 0xffffffffu;
     object->state = 0;
@@ -762,7 +762,7 @@ void Scaleform_GFx_DisplayObjectBase_dtor(Object* obj)
             Scaleform_Render_ContextImpl_Entry_destroyHelper(reinterpret_cast<LocalRefCounted*>(ref));
     }
 
-    obj->unk18 = reinterpret_cast<uint8_t*>(&Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_vftable);
+    obj->unk18 = &Scaleform_GFx_LogBase_Scaleform_GFx_DisplayObjectBase_vftable;
     Scaleform_RefCountWeakSupportImpl_dtor(obj);
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjectBase_dtor

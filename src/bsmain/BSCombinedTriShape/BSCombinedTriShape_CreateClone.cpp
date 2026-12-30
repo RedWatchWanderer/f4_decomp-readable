@@ -50,5 +50,5 @@ public:
         v2 = (uint8_t *)0x0;
     }
     ((::BSCombinedTriShape *)(self))->CopyMembers((::BSCombinedTriShape *)(v2), *(::NiCloningProcess *)(a1));
-    return (::NiObject *)((uint8_t *)v2);
+    return (::NiObject *)(v2);
 }

@@ -53,7 +53,7 @@ public:
         uint32_t uiIndex = AddUninitialized(kFunctor, this->uiBufferSize, sizeof(T));
         if (uiIndex != 0xffffffff)
         {
-            T* pItem = static_cast<T*>(this->pBuffer) + uiIndex;
+            T* pItem = this->pBuffer + uiIndex;
             if (pItem)
                 *pItem = arItem;
         }
@@ -388,7 +388,7 @@ public:
         uint32_t uiIndex = AddUninitialized(kFunctor, this->uiBufferSize, sizeof(T));
         if (uiIndex != 0xffffffff)
         {
-            T* pItem = static_cast<T*>(this->pBuffer) + uiIndex;
+            T* pItem = this->pBuffer + uiIndex;
             if (pItem)
                 *pItem = arItem;
         }

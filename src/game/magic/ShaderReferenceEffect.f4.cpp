@@ -1450,10 +1450,10 @@ template <class First, class Second> struct BSTTuple {
 template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     unsigned int GetSize() const { return this->size; }
-    T& operator[](unsigned int index) { return static_cast<T*>(this->data)[index]; }
+    T& operator[](unsigned int index) { return this->data[index]; }
 
     void Clear() {
-        T* item = static_cast<T*>(this->data);
+        T* item = this->data;
         if (item) {
             for (unsigned int remaining = this->size; remaining; --remaining, ++item)
                 item->~T();

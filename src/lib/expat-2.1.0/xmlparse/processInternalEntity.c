@@ -547,7 +547,7 @@ processInternalEntity(XML_Parser parser, ENTITY *entity,
   openEntity->betweenDecl = betweenDecl;
   openEntity->internalEventPtr = NULL;
   openEntity->internalEventEndPtr = NULL;
-  textStart = (char *)entity->textPtr;
+  textStart = entity->textPtr;
   textEnd = (char *)(entity->textPtr + entity->textLen);
   if (entity->is_param) {
     int tok = ((((parser->m_internalEncoding))->scanners[0])((parser->m_internalEncoding), textStart, textEnd, &next));

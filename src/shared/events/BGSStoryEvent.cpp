@@ -55,9 +55,9 @@ struct Record : Base {
 };
 
 Record *BGSStoryEvent_ctor_2(Record *output, const Record *input) {
-  static_cast<Base *>(output)->first = static_cast<const Base *>(input)->first;
-  static_cast<Base *>(output)->second =
-      static_cast<const Base *>(input)->second;
+  output->first = input->first;
+  output->second =
+      input->second;
   output->first = input->first;
   output->second = input->second;
   memcpy_s(output->data, sizeof(output->data), input->data,

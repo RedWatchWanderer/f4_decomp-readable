@@ -110,7 +110,7 @@ public:
     }
   }
   bool IsCopy(const BSShaderMaterial *) const;
-  void IncRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
+  void IncRef() { _InterlockedIncrement(&uiRefCount); }
   NiPoint2 kTexCoordOffset[2], kTexCoordScale[2];
   unsigned uiHashKey, uiUniqueCode;
 };

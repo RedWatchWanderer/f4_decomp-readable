@@ -133,7 +133,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -153,9 +153,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = static_cast<T*>(rEntry.pObject);
+        arspPointer = rEntry.pObject;
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -1354,7 +1354,7 @@ void BGSSceneActionDialogue::UpdateAction(BGSScene* apParentScene)
                                 }
                             }
                         }
-                        else if (actor == TESObjectREFR_pPlayerRefr && (static_cast<TESObjectREFR*>((TESObjectREFR*)spref) == reinterpret_cast<TESObjectREFR*>(pPlayer_2) || iHeadTrackTargetA.size >= 1))
+                        else if (actor == TESObjectREFR_pPlayerRefr && (((TESObjectREFR*)spref) == pPlayer_2 || iHeadTrackTargetA.size >= 1))
                         {
                             TESObjectRefSmartPtr sphead(actor->pCurrentProcess->GetCurrentHeadTrackTarget(static_cast<AIProcess::HEAD_TRACK_TYPE>(4)));
                             if (!sphead)
@@ -1906,7 +1906,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;

@@ -2079,7 +2079,7 @@ static inline const void* PointsOrNull(const PathSource* source)
 
 static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)((Reference*)reference), PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)(reference), PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
@@ -2212,7 +2212,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -3859,7 +3859,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -3958,7 +3958,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -10694,7 +10694,7 @@ CombatPathState* CombatPathT_ctor_CombatBehaviorFlankingMovement_16(CombatPathSt
     state->unk134 = 0;
     state->unk148 = 0;
 
-    state->targetData = reinterpret_cast<char*>(&BSTScatterTableKernel_deadbeef_BSTTuple_uchar);
+    state->targetData = &BSTScatterTableKernel_deadbeef_BSTTuple_uchar;
     void* coveredVtable = &CombatPathT_vftable_20;
 
     state->origin.x = NiPoint3_ZERO;
@@ -10955,7 +10955,7 @@ struct Object2 {
 // src: RTTI
 class CombatPathDestinationLocation {
 public:
-    CombatPathDestinationLocation() : fRadius((*reinterpret_cast<const float*>(&CombatPath_DEFAULT_RADIUS))) {}
+    CombatPathDestinationLocation() : fRadius((*&CombatPath_DEFAULT_RADIUS)) {}
 
     Object2 Destination;
     float fRadius;
@@ -11623,7 +11623,7 @@ struct CombatPathT : CombatPath, CombatPathDestinationActor, CombatPathRequestGe
 };
 
 CombatPathT::CombatPathT() {
-    initDestinationFields(static_cast<CombatPathDestinationActor*>(this));
+    initDestinationFields(this);
     this->CombatPath::vfptr = CombatPathT_vftable_18;
     static_cast<CombatPathDestinationActor*>(this)->vfptr = CombatPathT_vftable_19;
 }

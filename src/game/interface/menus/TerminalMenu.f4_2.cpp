@@ -920,7 +920,7 @@ void TerminalMenu::SetDisplayImage(const BSFixedString &arstrFilePath) {
   bool bLoaded = false;
   if (arstrFilePath.QLength()) {
     if (arstrFilePath.QLength() > 3 &&
-        !_stricmp("PNG", (const char *)arstrFilePath + (arstrFilePath.QLength() - 3))) {
+        !_stricmp("PNG", arstrFilePath + (arstrFilePath.QLength() - 3))) {
       bLoaded = DisplayImage.LoadPNG(arstrFilePath);
     } else {
       NiPointer<NiTexture> sptexture;
@@ -1819,7 +1819,7 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PDB 1.10.155 (class BSFixedStringCS: the member and QString, the size 0x8)

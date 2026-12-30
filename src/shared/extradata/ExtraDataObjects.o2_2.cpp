@@ -721,7 +721,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
     T& operator[](uint32_t i) { return ((T*)Allocator::data)[i]; }
-    const T& operator[](uint32_t i) const { return ((const T*)Allocator::data)[i]; }
+    const T& operator[](uint32_t i) const { return (Allocator::data)[i]; }
 };
 
 template <class T, unsigned int N>
@@ -2625,7 +2625,7 @@ template <uint32_t N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? (void*)local : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
     uint32_t GetCapacity() const { return capacity & ~0x80000000; }
 
     uint32_t capacity;
@@ -3577,11 +3577,11 @@ void BSTArray<BreakableFXManager::ActiveFX, BSTArrayHeapAllocator>::ConditionalR
         if (bshouldDelete) {
             uint32_t index;
             if (abRemoveFast) {
-                index = (uint32_t)(it.ptr - static_cast<BreakableFXManager::ActiveFX*>(data));
+                index = (uint32_t)(it.ptr - data);
                 RemoveFast(index, 1);
                 it = iterator(this, index);
             } else {
-                index = (uint32_t)(it.ptr - static_cast<BreakableFXManager::ActiveFX*>(data));
+                index = (uint32_t)(it.ptr - data);
                 RemoveAt(index, 1);
                 it = iterator(this, index);
             }
@@ -3865,7 +3865,7 @@ template <int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return (uiAllocSize & 0x80000000) ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+    void* QBuffer() { return (uiAllocSize & 0x80000000) ? cLocalBuffer : pHeapBuffer; }
     uint32_t QAllocSize() const { return uiAllocSize & 0x7FFFFFFF; }
 
     uint32_t uiAllocSize;
@@ -9503,7 +9503,7 @@ namespace ns_BSTSmallArray_BSMagicShaderParticles_5_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -9544,7 +9544,7 @@ namespace ns_BSTSmallArray_ExtraLinkedRef_LinkedRef_1_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -9582,7 +9582,7 @@ namespace ns_BSTSmallArray_ExtraLinkedRefChildren_LinkedRefChild_1_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -9620,7 +9620,7 @@ namespace ns_BSTSmallArray_SubgraphHandle_2_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -9658,7 +9658,7 @@ namespace ns_BSTSmallArray_SubgraphIdentifier_2_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00

@@ -266,7 +266,7 @@ if (dest > src) {
 dest += n;
 src += n;
 for (i = 0; i < n; ++i) *(--dest) = *(--src);
-return (void *)dest;
+return dest;
 } else {
 for (i = 0; i < n; ++i) *dest++ = *src++;
 return (void *)(dest - n);
@@ -485,7 +485,7 @@ c = *(++ptr);
 if (c == CHAR_BACKSLASH) {
 if (ptr[1] == CHAR_E)
 ptr++;
-else if (strncmp((const char *)ptr+1,
+else if (strncmp(ptr+1,
 STR_Q STR_BACKSLASH STR_E, 3) == 0)
 ptr += 3;
 else break;
@@ -1042,8 +1042,8 @@ int save_offset = (int)(save_hwm - cd->start_workspace);
 int this_offset = (int)(this_hwm - cd->start_workspace);
 *errorcodeptr = expand_workspace(cd);
 if (*errorcodeptr != 0) goto FAILED;
-save_hwm = (uschar *)cd->start_workspace + save_offset;
-this_hwm = (uschar *)cd->start_workspace + this_offset;
+save_hwm = cd->start_workspace + save_offset;
+this_hwm = cd->start_workspace + this_offset;
 }
 for (hc = save_hwm; hc < this_hwm; hc += LINK_SIZE) {
 PUT(cd->hwm, 0, GET(hc, 0) + len);
@@ -1086,8 +1086,8 @@ int save_offset = (int)(save_hwm - cd->start_workspace);
 int this_offset = (int)(this_hwm - cd->start_workspace);
 *errorcodeptr = expand_workspace(cd);
 if (*errorcodeptr != 0) goto FAILED;
-save_hwm = (uschar *)cd->start_workspace + save_offset;
-this_hwm = (uschar *)cd->start_workspace + this_offset;
+save_hwm = cd->start_workspace + save_offset;
+this_hwm = cd->start_workspace + this_offset;
 }
 for (hc = save_hwm; hc < this_hwm; hc += LINK_SIZE) {
 PUT(cd->hwm, 0, GET(hc, 0) + len + ((i != 0)? 2+LINK_SIZE : 1));
@@ -1221,7 +1221,7 @@ goto FAILED;
 }
 for (i = 0; i < verbcount; i++) {
 if (namelen == verbs[i].len &&
-strncmp((char *)name, vn, namelen) == 0) {
+strncmp(name, vn, namelen) == 0) {
 if (verbs[i].op == OP_ACCEPT) {
 open_capitem *oc;
 if (arglen != 0) {
@@ -1331,7 +1331,7 @@ PUT2(code, 2+LINK_SIZE, recno); break;
 }
 slot = cd->name_table;
 for (i = 0; i < cd->names_found; i++) {
-if (strncmp((char *)name, (char *)&slot[2], namelen) == 0) break;
+if (strncmp(name, (char *)&slot[2], namelen) == 0) break;
 slot += cd->name_entry_size;
 }
 if (i < cd->names_found) {
@@ -1357,7 +1357,7 @@ recno = recno * 10 + name[i] - CHAR_0;
 if (recno == 0) recno = RREF_ANY;
 code[1+LINK_SIZE] = OP_RREF;
 PUT2(code, 2+LINK_SIZE, recno);
-} else if (namelen == 6 && strncmp((char *)name, STRING_DEFINE, 6) == 0) {
+} else if (namelen == 6 && strncmp(name, STRING_DEFINE, 6) == 0) {
 code[1+LINK_SIZE] = OP_DEF;
 skipbytes = 1;
 } else if (recno > 0 && recno <= cd->final_bracount) {
@@ -1512,7 +1512,7 @@ if (recno < 0) recno = 0;
 } else {
 slot = cd->name_table;
 for (i = 0; i < cd->names_found; i++) {
-if (strncmp((char *)name, (char *)&slot[2], namelen) == 0 &&
+if (strncmp(name, (char *)&slot[2], namelen) == 0 &&
 slot[2+namelen] == 0) break;
 slot += cd->name_entry_size;
 }

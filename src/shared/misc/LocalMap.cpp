@@ -542,7 +542,7 @@ void LocalMapRenderer_SetupFogOfWar(LocalMapRenderer* apThis)
         return;
 
     void* mem = MemoryManager::Instance().Allocate(0x140, 0x10, true);
-    NiNode* node = mem != 0 ? (NiNode*)NiNode_ctor(mem, 0) : 0;
+    NiNode* node = mem != 0 ? NiNode_ctor(mem, 0) : 0;
     NiNode* old = apThis->spFogOfWarOverlay;
     if (old != node)
     {

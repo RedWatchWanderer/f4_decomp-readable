@@ -752,7 +752,7 @@ void bhkRagdollSystem::LoadBinary(NiStream& arStream)
 {
     void* psystemData = nullptr;
     bhkStream::LoadBinary(arStream, psystemData, hknpRagdollData_staticClass());
-    hkReferencedObject* old = static_cast<hkReferencedObject*>(m_pkSystemData);
+    hkReferencedObject* old = m_pkSystemData;
     hkReferencedObject* fresh = static_cast<hkReferencedObject*>(psystemData);
     if (old && old != fresh)
         old->removeReference();
@@ -1283,7 +1283,7 @@ UintScrapBSTArray* BSScrapArray_hknpMotionId_ctor(UintScrapBSTArray* array, uint
     array->heap = nullptr;
     array->data = nullptr;
     array->capacity = 0;
-    BSTArrayBase_ctor(static_cast<BSTArrayBase*>(array));
+    BSTArrayBase_ctor(array);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(array);
     BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(array), &functor, count, sizeof(uint32_t));
     return array;
@@ -2598,7 +2598,7 @@ public:
     T* _bufAlloc(int& numInOut)
     {
         int numBytes = numInOut * int(sizeof(T));
-        T* p = static_cast<T*>(bufAlloc(numBytes));
+        T* p = bufAlloc(numBytes);
         numInOut = numBytes / int(sizeof(T));
         return p;
     }

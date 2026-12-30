@@ -437,11 +437,11 @@ void AIProcess_SetCurrentAmmo(AIProcess* process, BGSEquipIndex aEquipIndex, TES
     {
         EquippedWeaponData* __restrict ammoOwner = spequippedWeaponData;
         ammoOwner->pAmmo = apAmmo;
-        EquippedWeaponData* const& weaponData = static_cast<EquippedWeaponData*>(spequippedWeaponData);
+        EquippedWeaponData* const& weaponData = spequippedWeaponData;
         if (weaponData->spProjectilePreload)
         {
             DeferredDeleter_Add_QueuedFile(weaponData->spProjectilePreload);
-            weaponData->spProjectilePreload = static_cast<QueuedFile*>(nullptr);
+            weaponData->spProjectilePreload = nullptr;
         }
 
         if (apAmmo)

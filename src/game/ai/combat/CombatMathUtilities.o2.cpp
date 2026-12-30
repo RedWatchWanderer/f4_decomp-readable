@@ -25419,11 +25419,11 @@ void CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShap
 void CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_2()
 {
     CombatMathUtilities_pCheckIntersectionFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_HalfSpace][CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType] = &CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_6;
-    CombatMathUtilities_pCheckIntersectionFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_HalfSpace][CombatMathUtilities_ShapeT_uiShapeType_HalfSpace] = (void*)CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_4;
-    CombatMathUtilities_pCheckIntersectionFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_HalfSpace][CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2] = (void*)CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_5;
+    CombatMathUtilities_pCheckIntersectionFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_HalfSpace][CombatMathUtilities_ShapeT_uiShapeType_HalfSpace] = CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_4;
+    CombatMathUtilities_pCheckIntersectionFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_HalfSpace][CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2] = CombatMathUtilities_CheckIntersectionDispatcher_CheckIntersection_SweptShape_HalfSpace_5;
     CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_HalfSpace][CombatMathUtilities_ShapeT_CombatMathUtilities_HalfSpace_uiShapeType] = &CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_6;
-    CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_HalfSpace][CombatMathUtilities_ShapeT_uiShapeType_HalfSpace] = (void*)CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_4;
-    CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_HalfSpace][CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2] = (void*)CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_5;
+    CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_HalfSpace][CombatMathUtilities_ShapeT_uiShapeType_HalfSpace] = CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_4;
+    CombatMathUtilities_pCalculateDistanceFunctionArray[CombatMathUtilities_ShapeT_uiShapeType_HalfSpace][CombatMathUtilities_ShapeT_uiShapeType_HalfSpace_2] = CombatMathUtilities_CalculateDistanceDispatcher_CalculateDistance_SweptShape_HalfSpace_5;
 }
 }   // namespace ns_CombatMathUtilities_InitDispatchTable_SweptShape_HalfSpace_2
 
@@ -28536,7 +28536,7 @@ void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* s
     swept->unk10 = CombatMathUtilities_SetShapeLocation_AABB_2;
     swept->unk18 = CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2;
     swept->unk20 = CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2;
-    swept->unk28 = (const void*)CombatMathUtilities_SaveShape_AABB_2;
+    swept->unk28 = CombatMathUtilities_SaveShape_AABB_2;
     swept->unk30 = CombatMathUtilities_LoadShape_AABB_2;
 
     char swept2xName[260] = "Swept2x ";
@@ -28555,7 +28555,7 @@ void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* s
     swept2x->unk10 = CombatMathUtilities_SetShapeLocation_AABB;
     swept2x->unk18 = CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB;
     swept2x->unk20 = CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB;
-    swept2x->unk28 = (const void*)CombatMathUtilities_SaveShape_AABB;
+    swept2x->unk28 = CombatMathUtilities_SaveShape_AABB;
     swept2x->unk30 = CombatMathUtilities_LoadShape_AABB;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB

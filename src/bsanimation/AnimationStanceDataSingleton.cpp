@@ -2072,7 +2072,7 @@ bool AnimationStanceDataSingletonDBData::LoadImpl(const char* apAssetName, BSTSm
 
 	if (pStanceData != nullptr)
 	{
-		_InterlockedIncrement(reinterpret_cast<long*>(&pStanceData->uiRefCount));
+		_InterlockedIncrement(&pStanceData->uiRefCount);
 
 		if (pStanceData->LoadBinary(&stanceDataFile))
 		{
@@ -2104,7 +2104,7 @@ bool AnimationStanceDataSingletonDBData::LoadImpl(const char* apAssetName, BSTSm
 			result = pHelper->AddStanceDataForSubgraph(this->IdentifierForData, spstanceData);
 		}
 
-		if (_InterlockedDecrement(reinterpret_cast<long*>(&pStanceData->uiRefCount)) == 0)
+		if (_InterlockedDecrement(&pStanceData->uiRefCount) == 0)
 		{
 			delete pStanceData;
 		}

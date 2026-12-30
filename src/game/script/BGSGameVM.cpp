@@ -2063,14 +2063,14 @@ unsigned __int64 GameVM_SendEventToRelated(Object*, unsigned __int64, unsigned _
 
 unsigned __int64 GameVM_SendEventToObjectAndRelated(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, Arg5* apArg5)
 {
-	Type2_0* v0 = (Type2_0*)apArg5->p0;
+	Type2_0* v0 = apArg5->p0;
 	if (v0)
 	{
 	v0->V3();
 	}
 	apThis->pb0->V43(auiArg1, auiArg2, auiArg3, auiArg4, apArg5);
 	unsigned __int64 sendEventToRelated = GameVM_SendEventToRelated(apThis, auiArg1, auiArg2, auiArg3, auiArg4, apArg5);
-	Type2_0* v1 = (Type2_0*)apArg5->p0;
+	Type2_0* v1 = apArg5->p0;
 	unsigned __int64 v2;
 	v2 = sendEventToRelated;
 	if (v1)
@@ -4603,7 +4603,7 @@ bool EventCallbackAdapter_SaveImpl(QueryHolder* self)
 {
     QueryTarget* target = self->m_pTarget;
     if (target != NULL)
-        return ((QueryTargetVtable*)target->m_pVtable)->m_pQuery(target);
+        return (target->m_pVtable)->m_pQuery(target);
     return false;
 }
 }   // namespace ns_EventCallbackAdapter_SaveImpl
@@ -5929,7 +5929,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(Wrapper* wrapper, voi
     uint32_t value = 0;
     if (wrapper->node->shared) {
         shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
+        _InterlockedIncrement(&shared->refCount);
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -5938,7 +5938,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameVM(Wrapper* wrapper, voi
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
+        if (_InterlockedDecrement(&shared->refCount) == 0) {
             shared->destroy(1);
         }
     }
@@ -6021,8 +6021,8 @@ namespace ns_BSTFreeList_Allocate_BSTSmartPointer {
 // vtable has it at +8). DecRef returns the count after the decrement.
 struct BSIntrusiveRefCounted
 {
-    void IncRef() throw() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() throw() { return _InterlockedExchangeAdd(reinterpret_cast<long*>(&uiRefCount), -1) - 1; }
+    void IncRef() throw() { _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() throw() { return _InterlockedExchangeAdd(&uiRefCount, -1) - 1; }
 
     unsigned int uiRefCount;  // 0x00
 };
@@ -6044,7 +6044,7 @@ struct BSTSmartPointerIntrusiveRefCount
     static T0* Acquire(T0* apPtr) throw()
     {
         if (apPtr)
-            _InterlockedIncrement(reinterpret_cast<long*>(&static_cast<BSIntrusiveRefCounted*>(apPtr)->uiRefCount));
+            _InterlockedIncrement((&static_cast<BSIntrusiveRefCounted*>(apPtr)->uiRefCount));
         return apPtr;
     }
 
@@ -6121,7 +6121,7 @@ public:
     {
         // Take the lock (0 = free), pop the head of the free list, release the lock (1 = held).
         bool bResult;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 1, 0) != 0)
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
         {
         }
         _mm_mfence();
@@ -6138,7 +6138,7 @@ public:
             apResult = 0;
         }
         _mm_mfence();
-        _InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 0, 1);
+        _InterlockedCompareExchange(&uiLock, 0, 1);
 
         // Q14: the functor pointer is read once, right after the unlock, so that this one load serves
         // the copy into the slot and the release of the parameter on both ways out (the game's code
@@ -11732,7 +11732,7 @@ uint32_t ScriptEventSender::EventRelayFunctor_operator_call(ScriptObject* object
         handle = policy->GetHandle(0xA5, object);
         if (handle != policy->EmptyHandle()) {
             ScriptArgsFunction builder;
-            ::new (static_cast<void*>(&builder)) ArgsImpl(this);
+            ::new (&builder) ArgsImpl(this);
             builder.impl = reinterpret_cast<FunctionImpl*>(&builder);
             vm->DispatchMethodCall(handle, objectName, builder, functionName, callback);
             if (builder.impl) builder.impl->DeleteThis(builder.impl != reinterpret_cast<FunctionImpl*>(&builder));

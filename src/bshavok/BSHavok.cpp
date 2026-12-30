@@ -727,7 +727,7 @@ struct HavokThreadMemorySink
 // ~HavokThreadMemorySink  // src: PC_PDB_2019 0x141dbbab0
 void HavokThreadMemorySink_dtor(HavokThreadMemorySink* self)
 {
-    self->__vftable = (void*)HavokThreadMemorySink_vftable;
+    self->__vftable = HavokThreadMemorySink_vftable;
     ThreadMemorySinkTagGuard guard;
 
     BSThreadEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink);

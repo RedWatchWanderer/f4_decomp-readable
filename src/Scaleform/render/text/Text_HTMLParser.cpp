@@ -1372,9 +1372,9 @@ public:
         {
             BufSize += 6;
             if (!pBuffer)
-                pBuffer = (Char*)pHeap->Alloc(BufSize * sizeof(Char));
+                pBuffer = pHeap->Alloc(BufSize * sizeof(Char));
             else
-                pBuffer = (Char*)Scaleform_Memory_pGlobalHeap->Realloc(pBuffer, BufSize * sizeof(Char));
+                pBuffer = Scaleform_Memory_pGlobalHeap->Realloc(pBuffer, BufSize * sizeof(Char));
         }
         pBuffer[BufPos++] = c;
     }
@@ -1614,9 +1614,9 @@ public:
         {
             BufSize += 6;
             if (!pBuffer)
-                pBuffer = (Char*)pHeap->Alloc(BufSize * sizeof(Char));
+                pBuffer = pHeap->Alloc(BufSize * sizeof(Char));
             else
-                pBuffer = (Char*)Scaleform_Memory_pGlobalHeap->Realloc(pBuffer, BufSize * sizeof(Char));
+                pBuffer = Scaleform_Memory_pGlobalHeap->Realloc(pBuffer, BufSize * sizeof(Char));
         }
         pBuffer[BufPos++] = c;
     }

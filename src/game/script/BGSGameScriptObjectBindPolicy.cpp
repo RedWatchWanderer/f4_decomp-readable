@@ -1945,7 +1945,7 @@ uint32_t BGSGameScriptObjectBindPolicy_lambda_a06d8d10_operator_call(char* self,
     char* value5 = *reinterpret_cast<char**>(result3);
     char* value6 = *reinterpret_cast<char**>(self);
     bool value7 = value5 == value4;
-    *reinterpret_cast<uint8_t*>(value6) = value7;
+    *value6 = value7;
     char* value8 = *reinterpret_cast<char**>(self);
     uint8_t value9 = *reinterpret_cast<uint8_t*>(value8);
     bool value10 = value9 == 0;

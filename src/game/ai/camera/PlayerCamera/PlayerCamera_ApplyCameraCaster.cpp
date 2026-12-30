@@ -70,7 +70,7 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arSmartPointer = static_cast<Actor*>(rEntry.pObject);
         if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
-            || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
+            || (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
             arSmartPointer = 0;
     } else {
         arSmartPointer = 0;

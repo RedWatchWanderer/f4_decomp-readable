@@ -775,7 +775,7 @@ public:
 
 template <class T> inline T* QueryMovementInterface(IMovementControllerRegisterInterface* reg)
 {
-    return static_cast<T*>(reg->QueryInterface(IMovementSelectIdle_TypeString));
+    return reg->QueryInterface(IMovementSelectIdle_TypeString);
 }
 // src: PC_PDB_2019 0x140284cb0
 bool MovementHandlerAgentPlayerControls::CheckIdleState()

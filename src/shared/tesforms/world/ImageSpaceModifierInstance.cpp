@@ -138,7 +138,7 @@ ImageSpaceModifierInstanceForm::ImageSpaceModifierInstanceForm(TESImageSpaceModi
     NiObject_ctor(this);
     fStrength = afStrength;
     *(void**)this = (void*)ImageSpaceModifierInstance_vftable;
-    (&spTarget_m_pObject)[0] = (void*)apTarget;
+    (&spTarget_m_pObject)[0] = apTarget;
     if (apTarget) {
         _InterlockedIncrement((long*)((uint8_t*)apTarget + 0x8));
     }

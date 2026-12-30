@@ -90,10 +90,10 @@ namespace ReadBuffer
             if (desc->lock.owningThread != GetCurrentThreadId()) {
                 const unsigned long threadId = GetCurrentThreadId();
                 if (desc->lock.owningThread == threadId) {
-                    _InterlockedIncrement(reinterpret_cast<volatile long*>(&desc->lock.lockCount)); // Q14: BSSpinLock.h:31
+                    _InterlockedIncrement(&desc->lock.lockCount); // Q14: BSSpinLock.h:31
                 } else {
                     const bool acquired =
-                        _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&desc->lock.lockCount), 1, 0) == 0; // Q14: BSSpinLock.h:31
+                        _InterlockedCompareExchange(&desc->lock.lockCount, 1, 0) == 0; // Q14: BSSpinLock.h:31
                     if (!acquired)
                         break;
                     desc->lock.owningThread = threadId;

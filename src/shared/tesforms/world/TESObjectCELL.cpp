@@ -3295,7 +3295,7 @@ float GetCapturedOverrideScalar(const void *capture) {
   if (data[0x40] & 1) {
     const void *entry = *reinterpret_cast<void *const *>(data + 0x50);
     if (entry) {
-      if (*reinterpret_cast<const uint32_t *>(static_cast<const uint8_t *>(entry) + 0x58) & 4) {
+      if (*(static_cast<const uint8_t *>(entry) + 0x58) & 4) {
         const void *owner = *reinterpret_cast<void *const *>(data + 0xD8);
         if (owner)
           return BGSLightingTemplate_GetDataFogFarHeightMid(owner);
@@ -4006,7 +4006,7 @@ int32_t GetCapturedOverrideComponent(const void *capture, int32_t index) {
   if (data[0x40] & 1) {
     const void *entry = *reinterpret_cast<void *const *>(data + 0x50);
     if (entry) {
-      if (*reinterpret_cast<const uint32_t *>(static_cast<const uint8_t *>(entry) + 0x58) & 1) {
+      if (*(static_cast<const uint8_t *>(entry) + 0x58) & 1) {
         const void *owner = *reinterpret_cast<void *const *>(data + 0xD8);
         if (owner)
           return BGSLightingTemplate_GetDataDirectionalAmbientColor(owner, index);
@@ -10846,7 +10846,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
         }
         else if (i->GetType() == 6 && query && query->GetForm() && query->GetType() == 1)
         {
-            b = ((RegionLoadHandler*)BSTSingletonSDMBase_pinstanceS_TESDataHandler)->GetRegionDataManager()->GetRecord6(i);
+            b = (BSTSingletonSDMBase_pinstanceS_TESDataHandler)->GetRegionDataManager()->GetRecord6(i);
             q = query;
             if (!b->GetPairs()->TESRegionGrassObjectList_Find(q->GetForm()->GetId(), q->GetSecondary() ? q->GetSecondary()->GetId() : -1))
             {
@@ -11781,7 +11781,7 @@ void TESObjectCELL::GetVisibilityFilename(char * apOutBuffer, unsigned int auiBu
     uint32_t v2;
 
     if ((apOutBuffer != (char *)0x0) && (auiBufferSize != 0)) {
-        v1 = ((uint8_t *)(((TESForm *)((uint8_t *)self))->GetFile(0)));
+        v1 = ((uint8_t *)(((TESForm *)(self))->GetFile(0)));
         if ((v1 != (uint8_t *)0x0) && (!bit_7(*(uint32_t *)(self + 0x10)))) {
             v2 = *(uint32_t *)(self + 0xe8);
             if (v2 == 0xffffffff) {
@@ -19380,7 +19380,7 @@ Object* TESObjectREFR_FindReferenceFor3D(void*);
 
 int TESObjectCELL_lambda_2d4453cd_operator_call(Object2* apArg1, void* apArg2)
 {
-    Object* result = (Object*)TESObjectREFR_FindReferenceFor3D(apArg2);
+    Object* result = TESObjectREFR_FindReferenceFor3D(apArg2);
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m28);

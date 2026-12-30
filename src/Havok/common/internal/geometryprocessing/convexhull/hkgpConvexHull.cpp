@@ -327,12 +327,12 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 // src: PC_PDB_2019 0x141811a10
 Object3* hkgpConvexHull::clone() const
 {
-    Object* result = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0x28);
     Object3* value5;
     if (result2 != 0)
     {
-        Object3* result3 = (Object3*)hkgpConvexHull_ctor(result2);
+        Object3* result3 = hkgpConvexHull_ctor(result2);
         value5 = result3;
     }
     else
@@ -344,12 +344,12 @@ Object3* hkgpConvexHull::clone() const
     {
         void* value6 = value5->m10;
         hkgpConvexHullImpl_dtor(value5->m10);
-        Object* result5 = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result5->m58->vf2(value6, 0x1f0);
         value10 = value6;
     }
     value5->m10 = 0;
-    Object5* result7 = (Object5*)hkgpConvexHullImpl_clone(this->m_data);
+    Object5* result7 = hkgpConvexHullImpl_clone(this->m_data);
     value5->m10 = result7;
     result7->m10 = value5;
     value5->m18 = this->m_userData;
@@ -706,7 +706,7 @@ hkBool hkgpConvexHull::isVertexUsed(const hkVector4f& point) const
     t.setSelect(neg, t, up);
     hkIntVector iv;
     iv.setConvertF32toS32(t);
-    iv.store<3>((hkUint32*)x.m_x);
+    iv.store<3>(x.m_x);
     for (const hkgpConvexHullImpl::Vertex* v = h->m_first; v; v = v->m_next)
     {
         if (x.m_x[0] == v->m_x[0] && x.m_x[1] == v->m_x[1])
@@ -957,7 +957,7 @@ Element* hkgpConvexHull_getPlane(Outer* outer, int index)
         StringBuilder* result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_char_2(&builder, "No index available ("));
         result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_uint(result, inner->indexValue));
         result = reinterpret_cast<StringBuilder*>(hkOstream_operator_shl_char_2(result, str_hkgpConvexHull_buildIndices_need_to_be_c));
-        if (hkError_messageError(0x79f9d886, buffer, reinterpret_cast<const char*>(&str_Y_NightlyJobs_06_23_Mon_05_Source_Common), 0x166) != 0)
+        if (hkError_messageError(0x79f9d886, buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x166) != 0)
             __debugbreak();
         hkErrStream_dtor(&builder);
     }
@@ -1243,7 +1243,7 @@ int hkgpConvexHull_8195c0::getIndex(const Triangle* triangle) const
             __debugbreak();
         hkErrStream_dtor(&stream);
     }
-    return *(const int*)((const uint8_t*)triangle + 0x64);
+    return *(const int*)(triangle + 0x64);
 }
 }   // namespace ns_hkgpConvexHull_getIndex_Triangle
 
@@ -2094,8 +2094,8 @@ Vector4* hkgpConvexHull_getVolume(SourceObject* object, Vector4* out)
         hkErrStream_ctor(locals.builder, locals.message, 0x200);
         char* text = reinterpret_cast<char*>(hkOstream_operator_shl_char_2(locals.builder, str_No_mass_properties_available));
         text = reinterpret_cast<char*>(hkOstream_operator_shl_uint(text, state->unk1e8));
-        reinterpret_cast<char*>(hkOstream_operator_shl_char_2(text, reinterpret_cast<const char*>(&str_hkgpConvexHull_buildMassProperties_need)));
-        if (hkError_messageError(0x79f9d887, locals.message, reinterpret_cast<const char*>(&str_Y_NightlyJobs_06_23_Mon_05_Source_Common), 0x16e) != 0)
+        (hkOstream_operator_shl_char_2(text, reinterpret_cast<const char*>(&str_hkgpConvexHull_buildMassProperties_need)));
+        if (hkError_messageError(0x79f9d887, locals.message, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16e) != 0)
             __debugbreak();
         hkErrStream_dtor(locals.builder);
     }
@@ -2447,8 +2447,8 @@ void* hkgpConvexHull_getCenterOfMass(MainObject* mainObj)
         hkErrStream_ctor(&locals.builder, locals.buffer, 0x200);
         MessageBuilder* builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(&locals.builder, "No mass properties available ("));
         builder = reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_uint(builder, physics->unk1E8));
-        reinterpret_cast<MessageBuilder*>(hkOstream_operator_shl_char_2(builder, reinterpret_cast<const char*>(&str_hkgpConvexHull_buildMassProperties_need)));
-        if (hkError_messageError(0x79f9d887, locals.buffer, reinterpret_cast<const char*>(&str_Y_NightlyJobs_06_23_Mon_05_Source_Common), 0x16E) != 0)
+        (hkOstream_operator_shl_char_2(builder, reinterpret_cast<const char*>(&str_hkgpConvexHull_buildMassProperties_need)));
+        if (hkError_messageError(0x79f9d887, locals.buffer, &str_Y_NightlyJobs_06_23_Mon_05_Source_Common, 0x16E) != 0)
             __debugbreak();
         hkErrStream_dtor(&locals.builder);
     }
@@ -5273,7 +5273,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 void hkDeallocateStack_VertexInfo(hkbGeneratorOutput* ptr, int n) {
     int bytes = (n * 48 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    stack->fastBlockFree((char*)ptr, bytes);
+    stack->fastBlockFree(ptr, bytes);
 }
 }   // namespace ns_hkDeallocateStack_VertexInfo
 
@@ -5956,13 +5956,13 @@ public:
     static __forceinline void construct(T* t, int n)
     {
         for (int i = 0; i < n; ++i)
-            new (reinterpret_cast<hkPlacementNewArg*>(t + i)) T;
+            new ((t + i)) T;
     }
 
     static __forceinline void constructWithCopy(T* t, int n, const T& tcopy)
     {
         for (int i = 0; i < n; ++i)
-            new (reinterpret_cast<hkPlacementNewArg*>(t + i)) T(tcopy);
+            new ((t + i)) T(tcopy);
     }
 
     static __forceinline void constructWithCopyPod(T* t, int n, const T& tcopy)
@@ -7664,7 +7664,7 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpConvexHullImpl(Object* apArg1, i
         {
             value5 = apArg1->ma;
         }
-        Object2* result5 = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result5->m58->vf2(apArg1, value5);
     }
     return apArg1;
@@ -8291,7 +8291,7 @@ void hkArrayUtil_reserveMore(void*,void*,int);
 Object* hkArrayBase_EdgeData_expandOne(EntryArray* array, void* lock)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(lock, (void*)array, 0x20);
+        hkArrayUtil_reserveMore(lock, array, 0x20);
 
     Object* entry = array->data + array->size;
     if (entry != 0)
@@ -8955,7 +8955,7 @@ struct hkArrayBase {
         int numConstruct = n - m_size;
         CellData* q = m_data + m_size;
         for (int i = 0; i < numConstruct; ++i) {
-            ::new (static_cast<void*>(q + i)) CellData();
+            ::new ((q + i)) CellData();
         }
         m_size = n;
     }
@@ -9185,7 +9185,7 @@ namespace hkGeometryProcessing
             pool->m_free = static_cast<Item*>(item->m_next);
             item->m_pool = pool;
             pool->m_used++;
-            return new (static_cast<T*>(item)) T(value);
+            return new (item) T(value);
         }
         return 0;
     }
@@ -10179,7 +10179,7 @@ void hkArrayUtil_reserveMore(void*,void*,int);
 Object* hkArray_EdgeData_hkContainerTempAllocator_expandOne(EntryArray* array)
 {
     if (array->size == (int32_t)(array->flags & 0x3fffffff))
-        hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, (void*)array, 0x20);
+        hkArrayUtil_reserveMore(&hkContainerTempAllocator_s_alloc, array, 0x20);
 
     Object* entry = array->data + array->size;
     if (entry != 0)

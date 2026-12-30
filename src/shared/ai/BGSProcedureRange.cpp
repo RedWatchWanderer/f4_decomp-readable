@@ -1067,7 +1067,7 @@ public:
     }
     void DestructItems(unsigned int auiStart, unsigned int auiCount);
     void Deallocate();
-    void* QBuffer() { return (uiLocalCapacity & 0x80000000) ? static_cast<void*>(LocalBuffer) : pHeapBuffer; }
+    void* QBuffer() { return (uiLocalCapacity & 0x80000000) ? LocalBuffer : pHeapBuffer; }
 
     unsigned int uiLocalCapacity;
     union
@@ -1684,8 +1684,8 @@ void BGSProcedureRangeExecState::InitLoadGame(BGSLoadFormBuffer*)
             eState = kIdle;
     } else if (eState == kMoving) {
         eState = kIdle;
-        spRequest = static_cast<BSPathingRequest*>(0);
-        spSolution = static_cast<BSPathingSolution*>(0);
+        spRequest = 0;
+        spSolution = 0;
     }
 
     NiPointer<Actor> spactor = {0};
@@ -11146,7 +11146,7 @@ public:
         }
     }
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

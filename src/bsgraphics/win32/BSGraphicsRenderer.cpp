@@ -3564,7 +3564,7 @@ BSGraphics::TriShape* BSGraphics::Renderer::CreateTriShape(VertexBuffer* apVerte
 {
 
     TriShape* shape = new (BSGraphics_TriShapeCache_pAlloc->Allocate()) TriShape;
-    _InterlockedIncrement(reinterpret_cast<long*>(&apVertexBuffer->uiRefCount));
+    _InterlockedIncrement(&apVertexBuffer->uiRefCount);
     shape->pVB = apVertexBuffer;
 
     shape->pIB = CreateIndexBuffer(auiIndexCount, apIndices);
@@ -4202,12 +4202,12 @@ void BSGraphics_Renderer_DecRef_TriShape(Object* apThis, Arg1* apArg1)
 {
 	if (!_InterlockedDecrement(&apArg1->u18))
 	{
-	Type2_10* p102 = (Type2_10*)apArg1->p10;
+	Type2_10* p102 = apArg1->p10;
 	if (!_InterlockedDecrement(&apArg1->p10->u38))
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, p102);
 	}
-	Type3_8* v1 = (Type3_8*)apArg1->p8;
+	Type3_8* v1 = apArg1->p8;
 	if (!_InterlockedDecrement(&apArg1->p8->u38))
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, v1);
@@ -4907,12 +4907,12 @@ void BSGraphics_Renderer_DecRef_DynamicTriShape(Object* apThis, Arg1* apArg1)
 {
 	if (!_InterlockedDecrement(&apArg1->u18))
 	{
-	Type2_10* p102 = (Type2_10*)apArg1->p10;
+	Type2_10* p102 = apArg1->p10;
 	if (!_InterlockedDecrement(&apArg1->p10->u38))
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, p102);
 	}
-	Type3_8* v1 = (Type3_8*)apArg1->p8;
+	Type3_8* v1 = apArg1->p8;
 	if (!_InterlockedDecrement(&apArg1->p8->u38))
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, v1);
@@ -5170,12 +5170,12 @@ void BSGraphics_Renderer_DecRef_LineShape(Object* apThis, Arg1* apArg1)
 {
 	if (!_InterlockedDecrement(&apArg1->u18))
 	{
-	Type2_10* p102 = (Type2_10*)apArg1->p10;
+	Type2_10* p102 = apArg1->p10;
 	if (!_InterlockedDecrement(&apArg1->p10->u38))
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, p102);
 	}
-	Type3_8* v1 = (Type3_8*)apArg1->p8;
+	Type3_8* v1 = apArg1->p8;
 	if (!_InterlockedDecrement(&apArg1->p8->u38))
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, v1);
@@ -5558,12 +5558,12 @@ void BSGraphics_Renderer_DecRef_DynamicLineShape(Object* apThis, Arg1* apArg1)
 {
 	if (!_InterlockedDecrement(&apArg1->u18))
 	{
-	Type2_10* p102 = (Type2_10*)apArg1->p10;
+	Type2_10* p102 = apArg1->p10;
 	if (!_InterlockedDecrement(&apArg1->p10->u38))
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, p102);
 	}
-	Type3_8* v1 = (Type3_8*)apArg1->p8;
+	Type3_8* v1 = apArg1->p8;
 	if (!_InterlockedDecrement(&apArg1->p8->u38))
 	{
 	BSD3DResourceCreator_AddBufferToRelease(apThis->u18, v1);
@@ -5775,7 +5775,7 @@ BSGraphics::ByteBuffer * BSGraphics::Renderer::CreateByteBuffer(unsigned int aDa
     m_s28.f3 = BSD3DResourceCreator_bCreateBypassHeap;
     v1 = ((uint8_t *)(((BSD3DResourceCreator *)(*(uint8_t **)(self + 0x18)))->AddBufferToCreate(*(BSD3DResourceCreator::BufferCreationRequest const *)(m_s28.f0), (void const *)(a2))));
     BSD3DResourceCreator_AddSRVToCreate_Buffer(*(uint8_t **)(BSGraphics_pData + 8),v1);
-    return (BSGraphics::ByteBuffer *)((uint8_t *)v1);
+    return (BSGraphics::ByteBuffer *)(v1);
 }
 }   // namespace ns_BSGraphics_Renderer_CreateByteBuffer
 
@@ -5965,7 +5965,7 @@ extern "C" void BSD3DResourceCreator_AddSRVToCreate_Buffer(void*);
 
 void BSGraphics_Renderer_CreateBufferSR_IndexBuffer(void)
 {
-    void* rcx = *reinterpret_cast<void**>(&BSGraphics_pData);
+    void* rcx = *&BSGraphics_pData;
     rcx = *reinterpret_cast<void**>(reinterpret_cast<char*>(rcx) + 8);
     BSD3DResourceCreator_AddSRVToCreate_Buffer(rcx);
 }
@@ -6500,7 +6500,7 @@ void BSGraphics::Renderer::CSSetStructuredBufferSR(unsigned int auiSlot, BSGraph
 
     void* d3dDevice = BSGraphics_pContext;
     unsigned int one = 1;
-    ((void (__fastcall **)(void*, unsigned int, unsigned int, void*))*(void**)((char*)d3dDevice))[0x218 / 8](
+    ((void (__fastcall **)(void*, unsigned int, unsigned int, void*))*(void**)(d3dDevice))[0x218 / 8](
         d3dDevice, auiSlot, one, pView);
 
     void* pFinal;
@@ -14219,7 +14219,7 @@ void BSGraphics_Renderer_BuildDynamicTriShapeData(BSGraphics::Renderer* self, BS
     request.field2 = scaled;
     request.field3 = BSD3DResourceCreator_bCreateBypassHeap;
 
-    arDynTriShapeData.pVB = BSD3DResourceCreator_AddBufferToCreate(*(void**)((char*)self + 0x18), request, nullptr);
+    arDynTriShapeData.pVB = BSD3DResourceCreator_AddBufferToCreate(*(void**)(self + 0x18), request, nullptr);
 
 }
 }   // namespace ns_BSGraphics_Renderer_BuildDynamicTriShapeData
@@ -20434,7 +20434,7 @@ void RenderAlphaTestZPrePass(const BSGraphics::RendererShadowState &rshadowState
             layout = found->layout;
         if (!present) {
             layout = BSGraphics_CreateInputLayout(uivertexdesc);
-            ID3D11InputLayout *const &pinputlayout = static_cast<ID3D11InputLayout *>(layout);
+            ID3D11InputLayout *const &pinputlayout = layout;
             BSCRC32_GenerateCRC_uint64(bucket, uivertexdesc, 0);
             thread->layouts.insert(key, bucket, pinputlayout);
         }
@@ -25121,7 +25121,7 @@ void* BSGraphics_TextureStreamData_QChunkA(C* self)
 // @f4 0x141d204f0
 namespace ns_BSDynamicTriShape_QDynamicData {
 struct Obj { char m_pad[1]; };
-Obj* BSDynamicTriShape_QDynamicData(Obj* self) { return (Obj*)((char*)self + 0x190); }
+Obj* BSDynamicTriShape_QDynamicData(Obj* self) { return (Obj*)(self + 0x190); }
 }   // namespace ns_BSDynamicTriShape_QDynamicData
 
 // @f4 0x141d20500
@@ -25137,7 +25137,7 @@ int BSDynamicTriShape_QDynamicDataSize(Obj* self) { return self->m_value; }
 // @f4 0x141d20510
 namespace ns_BSDynamicTriShape_QDynamicDrawData {
 struct Obj { char m_pad[1]; };
-Obj* BSDynamicTriShape_QDynamicDrawData(Obj* self) { return (Obj*)((char*)self + 0x1a0); }
+Obj* BSDynamicTriShape_QDynamicDrawData(Obj* self) { return (Obj*)(self + 0x1a0); }
 }   // namespace ns_BSDynamicTriShape_QDynamicDrawData
 
 // @f4 0x141d20520

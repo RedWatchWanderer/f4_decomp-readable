@@ -1879,7 +1879,7 @@ public:
             if (eError == BSStorageDefs::kSuccess)
             {
                 BSStorageDefs::StreamBuffer* pBuffer = upStreamBuffer;
-                *reinterpret_cast<T*>(pBuffer->pPos) = arValue;
+                *pBuffer->pPos = arValue;
                 pBuffer->pPos += sizeof(T);
             }
         }
@@ -6154,7 +6154,7 @@ Object* BSScript_UnlinkedTypes_InstructionBuilder_scalar_deleting_dtor(Object* o
 
     if (flags & 1) {
         if ((*reinterpret_cast<int32_t*>(&MemoryManager_Instance_uiinitFence)) != 2)
-            MemoryManager_UpdateInitState((void*)(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)), (int*)(reinterpret_cast<int32_t*>(&MemoryManager_Instance_uiinitFence)));
+            MemoryManager_UpdateInitState((void*)(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)), (int*)(&MemoryManager_Instance_uiinitFence));
         MemoryManager_Deallocate((void*)(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)), (OwnedObject*)object, false);
     }
 
@@ -6756,7 +6756,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_3e02586c_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if ((void*)apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if ((void*)apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
             BSsprintf_char_uint64(tmp, 0x400, "Failed to read argument %u on instruction %u (%s)", apArg1->m8->m0->m0, apArg1->m8->m8->m0, apArg1->m8->m10->m8);
             BSFixedString_operator_shl(&apArg1->m10, tmp);
@@ -6965,7 +6965,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_f2b91fcc_GetErrorMsg(Object
     }
     {
         unsigned char tmp[1024];
-        if ((void*)apArg1->m10 == (void*)BSFixedString_QEmptyString_empty)
+        if ((void*)apArg1->m10 == BSFixedString_QEmptyString_empty)
         {
             BSsprintf_char_uint64(tmp, 0x400, "Function call has %u parameters, and we only support up to %d", apArg1->m8->m0->m0, 0x1ff);
             BSFixedString_operator_shl(&apArg1->m10, tmp);

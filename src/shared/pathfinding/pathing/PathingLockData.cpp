@@ -353,7 +353,7 @@ void ActorLockData_dtor(void* p);
 void Part::PathingLockData_Read(Stream* arStream)
 {
     hActor = BSUntypedPointerHandle_21_5_hNull;
-    ((Part*)this)[0].bRespectMinUse = true;
+    (this)[0].bRespectMinUse = true;
 
     bool bhasActor = false;
     arStream->unk50(bhasActor);
@@ -1509,7 +1509,7 @@ void init_registerPathingLockData()
         tmp2 = tmp;
         registerPathingLockData = AutoRegisterFactory_vftable_PathingLockData;
         tmp3 = &registerPathingLockData;
-        Object* result2 = (Object*)BSTSingletonImplicit_QInstance_BSPathingLockData();
+        Object* result2 = BSTSingletonImplicit_QInstance_BSPathingLockData();
         Object2* __restrict sub = (Object2*)&result2->m8;
         BSCRC32_GenerateCRC_2(&tmp4, tmp2, 0);
         int value5 = tmp4;

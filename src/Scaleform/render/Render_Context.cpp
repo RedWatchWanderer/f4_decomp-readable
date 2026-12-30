@@ -863,7 +863,7 @@ void Scaleform_Render_ContextImpl_Snapshot_dtor(Owner* object)
                         --node->unk30;
                         void* value = element->unk00;
                         if (value)
-                            static_cast<Disposer*>(node->unk10)->unk60(value);
+                            node->unk10->unk60(value);
                         --element;
                     } while (node->unk30 != zero);
 
@@ -3194,7 +3194,7 @@ struct Object
 
 bool Scaleform_List2_IsEmpty(Object* apArg1)
 {
-    return ((void*)apArg1->m8 == (void*)apArg1);
+    return ((void*)apArg1->m8 == apArg1);
 }
 }   // namespace ns_Scaleform_List2_IsEmpty
 
@@ -3267,7 +3267,7 @@ struct Object
 
 bool Scaleform_List_IsEmpty_Snapshot(Object* apArg1)
 {
-    return ((void*)apArg1->m8 == (void*)apArg1);
+    return ((void*)apArg1->m8 == apArg1);
 }
 }   // namespace ns_Scaleform_List_IsEmpty_Snapshot
 
@@ -3952,7 +3952,7 @@ template<class T, class B = T> class List {
 public:
     ListNode<B> Root;
     T* GetFirst() const { return (T*)Root.pNext; }
-    T* GetNext(const T* p) const { return (T*)p->pNext; }
+    T* GetNext(const T* p) const { return p->pNext; }
     bool IsNull(const T* p) const { return (p == (const T*)&Root); }
     bool IsEmpty() const { return Root.pNext == (const T*)&Root; }
     T* GetLast() const { return (T*)Root.pPrev; }
@@ -4489,7 +4489,7 @@ void Scaleform_Render_ContextImpl_RenderNotify_ReleaseAllContextData(Object* apA
             EnterCriticalSection(&apArg1->m10->m10->m70->m10);
             Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(value2);
             LeaveCriticalSection(&value3->m10);
-        } while ((void*)sub->m8 != (void*)sub);
+        } while (sub->m8 != (void*)sub);
     }
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_RenderNotify_ReleaseAllContextData

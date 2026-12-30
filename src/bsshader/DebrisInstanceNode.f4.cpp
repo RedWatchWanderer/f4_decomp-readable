@@ -42,7 +42,7 @@ Object* NVFlex_DebrisInstanceNode_ctor_NiNode(Object* apThis, unsigned __int64 a
 	apThis->u1d0 = 0;
 	apThis->u1d8 = 0;
 	apThis->u148 = 0;
-	NiObjectNET_SetName_2(apThis, BSFixedString((const char*)str_FLEX));
+	NiObjectNET_SetName_2(apThis, BSFixedString(str_FLEX));
 	return apThis;
 }
 

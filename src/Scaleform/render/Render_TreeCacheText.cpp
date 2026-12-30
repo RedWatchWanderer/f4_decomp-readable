@@ -193,26 +193,26 @@ void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
     unsigned int value5;
     unsigned int value6;
     if ((value & (unsigned int)1024) != 0) {
-        ptr = *(__int64*)((char*)obj + 0x98);
+        ptr = *(__int64*)(obj + 0x98);
         if (ptr != 0) {
             ((VObject*)ptr)->Unk_03(obj + 112);
         }
         Scaleform_Render_TextMeshProvider_Clear(obj + 192);
     }
     if (((unsigned char)(unsigned int)value & 32) != 0) {
-        value2 = *(__int64*)((char*)obj + 0x20);
-        ptr2 = *(__int64*)((char*)obj + 0x30);
+        value2 = *(__int64*)(obj + 0x20);
+        ptr2 = *(__int64*)(obj + 0x30);
         ptr3 = value2 & -4096;
         value3 = (value2 - ptr3 - 56) / 56;
         if (ptr2 != 0) {
-            value4 = (unsigned int)*(unsigned short*)((char*)ptr2 + 0x4a) & 12;
+            value4 = (unsigned int)*(unsigned short*)(ptr2 + 0x4a) & 12;
             if (value4 != 12) goto done;
             value5 = value4;
             goto done2;
         }
         value4 = 4;
         done:
-        value6 = (unsigned int)*(unsigned short*)((char*)(*(__int64*)((char*)*(__int64*)((char*)ptr3 + 0x28) + (__int64)(unsigned int)value3 * 8 + 40) & -2) + 0xa) & 12;
+        value6 = (unsigned int)*(unsigned short*)((char*)(*(__int64*)((char*)*(__int64*)(ptr3 + 0x28) + (__int64)(unsigned int)value3 * 8 + 40) & -2) + 0xa) & 12;
         value5 = value6 == 0 ? value4 : value6;
         done2:
         ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x38))(obj, (int)value5, (int)value4, ptr3);

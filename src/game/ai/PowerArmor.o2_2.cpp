@@ -28,7 +28,7 @@ public:
         bLocal = 1;
     }
 
-    void* QBuffer() throw() { return bLocal ? static_cast<void*>(kData.cLocal) : kData.pHeap; }
+    void* QBuffer() throw() { return bLocal ? kData.cLocal : kData.pHeap; }
     uint32_t QAllocSize() const throw() { return uiAllocSize; }
 
     union {

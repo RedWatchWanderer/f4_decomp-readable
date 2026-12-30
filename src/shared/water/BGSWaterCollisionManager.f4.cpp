@@ -68,7 +68,7 @@ struct OBJ_REFR {
 // A BSTArray on the heap allocator.  src: PC_PDB_2019 (BSTArray<T,BSTArrayHeapAllocator> layout)
 template <class T>
 struct Unknown_Array : public BSTArrayHeapAllocator, public BSTArrayBase {
-    T& operator[](uint32_t index) { return static_cast<T*>(data)[index]; }
+    T& operator[](uint32_t index) { return data[index]; }
     const T& operator[](uint32_t index) const { return static_cast<const T*>(data)[index]; }
 };
 
@@ -185,7 +185,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -1215,7 +1215,7 @@ public:
     unsigned int capacityAndFlags;
     union { void* heap; unsigned char local[8]; };
     void* Data() {
-        return (capacityAndFlags & 0x80000000u) ? static_cast<void*>(local) : heap;
+        return (capacityAndFlags & 0x80000000u) ? local : heap;
     }
 };
 void BSTArrayBase_dtor(BSTArrayBase* base);

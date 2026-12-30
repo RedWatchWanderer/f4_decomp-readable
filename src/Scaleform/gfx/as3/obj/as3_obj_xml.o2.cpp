@@ -2181,7 +2181,7 @@ void Scaleform_GFx_AS3_InstanceTraits_UserDefined_dtor(Object* object)
         if ((flags & 0x3fffff) != 0)
         {
             ptr->flags = flags - 1;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)ptr);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(ptr);
         }
     }
     Scaleform_GFx_AS3_InstanceTraits_RTraits_dtor(object);
@@ -2647,7 +2647,7 @@ static inline void ReleaseRef(RefCounted*& ref)
         else if (last->counter & 0x3fffff)
         {
             --last->counter;
-            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)last);
+            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(last);
         }
     }
 }
@@ -3152,7 +3152,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLProcInstr_dtor(Object* object)
             if ((flags & 0x3fffff) != 0)
             {
                 h->unk20 = flags - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)h);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(h);
             }
         }
     }
@@ -6444,9 +6444,9 @@ Object* Scaleform_GFx_AS3_Instances_fl_Array_scalar_deleting_dtor(Object* object
     if ((int32_t)(flags & 0x1f) > 9)
     {
         if ((uint8_t)(flags >> 9) & 1)
-            Scaleform_GFx_AS3_Value_ReleaseWeakRef(reinterpret_cast<uint32_t*>(&object->flags));
+            Scaleform_GFx_AS3_Value_ReleaseWeakRef(&object->flags);
         else
-            Scaleform_GFx_AS3_Value_ReleaseInternal(reinterpret_cast<uint32_t*>(&object->flags));
+            Scaleform_GFx_AS3_Value_ReleaseInternal(&object->flags);
     }
 
     Scaleform_GFx_AS3_Instance_dtor(reinterpret_cast<Owner*>(object));
@@ -13372,7 +13372,7 @@ void Object::Scaleform_GFx_AS3_Instances_fl_XMLList_AS3childIndex(Object5* apArg
     }
     Object6* value6 = this->m58->m0;
     apArg2->m0 = 0xffffffff;
-    if (((Object7*)value6->vf38(&tmp3, &tmp2))->m0)
+    if ((value6->vf38(&tmp3, &tmp2))->m0)
     {
         apArg2->m0 = tmp2;
     }
@@ -18320,7 +18320,7 @@ void XML::AS3propertyIsEnumerable(Value& result, unsigned int argc, const Value*
             (valueType - 12 > 3 && valueType != 10 || argv->value.VS._1.VStr != nullptr))
         {
             Multiname propName;
-            Traits* ownTraits = (Traits*)this->pTraits.pObject;
+            Traits* ownTraits = this->pTraits.pObject;
             Namespace* publicNamespace = (Namespace*)((VM*)ownTraits->pVM)->PublicNamespace.pObject;
             Scaleform_GFx_AS3_Multiname_ctor_Instances(&propName, publicNamespace, argv);
 
@@ -19084,7 +19084,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr(Object* obj, voi
 
     Inner* inner = *obj->unk58;
     inner->unk1a8(context);
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(target, (void*)inner);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(target, inner);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr
 
@@ -21145,7 +21145,7 @@ void Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3valueOf(void* unused, void* c
             Scaleform_GFx_ASStringNode_ReleaseNode((RefCounted*)ref);
         return;
     }
-    return Scaleform_GFx_AS3_Value_Assign_AS3_All(owner, (void*)item);
+    return Scaleform_GFx_AS3_Value_Assign_AS3_All(owner, item);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_String_AS3valueOf
 
@@ -22330,7 +22330,7 @@ void Scaleform_ArrayData_Append_SPtr(Container* container, RefObject** sources, 
         return;
 
     size_t oldCount = container->count;
-    Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_Instances_fl_XML((void*)container, (void*)container, count + oldCount);
+    Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_Instances_fl_XML(container, container, count + oldCount);
 
     RefObject** dest = container->data + oldCount;
     for (size_t i = 0; i < count; ++i)
@@ -23631,7 +23631,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_Apppend_AS3_Obj_All(Target* target, 
     {
         RefArray* array = &target->array;
         Object** slot = &source->data[i];
-        Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_Instances_fl_XML((void*)array, (void*)array, array->count + 1);
+        Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_Instances_fl_XML(array, array, array->count + 1);
         Object** dest = &array->data[array->count - 1];
         if (dest != 0)
         {
@@ -23821,7 +23821,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };

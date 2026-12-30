@@ -48,10 +48,10 @@ template <class T> class NiPointer
         {
             T *previous = ptr;
             if (other.ptr)
-                static_cast<BSHandleRefObject *>(other.ptr)->IncRefCount();
+                other.ptr->IncRefCount();
             ptr = other.ptr;
             if (previous)
-                static_cast<BSHandleRefObject *>(previous)->DecRefCount();
+                previous->DecRefCount();
         }
         return *this;
     }
@@ -61,17 +61,17 @@ template <class T> class NiPointer
         if (previous != incoming)
         {
             if (incoming)
-                static_cast<BSHandleRefObject *>(incoming)->IncRefCount();
+                incoming->IncRefCount();
             ptr = incoming;
             if (previous)
-                static_cast<BSHandleRefObject *>(previous)->DecRefCount();
+                previous->DecRefCount();
         }
         return *this;
     }
     ~NiPointer()
     {
         if (ptr)
-            static_cast<BSHandleRefObject *>(ptr)->DecRefCount();
+            ptr->DecRefCount();
     }
 
   private:

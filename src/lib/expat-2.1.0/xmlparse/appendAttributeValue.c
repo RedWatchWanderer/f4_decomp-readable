@@ -651,7 +651,7 @@ appendAttributeValue(XML_Parser parser, const ENCODING *enc, XML_Bool isCdata,
             && n == 0x20 /* space */
             && (poolLength(pool) == 0 || poolLastChar(pool) == 0x20))
           break;
-        n = XmlEncode(n, (ICHAR *)buf);
+        n = XmlEncode(n, buf);
         if (!n) {
           if (enc == encoding)
             eventPtr = ptr;
@@ -695,7 +695,7 @@ appendAttributeValue(XML_Parser parser, const ENCODING *enc, XML_Bool isCdata,
                                next - enc->minBytesPerChar);
         if (!name)
           return XML_ERROR_NO_MEMORY;
-        entity = (ENTITY *)lookup_2(parser, &dtd->generalEntities, name, 0);
+        entity = lookup_2(parser, &dtd->generalEntities, name, 0);
         poolDiscard(&temp2Pool);
         /* First, determine if a check for an existing declaration is needed;
            if yes, check that the entity exists, and that it is internal.
@@ -749,8 +749,8 @@ appendAttributeValue(XML_Parser parser, const ENCODING *enc, XML_Bool isCdata,
           const XML_Char *textEnd = entity->textPtr + entity->textLen;
           entity->open = XML_TRUE;
           result = appendAttributeValue(parser, internalEncoding, isCdata,
-                                        (char *)entity->textPtr,
-                                        (char *)textEnd, pool);
+                                        entity->textPtr,
+                                        textEnd, pool);
           entity->open = XML_FALSE;
           if (result)
             return result;

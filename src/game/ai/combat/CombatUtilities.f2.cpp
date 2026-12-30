@@ -1195,7 +1195,7 @@ extern "C" void CombatUtilities_CalculateAnticipatedLocation(Cls* self, float a,
         return;
     }
     void* rcx = nullptr;
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 0x1a) == 0x41) {
+    if (*(reinterpret_cast<uint8_t*>(self) + 0x1a) == 0x41) {
         rcx = self;
     }
     if (!CalculateAnticipatedPathLocation(rcx, a)) {

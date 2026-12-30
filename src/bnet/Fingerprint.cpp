@@ -483,7 +483,7 @@ bool bnet_Fingerprint_retrieveDeviceInformation(Context* context)
         return bnet_Fingerprint_retrieveDeviceInformationFallback(context);
     }
 
-    bool result = bnet_Fingerprint_queryWMIValues((void*)context);
+    bool result = bnet_Fingerprint_queryWMIValues(context);
     if (context->unk08) {
         context->unk08->unk10();
         context->unk08 = 0;

@@ -586,7 +586,7 @@ public:
             item->~T();
         }
     }
-    T* GetData() const { return static_cast<T*>(data); }
+    T* GetData() const { return data; }
     T* begin() const { return size == 0 ? 0 : GetData(); }
     T* end() const { return size == 0 ? 0 : GetData() + size; }
 

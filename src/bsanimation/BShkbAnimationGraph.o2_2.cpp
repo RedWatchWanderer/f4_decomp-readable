@@ -774,7 +774,7 @@ class BSTArray<BSTTuple_int_PushediStateInfo, BSTSmallArrayHeapAllocator<24> > :
 {
 public:
     void Remove(uint32_t aiIndex, uint32_t aiHowMany);
-    void* Data() { return isLocal ? (void*)local : heap; }
+    void* Data() { return isLocal ? local : heap; }
 
     BSTArrayBase base;          // 0x20
 };
@@ -3204,7 +3204,7 @@ extern "C" void BSTArray_LoadedBehavior_BSTSmallArrayHeapAllocator_8_DestructIte
 class SmallAlloc {
 public:
     void* GetData() {
-        return local ? static_cast<void*>(localBuf) : heapData;
+        return local ? localBuf : heapData;
     }
     uint32_t GetCapacity() const {
         return capacity;
@@ -3680,7 +3680,7 @@ uint64_t SynchronizedClipNameVisitor_Visit(int64_t self,uint8_t *apNode)
             v6 = ((uint8_t *)(((BShkbUtils::GraphTraverser *)(s78))->Next()));
         }
         BSTBTreePolicy_dtor_hkbNode(s78 + 0x40);
-        BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_dtor ((uint8_t *)s78);
+        BSTObjectArena_hkbNode_BSTObjectArenaScrapAlloc_32_dtor (s78);
     }
     else {
         v2 = *(int64_t **)(v8 + 0xe0);
@@ -3794,7 +3794,7 @@ struct hkArrayUtil
     static __forceinline void destruct(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 

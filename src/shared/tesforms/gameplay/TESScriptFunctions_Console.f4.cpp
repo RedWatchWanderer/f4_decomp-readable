@@ -5587,7 +5587,7 @@ template <uint32_t SIZE>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
     bool IsLocal() const { return (uiCapacity >> 31) != 0; }
-    void* GetBuffer() { return IsLocal() ? static_cast<void*>(Data.cBuffer) : Data.pHeap; }
+    void* GetBuffer() { return IsLocal() ? Data.cBuffer : Data.pHeap; }
 
     union {
         void* pHeap;

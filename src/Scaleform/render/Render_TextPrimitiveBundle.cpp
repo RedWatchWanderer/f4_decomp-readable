@@ -174,7 +174,7 @@ struct BuiltObject : RefCountedCore, InterfaceBase, InterfaceInstaller {
 // src: reasoned name
 BuiltObject::BuiltObject(void* a, int f, void* b)
     : RefCountedCore(a, b), InterfaceBase(f),
-      InterfaceInstaller(static_cast<RefCountedCore*>(this), static_cast<InterfaceBase*>(this)),
+      InterfaceInstaller(this, this),
       field68(NULL), field70(NULL), field78(NULL)
 {
 }
@@ -1235,7 +1235,7 @@ class TextPrimitiveBundle {
     const ArrayReserveLH_Mov<TextLayerPrimitive*, 2>& GetLayers() const
     {
         return *reinterpret_cast<const ArrayReserveLH_Mov<TextLayerPrimitive*, 2>*>(
-            reinterpret_cast<const char*>(this) + 0x40);
+            this + 0x40);
     }
 };
 
@@ -1430,7 +1430,7 @@ public:
     unsigned __int64 Size;
     AllocData AD;
 
-    T* GetDataPtr() { return (Size <= N) ? (T*)&AD : (T*)AD.pData; }
+    T* GetDataPtr() { return (Size <= N) ? (T*)&AD : AD.pData; }
 };
 
 // src: PC_PDB_2019 0x142478590

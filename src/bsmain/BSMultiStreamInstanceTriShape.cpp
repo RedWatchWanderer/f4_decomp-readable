@@ -607,7 +607,7 @@ void BSMultiStreamInstanceTriShape::RemoveFromGroupAttachQueue()
             {
                 count = tail;
             }
-            ((BSTArrayBase*)&BSMultiStreamInstanceTriShape_GroupAttachQueue_iSize)->MoveItems((GroupAttachTask*)BSMultiStreamInstanceTriShape_GroupAttachQueue, i, iSize - count, count, sizeof(GroupAttachTask));
+            ((BSTArrayBase*)&BSMultiStreamInstanceTriShape_GroupAttachQueue_iSize)->MoveItems(BSMultiStreamInstanceTriShape_GroupAttachQueue, i, iSize - count, count, sizeof(GroupAttachTask));
 
             iSize = BSMultiStreamInstanceTriShape_GroupAttachQueue_iSize - 1;
             --i;

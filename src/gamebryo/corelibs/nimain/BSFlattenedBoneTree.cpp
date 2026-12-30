@@ -1248,7 +1248,7 @@ BSVisit::BSVisitControl BSFlattenedBoneTree_lambda_697500f7_operator_call(
         }
 
         void* type = ((GetTypeFunction*)apObject->vtable)[2](apObject);
-        if (type == (void*)BSFlattenedBoneTree_ms_RTTI)
+        if (type == BSFlattenedBoneTree_ms_RTTI)
         {
             int32_t boneCount = *(int32_t*)(((uint8_t*)((uint8_t*)apObject)) + 0x140);
             auto t1 = apThis->pBoneTransform;

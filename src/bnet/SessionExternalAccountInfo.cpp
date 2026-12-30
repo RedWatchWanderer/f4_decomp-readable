@@ -235,7 +235,7 @@ void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* a
     apArg1->m20 = 0;
     apArg1->m8 = (&apArg1->m0)[0];
     void* value = (&apArg2->m0)[0];
-    if ((void*)apArg2->m10 == (void*)apArg2->m0)
+    if (apArg2->m10 == apArg2->m0)
     {
         value = &apArg2->m20;
     }
@@ -245,7 +245,7 @@ void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* a
     sub->m20 = 0;
     sub->m8 = (&sub->m0)[0];
     void* value3 = apArg2->m60;
-    if ((void*)apArg2->m70 == (void*)apArg2->m60)
+    if (apArg2->m70 == apArg2->m60)
     {
         value3 = &apArg2->m80;
     }
@@ -255,7 +255,7 @@ void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* a
     sub2->m20 = 0;
     sub2->m8 = (&sub2->m0)[0];
     void* value5 = apArg2->ma0;
-    if ((void*)apArg2->mb0 == (void*)apArg2->ma0)
+    if (apArg2->mb0 == apArg2->ma0)
     {
         value5 = &apArg2->mc0;
     }
@@ -266,7 +266,7 @@ void* bnet_SessionExternalAccountInfo_operator_assign(Object* apArg1, Object2* a
     sub3->m8 = (&sub3->m0)[0];
     void* value7 = apArg2->me8;
     void* arg7;
-    if ((void*)apArg2->mf8 == (void*)apArg2->me8)
+    if (apArg2->mf8 == apArg2->me8)
     {
         arg7 = apArg2->m100;
         value7 = &apArg2->m108;

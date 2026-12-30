@@ -828,7 +828,7 @@ public:
     }
 
     uint32_t GetSize() const { return this->size; }
-    T* QData() { return static_cast<T*>(this->data); }
+    T* QData() { return this->data; }
     const T* QData() const { return static_cast<const T*>(this->data); }
     T* begin() { return this->size == 0 ? 0 : static_cast<T*>(this->data); }
     T* end() { return this->size == 0 ? 0 : static_cast<T*>(this->data) + this->size; }

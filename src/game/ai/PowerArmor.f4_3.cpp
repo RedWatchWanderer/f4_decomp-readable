@@ -228,7 +228,7 @@ public:
             const unsigned int uiAge = uiBits & 0x3e00000;
             const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arOut = static_cast<T*>(rEntry.pObject);
-            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (static_cast<BSHandleRefObject*>(arOut.pObject)->m_uiRefCount >> 11) != uiIndex)
+            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (arOut.pObject->m_uiRefCount >> 11) != uiIndex)
                 arOut = 0;
         }
         else

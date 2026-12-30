@@ -2172,13 +2172,13 @@ void Collection::BGSInventoryList_ForEach_ComponentFinder(void* argument)
 // @f4 0x1402e9220
 namespace ns_TESDataHandler_ForEachFormOfType_RecipeFinder {
 namespace BSContainer {enum ForEachResult {Stop,Continue};}
-class TESForm {public:unsigned char FormType()const{return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this)+26);}};
+class TESForm {public:unsigned char FormType()const{return *(reinterpret_cast<const char*>(this)+26);}};
 class BGSListForm:public TESForm {public:int GetItemIndex(const TESForm*)const;};
 class BGSConstructibleObject:public TESForm {public:TESForm* CreatedItem()const{return *reinterpret_cast<TESForm*const*>(reinterpret_cast<const char*>(this)+96);}};
 namespace {struct RecipeFinder {const TESForm*pSearch;BGSConstructibleObject*pFound;};}template<class T>class BSTArrayConstIterator {const T* item;public:BSTArrayConstIterator():item(0){}explicit BSTArrayConstIterator(const T*p):item(p){}const T& operator*()const{return *item;}bool operator!=(const T*end)const{return item!=end;}BSTArrayConstIterator& operator++(){++item;return *this;}};
 template<class T,class A=BSTArrayHeapAllocator>class BSTArray:public A,public BSTArrayBase {public:BSTArrayConstIterator<T> begin()const{if(size==0)return BSTArrayConstIterator<T>();return BSTArrayConstIterator<T>(static_cast<const T*>(this->data));}const T*end()const{if(size==0)return 0;return static_cast<const T*>(this->data)+size;}};
 class TESDataHandler {public:
- const BSTArray<TESForm*>& Forms(ENUM_FORM_ID type)const{return reinterpret_cast<const BSTArray<TESForm*>*>(reinterpret_cast<const char*>(this)+104)[type];}
+ const BSTArray<TESForm*>& Forms(ENUM_FORM_ID type)const{return reinterpret_cast<const BSTArray<TESForm*>*>(this+104)[type];}
  template<class F>void ForEachFormOfType(ENUM_FORM_ID,F&);
 };
 // src: PC_PDB_2019 0x1402e9220
@@ -2795,13 +2795,13 @@ struct Cls {
 extern "C" bool RecipeFinder_operator_call(Cls* self, void* arg)
 {
     if (arg != nullptr) {
-        if (*reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(arg) + 0x1a) == 0x8f) {
+        if (*(static_cast<uint8_t*>(arg) + 0x1a) == 0x8f) {
             void* p = *reinterpret_cast<void**>(static_cast<uint8_t*>(arg) + 0x60);
             void* q = self->unk00;
             if (p == q) {
                 self->unk08 = arg;
             } else if (p != nullptr) {
-                if (*reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(p) + 0x1a) == 0x5e) {
+                if (*(static_cast<uint8_t*>(p) + 0x1a) == 0x5e) {
                     if (BGSListForm_GetItemIndex(p, q) >= 0) {
                         self->unk08 = arg;
                     }

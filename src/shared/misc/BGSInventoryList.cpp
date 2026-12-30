@@ -436,7 +436,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
 	uint32_t QSize() const { return size; }
-	T& operator[](uint32_t uiIndex) { return ((T*)this->data)[uiIndex]; }
+	T& operator[](uint32_t uiIndex) { return (this->data)[uiIndex]; }
 	const T& operator[](uint32_t uiIndex) const { return ((const T*)this->data)[uiIndex]; }
 };
 

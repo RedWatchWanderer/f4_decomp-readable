@@ -77528,6 +77528,7 @@
 "??_7MagicItemDataCollector@ns_MagicItemDataCollector_ctor@@6B@":"0x142d2d608",
 "??_7MagicItemTraversalFunctor@@6B@":"0x142c4fc10",
 "??_7MagicTarget@ns_MagicTarget_dtor@@6B@":"0x142d303f8",
+"??_R0?AVTESBoundObject@ns_MagicTarget_IsEnchantmentTarget@@@8":"0x1436cb140",
 "??_R0?AVTESEnchantableForm@@@8":"0x1436d61f8",
 "??_R0?AVTESEnchantableForm@ns_MagicTarget_IsEnchantmentTarget@@@8":"0x1436d61f8",
 "??_R0?AVTESForm@@@8":"0x1436cb140",

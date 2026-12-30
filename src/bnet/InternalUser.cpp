@@ -64,7 +64,7 @@ InternalUser::InternalUser()
 // @f4 0x1425df8a0
 namespace ns_bnet_InternalUser_GetCdpAccessToken {
 struct Obj { char m_pad[1]; };
-Obj* bnet_InternalUser_GetCdpAccessToken(Obj* self) { return (Obj*)((char*)self + 0xea8); }
+Obj* bnet_InternalUser_GetCdpAccessToken(Obj* self) { return (Obj*)(self + 0xea8); }
 }   // namespace ns_bnet_InternalUser_GetCdpAccessToken
 
 // @f4 0x1425df8d0
@@ -180,7 +180,7 @@ Item* Slots::bnet_InternalUser_GetSessionResumeToken()
 // @f4 0x1425df9f0
 namespace ns_bnet_InternalUser_GetSessionToken {
 struct Obj { char m_pad[1]; };
-Obj* bnet_InternalUser_GetSessionToken(Obj* self) { return (Obj*)((char*)self + 0x578); }
+Obj* bnet_InternalUser_GetSessionToken(Obj* self) { return (Obj*)(self + 0x578); }
 }   // namespace ns_bnet_InternalUser_GetSessionToken
 
 // @f4 0x1425dfa10

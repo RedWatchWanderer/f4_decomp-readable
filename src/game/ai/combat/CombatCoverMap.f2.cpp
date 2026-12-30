@@ -81,7 +81,7 @@ class BSTSmallArrayHeapAllocator
 public:
     void* QBuffer()
     {
-        return (uiCapacity & 0x80000000u) ? (void*)aLocalBuffer : pData;
+        return (uiCapacity & 0x80000000u) ? aLocalBuffer : pData;
     }
     unsigned int uiCapacity;
     unsigned int uiPad;

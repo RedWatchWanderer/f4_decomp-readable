@@ -63,7 +63,7 @@ public:
         template <class Arg>
         void construct(Json::Reader::StructuredError* _Ptr, Arg&& _Arg)
         {
-            ::new (static_cast<void*>(_Ptr)) Json::Reader::StructuredError(std::forward<Arg>(_Arg));
+            ::new (_Ptr) Json::Reader::StructuredError(std::forward<Arg>(_Arg));
         }
     };
     struct WrapAlloc {

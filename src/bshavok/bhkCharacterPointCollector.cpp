@@ -547,7 +547,7 @@ int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int6
     __int64 ptr2;
     __int64 ptr3;
     __int64 ptr = *(__int64*)obj;
-    unsigned int value = *(int*)((char*)ptr + 8);
+    unsigned int value = *(int*)(ptr + 8);
     __int64 value2 = (__int64)&locals;
     __int64 value3 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -559,7 +559,7 @@ int bhkCharacterPointCollector_lambda_3bb9f513_operator_call(__int64 obj, __int6
             *(__int64*)ptr2 = *(__int64*)((char*)obj2 + 0x70);
             ptr3 = *(__int64*)((char*)obj2 + 0x70);
             if (ptr3 != 0) {
-                _InterlockedIncrement((long*)((char*)ptr3 + 8));
+                _InterlockedIncrement((long*)(ptr3 + 8));
             }
             *(__int64*)ptr2 = ptr3;
         }

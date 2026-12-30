@@ -159,7 +159,7 @@ public:
         }
         GlyphInserter(GlyphEntry* pglyphs, unsigned glyphsCount, FormatDataEntry* pfmtData)
         {
-            pGlyphs = reinterpret_cast<GlyphEntry*>(pglyphs); pNextFormatData = pfmtData;
+            pGlyphs = pglyphs; pNextFormatData = pfmtData;
             GlyphIndex = 0; GlyphsCount = glyphsCount; FormatDataIndex = 0;
         }
         GlyphInserter(const GlyphInserter& gi) { operator=(gi); }

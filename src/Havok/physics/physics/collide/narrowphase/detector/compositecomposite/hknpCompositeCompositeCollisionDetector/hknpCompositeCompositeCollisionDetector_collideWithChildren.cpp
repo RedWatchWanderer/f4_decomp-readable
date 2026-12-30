@@ -562,7 +562,7 @@ class Reader
 {
   public:
     // Q14: stand-in bodies for the block stream reader, consumer and writer accessors
-    inline const void* access() { return (const void*)m_currentByteLocation; }
+    inline const void* access() { return m_currentByteLocation; }
 
     const Block* m_currentBlock;
     const char* m_currentByteLocation;
@@ -586,12 +586,12 @@ class Consumer : public Reader
     inline const void* consumeAndAccessNext(int thisElemSize)
     {
         int numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
-        const char* nextLocation = hkAddByteOffsetConst((const char*)m_currentByteLocation, thisElemSize);
+        const char* nextLocation = hkAddByteOffsetConst(m_currentByteLocation, thisElemSize);
         m_numElementsToReadInThisBlock = numElementsToReadInThisBlock;
         if (numElementsToReadInThisBlock > 0)
         {
             m_currentByteLocation = nextLocation;
-            return (const void*)nextLocation;
+            return nextLocation;
         }
         else
         {

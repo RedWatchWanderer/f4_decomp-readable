@@ -70,7 +70,7 @@ public:
     unsigned int QSize() const { return size; }
 
     T& operator[](unsigned int aiIndex) { return static_cast<T*>(data)[aiIndex]; }
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(data)[aiIndex]; }
+    const T& operator[](unsigned int aiIndex) const { return data[aiIndex]; }
 
     bool Insert(unsigned int aiIndex, const T& aValue)
     {

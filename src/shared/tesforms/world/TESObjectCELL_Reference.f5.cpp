@@ -1403,7 +1403,7 @@ void TESObjectCELL::AttachReference3D(TESObjectREFR* apRef, bool /*abOnTop*/, bo
 
     if (spattach)
     {
-        if (apRef == static_cast<TESObjectREFR*>(static_cast<PlayerCharacter*>(pPlayer)))
+        if (apRef == (static_cast<PlayerCharacter*>(pPlayer)))
         {
             spattach->AttachChild(pPlayer->Get3D(false), true);
             NiAVObject* pThird = pPlayer->Get3D(false);

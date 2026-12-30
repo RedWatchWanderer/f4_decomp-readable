@@ -739,7 +739,7 @@ extern "C" void* OwnedController_GetFacingTarget(void* self)
             void** vt = *reinterpret_cast<void***>(obj);
             reinterpret_cast<void(*)(RefCounted*)>(vt[1])(obj);
         }
-        result = *reinterpret_cast<void**>(&result);
+        result = *&result;
     }
     return result;
 }
@@ -2365,7 +2365,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
   }
   pl8 = *(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget;
   l10 = pl8[0x60];
-  if ((pl8 != (int64_t *)TESObjectREFR_pPlayerRefr) || ((char)((**(code_t **)(*pl8 + 0x470))(pl8)) != '\0')) {
+  if ((pl8 != TESObjectREFR_pPlayerRefr) || ((char)((**(code_t **)(*pl8 + 0x470))(pl8)) != '\0')) {
     iFirstPerson = 0;
   }
   *(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson = (uint8_t)iFirstPerson;

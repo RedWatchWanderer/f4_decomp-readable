@@ -140,7 +140,7 @@ public:
     BSTArray() {}
     ~BSTArray()
     {
-        T* pItems = static_cast<T*>(this->data);
+        T* pItems = this->data;
         if (pItems) {
             uint32_t uiCount = size;
             for (uint32_t i = 0; i < uiCount; ++i) {

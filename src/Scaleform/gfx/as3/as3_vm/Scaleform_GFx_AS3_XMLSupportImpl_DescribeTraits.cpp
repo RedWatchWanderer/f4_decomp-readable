@@ -931,7 +931,7 @@ public:
   bool IsNullOrUndefined() const { return IsUndefined(GetKind()) || IsNull(); }
   bool IsMethodInd() const { return GetKind() == kMethodInd; }
   KindType GetKind() const { return static_cast<KindType>(Flags & 0x1f); }
-  ASString AsString() const { return ASString(static_cast<ASStringNode*>(value)); }
+  ASString AsString() const { return ASString(value); }
   const ThunkInfo& AsThunk() const { return value; }
   SInt32 AsInt() const { return value.VS._1.VInt; }
   const Traits& GetTraits() const { return *value.VS._2.pTraits; }

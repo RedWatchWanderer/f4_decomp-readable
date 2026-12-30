@@ -51652,6 +51652,7 @@
 ],
 "symbols":{
 "??$quickSortRecursive@IV?$less@I@hkAlgorithm@@@hkAlgorithm@@YAXPEAIHHV?$less@I@0@@Z":"0x1414d5c50",
+"??$quickSortRecursive@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@V?$less@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@@hkAlgorithm@@@hkAlgorithm@@YAXPEAU?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@HHV?$less@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@@0@@Z":"0x1414d5c50",
 "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z":"0x1414d7140",
 "?blockFree@?$Collection@$0BM@@hkcdPlanarGeometryPrimitives@@QEAAXII@Z":"0x141f19390",
 "?removePolygons@hkcdPlanarGeometry@@QEAAXAEBV?$hkArray@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@@@@UhkContainerHeapAllocator@@@@@Z":"0x141f0ba40",
@@ -52572,6 +52573,7 @@
 ],
 "symbols":{
 "??$quickSortRecursive@IV?$less@I@hkAlgorithm@ns_hkcdPlanarCsgOperand_buildDanglingGeometry@@@hkAlgorithm@ns_hkcdPlanarCsgOperand_buildDanglingGeometry@@YAXPEAIHHV?$less@I@01@@Z":"0x1414d5c50",
+"??$quickSortRecursive@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@ns_hkcdPlanarCsgOperand_buildDanglingGeometry@@@@V?$less@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@ns_hkcdPlanarCsgOperand_buildDanglingGeometry@@@@@hkAlgorithm@ns_hkcdPlanarCsgOperand_buildDanglingGeometry@@@hkAlgorithm@ns_hkcdPlanarCsgOperand_buildDanglingGeometry@@YAXPEAU?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@ns_hkcdPlanarCsgOperand_buildDanglingGeometry@@@@HHV?$less@U?$hkHandle@I$0A@UPolygonIdDiscriminant@hkcdPlanarGeometryPolygonCollection@ns_hkcdPlanarCsgOperand_buildDanglingGeometry@@@@@01@@Z":"0x1414d5c50",
 "??0hkcdConvexCellsTree3D@ns_hkcdPlanarCsgOperand_copyData_hkcdPlanarGeometryPlanesCollection@@QEAA@PEAVhkcdConvexCellsCollection@1@PEAVhkcdPlanarGeometry@1@AEBV01@@Z":"0x141fd56a0",
 "??0hkcdConvexCellsTree3D@ns_hkcdPlanarCsgOperand_createOperandWithSharedDataAndClonedPlanes@@QEAA@PEAVhkcdConvexCellsCollection@1@PEAVhkcdPlanarGeometry@1@AEBV01@@Z":"0x141fd56a0",
 "??0hkcdConvexCellsTree3D@ns_hkcdPlanarCsgOperand_getOrCreateConvexCellTree@@QEAA@PEAVhkcdPlanarGeometry@1@_N@Z":"0x141fd5650",
@@ -54846,6 +54848,7 @@
 ],
 "symbols":{
 "??$quickSortRecursive@IV?$less@I@hkAlgorithm@@@hkAlgorithm@@YAXPEAIHHV?$less@I@0@@Z":"0x1414d5c50",
+"??$quickSortRecursive@U?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@V?$less@I@hkAlgorithm@@@hkAlgorithm@@YAXPEAU?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@HHV?$less@I@0@@Z":"0x1414d5c50",
 "?_reserve@hkArrayUtil@@SA?AUhkResult@@AEAVhkMemoryAllocator@@PEAXHH@Z":"0x1414d7140",
 "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A":"0x14382a4d0"
 }
@@ -59893,6 +59896,7 @@
 ],
 "symbols":{
 "??$quickSortRecursive@IV?$less@I@hkAlgorithm@ns_hkndPlanarSimplificationImpl_Simplifier_buildSimplifyingSolidForBoundedGroup@@@hkAlgorithm@ns_hkndPlanarSimplificationImpl_Simplifier_buildSimplifyingSolidForBoundedGroup@@YAXPEAIHHV?$less@I@01@@Z":"0x1414d5c50",
+"??$quickSortRecursive@U?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@V?$less@U?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@@hkAlgorithm@ns_hkndPlanarSimplificationImpl_Simplifier_buildSimplifyingSolidForBoundedGroup@@@hkAlgorithm@ns_hkndPlanarSimplificationImpl_Simplifier_buildSimplifyingSolidForBoundedGroup@@YAXPEAU?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@HHV?$less@U?$hkHandle@I$0PPPPPPP@UPlaneIdDiscriminant@hkcdPlanarGeometryPrimitives@@@@@01@@Z":"0x1414d5c50",
 "??$quickSortRecursive@UEdgePolyPair@hkndPlanarSimplificationImpl@ns_hkndPlanarSimplificationImpl_Simplifier_simplifyCoplanar@@P6A_NAEBU123@0@Z@hkAlgorithm@ns_hkndPlanarSimplificationImpl_Simplifier_simplifyCoplanar@@YAXPEAUEdgePolyPair@hkndPlanarSimplificationImpl@1@HHP6A_NAEBU231@1@Z@Z":"0x141ff0120",
 "??0Simplifier@hkndPlanarSimplificationImpl@@QEAA@PEAVhkcdPlanarGeometry@@PEBVhkcdVertexGeometry@@@Z":"0x141feebb0",
 "??0Simplifier@hkndPlanarSimplificationImpl@ns_hkcdPlanarGeometrySimplifier_buildSimplifyingSolidForPolygonGroup@@QEAA@PEAVhkcdPlanarGeometry@2@PEBVhkcdVertexGeometry@2@@Z":"0x141feebb0",
@@ -86506,6 +86510,7 @@
 }
 ],
 "symbols":{
+"??$hkpConstraintDataUtils_copyAtoms@VhkpConstraintData@ns_hkpConstraintDataUtils_deepClone@@@ns_hkpConstraintDataUtils_deepClone@@YAPEAVhkpConstraintData@0@PEBV10@@Z":"0x1417c16a0",
 "??$hkpConstraintDataUtils_copyAtoms@VhkpHingeLimitsData@ns_hkpConstraintDataUtils_deepClone@@@ns_hkpConstraintDataUtils_deepClone@@YAPEAVhkpHingeLimitsData@0@PEBV10@@Z":"0x1417c16a0",
 "??$quickSortRecursive@UEntry@hknpSparseCompactMapUtil@ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil@@V?$less@UEntry@hknpSparseCompactMapUtil@ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil@@@hkAlgorithm@3@@hkAlgorithm@ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil@@YAXPEAUEntry@hknpSparseCompactMapUtil@1@HHV?$less@UEntry@hknpSparseCompactMapUtil@ns_hkAlgorithm_quickSort_hknpSparseCompactMapUtil@@@01@@Z":"0x1417c2530",
 "??0hknpShape@ns_getVtablehknpCompositeShape@@QEAA@VhkFinishLoadedObjectFlag@1@@Z":"0x1414d8550",

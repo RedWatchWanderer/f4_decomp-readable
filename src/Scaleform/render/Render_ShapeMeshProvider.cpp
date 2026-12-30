@@ -2924,10 +2924,10 @@ void Scaleform_Render_ShapeDataFloatTempl_EndPath_ArrayLH_POD(Owner* owner)
     Object* buffer = owner->buffer;
     if (newCount < buffer->count) {
         if (newCount < (buffer->capacity >> 1))
-            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD((void*)buffer, (void*)buffer, newCount);
+            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(buffer, buffer, newCount);
     } else {
         if (newCount > buffer->capacity)
-            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD((void*)buffer, (void*)buffer, newCount + (newCount >> 2));
+            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(buffer, buffer, newCount + (newCount >> 2));
     }
     buffer->count = newCount;
     buffer->data[newCount - 1] = 6;
@@ -6791,7 +6791,7 @@ namespace Scaleform
     {
         static void Construct(void* p, const T& source)
         {
-            *static_cast<T*>(p) = source;
+            *p = source;
         }
 
         static void ConstructArray(void*, UPInt)
@@ -6866,7 +6866,7 @@ namespace Scaleform
     {
         static void Construct(void* p, const T& source)
         {
-            *static_cast<T*>(p) = source;
+            *p = source;
         }
 
         static void ConstructArray(void*, UPInt)
@@ -7284,9 +7284,9 @@ void Scaleform_Render_ShapeDataFloatTempl_StartLayer(Owner* owner)
 
     if (newCount < buffer->count) {
         if (newCount < buffer->capacity / 2)
-            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD((void*)buffer, (void*)buffer, newCount);
+            Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(buffer, buffer, newCount);
     } else if (newCount > buffer->capacity) {
-        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD((void*)buffer, (void*)buffer, newCount + newCount / 4);
+        Scaleform_ArrayDataBase_Reserve_uchar_AllocatorLH_POD(buffer, buffer, newCount + newCount / 4);
     }
 
     char* data = buffer->data;

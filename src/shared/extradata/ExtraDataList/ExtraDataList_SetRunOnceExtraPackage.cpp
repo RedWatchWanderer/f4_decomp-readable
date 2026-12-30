@@ -54,6 +54,6 @@ void ExtraDataList::SetRunOnceExtraPackage(::TESPackage * apPack, char acDay)
         }
         ((::ExtraDataList *)(self))->AddExtra((::BSExtraData *)(this_00));
     }
-    ((::ExtraRunOncePacks *)((uint8_t *)this_00))->AddRunOncePack((::TESPackage *)(a1), acDay);
+    ((::ExtraRunOncePacks *)(this_00))->AddRunOncePack((::TESPackage *)(a1), acDay);
     return;
 }

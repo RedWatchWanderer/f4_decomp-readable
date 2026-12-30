@@ -232,9 +232,9 @@ void ScreenToWorld::GetWorldPoint(Point3F *ptOut)
     MatInvProj.SetInverse(MatProj);
     MVMat = Matrix3F(MatView, MatWorld);
     invMVMat.SetInverse(MVMat);
-    float *InvMV = (float*)invMVMat;
-    float *InvProj = (float*)MatInvProj;
-    const float *Proj = (const float*)MatProj;
+    float *InvMV = invMVMat;
+    float *InvProj = MatInvProj;
+    const float *Proj = MatProj;
     float x1p[4], x1o[4];
     float x2p[4], x2o[4];
     float wz1[4], wz2[4];

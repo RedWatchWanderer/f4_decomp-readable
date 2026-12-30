@@ -70,7 +70,7 @@ public:
     __forceinline BSStorageDefs::ErrorCode Read(T& arValue) const
     {
         __declspec(align(8)) T kTemp;
-        BSStorageDefs::ErrorCode eResult = Read(sizeof(T), reinterpret_cast<unsigned char*>(&kTemp));
+        BSStorageDefs::ErrorCode eResult = Read(sizeof(T), &kTemp);
         if (eResult == BSStorageDefs::NONE)
             arValue = kTemp;
         return eResult;

@@ -943,8 +943,8 @@ namespace MultiActivateManager {
 template <unsigned int SIZE>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* QBuffer() { return bLocal ? (void*)LocalBuffer : pHeapBuffer; }
-    const void* QBuffer() const { return bLocal ? (const void*)LocalBuffer : pHeapBuffer; }
+    void* QBuffer() { return bLocal ? LocalBuffer : pHeapBuffer; }
+    const void* QBuffer() const { return bLocal ? LocalBuffer : pHeapBuffer; }
 
     unsigned int uiCapacity : 31;
     unsigned int bLocal : 1;
@@ -1375,7 +1375,7 @@ namespace ns_BSTSmallArray_BGSEntryPointFunctionDataActivateChoice_4_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -2072,7 +2072,7 @@ void RecordSmallArray::ConstructItems(uint32_t index, uint32_t count)
 {
     Record* item = GetData() + index;
     for (uint32_t i = 0; i < count; ++i) {
-        ::new ((void*)item) Record();
+        ::new (item) Record();
         ++item;
     }
 }
@@ -2503,7 +2503,7 @@ struct SmallAlloc {
         uint64_t inlineData[16];
     };
     __forceinline void* Data() {
-        return (capacityAndFlags & 0x80000000u) ? static_cast<void*>(inlineData) : heapData;
+        return (capacityAndFlags & 0x80000000u) ? inlineData : heapData;
     }
     __forceinline uint32_t Capacity() const {
         return capacityAndFlags & 0x7FFFFFFFu;

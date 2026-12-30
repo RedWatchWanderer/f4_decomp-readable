@@ -11,7 +11,7 @@ struct OptionalStorage
     OptionalStorage(const OptionalStorage& arOther) : hasData(arOther.hasData)
     {
         if (hasData)
-            *reinterpret_cast<uint64_t*>(storage) = *reinterpret_cast<const uint64_t*>(arOther.storage);
+            *storage = *arOther.storage;
     }
     ~OptionalStorage()
     {

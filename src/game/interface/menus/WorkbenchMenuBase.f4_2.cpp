@@ -89,7 +89,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         uint32_t currentCapacity = capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        new (&static_cast<T*>(data)[index]) T(item);
+        new (&data[index]) T(item);
     }
     // Adds an item when there is room.  src: reasoned
     uint32_t Add(T item)
@@ -98,7 +98,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != uint32_t(-1)) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -420,7 +420,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* GetBuffer() const { return bLocal ? (void*)Local : pHeap; }
+    void* GetBuffer() const { return bLocal ? Local : pHeap; }
 
     union
     {

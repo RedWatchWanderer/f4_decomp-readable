@@ -1537,7 +1537,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -4058,7 +4058,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -5470,8 +5470,8 @@ public:
         for (unsigned int i = 0; i < count; ++i)
             element[i].~T();
     }
-    ItemIterator<T> begin() { return ItemIterator<T>(!this->size ? 0 : static_cast<T*>(this->data)); }
-    ItemIterator<T> end() { return ItemIterator<T>(!this->size ? 0 : static_cast<T*>(this->data) + this->size); }
+    ItemIterator<T> begin() { return ItemIterator<T>(!this->size ? 0 : this->data); }
+    ItemIterator<T> end() { return ItemIterator<T>(!this->size ? 0 : this->data + this->size); }
 
     template<class F> BSContainer::ForEachResult ForEach(F& visit) {
         BSContainer::ForEachResult result = BSContainer::Continue;
@@ -7655,7 +7655,7 @@ public:
             const unsigned int uiEntryIndex = aHandle.QIndex();
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
-            spSmartPointerOut = static_cast<TESObjectREFR*>(rentry.spPointer.getPtr());
+            spSmartPointerOut = rentry.spPointer.getPtr();
             if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
                 spSmartPointerOut = 0;
         }
@@ -8279,7 +8279,7 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
     BGSArrestEvent arrestevent(apActor, pTargetActor, pLocation, uiCrimeType);
     BSTSingletonImplicit<BGSStoryEventManager>::QInstance().AddEvent(BGSArrestEvent_uiIndex, &arrestevent);
 
-    if (pTargetActor == static_cast<Actor*>(pPlayer_2))
+    if (pTargetActor == pPlayer_2)
     {
         if (pPlayer_2->GetCrimeGoldValue(apActor->GetCrimeTrackingFaction()) == 0)
         {
@@ -8296,7 +8296,7 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
         return;
     }
 
-    if (pTargetActor == static_cast<Actor*>(pPlayer_2) && pPlayer_2->IsSleepingorResting() &&
+    if (pTargetActor == pPlayer_2 && pPlayer_2->IsSleepingorResting() &&
         !pPlayer_2->bTransporting)
     {
         pPlayer_2->InterruptSleep();
@@ -8308,11 +8308,11 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
         TESFaction* pFaction = apActor->GetCrimeTrackingFaction();
         if (pFaction)
             pFaction->SetPCAnEnemy(true, true);
-        EnterCombat(apActor, static_cast<Actor*>(pPlayer_2), 0);
+        EnterCombat(apActor, pPlayer_2, 0);
         return;
     }
 
-    if (!apActor->Request360LOS(static_cast<Actor*>(pPlayer_2), DETECTION_PRIORITY_NORMAL))
+    if (!apActor->Request360LOS(pPlayer_2, DETECTION_PRIORITY_NORMAL))
         return;
 
     if (pAlarmPackage->bForceGreet || QTalkingtoPC())
@@ -8346,7 +8346,7 @@ void AIProcess::ProcessPursue_MiddleHigh(Actor* apActor, int emovemode)
         return;
     apActor->GetCrimeTrackingFaction()->SetPCAnEnemy(false, false);
     pPlayer_2->pCurrentProcess->SetEndAlarm(true);
-    BSTSingletonSDMBase_pinstanceS_CombatManager->StopCombatWithActor(static_cast<Actor*>(pPlayer_2));
+    BSTSingletonSDMBase_pinstanceS_CombatManager->StopCombatWithActor(pPlayer_2);
     pAlarmPackage->bForceGreet = true;
 }
 }   // namespace ns_AIProcess_ProcessPursue_MiddleHigh
@@ -9862,13 +9862,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }

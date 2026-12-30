@@ -337,7 +337,7 @@ void BGSAddonNode::AddMasterParticleSystemToManager(BSValueNode* apValueNode)
   BSMasterParticleSystem* pMPS = BSParticleSystemManager_GetMasterParticleSystem(BSParticleSystemManager_spInstance, iIndex);
   if (pMPS) {
     if (apValueNode)
-      BSValueNode_ReserveAssociatedObject(apValueNode, reinterpret_cast<NiObject*>(pMPS));
+      BSValueNode_ReserveAssociatedObject(apValueNode, pMPS);
   } else {
     ModelHandleType handle = {0};
     ArgsType args;

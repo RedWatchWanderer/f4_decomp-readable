@@ -502,7 +502,7 @@ class LocalBSTSmallArrayHeapAllocator
 {
 public:
     uint32_t IsLocal() const { return capacity >> 31; }
-    void* GetData() { return IsLocal() ? (void*)local : heap; }
+    void* GetData() { return IsLocal() ? local : heap; }
     void BSTSmallArrayHeapAllocatorCore_Deallocate() throw();   // Deallocate
 
     uint32_t capacity;

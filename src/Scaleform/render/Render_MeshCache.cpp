@@ -314,7 +314,7 @@ extern "C" Cls* Scaleform_Render_MeshStagingBuffer_ctor(Cls* self)
     self->unk18 = zero;
     void* rax = nullptr;
     if (rdx != nullptr) {
-        rax = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(rdx) - 8);
+        rax = (reinterpret_cast<uint8_t*>(rdx) - 8);
     }
     *rdx = rax;
     rdx[1] = rax;
@@ -3250,8 +3250,8 @@ public:
         Root.pNext = Root.pPrev = (ValueType*)&Root;
     }
 
-    const ValueType* GetFirst() const { return (const ValueType*)Root.pNext; }
-          ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
+    const ValueType* GetFirst() const { return Root.pNext; }
+          ValueType* GetFirst()       { return Root.pNext; }
 
     bool IsEmpty() const { return Root.pVoidNext == (const T*)(const B*)&Root; }
 

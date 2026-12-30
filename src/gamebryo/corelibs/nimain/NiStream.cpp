@@ -681,7 +681,7 @@ extern __declspec(thread) Type* pLinkIDAS;
 void NiStream_ReadLinkID(Object* apThis)
 {
 	Local8 kLocal8;
-	Type1_398* p3982 = (Type1_398*)apThis->p398;
+	Type1_398* p3982 = apThis->p398;
 	unsigned __int64 r0 = p3982->V5(&kLocal8, 4);
 	p3982->u8 = p3982->u8 + r0;
 	Type* v1 = (Type*)pLinkIDAS;

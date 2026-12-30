@@ -950,7 +950,7 @@ void BGSShaderParticleGeometryData::CreateShaderGeometry(float afWindMagnitude, 
         break;
     }
     BSParticleShaderCubeEmitter* pEmitter = (eType == BSParticleShaderEmitter::kSnow)
-        ? static_cast<BSParticleShaderCubeEmitter*>(new BSParticleShaderSnowEmitter)
+        ? (new BSParticleShaderSnowEmitter)
         : static_cast<BSParticleShaderCubeEmitter*>(new BSParticleShaderRainEmitter);
     pEffectShader->pEnvCubeEmitter = pEmitter;
 

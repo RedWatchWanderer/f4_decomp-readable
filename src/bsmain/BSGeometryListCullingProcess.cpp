@@ -435,9 +435,9 @@ struct BSTArray : Allocator, BSTArrayBase {
         }
         bool ok;
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(static_cast<Allocator*>(this), newSize, sizeof(T));
+            ok = BSTArrayHeapAllocator_Allocate(this, newSize, sizeof(T));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(static_cast<Allocator*>(this), newSize, size, 0, 0, sizeof(T));
+            ok = BSTArrayHeapAllocator_Reallocate(this, newSize, size, 0, 0, sizeof(T));
         }
         if (ok) {
             size = newSize;

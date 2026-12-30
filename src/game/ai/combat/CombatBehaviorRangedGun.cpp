@@ -7135,7 +7135,7 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_Enter(Co
         p[5] = 0xff7fffff;
     }
     uint32_t offset = apThread->unk120;
-    void* target = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(apThread->unk00) + offset);
+    void* target = (reinterpret_cast<uint8_t*>(apThread->unk00) + offset);
     CombatBehaviorGunBurstFire_Enter(target);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunBurstFire_Enter
@@ -7333,7 +7333,7 @@ extern "C" void CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveBurstFi
         p[5] = 0xff7fffff;
     }
     uint32_t offset = apThread->unk120;
-    void* target = reinterpret_cast<void*>(reinterpret_cast<uint8_t*>(apThread->unk00) + offset);
+    void* target = (reinterpret_cast<uint8_t*>(apThread->unk00) + offset);
     CombatBehaviorGunSuppressiveBurstFire_Enter(target);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorGunSuppressiveBurstFire_Enter

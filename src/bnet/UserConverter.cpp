@@ -258,7 +258,7 @@ public:
         }
         else
         {
-            ::new (static_cast<void*>(&m_data)) T(value);
+            ::new (&m_data) T(value);
             m_hasData = true;
         }
     }

@@ -280,7 +280,7 @@ void PipboyWorkshopData::Populate(bool) {
       const ActorValueInfo &owned = *BSTSingletonImplicit_ActorValue_QInstance().pWORKSHOP_PLAYER_OWNED;
       entry.CreateMember<bool>(PipboyWorkshopData_OwnedKeySC, fabsf(workshop.GetActorValue(owned)) > real_38d1b717);
       PipboyObject_CreateMember_BSFixedStringCS(&entry, PipboyWorkshopData_TextKeySC,
-                    BSFixedStringCS(TESFullName_GetFullName_TESForm((const TESForm *)location)));
+                    BSFixedStringCS(TESFullName_GetFullName_TESForm(location)));
       PipboyArray *ratings = entry.CreateMemberObject<PipboyArray>(PipboyWorkshopData_WorkshopDataListKeySC, 0x80);
       if (WorkshopPopulation_DO_pForm) {
         BSFixedStringCS actorName(ActorValueInfo_GetActorValueName(WorkshopPopulation_DO_pForm));

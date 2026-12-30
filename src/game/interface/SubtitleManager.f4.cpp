@@ -192,7 +192,7 @@ public:
     }
     bool InDialogue() const
     {
-        return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + 0x4C);
+        return *(reinterpret_cast<const char*>(this) + 0x4C);
     }
 };
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager;   // MenuTopicManager::pinstanceS
@@ -852,13 +852,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -1091,7 +1091,7 @@ struct BSTOptional {
     }
 
     T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
+    const T& GetValue() const { return *storage; }
 
     // The value's storage (a T only while hasValue is set).  src: reasoned
     union {
@@ -1228,8 +1228,8 @@ struct BSTOptional {
         }
     }
 
-    T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
+    T& GetValue() { return *storage; }
+    const T& GetValue() const { return *storage; }
 
     // The value's storage (a T only while hasValue is set).  src: reasoned
     union {

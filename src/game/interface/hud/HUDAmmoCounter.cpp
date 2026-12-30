@@ -2017,7 +2017,7 @@ bool HUDAmmoCounter_lambda_6f50c1c6_operator_call(Object* apArg1)
         if (apArg1->m8->m1 == 0)
         {
             Object3* value4 = apArg1->m8;
-            Object4* result2 = (Object4*)BSTCachedCalculation_lambda_31be82fb_operator_call(apArg1->m8->m8);
+            Object4* result2 = BSTCachedCalculation_lambda_31be82fb_operator_call(apArg1->m8->m8);
             value4->m0 = result2->mc;
             if (value4->m1 == 0)
             {

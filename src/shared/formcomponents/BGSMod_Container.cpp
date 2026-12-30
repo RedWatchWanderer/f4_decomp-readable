@@ -1151,7 +1151,7 @@ uint32_t BGSMod_Container_lambda_cb3a2497_operator_call(uint64_t self, uint8_t* 
     uint64_t t1;
     uint32_t saveSize;
     t0 = *(uint64_t*)(arMod);
-    *(uint64_t*)((uint8_t*)l28) = (uint64_t)0;
+    *(uint64_t*)(l28) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l28 + 0x10) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l28 + 0x18) = 0x2b;

@@ -92,13 +92,13 @@ public:
 Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2, Arg3* apArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, float afArg6, float afArg7, float afArg8)
 {
 	apThis->p20 = apArg1->p0;
-	Type1_0* v0 = (Type1_0*)apArg1->p0;
+	Type1_0* v0 = apArg1->p0;
 	if (v0)
 	{
 	_InterlockedIncrement(&v0->u8);
 	}
 	apThis->p28 = apArg2->p0;
-	Type4_0* v1 = (Type4_0*)apArg2->p0;
+	Type4_0* v1 = apArg2->p0;
 	if (v1)
 	{
 	_InterlockedIncrement(&v1->u0);

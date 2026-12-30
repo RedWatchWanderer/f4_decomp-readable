@@ -81,7 +81,7 @@ public:
         uint32_t uiIndex = AddUninitialized(kFunctor, this->capacity, sizeof(T));
         if (uiIndex != 0xffffffff)
         {
-            T* pItem = static_cast<T*>(this->data) + uiIndex;
+            T* pItem = this->data + uiIndex;
             if (pItem)
                 *pItem = arItem;
         }

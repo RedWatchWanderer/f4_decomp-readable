@@ -3774,7 +3774,7 @@ uint32_t GameScript_HandlePromoteFunctor_operator_call(char* arg0, char* arg1, u
 {
     if (arg2 != 0) {
         uint8_t result2 = GameScript_PersistObject(arg1);
-        *reinterpret_cast<uint8_t*>(arg3) = result2;
+        *arg3 = result2;
         return 1;
     }
     uint8_t result1 = GameScript_ReleaseObject(arg1);

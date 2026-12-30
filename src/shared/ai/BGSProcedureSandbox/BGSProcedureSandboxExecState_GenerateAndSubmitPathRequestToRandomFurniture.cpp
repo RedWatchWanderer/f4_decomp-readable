@@ -521,7 +521,7 @@ public:
     }
     unsigned int QSize() const { return size; }
     T& operator[](unsigned int uiIndex) { return static_cast<T*>(QBuffer())[uiIndex]; }
-    const T& operator[](unsigned int uiIndex) const { return static_cast<const T*>(QBuffer())[uiIndex]; }
+    const T& operator[](unsigned int uiIndex) const { return QBuffer()[uiIndex]; }
     unsigned int Add(const T& value)
     {
         unsigned int uiIndex;

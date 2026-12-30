@@ -200,8 +200,8 @@ public:
 MultiActivateManager::MultiActivateManager() : ButtonsActive(false), ButtonsDirty(false)
 {
     BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->kMenuOpenCloseSource.RegisterSink(this);
-    UsersList.PushBack(static_cast<IMultiActivateUser*>(new ActivateChoiceListener));
-    UsersList.PushBack(static_cast<IMultiActivateUser*>(new CompanionListener));
+    UsersList.PushBack((new ActivateChoiceListener));
+    UsersList.PushBack((new CompanionListener));
 }
 }   // namespace ns_MultiActivateManager_ctor
 
@@ -223,7 +223,7 @@ class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 public:
     void* GetData()
     {
-        return (capacityAndFlags & 0x80000000) ? (void*)local : heap;
+        return (capacityAndFlags & 0x80000000) ? local : heap;
     }
 
     union
@@ -591,7 +591,7 @@ public:
 template <uint32_t BUFFER_SIZE>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return kCore.bLocal ? static_cast<void*>(cBuffer) : pHeap; }
+    void* GetData() { return kCore.bLocal ? cBuffer : pHeap; }
     void Deallocate() { kCore.Deallocate(); }
 
     BSTSmallArrayHeapAllocatorCore kCore;
@@ -973,7 +973,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != uint32_t(-1)) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -1131,7 +1131,7 @@ template<unsigned N> class BSTSmallArrayHeapAllocator {
 public:
     unsigned capacity;
     union { void* heap; unsigned char local[N]; };
-    void* GetData() { return capacity & 0x80000000 ? static_cast<void*>(local) : heap; }
+    void* GetData() { return capacity & 0x80000000 ? local : heap; }
 };
 
 template<class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
@@ -1345,7 +1345,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* GetBuffer() { return (uiCapacityAndLocalFlag & 0x80000000) ? static_cast<void*>(acLocal) : pHeap; }
+    void* GetBuffer() { return (uiCapacityAndLocalFlag & 0x80000000) ? acLocal : pHeap; }
 
     union
     {

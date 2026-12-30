@@ -356,7 +356,7 @@ extern "C" __m128 coeff0_hkQuaternionf;
 __m128 hkMath_quadAsin_hkQuaternionf(__m128* in)
 {
     __m128 negzero = hkMath_hkSse_signMask;
-    __m128 x = *(const __m128*)in;
+    __m128 x = *in;
     __m128 one = hkMath_hkSse_floatOne;
     __m128 half = hkMath_hkSse_floatHalf;
 

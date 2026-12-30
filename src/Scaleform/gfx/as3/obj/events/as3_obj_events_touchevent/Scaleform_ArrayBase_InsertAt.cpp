@@ -120,7 +120,7 @@ struct AllocatorDH : ConstructorMov<T>
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -132,13 +132,13 @@ struct AllocatorDH_POD
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
     static bool IsMovable() { return true; }
     static void Construct(void* p) {}
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void ConstructArray(void*, UPInt) {}
     static void Destruct(T*) {}
     static void DestructArray(T*, UPInt) {}

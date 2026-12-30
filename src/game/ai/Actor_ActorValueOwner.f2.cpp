@@ -59,23 +59,23 @@ struct Sink {
 
 void Actor_RestoreHealth(__int64 obj, float x)
 {
-    unsigned char flag = Actor_UpdateRegenDelay(obj, *(__int64*)((char*)BSTSingletonImplicit_ActorValue_QInstance(obj) + 0xd8), x);
+    unsigned char flag = Actor_UpdateRegenDelay(obj, *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance(obj) + 0xd8), x);
     __int64 ptr = *(__int64 *)&((fields::Actor *)obj)->pCurrentProcess;
     if (ptr != 0) {
-        __int64 ptr2 = *(__int64*)((char*)ptr + 0x58);
+        __int64 ptr2 = *(__int64*)(ptr + 0x58);
         if (ptr2 != 0) {
-            unsigned int value = ((unsigned int)*(int*)((char*)ptr2 + 0x2c) >> 21) & 1;
+            unsigned int value = ((unsigned int)*(int*)(ptr2 + 0x2c) >> 21) & 1;
             if ((unsigned char)value != 0) {
                 if (flag == 0) {
-                    __int64 value2 = *(__int64*)((char*)BSTSingletonImplicit_ActorValue_QInstance((int)value) + 0xd8);
+                    __int64 value2 = *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance((int)value) + 0xd8);
                     float f = Actor_GetRestoreActorValueRate(obj, value2);
                     if (!(f <= (float)0))
-                        ((Sink*)((char*)obj + 0x58))->apply(value2, f * x);
+                        ((Sink*)(obj + 0x58))->apply(value2, f * x);
                 }
             }
         }
     }
-    if (((unsigned int)*(int*)((char*)obj + 0x130) & 1966080) == 917504) {
+    if (((unsigned int)*(int*)(obj + 0x130) & 1966080) == 917504) {
         if (((unsigned char)((unsigned int)*(int *)&((fields::Actor *)obj)->uiFlags >> 5) & 1) == 0) {
             if (((unsigned char)((unsigned int)*(int *)&((fields::Actor *)obj)->m_uFlags_Flags >> 26) & 1) != 0) {
                 if (!(AIProcess_GetEssentialDownTimer(*(__int64 *)&((fields::Actor *)obj)->pCurrentProcess) > (float)0)) {

@@ -2090,8 +2090,8 @@ namespace hkMemUtil {
 template <int ELEMENT_SIZE, class T>
 HK_FORCE_INLINE void memCpy(void* dst, const void* src, int nbytes)
 {
-    T* dstTyped = static_cast<T*>(dst);
-    const T* srcTyped = static_cast<const T*>(src);
+    T* dstTyped = dst;
+    const T* srcTyped = src;
     for (int i = 0, j = 0; i < nbytes; i += ELEMENT_SIZE, j++)
     {
         dstTyped[j] = srcTyped[j];
@@ -3452,7 +3452,7 @@ void hkDataClassDict_selfDestruct(Object* apArg1)
             }
             sub->m8 = 0;
             sub->m14 = 0x80000000;
-            Object5* result3 = (Object5*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            Object5* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
             result3->m58->vf2(sub, 0x18);
             cur = cur + 8;
             index = index + 1;

@@ -86,9 +86,9 @@ public:
         return static_cast<pointer>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(count * sizeof(T), __alignof(T)));
     }
     void deallocate(pointer, size_type) {}
-    void construct(pointer p, const T& val) { ::new (static_cast<void*>(p)) T(val); }
+    void construct(pointer p, const T& val) { ::new (p) T(val); }
     template <class U>
-    void construct(pointer p, U&& val) { ::new (static_cast<void*>(p)) T(std::forward<U>(val)); }
+    void construct(pointer p, U&& val) { ::new (p) T(std::forward<U>(val)); }
     void destroy(pointer p) { p->~T(); }
 };
 
@@ -265,7 +265,7 @@ BSContainer::ForEachResult lambda_abf463d387a6ff67dfaaf71451f5c192::operator()(c
                     if (BSScript::Internal::FindTypeForFunctionDefinition(sphandleObjType, funcName, aspObjType) && aspObjType) {
                         BSStringT<char, 1024, FixedLengthMemoryManagementPol> nameBuffer;
                         nameBuffer.SPrintF("::remote_%s_%s", aspObjType.ptr->name.QString(), funcName.QString());
-                        eventName = static_cast<const char*>(nameBuffer);
+                        eventName = nameBuffer;
                     }
                 }
             }

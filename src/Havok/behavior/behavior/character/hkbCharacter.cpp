@@ -604,7 +604,7 @@ static inline void HkRemoveReference(void* p)
 
 void hkbCharacter_setAssetManager(Object* apArg1, void* apArg2)
 {
-    if ((void*)apArg1->mc8 != (void*)apArg2)
+    if (apArg1->mc8 != apArg2)
     {
         if (apArg2 != 0)
         {

@@ -54,13 +54,13 @@ void Calendar::Update(float afSeconds)
         *(float *)(*(int64_t *)(self + 0x18) + 0x30) = v4;
         *(int *)(self + 0x38) = *(int *)(self + 0x38) + 1;
         this_00 = ((uint8_t *)(GetEventSource()));
-        BSTEventSource_DaysPassed_Event_Notify((uint8_t *)this_00,(uint8_t *)&home_10);
+        BSTEventSource_DaysPassed_Event_Notify(this_00,(uint8_t *)&home_10);
         *(float *)(self + 0x3c) = *(float *)(self + 0x3c) + 1.0f;
     }
     *(float *)(*(int64_t *)(self + 0x28) + 0x30) = v3 * 0.041666668f + *(float *)(self + 0x3c);
     *(float *)(*(int64_t *)(self + 0x20) + 0x30) = v3;
     this_01 = ((uint8_t *)(LocalGetEventSource()));
-    BSTEventSource_HourPassed_Event_Notify((uint8_t *)this_01,(uint8_t *)&home_10);
+    BSTEventSource_HourPassed_Event_Notify(this_01,(uint8_t *)&home_10);
     return;
 }
 
@@ -347,18 +347,18 @@ int FindTimeSpanForHour(float x, __int64 unused, int value)
             f = (float)0;
             f2 = (float)0;
             if ((int)index < 7) {
-                f = *(float*)((char*)*(__int64*)((char*)cursor - 8) + 8);
+                f = *(float*)((char*)*(__int64*)(cursor - 8) + 8);
                 f2 = *(float*)((char*)*(__int64*)cursor + 8);
                 goto done;
             }
             if (index == 8) {
-                f = *(float*)((char*)ptr2 + 8);
-                f2 = *(float*)((char*)ptr + 8);
+                f = *(float*)(ptr2 + 8);
+                f2 = *(float*)(ptr + 8);
                 goto done;
             }
             if (index != 9) goto done2;
-            f = *(float*)((char*)ptr + 8);
-            f2 = *(float*)((char*)ptr2 + 8);
+            f = *(float*)(ptr + 8);
+            f2 = *(float*)(ptr2 + 8);
             done:
             if (!(f2 <= f)) {
                 if (x < f) goto done4;

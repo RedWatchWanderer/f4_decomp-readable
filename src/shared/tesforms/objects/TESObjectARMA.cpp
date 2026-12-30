@@ -1458,7 +1458,7 @@ public:
 
 void* Owner::TESObjectARMA_GetTextureCount(int index)
 {
-    void* entry = ((void**)((uint8_t*)this + 0x1e0))[index];
+    void* entry = ((void**)(this + 0x1e0))[index];
     if (entry != nullptr)
     {
         return BGSListForm_QSizeOfArray(entry);

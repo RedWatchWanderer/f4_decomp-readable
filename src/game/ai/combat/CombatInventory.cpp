@@ -5414,7 +5414,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t QSize() const { return size; }
     bool QEmpty() const { return size == 0; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
+    const T& operator[](uint32_t auiIndex) const { return this->data[auiIndex]; }
 };
 
 // The search itself; the caller has already cleared the exact-match flag.
@@ -10018,7 +10018,7 @@ bool BSTArray_Insert_CombatInventoryItem(BSTSmallArray<ArrayEntry, 2048>* array,
     capacity &= ~BSTSmallArrayHeapAllocator<2048>::kInlineStorage;
 
     void* items = (array->allocator.capacity & BSTSmallArrayHeapAllocator<2048>::kInlineStorage) != 0
-        ? static_cast<void*>(array->allocator.storage.inlineStorage)
+        ? array->allocator.storage.inlineStorage
         : array->allocator.storage.allocated;
 
     BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<2048> > functor(&array->allocator);
@@ -10028,7 +10028,7 @@ bool BSTArray_Insert_CombatInventoryItem(BSTSmallArray<ArrayEntry, 2048>* array,
     if (stored) {
         // The elements may have moved while the array was made room for this one.
         void* storage = (array->allocator.capacity & BSTSmallArrayHeapAllocator<2048>::kInlineStorage) != 0
-            ? static_cast<void*>(array->allocator.storage.inlineStorage)
+            ? array->allocator.storage.inlineStorage
             : array->allocator.storage.allocated;
 
         ArrayEntry* entry = static_cast<ArrayEntry*>(storage) + index;
@@ -10079,7 +10079,7 @@ bool BSTArray_BSTTuple_float_CombatInventoryItem_BSScrapArrayAllocator_Insert(Co
     uint32_t uiAllocSize = pArray->allocator.capacity;
     void* pBuffer = pArray->allocator.data;
     ScrapArrayAllocatorFunctor functor;
-    functor.__vftable = (const void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    functor.__vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     functor.pAllocator = &pArray->allocator;
     bool result = BSTArrayBase_InsertUninitialized(&pArray->base, &functor, pBuffer, uiAllocSize, uiIndex, 0x10u);
     if (result)
@@ -10234,7 +10234,7 @@ namespace ns_BSTArray_InsertUninitialized_CombatInventoryItem_2048 {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return (capacityAndFlags & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacityAndFlags & 0x80000000) ? local : heap; }
     uint32_t GetCapacity() const { return capacityAndFlags & 0x7fffffff; }
 
     uint32_t capacityAndFlags;
@@ -10925,7 +10925,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

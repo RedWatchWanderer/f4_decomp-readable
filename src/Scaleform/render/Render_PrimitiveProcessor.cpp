@@ -462,7 +462,7 @@ template <class T, class B = T>
 class List
 {
 public:
-    T* GetFirst() const { return (T*)Root.pNext; }
+    T* GetFirst() const { return Root.pNext; }
 
     void PushFront(T* p)
     {

@@ -1601,7 +1601,7 @@ struct hkArrayBase {
         int numConstruct = n - m_size;
         CellData* q = m_data + m_size;
         for (int i = 0; i < numConstruct; ++i) {
-            ::new (static_cast<void*>(q + i)) CellData();
+            ::new ((q + i)) CellData();
         }
         m_size = n;
     }

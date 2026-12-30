@@ -188,7 +188,7 @@ void TESObjectCONT_dtor(uint8_t *self)
     BSFixedStringCS_dtor((uint8_t *)(self + 0x88));
     *(uint8_t ***)(self + 0x80) = (uint8_t **)(&BaseFormComponent_vftable);
     TESContainer_dtor((uint8_t *)(self + 0x68));
-    TESBoundAnimObject_dtor((uint8_t *)self);
+    TESBoundAnimObject_dtor(self);
     return;
 }
 }   // namespace ns_TESObjectCONT_dtor

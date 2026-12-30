@@ -716,7 +716,7 @@ void BSFixedString_operator_assign();
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTOptional_HUDModeType_SetValue(char* self, char* arValue)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x8));
+    uint8_t value1 = *((self + 0x8));
     if (value1 != 0) {
         if (self != arValue) {
             BSFixedString_operator_assign();
@@ -724,7 +724,7 @@ void BSTOptional_HUDModeType_SetValue(char* self, char* arValue)
         return;
     }
     BSFixedString_ctor_2();
-    *reinterpret_cast<uint8_t*>((self + 0x8)) = 1;
+    *((self + 0x8)) = 1;
 }
 
 // @f4 0x140b33130

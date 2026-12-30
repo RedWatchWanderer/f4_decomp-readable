@@ -1427,7 +1427,7 @@ class BSTArray : public TAllocator, public BSTArrayBase
 {
 public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->data[auiIndex]; }
 
     unsigned int QSize() const { return size; }
 
@@ -1574,12 +1574,12 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static void Acquire(T* apObj)
     {
-        _InterlockedIncrement(reinterpret_cast<long*>(&apObj->uiRefCount));
+        _InterlockedIncrement(&apObj->uiRefCount);
     }
 
     static void Release(T* apObj)
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&apObj->uiRefCount)) == 0)
+        if (_InterlockedDecrement(&apObj->uiRefCount) == 0)
         {
             delete apObj;
         }
@@ -2777,7 +2777,7 @@ public:
     ~BSTArray() { Clear(true); }
 
     T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
-    const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
+    const T& operator[](unsigned int aiIndex) const { return this->QBuffer()[aiIndex]; }
 
     unsigned int AddUninitialized()
     {

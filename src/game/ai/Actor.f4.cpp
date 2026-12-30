@@ -2629,7 +2629,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -4226,7 +4226,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -4246,9 +4246,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = static_cast<T*>(rEntry.pObject);
+        arspPointer = rEntry.pObject;
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -5477,7 +5477,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -13123,7 +13123,7 @@ void Actor_InitPackageLocations_BSTSmartPointer(Actor* pActor, bool abUseInitial
             } else if (const IAITarget* initialTarget = visitor.initialTarget) {
                 void* instance = AIProcess_GetInstanceDataThatIsRunning(pActor->currentProcess);
                 AIWorldLocationContext context = {
-                    pActor, static_cast<const void*>(static_cast<char*>(instance) + 8), package->ownerQuest
+                    pActor, (static_cast<char*>(instance) + 8), package->ownerQuest
                 };
                 const IAIWorldLocation* location = initialTarget->AllocateLocation(context);
                 const NiPoint3& coordinates = location->GetLocationCoord();
@@ -13878,7 +13878,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -14571,7 +14571,7 @@ void Actor::DropDogItems()
             NiPointer<TESObjectREFR> pref = GetRefSmartPointer(RemoveItem(data));
             if (pref) {
                 if (parentCell && parentCell->GetOwner() && !pref->IsAnOwner(pPlayer_2, true, false))
-                    pref->SetOwner((TESForm*)pPlayer_2);
+                    pref->SetOwner(pPlayer_2);
             }
         }
     }
@@ -15112,7 +15112,7 @@ public:
         } else {
             arspSmartPointerOut = 0;
         }
-        return static_cast<T*>(arspSmartPointerOut) != 0;
+        return arspSmartPointerOut != 0;
     }
 };
 
@@ -19977,10 +19977,10 @@ public:
             Deallocate();
             size = 0;
         }
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
+        BSTArrayBase_dtor(this);
     }
 
-    T* GetData() const { return static_cast<T*>(Allocator::data); }
+    T* GetData() const { return Allocator::data; }
 };
 
 class TESObjectREFR
@@ -20027,8 +20027,8 @@ namespace ActorUtils
             : ArmorRatingVisitorBase(arActor, abCheckEquipped)
         {
             BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(
-                static_cast<BSScrapArrayAllocator*>(&m_equipped));
-            BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(&m_equipped), functor,
+                &m_equipped);
+            BSTArrayBase_InitialReserve(&m_equipped, functor,
                           kEquippedItemReserve, sizeof(const void*));
         }
         virtual void Visit(const void* apItem);
@@ -21944,7 +21944,7 @@ bool Actor::MovetoLow(bool bTempChangeListadd) {
   int eOldLevel = GetProcessLevel();
   DispelPermanentMagic(true, true, true, true, true);
   if ((unsigned)eOldLevel > 1) {
-    static_cast<ActorState *>(this)->SetSitSleepState(0);
+    this->SetSitSleepState(0);
     uiFlags |= 0x100;
   } else {
     UnloadPermanentMagic();
@@ -25340,7 +25340,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     const unsigned iIndex = iBits & 0x1fffff;
     const unsigned iAge = iBits & 0x3e00000;
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.pObject);
+    spSmartPointerOut = rEntry.pObject;
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
         ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
@@ -28341,7 +28341,7 @@ public:
     NiPointer() : m_pObject(0) {}
     ~NiPointer() {
         if (m_pObject) {
-            BSHandleRefObject* pRef = static_cast<BSHandleRefObject*>(m_pObject);
+            BSHandleRefObject* pRef = m_pObject;
             if ((_InterlockedDecrement(&pRef->uiRefCount) & 0x3ff) == 0) {
                 pRef->DeleteThis();
             }
@@ -34015,7 +34015,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
     for (int i = 0; i < 32; ++i) {
       TESObjectARMO *parmor =
           apObject->cFormType == 0x1d ? static_cast<TESObjectARMO *>(
-                                            static_cast<TESForm *>(apObject))
+                                            apObject)
                                       : 0;
       if (parmor && parmor->FillsBipedSlot(i)) {
         for (int j = 0; j < 32; ++j) {
@@ -34130,7 +34130,7 @@ bool Actor::AddWornItem(TESBoundObject *apObject,
         if (PowerArmor_QActorInPowerArmor(*this) && aspExtra.p)
           PowerArmor_HandleAddWornItem(*this,
                         *static_cast<TESObjectARMO *>(
-                            static_cast<TESForm *>(apObject)),
+                            apObject),
                         *aspExtra.p);
       }
       Actor_InitLightingPropertyPtr(this, TESObjectREFR_Get3D(this));
@@ -35942,7 +35942,7 @@ public:
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
     static void Release(T* apPtr) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&apPtr->uiRefCount)) == 0) {
+        if (_InterlockedDecrement(&apPtr->uiRefCount) == 0) {
             delete apPtr;
         }
     }
@@ -36181,7 +36181,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 
@@ -36967,7 +36967,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return bLocal ? static_cast<void*>(cLocal) : pHeap; }
+    void* QBuffer() { return bLocal ? cLocal : pHeap; }
 
     unsigned int uiAllocSize : 31;
     unsigned int bLocal : 1;
@@ -38288,7 +38288,7 @@ public:
     {
         const uint32_t uiMoveCount = (size - auiIndex - auiCount) < auiCount ? (size - auiIndex - auiCount) : auiCount;
         for (uint32_t i = 0; i < auiCount; ++i)
-            static_cast<T*>(Allocator::data)[auiIndex + i].~T();
+            Allocator::data[auiIndex + i].~T();
         MoveItems(Allocator::data, auiIndex, size - uiMoveCount, uiMoveCount, sizeof(T));
         size -= auiCount;
     }
@@ -41661,7 +41661,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 

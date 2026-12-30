@@ -223,7 +223,7 @@ template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveR
     BSTSmartPointer() : pPtr(0) {}
     BSTSmartPointer(const BSTSmartPointer &rhs) : pPtr(rhs.pPtr) {
         if (pPtr)
-            _InterlockedIncrement(reinterpret_cast<long *>(&pPtr->uiRefCount));
+            _InterlockedIncrement(&pPtr->uiRefCount);
     }
     ~BSTSmartPointer() { Release(pPtr); }
     static void Release(T *apPtr) {
@@ -550,7 +550,7 @@ bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive
     } else {
         spOut = 0;
     }
-    return static_cast<TESObjectREFR *>(spOut) != 0;
+    return spOut != 0;
 }
 extern unsigned int AIProcess_GetOccupiedFurnitureMarkerID(const AIProcess *self);
 extern void TESObjectREFR_ForEachInteraction_lambda_9a100de1(const TESObjectREFR *self, EmptyInteractionLambda lam);

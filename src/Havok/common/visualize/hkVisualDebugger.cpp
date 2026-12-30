@@ -620,7 +620,7 @@ public:
 
 void hkVisualDebugger::SupressPollForNewClient(bool value)
 {
-    *reinterpret_cast<bool*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x18) = value;
+    *(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x18) = value;
 }
 }   // namespace ns_hkVisualDebugger_SupressPollForNewClient
 

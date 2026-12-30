@@ -122,7 +122,7 @@ namespace Scaleform
 
     private:
         // the entries follow the table's header
-        EntryType& E(unsigned __int64 index) { return reinterpret_cast<EntryType*>(pTable + 1)[index]; }
+        EntryType& E(unsigned __int64 index) { return (pTable + 1)[index]; }
         const EntryType& E(unsigned __int64 index) const { return reinterpret_cast<const EntryType*>(pTable + 1)[index]; }
 
         template <class Arg>

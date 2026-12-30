@@ -353,13 +353,13 @@ BSRenderPass * BSLightingShaderProperty::GetRenderDepthPass(BSGeometry * apGeom)
             *(uint8_t **)(self + 0xa8) = (this_00 != (uint8_t *)0x0 ? (uint8_t *) BSRenderPass_ctor_BSShader(this_00,BSUtilityShader_pInstance,(uint8_t *)self,a1,v5,'\0', (uint8_t **)0x0) : v3);
         }
         else {
-            ((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))->Set((BSShader *)(BSUtilityShader_pInstance), (BSShaderProperty *)((uint8_t *)self), (BSGeometry *)(a1), v5, '\0', (BSLight **)((uint8_t **)0x0));
+            ((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))->Set((BSShader *)(BSUtilityShader_pInstance), (BSShaderProperty *)(self), (BSGeometry *)(a1), v5, '\0', (BSLight **)((uint8_t **)0x0));
         }
         if ((char *)**(uint64_t **)(self + 0xa8) != (char *)0x0) {
             ((BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->CleanupCommandBuffer((char *)**(uint64_t **)(self + 0xa8));
             operator_delete_array((uint8_t *)**(uint64_t **)(self + 0xa8));
         }
-        v4 = ((uint8_t *)(((BSUtilityShader *)((uint8_t *)BSUtilityShader_pInstance))->CreateCommandBuffer((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))));
+        v4 = ((uint8_t *)(((BSUtilityShader *)(BSUtilityShader_pInstance))->CreateCommandBuffer((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))));
         **(uint64_t **)(self + 0xa8) = (uint64_t)(v4);
         v3 = *(uint8_t **)(self + 0xa8);
     }

@@ -2091,7 +2091,7 @@ void BGSProcedureTreeSequence::Process(BGSProcessContext& arContext) const
         ConditionCheckParams conditionParams;
         conditionParams.ConditionCheckParams_ctor_TESCondition();
         conditionParams.pSubject = pActor;
-        conditionParams.InitFromForm(reinterpret_cast<const TESForm*>(arContext.rParams.pActorPackage->pPackage));
+        conditionParams.InitFromForm(arContext.rParams.pActorPackage->pPackage);
         conditionParams.pTarget = arContext.rParams.pTarget;
         conditionParams.pActor = arContext.rParams.pActor;
         uint32_t uiRemaining = uiCount;
@@ -2833,7 +2833,7 @@ void BGSProcedureTreeSimultaneous::Process(BGSProcessContext& arContext) const
     if (!pExecState->kChildren.size || arContext.pData->unk31) {
         ConditionCheckParams conditionParams;
         conditionParams.pActionRef = arContext.pData->pActor;
-        conditionParams.InitFromForm(reinterpret_cast<const TESForm*>(arContext.pData->pActorPackage->pPackage));
+        conditionParams.InitFromForm(arContext.pData->pActorPackage->pPackage);
         conditionParams.pActor = arContext.pData->pActor;
         conditionParams.pRunningPackageData = arContext.pData->unk10;
         const uint32_t uiChildCount = children.size;
@@ -3545,7 +3545,7 @@ void BGSProcedureTreeRandom::Process(BGSProcessContext& arContext) const
         ConditionCheckParams conditionParams;
         conditionParams.ConditionCheckParams_ctor_TESCondition();
         conditionParams.pSubject = pActor;
-        conditionParams.InitFromForm(reinterpret_cast<const TESForm*>(arContext.rParams.pActorPackage->pPackage));
+        conditionParams.InitFromForm(arContext.rParams.pActorPackage->pPackage);
         conditionParams.pActor = arContext.rParams.pActor;
         conditionParams.pTarget = arContext.rParams.pTarget;
         pChild = 0;

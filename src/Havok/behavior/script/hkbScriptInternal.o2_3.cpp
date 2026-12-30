@@ -973,7 +973,7 @@ public:
 
 void * hkbInternal::hks::UserData::getData()
 {
-    return reinterpret_cast<void *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x20);
+    return (const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x20);
 }
 }   // namespace ns_hkbInternal_hks_UserData_getData
 
@@ -7546,7 +7546,7 @@ void hkbInternal_hksi_lua_replace(lua_State* L, int idx) {
     *o = *top;
     if (idx <= -10000) {
         if (idx == -10000) {
-            hkbInternal_hks_obj_gc_write_barrier(L, reinterpret_cast<void*>(L->l_G->gt_unused), top);
+            hkbInternal_hks_obj_gc_write_barrier(L, L->l_G->gt_unused, top);
         } else if (idx == -10002) {
             hkbInternal_hks_obj_gc_write_barrier(L, L, top);
         } else if (idx == -10001) {

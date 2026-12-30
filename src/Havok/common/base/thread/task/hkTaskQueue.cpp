@@ -2104,7 +2104,7 @@ struct hkFreeListArray
         const int index = m_firstFree;
         ELEMENT& element = (*this)[INDEX(index)];
         m_firstFree = OPERATIONS::getNext(element);
-        ::new (static_cast<void*>(&element)) ELEMENT();
+        ::new (&element) ELEMENT();
         return INDEX(index);
     }
 

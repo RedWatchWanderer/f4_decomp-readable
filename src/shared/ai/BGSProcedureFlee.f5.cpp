@@ -82,7 +82,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         typename Manager::HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
+        spSmartPointerOut = (static_cast<BSHandleRefObject*>(rEntry.spPointer));
         if (!(rEntry.iHandleEntryBits & 0x4000000) ||
             (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
             (spSmartPointerOut->m_uiRefCount >> 11) != iIndex) {
@@ -92,7 +92,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     } else {
         spSmartPointerOut = 0;
     }
-    return static_cast<T*>(spSmartPointerOut) != 0;
+    return spSmartPointerOut != 0;
 }
 
 template <class T, class Manager>
@@ -114,7 +114,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     } else {
         spSmartPointerOut = 0;
     }
-    return static_cast<T*>(spSmartPointerOut) != 0;
+    return spSmartPointerOut != 0;
 }
 
 struct ActorFleeStateView

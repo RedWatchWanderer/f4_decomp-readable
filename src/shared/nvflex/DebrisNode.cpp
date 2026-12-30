@@ -261,14 +261,14 @@ int NiNode_ForEachChild_lambda_e306b361(__int64 self, __int64 aFunctor)
     uint64_t functor = (uint64_t)aFunctor;
     uint64_t node = (uint64_t)self;
     uint32_t index = 0;
-    while (HasMoreChildren(index, *(uint16_t*)((uint8_t*)node + 0x132)))
+    while (HasMoreChildren(index, *(uint16_t*)(node + 0x132)))
     {
-        uint64_t* children = (uint64_t*)(*(uint64_t*)((uint8_t*)node + 0x128));
+        uint64_t* children = (uint64_t*)(*(uint64_t*)(node + 0x128));
         uint64_t child = children[index];
         if (child != 0)
         {
             uint64_t holder = *(uint64_t*)functor;
-            uint64_t target = *(uint64_t*)((uint8_t*)holder + 0x140);
+            uint64_t target = *(uint64_t*)(holder + 0x140);
             NVFlex_DebrisInstanceManager_RemoveDebrisInstance((__int64)target, (__int64)child);
         }
         ++index;

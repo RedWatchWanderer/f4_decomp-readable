@@ -135,9 +135,9 @@ struct Clipboard : State
 Clipboard* Clipboard::Scaleform_GFx_Clipboard_ctor()
 {
     StateType = 0x19;
-    vftable = (void*)Scaleform_RefCountImplCore_vftable;
+    vftable = Scaleform_RefCountImplCore_vftable;
     RefCount = 1;
-    vftable = (void*)Scaleform_GFx_Clipboard_vftable;
+    vftable = Scaleform_GFx_Clipboard_vftable;
     PlainText.Data = 0;
     PlainText.Length = 0;
     PlainText.Capacity = 0;
@@ -1940,7 +1940,7 @@ void Scaleform_GFx_Clipboard_SetPlainText(int64_t *self)
   uint8_t *value1;
 
   Scaleform_WStringBuffer_SetString_wchar_t((uint64_t)(self + 3));
-  value1 = (uint8_t *)str_empty_69;
+  value1 = str_empty_69;
   if ((uint8_t *)self[3] != (uint8_t *)0x0) {
     value1 = (uint8_t *)self[3];
   }

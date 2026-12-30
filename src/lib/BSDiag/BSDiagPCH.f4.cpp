@@ -27,12 +27,12 @@ extern std::locale::id std_num_put_id_wchar_t;
 // Dynamic initializers of two std::locale::id statics.
 void init_std_num_put_id_char_BSDiagPCH()
 {
-	::new (static_cast<void*>(&std_num_put_id_char)) std::locale::id(0);
+	::new (&std_num_put_id_char) std::locale::id(0);
 }
 
 void init_std_num_put_id_wchar_t_BSDiagPCH()
 {
-	::new (static_cast<void*>(&std_num_put_id_wchar_t)) std::locale::id(0);
+	::new (&std_num_put_id_wchar_t) std::locale::id(0);
 }
 }   // namespace ns_init_std_num_put_id_char_BSDiagPCH
 

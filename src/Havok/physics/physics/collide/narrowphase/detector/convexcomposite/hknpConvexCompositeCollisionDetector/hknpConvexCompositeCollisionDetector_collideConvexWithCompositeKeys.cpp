@@ -314,7 +314,7 @@ public:
   }
   __forceinline void *reserve(int size) {
     return m_currentByteLocation + size <= 4064
-               ? static_cast<void *>(m_currentBlock + 32 + m_currentByteLocation)
+               ? (m_currentBlock + 32 + m_currentByteLocation)
                : allocateAndAccessNewBlock();
   }
 };

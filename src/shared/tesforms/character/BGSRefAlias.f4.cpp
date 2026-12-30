@@ -214,8 +214,8 @@ BGSRefAlias::~BGSRefAlias()
                     value->Deallocate();
                     value->size = 0;
                 }
-                BSTArrayBase_dtor(static_cast<BSTArrayBase*>(value));
-                BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(value));
+                BSTArrayBase_dtor(value);
+                BSTArrayHeapAllocator_dtor(value);
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 MemoryManager_Instance_cbuffer.Deallocate(value, false);
@@ -287,8 +287,8 @@ BGSRefAlias::~BGSRefAlias()
                     value->Deallocate();
                     value->size = 0;
                 }
-                BSTArrayBase_dtor(static_cast<BSTArrayBase*>(value));
-                BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(value));
+                BSTArrayBase_dtor(value);
+                BSTArrayHeapAllocator_dtor(value);
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 MemoryManager_Instance_cbuffer.Deallocate(value, false);
@@ -328,8 +328,8 @@ BGSRefAlias::~BGSRefAlias()
                     value->Deallocate();
                     value->size = 0;
                 }
-                BSTArrayBase_dtor(static_cast<BSTArrayBase*>(value));
-                BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(value));
+                BSTArrayBase_dtor(value);
+                BSTArrayHeapAllocator_dtor(value);
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 MemoryManager_Instance_cbuffer.Deallocate(value, false);
@@ -369,8 +369,8 @@ BGSRefAlias::~BGSRefAlias()
                     value->Deallocate();
                     value->size = 0;
                 }
-                BSTArrayBase_dtor(static_cast<BSTArrayBase*>(value));
-                BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(value));
+                BSTArrayBase_dtor(value);
+                BSTArrayHeapAllocator_dtor(value);
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                 MemoryManager_Instance_cbuffer.Deallocate(value, false);

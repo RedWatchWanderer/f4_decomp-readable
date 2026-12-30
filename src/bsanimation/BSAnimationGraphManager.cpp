@@ -1096,8 +1096,8 @@ namespace ns_BSTObjectArena_CopyTo_BSTSmartPointer {
 // src: PDB 1.10.155 (class, IncRef and DecRef, uiRefCount at +0)
 struct BSIntrusiveRefCounted
 {
-    uint32_t IncRef() { return _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+    uint32_t IncRef() { return _InterlockedIncrement(&uiRefCount); }
+    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
     uint32_t uiRefCount;
 };
@@ -2389,7 +2389,7 @@ uint32_t BSTArray_Add_BSAnimationGraphManager(CountedArray* array, Counted** val
         if (slot) {
             *slot = *value;
             if (*value) {
-                _InterlockedIncrement(reinterpret_cast<long*>(&(*value)->refCount));
+                _InterlockedIncrement((&(*value)->refCount));
             }
         }
     }
@@ -3459,7 +3459,7 @@ struct RefArray {
 
 static inline void Release(RefCounted* object)
 {
-    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+    if (object && _InterlockedDecrement(&object->refCount) == 0)
         object->Destroy(1);
 }
 
@@ -3719,7 +3719,7 @@ bool BSTArray_SetSize_BShkbAnimationGraph(RefObjectArray* array, uint32_t newSiz
             if (count != 0) {
                 for (uint64_t i = count; i != 0; --i) {
                     RefObject* object = *items;
-                    if (object && _InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0) {
+                    if (object && _InterlockedDecrement(&object->refCount) == 0) {
                         delete object;
                     }
                     ++items;

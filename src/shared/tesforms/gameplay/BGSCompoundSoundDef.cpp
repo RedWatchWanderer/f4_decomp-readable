@@ -50,7 +50,7 @@ template <class T, class HashPolicy>
 class BSTSet
 {
 public:
-    BSTSet() : unk0C(0), uiAlternateID(0), unk14(0), unk18((void*)BSTScatterTableKernel_deadbeef_BGSSoundDescriptorForm_BSTSetKeyValuePolicy), unk28(0) {}
+    BSTSet() : unk0C(0), uiAlternateID(0), unk14(0), unk18(BSTScatterTableKernel_deadbeef_BGSSoundDescriptorForm_BSTSetKeyValuePolicy), unk28(0) {}
 
     uint64_t unk00;        // 00
     uint32_t pCategory;        // 08
@@ -3642,7 +3642,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BGSSoundDescriptorForm(
 // @f4 0x1402d0c00
 struct SmallArray {
     unsigned int flags; char pad[4]; union { void* heap; char local[0x18]; }; unsigned int size;
-    void* Data() { return (flags & 0x80000000) ? (void*)local : heap; }
+    void* Data() { return (flags & 0x80000000) ? local : heap; }
     bool BSTSmallArrayHeapAllocatorCore_Allocate(unsigned int count, unsigned int itemSize, unsigned int localSize);
     bool BSTSmallArrayHeapAllocatorCore_Reallocate(unsigned int count, unsigned int oldSize, unsigned int a, unsigned int b, unsigned int itemSize, unsigned int localSize);
     void BSTArray_ConstructDefaultItems_BSAudioMonitor(unsigned int start, unsigned int count);

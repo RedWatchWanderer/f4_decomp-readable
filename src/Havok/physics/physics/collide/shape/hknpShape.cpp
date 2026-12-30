@@ -189,9 +189,9 @@ void hknpShape_calcAabb()
     MessageBuilder builder;
     char buffer[0x200];
 
-    hkErrStream_ctor((StringBuffer*)&builder, (void*)buffer, 0x200);
+    hkErrStream_ctor((StringBuffer*)&builder, buffer, 0x200);
     hkOstream_operator_shl_char_2((StringBuffer*)&builder, "Not implemented");
-    if (hkError_messageError(0x7fe8e736, (void*)buffer, "Collide\\Shape\\hknpShape.cpp", 0x26))
+    if (hkError_messageError(0x7fe8e736, buffer, "Collide\\Shape\\hknpShape.cpp", 0x26))
         __debugbreak();
     hkErrStream_dtor((StringBuffer*)&builder);
 }
@@ -428,9 +428,9 @@ void hknpShape_getSignedDistances()
 {
     Frame frame;
 
-    hkErrStream_ctor((StringBuffer*)&frame, (void*)frame.buffer, 0x200);
+    hkErrStream_ctor((StringBuffer*)&frame, frame.buffer, 0x200);
     hkOstream_operator_shl_char_2((StringBuffer*)&frame, "Not implemented");
-    if (hkError_messageError(0x168b0b4f, (void*)frame.buffer, "Collide\\Shape\\hknpShape.cpp", 0x66))
+    if (hkError_messageError(0x168b0b4f, frame.buffer, "Collide\\Shape\\hknpShape.cpp", 0x66))
         __debugbreak();
     hkErrStream_dtor((StringBuffer*)&frame);
 }
@@ -569,10 +569,10 @@ void hknpShape_queryAabbImpl_hknpCollisionQueryCollector()
     uint8_t scratch[0x200];
     LocalStringBuffer buffer;
 
-    hkErrStream_ctor((StringBuffer*)&buffer, (void*)scratch, 0x200);
+    hkErrStream_ctor((StringBuffer*)&buffer, scratch, 0x200);
     hkOstream_operator_shl_char_2((StringBuffer*)&buffer, str_Not_implemented);
 
-    if (hkError_messageError(0x249de87e, (void*)scratch, str_Collide_Shape_hknpShape_cpp, 0x96))
+    if (hkError_messageError(0x249de87e, scratch, str_Collide_Shape_hknpShape_cpp, 0x96))
         __debugbreak();
 
     hkErrStream_dtor((StringBuffer*)&buffer);

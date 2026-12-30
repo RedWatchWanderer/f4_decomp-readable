@@ -735,8 +735,8 @@ inline hknpCollisionQueryContext::~hknpCollisionQueryContext()
 {
     if (!m_externallyAllocatedTriangles)
     {
-        reinterpret_cast<hkReferencedObject*>(m_queryTriangle)->removeReference();
-        reinterpret_cast<hkReferencedObject*>(m_targetTriangle)->removeReference();
+        m_queryTriangle->removeReference();
+        m_targetTriangle->removeReference();
     }
 }
 

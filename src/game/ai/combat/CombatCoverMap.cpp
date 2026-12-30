@@ -1875,7 +1875,7 @@ namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_Add {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 
     uint32_t capacity;  // 00
     uint32_t pad04;

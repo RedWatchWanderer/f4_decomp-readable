@@ -512,7 +512,7 @@ void PathingCoverLocation_SetCoverData(FilterParams* params, uint16_t value, uin
 struct Header {void* field0;};struct PathingBase{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void BSPathingLocation_operator_assign(const PathingBase*);};
 struct Point{float x,y,z;};
 struct PathingValue:Header,PathingBase{Point a,b,c;unsigned char f5c,f5d,f5e,f5f,f60,f61,f62;PathingValue& PathingCoverLocation_operator_assign(const PathingValue*);};
-PathingValue& PathingValue::PathingCoverLocation_operator_assign(const PathingValue* source){PathingBase::BSPathingLocation_operator_assign(static_cast<const PathingBase*>(source));a=source->a;b=source->b;c=source->c;f5c=source->f5c;f5d=source->f5d;f5e=source->f5e;f5f=source->f5f;f60=source->f60;f61=source->f61;f62=source->f62;return *this;}
+PathingValue& PathingValue::PathingCoverLocation_operator_assign(const PathingValue* source){PathingBase::BSPathingLocation_operator_assign(source);a=source->a;b=source->b;c=source->c;f5c=source->f5c;f5d=source->f5d;f5e=source->f5e;f5f=source->f5f;f60=source->f60;f61=source->f61;f62=source->f62;return *this;}
 
 // @f4 0x1407914e0
 

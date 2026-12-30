@@ -158,7 +158,7 @@ public:
     }
     unsigned int QSize() const { return size; }
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(Allocator::QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(Allocator::QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return Allocator::QBuffer()[auiIndex]; }
 };
 
 class BSPathingGoal
@@ -285,7 +285,7 @@ class BSTSmallArrayHeapAllocatorCore
 {
 public:
     void Deallocate();
-    void* QBuffer() { return (uiLocalCapacity & 0x80000000) ? static_cast<void*>(LocalBuffer) : pHeapBuffer; }
+    void* QBuffer() { return (uiLocalCapacity & 0x80000000) ? LocalBuffer : pHeapBuffer; }
 
     unsigned int uiLocalCapacity;
     union

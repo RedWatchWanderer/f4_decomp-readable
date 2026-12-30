@@ -1378,7 +1378,7 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     BSStringT_char_64_FixedLengthMemoryManagementPol_SPrintF(item172, (__int64)str_s_7, value);
     ptr = *(__int64*)obj2;
     value5 = value;
-    value6 = ((Callback)*(__int64*)((char*)ptr + 0x190))(obj2);
+    value6 = ((Callback)*(__int64*)(ptr + 0x190))(obj2);
     value7 = (__int64)&locals;
     value8 = value6;
     BSScript_ICachedErrorMessage_ctor(value7);
@@ -1405,7 +1405,7 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
         if (value14 + -1 == 0) {
             *(int*)ptr2 = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((long*)((char*)ptr2 + 4), (long)0, (long)(int)value14);
+            _InterlockedCompareExchange((long*)(ptr2 + 4), (long)0, (long)(int)value14);
             goto done;
         }
         _InterlockedDecrement((long*)((char*)ptr2 + 4));
@@ -1422,14 +1422,14 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
     locals.seventh = obj2;
     BSTScatterTableBase_ForEachImpl_lambda_4c76fae2(value16, fourth2);
     if (ptr3 != 0) {
-        value18 = *(int*)((char*)ptr3 + 4);
+        value18 = *(int*)(ptr3 + 4);
         if (value18 + -1 == 0) {
             *(int*)ptr3 = 0;
             _mm_mfence();
             _InterlockedCompareExchange((long*)((char*)ptr3 + 4), (long)0, (long)(int)value18);
             goto done2;
         }
-        _InterlockedDecrement((long*)((char*)ptr3 + 4));
+        _InterlockedDecrement((long*)(ptr3 + 4));
     }
     done2:
     ptr4 = obj + 152;
@@ -1447,7 +1447,7 @@ void GameScript_CombatEventHandler_DumpEventInformationToLog(__int64 obj, __int6
         if (value22 + -1 == 0) {
             *(int*)ptr4 = 0;
             _mm_mfence();
-            _InterlockedCompareExchange((long*)((char*)ptr4 + 4), (long)0, (long)(int)value22);
+            _InterlockedCompareExchange((long*)(ptr4 + 4), (long)0, (long)(int)value22);
             return;
         }
         _InterlockedDecrement((long*)((char*)ptr4 + 4));
@@ -1829,7 +1829,7 @@ struct BinaryOutput {
             error = BSStorage_PrepareStreamBuffer(this, sizeof(T));
             if (!error) {
                 StreamBuffer* active = buffer;
-                *reinterpret_cast<T*>(active->cursor) = value;
+                *active->cursor = value;
                 active->cursor += sizeof(T);
             }
         } else {
@@ -2630,7 +2630,7 @@ public:
                 return eError;
             }
             BSStorageStreamBuffer* pBuffer = m_pBuffer;
-            *reinterpret_cast<T*>(pBuffer->pCursor) = arValue;
+            *pBuffer->pCursor = arValue;
             pBuffer->pCursor += sizeof(T);
             return BSStorageDefs::kErrorNone;
         }
@@ -6250,7 +6250,7 @@ void GameScript_HitFilterSet_ForceReleaseObject(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSGameScriptCombatEventHandler_lambda_9be39663_operator_call(char* self, char* arg1, char* aspList, char* arRemove)
 {
-    *reinterpret_cast<uint8_t*>(arRemove) = 0;
+    *arRemove = 0;
     char* value1 = *reinterpret_cast<char**>(aspList);
     if (value1 != 0) {
         char* value2 = *reinterpret_cast<char**>(self);
@@ -6258,7 +6258,7 @@ uint32_t BGSGameScriptCombatEventHandler_lambda_9be39663_operator_call(char* sel
         char* value4 = *reinterpret_cast<char**>(aspList);
         uint32_t value5 = *reinterpret_cast<uint32_t*>((value4 + 0x18));
         bool value6 = value5 == 0;
-        *reinterpret_cast<uint8_t*>(arRemove) = value6;
+        *arRemove = value6;
     }
     return 1;
 }
@@ -12681,7 +12681,7 @@ public:
         if (pPtr != apPtr) {
             T* pOld = pPtr;
             if (apPtr)
-                _InterlockedIncrement(reinterpret_cast<long*>(&apPtr->uiRefCount));
+                _InterlockedIncrement(&apPtr->uiRefCount);
             pPtr = apPtr;
             if (pOld) {
                 if (_InterlockedDecrement(reinterpret_cast<long*>(&pOld->uiRefCount)) == 0)

@@ -251,7 +251,7 @@ public:
 
 hkVector4f hkDisplayCone::getAxis()
 {
-	return *(const hkVector4f*)((char*)this + 0x80);
+	return *(const hkVector4f*)(this + 0x80);
 }
 
 // @f4 0x141aa9cc0

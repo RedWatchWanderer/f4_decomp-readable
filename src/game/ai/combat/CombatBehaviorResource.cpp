@@ -227,7 +227,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return bLocal ? static_cast<void*>(cLocal) : pHeap; }
+    void* QBuffer() { return bLocal ? cLocal : pHeap; }
 
     unsigned int uiAllocSize : 31;
     unsigned int bLocal : 1;
@@ -502,7 +502,7 @@ template <unsigned int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return bLocal ? static_cast<void*>(cLocal) : pHeap; }
+    void* QBuffer() { return bLocal ? cLocal : pHeap; }
 
     unsigned int uiAllocSize : 31;
     unsigned int bLocal : 1;

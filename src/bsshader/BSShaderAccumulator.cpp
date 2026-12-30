@@ -1171,7 +1171,7 @@ bool BSShaderAccumulator::RegisterObject_VatsMask(BSShaderAccumulator* acc, BSGe
 {
     bool vats = ((Accum*)acc)->eRenderMode == 0x23;
     bool hasProp = geo ? (((void* (*)(void*))(*(void***)geo)[0x1d8/8])(geo) != 0) : false;
-    bool bitSet = (((Prop*)prop)->ulFlags & 0x0800000000000000ull) > 0;
+    bool bitSet = ((prop)->ulFlags & 0x0800000000000000ull) > 0;
     if (!BSShaderManager_St_bEffectShaderVATSHighlight && ((int (*)(void*))(*(void***)prop)[0x1b0/8])(prop) == 0) return true;
     if (!hasProp && !bitSet) return true;
     BSRenderPass* pass = ((BSRenderPass* (*)(void*, void*))(*(void***)prop)[0x170/8])(prop, geo);
@@ -2973,7 +2973,7 @@ void BSShaderAccumulator::RenderAlphaGeometry()
         // Draw the sorted alpha geometry back to front from the camera.
         const char* pCamera = *reinterpret_cast<char**>(pThis + 0x10);
         NiPoint3 kCameraPos = *reinterpret_cast<const NiPoint3*>(pCamera + 0x70);
-        float fBias = *reinterpret_cast<bool*>(pThis + 0x51) ? 1.0f : 0.0f;
+        float fBias = *(pThis + 0x51) ? 1.0f : 0.0f;
 
         float fDepth = pBatchRenderer->GetNextAlphaDepth(kCameraPos, fBias);
         while (fDepth > -FLT_MAX)
@@ -3419,7 +3419,7 @@ bool BSBatchRenderer_IsGroupingAlphas()
 // @f4 0x14282fa50
 namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty {
 struct Obj { char m_pad[1]; };
-Obj* BSMultiIndexTriShape_QAdditionalShaderProperty(Obj* self) { return (Obj*)((char*)self + 0x1c0); }
+Obj* BSMultiIndexTriShape_QAdditionalShaderProperty(Obj* self) { return (Obj*)(self + 0x1c0); }
 }   // namespace ns_BSMultiIndexTriShape_QAdditionalShaderProperty
 
 // @f4 0x14282fa60

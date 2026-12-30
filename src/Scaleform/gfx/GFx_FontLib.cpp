@@ -72,7 +72,7 @@ namespace Scaleform
             UPInt operator()(const String& data) const
             {
                 UPInt size = data.GetSize();
-                return String::BernsteinHashFunctionCIS((const char*)data, size);
+                return String::BernsteinHashFunctionCIS(data, size);
             }
         };
 
@@ -1298,7 +1298,7 @@ State* Scaleform_GFx_DefaultFontLibNameState_scalar_deleting_dtor(State* state, 
     }
 
     state->vtable = &Scaleform_GFx_State_vftable;
-    Scaleform_RefCountImplCore_dtor((void*)state);
+    Scaleform_RefCountImplCore_dtor(state);
 
     if (flags & 1)
     {

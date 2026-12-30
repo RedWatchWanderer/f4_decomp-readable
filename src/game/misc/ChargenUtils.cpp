@@ -666,7 +666,7 @@ void BGSChargenUtils_SetWeight(char* self)
     char* value3 = *reinterpret_cast<char**>((self + 0x60));
     char* value4 = *reinterpret_cast<char**>(value3);
     (*reinterpret_cast<void (***)(char*, uint32_t)>(value3))[13](value3, 0x4000);
-    *reinterpret_cast<uint8_t*>((self + 0x516)) = 0x1;
+    *((self + 0x516)) = 0x1;
 }
 }   // namespace ns_BGSChargenUtils_SetWeight
 

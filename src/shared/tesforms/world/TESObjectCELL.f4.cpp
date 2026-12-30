@@ -261,7 +261,7 @@ struct AnimatedRefJobData {
         : sp3D(ap3D), hRef(aHandle), fTime(afTime), uiFlags(0), bAllowTransformUpdates(abAllowTransformUpdates)
     {
         if (!bAllowTransformUpdates) {
-            BSXFlags* pFlags = BSXFlags::Find(reinterpret_cast<NiObjectNET*>(ap3D));
+            BSXFlags* pFlags = BSXFlags::Find(ap3D);
             bAllowTransformUpdates = pFlags && (static_cast<uint8_t>(pFlags->m_iValue >> 8) & 1);
         }
     }
@@ -736,7 +736,7 @@ public:
   }
   iterator Remove(iterator position) {
     unsigned index =
-        static_cast<unsigned>(position.current - static_cast<T *>(this->data));
+        static_cast<unsigned>(position.current - this->data);
     unsigned count = size - index - 1;
     count = count < 1U ? count : 1U;
     MoveItems(this->data, index, size - count, count, sizeof(T));
@@ -2620,7 +2620,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;
@@ -2997,7 +2997,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -3614,7 +3614,7 @@ public:
     void Remove(uint32_t auiIndex, uint32_t auiCount);
 
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(this->data)[auiIndex]; }
-    const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(this->data)[auiIndex]; }
+    const T& operator[](uint32_t auiIndex) const { return this->data[auiIndex]; }
 };
 
 class NiAVObject
@@ -3814,7 +3814,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t QSize() const { return size; }
     const T& operator[](uint32_t auiIndex) const {
-        return reinterpret_cast<const T*>(data)[auiIndex];
+        return data[auiIndex];
     }
     T& operator[](uint32_t auiIndex) {
         return reinterpret_cast<T*>(data)[auiIndex];
@@ -4673,7 +4673,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t QSize() const { return size; }
     const T& operator[](uint32_t auiIndex) const {
-        return reinterpret_cast<const T*>(data)[auiIndex];
+        return data[auiIndex];
     }
     T& operator[](uint32_t auiIndex) {
         return reinterpret_cast<T*>(data)[auiIndex];
@@ -5320,7 +5320,7 @@ template <class T>
 inline NiPointer<T>::NiPointer(const ObjectRefHandle &aHandle) {
   TESObjectREFR *pRef = 0;
   BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(aHandle, pRef);
-  ptr = static_cast<T *>(pRef);
+  ptr = pRef;
 }
 
 class Actor : public TESObjectREFR {
@@ -7410,7 +7410,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -7764,7 +7764,7 @@ public:
 };
 inline uint32_t decref_13(int64_t * v1, int64_t * v4)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v4 + 8))(v4);
     }
@@ -11552,7 +11552,7 @@ public:
             bool bshouldDelete = false;
             result = aFunctor(*it, bshouldDelete);
             if (bshouldDelete) {
-                unsigned int index = (unsigned int)(it.pItem - (T*)this->data);
+                unsigned int index = (unsigned int)(it.pItem - this->data);
                 if (abRemoveFast) {
                     RemoveFast(index, 1);
                     it = at(index);
@@ -12870,7 +12870,7 @@ public:
     __forceinline uint32_t QSize() const { return size; }
     __forceinline T& operator[](uint32_t auiIndex) { T* p = static_cast<T*>(data);
         return *(p + auiIndex); }
-    __forceinline const T& operator[](uint32_t auiIndex) const { return static_cast<const T*>(data)[auiIndex]; }
+    __forceinline const T& operator[](uint32_t auiIndex) const { return data[auiIndex]; }
 };
 
 class TESFullName {

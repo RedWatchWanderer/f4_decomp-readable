@@ -1139,7 +1139,7 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ob
         L_e0: ;
         if ((((uint8_t)(((unsigned __int64)arsp3d->m0->m108) >> 14) & 1)) != 0)
         {
-            result7 = (Object6*)arsp3d->m0->vf6();
+            result7 = arsp3d->m0->vf6();
             if (result7 != 0)
             {
                 result7->m108 |= 0x8000;

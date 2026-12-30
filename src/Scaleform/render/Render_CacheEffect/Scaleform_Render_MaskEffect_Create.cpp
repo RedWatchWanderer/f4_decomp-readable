@@ -501,6 +501,6 @@ CacheEffect* MaskEffect::Create(TreeCacheNode* node, const State*, CacheEffect* 
     MaskEffectState mes = node->calcMaskBounds(&maskBounds, &maskAreaMatrix,
                                                viewMatrix, viewProjMatrix);
     HMatrix     m = node->GetMatrixPool().CreateMatrix(maskAreaMatrix);
-    return new((Scaleform::MemAddressPtr)((void*)node)) MaskEffect(node, mes, m, next);
+    return new((Scaleform::MemAddressPtr)(node)) MaskEffect(node, mes, m, next);
 }
 }}

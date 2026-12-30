@@ -112,7 +112,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         arSmartPointer = static_cast<T*>(rEntry.pObject);
         unsigned int uiEntryBits = rEntry.uiBits;
         if (!(uiEntryBits & 0x4000000) || (uiEntryBits & 0x3e00000) != uiAge
-            || static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11 != uiIndex)
+            || arSmartPointer.m_pObject->m_uiRefCount >> 11 != uiIndex)
             arSmartPointer = 0;
     } else {
         arSmartPointer = 0;

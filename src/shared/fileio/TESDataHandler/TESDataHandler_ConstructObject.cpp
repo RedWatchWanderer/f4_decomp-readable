@@ -261,7 +261,7 @@ public:
             arOut = static_cast<T*>(rEntry.pObject);
             if (!((rEntry.uiFlags & (1u << 26)) &&
                   (rEntry.uiFlags & 0x3e00000u) == uiAge &&
-                  ((static_cast<BSHandleRefObject*>(static_cast<T*>(arOut))->m_uiRefCount >> 11) == uiIndex)))
+                  (((static_cast<T*>(arOut))->m_uiRefCount >> 11) == uiIndex)))
             {
                 arHandle.iBits = 0;
                 arOut = 0;
@@ -271,7 +271,7 @@ public:
         {
             arOut = 0;
         }
-        return static_cast<T*>(arOut) != 0;
+        return arOut != 0;
     }
 };
 
@@ -695,7 +695,7 @@ class TESQuest : public TESForm
 public:
     bool QEnabled() const { return (data.usFlags & 1) != 0; }
     bool QStopped() const { return ((data.usFlags >> 7) & 1) != 0; }
-    bool QWaitingOnPromote() const { return spPromoteTask != static_cast<QueuedPromoteQuestTask*>(0); }
+    bool QWaitingOnPromote() const { return spPromoteTask != 0; }
     bool QRunning() const { return QEnabled() && !QStopped() && !QWaitingOnPromote(); }
     void ShutDown();
     void ClearAliases();

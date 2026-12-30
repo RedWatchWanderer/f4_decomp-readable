@@ -786,7 +786,7 @@ void BSAudioManager_PrecacheDescriptor(void*, void*, float, int, __int64);
 
 uint32_t BGSSoundDescriptorForm_lambda_68d59e00_helper_func_cdecl()
 {
-    Object* result = (Object*)TESForm_GetFormByNumericID();
+    Object* result = TESForm_GetFormByNumericID();
     if (result != 0 && result->m1a == 0x84)
     {
         BSAudioManager_PrecacheDescriptor((BSAudioManager_QInstance()), &result->m20, 0.0f, 0x200, 0);

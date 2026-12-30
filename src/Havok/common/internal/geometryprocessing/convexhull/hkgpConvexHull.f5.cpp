@@ -261,7 +261,7 @@ public:
 		if (pool)
 		{
 			Item* item = pool->m_free;
-			pool->m_free = *reinterpret_cast<Item**>(item);
+			pool->m_free = *item;
 			item->m_pool = pool;
 			++pool->m_used;
 			return item;

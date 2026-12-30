@@ -329,8 +329,8 @@ struct RecordState;
 // src: reasoned optional string record copy
 RecordState* bnet_Optional_bnet_VCCS_Currency_Info_1_ctor(RecordState* self, const RecordState* other)
 {
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(self) + 0xd8) = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(other) + 0xd8);
-    if (*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(other) + 0xd8))
+    *(reinterpret_cast<char*>(self) + 0xd8) = *(reinterpret_cast<const char*>(other) + 0xd8);
+    if (*(reinterpret_cast<const char*>(other) + 0xd8))
         { void* storage = self; new (storage) StringRecord(*reinterpret_cast<const StringRecord*>(other)); }
     return self;
 }
@@ -441,7 +441,7 @@ void bnet_VCCS_Currency_Info_operator_assign(LocalStringRecord* self, const Loca
 
 inline void construct(LocalStringRecord* where, const LocalStringRecord& value)
 {
-    ::new ((void*)where) LocalStringRecord(value);
+    ::new (where) LocalStringRecord(value);
 }
 
 struct Optional {

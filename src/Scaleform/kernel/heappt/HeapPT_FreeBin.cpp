@@ -1191,7 +1191,7 @@ void TreeBin::PullNode(BinTNode* node)
 {
 	BinTNode* parent = node->Parent;
 	BinTNode* r;
-	if ((BinTNode*)node->pNext != node) {
+	if (node->pNext != node) {
 		r = (BinTNode*)node->pNext;
 		BinLNode* prev = node->pPrev;
 		prev->pNext = r;

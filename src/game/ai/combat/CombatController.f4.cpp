@@ -191,7 +191,7 @@ public:
 class BSTSmallArrayHeapAllocatorCore {
 public:
     void Deallocate();
-    void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(&pHeap) : pHeap; }
+    void* QBuffer() { return (uiCapacity & 0x80000000) ? &pHeap : pHeap; }
     uint32_t uiCapacity;
     void* pHeap;
     unsigned char pad_0010[0x28];
@@ -1008,7 +1008,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -1273,7 +1273,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -3347,7 +3347,7 @@ extern void CombatBehaviorController_LoadGame(CombatBehaviorController *self, BG
 extern CombatManager *BSTSingletonSDMBase_pinstanceS_CombatManager;
 
 template <class T> struct PtrArray : public BSTArrayHeapAllocator, public BSTArrayBase {
-  T *Items() { return static_cast<T *>(data); }
+  T *Items() { return data; }
   T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
   void SetSize(unsigned newSize) {
     if (!newSize) {
@@ -3503,7 +3503,7 @@ void CombatController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatAimController *&slot = AimControllerArray[i];
     CombatAimController *p = static_cast<CombatAimController *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
     slot = p;
-    p->pController = (CombatController *)this;
+    p->pController = this;
   }
 
   unsigned uiactiveAimControllerIndex = 0xFFFFFFFF;
@@ -3519,7 +3519,7 @@ void CombatController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatViewController *&slot = ViewControllerArray[i];
     CombatViewController *p = static_cast<CombatViewController *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
     slot = p;
-    p->pController = (CombatController *)this;
+    p->pController = this;
   }
   unsigned uiactiveViewControllerIndex = 0xFFFFFFFF;
   apLoadGameBuffer->LoadDataEndian(&uiactiveViewControllerIndex, 4, 4);
@@ -3530,7 +3530,7 @@ void CombatController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   for (unsigned i = 0; i < uiareaCount; ++i) {
     NiPointer<CombatArea> &slot = CombatAreaArray[i];
     slot = static_cast<CombatArea *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
-    slot->pController = (CombatController *)this;
+    slot->pController = this;
   }
   unsigned uiactiveCombatAreaIndex = 0xFFFFFFFF;
   apLoadGameBuffer->LoadDataEndian(&uiactiveCombatAreaIndex, 4, 4);
@@ -3542,7 +3542,7 @@ void CombatController::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
     CombatTargetSelector *&slot = TargetSelectorArray[i];
     CombatTargetSelector *p = static_cast<CombatTargetSelector *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
     slot = p;
-    p->pController = (CombatController *)this;
+    p->pController = this;
   }
   spDefaultTargetSelector = static_cast<CombatTargetSelector *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
   pActiveTargetSelector = static_cast<CombatTargetSelector *>(CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer));
@@ -3788,7 +3788,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;
@@ -4037,7 +4037,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.iBits = 0;

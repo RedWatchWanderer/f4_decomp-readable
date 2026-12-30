@@ -1962,11 +1962,11 @@ public:
 
     BSTArrayIterator<T> RBegin()
     {
-        return BSTArrayIterator<T>(size == 0 ? 0 : &static_cast<T*>(this->QBuffer())[size - 1]);
+        return BSTArrayIterator<T>(size == 0 ? 0 : &this->QBuffer()[size - 1]);
     }
     BSTArrayIterator<T> REnd()
     {
-        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) - 1);
+        return BSTArrayIterator<T>(size == 0 ? 0 : this->QBuffer() - 1);
     }
 
     unsigned int AddUninitialized()
@@ -4563,7 +4563,7 @@ public:
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kAllocator(this);
         const unsigned int uiIndex = AddUninitialized(kAllocator, capacity, sizeof(T));
         if (uiIndex != 0xffffffff)
-            new (static_cast<T*>(data) + uiIndex) T(arItem);
+            new (data + uiIndex) T(arItem);
         return uiIndex;
     }
 
@@ -5093,7 +5093,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         const unsigned int iIndex = iBits & 0x1fffff;
         const unsigned int iAge = iBits & 0x3e00000;
         BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
+        spSmartPointerOut = rEntry.spPointer.m_pObject;
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
             || (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
             spSmartPointerOut = nullptr;

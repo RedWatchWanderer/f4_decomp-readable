@@ -549,7 +549,7 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 public:
     T GetAt(unsigned int auiIndex) const { return auiIndex < size ? static_cast<const T*>(this->QBuffer())[auiIndex] : T(); }
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
 };
 
 class MagicItem : public TESForm
@@ -685,7 +685,7 @@ namespace BSCRC32
     unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<8>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned __int64*>(&aData), aInitialValue);
+        GenerateCRC(uiCRC, *&aData, aInitialValue);
         return uiCRC;
     }
 
@@ -693,7 +693,7 @@ namespace BSCRC32
     unsigned int CRC(const T& aData, unsigned int aInitialValue, BSIntToType<4>)
     {
         unsigned int uiCRC;
-        GenerateCRC(uiCRC, *reinterpret_cast<const unsigned int*>(&aData), aInitialValue);
+        GenerateCRC(uiCRC, *&aData, aInitialValue);
         return uiCRC;
     }
 
@@ -901,7 +901,7 @@ namespace MagicItemCreationHelpers
         {
             pFoundItem = CreationFunc(kEffects, abCreatonFuncBoolParam);
             unsigned int uiFormID = pFoundItem->iFormID;  // Q14: the created item's form id, kept for the bytes (589 B with it, 583 B without; the PDB lists no such local)
-            BGSCreatedObjectManager::CreatedMagicItemData createdData(static_cast<MagicItem*>(pFoundItem), 0);
+            BGSCreatedObjectManager::CreatedMagicItemData createdData(pFoundItem, 0);
             arTargetMap.SetAt(uiFormID, createdData);
         }
 

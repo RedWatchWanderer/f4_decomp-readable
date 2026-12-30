@@ -599,13 +599,13 @@ extern NiPointer<PlayerCharacter> pPlayer;
 template <class T>
 BSTArrayIterator<T> begin(BSTArray<T, BSTArrayHeapAllocator>& arArray)
 {
-    return BSTArrayIterator<T>(!arArray.size ? 0 : static_cast<T*>(arArray.data));
+    return BSTArrayIterator<T>(!arArray.size ? 0 : arArray.data);
 }
 
 template <class T>
 BSTArrayIterator<T> end(BSTArray<T, BSTArrayHeapAllocator>& arArray)
 {
-    return BSTArrayIterator<T>(!arArray.size ? 0 : static_cast<T*>(arArray.data) + arArray.size);
+    return BSTArrayIterator<T>(!arArray.size ? 0 : arArray.data + arArray.size);
 }
 
 

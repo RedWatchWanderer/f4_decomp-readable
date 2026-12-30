@@ -125,8 +125,8 @@ struct ArrayData : BSTArrayHeapAllocator, BSTArrayBase {
 template <class T> struct NavArray : ArrayData {
     ~NavArray() {
         this->Clear();
-        BSTArrayBase_dtor(static_cast<BSTArrayBase *>(this));
-        BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator *>(this));
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
     }
 };
 struct DoorPortalArray : ArrayData {

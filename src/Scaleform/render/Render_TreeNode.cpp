@@ -399,7 +399,7 @@ inline void Core::CoreCtor()
 // src: PC_PDB_2019 0x1421cc9d0
 S* Scaleform_Render_Scale9GridRect_ctor(S* self)
 {
-    ((Core*)self)->Core::CoreCtor();
+    (self)->Core::CoreCtor();
     self->vptr = Scaleform_Render_Scale9GridRect_vftable;
     self->scale9a = 0;
     self->scale9b = 0;
@@ -1672,7 +1672,7 @@ bool Scaleform_Render_TreeNode_NodeData_CloneInit(NodeData* states, void* node, 
         } while (i < count);
         if (found)
         {
-            uint64_t* st = (uint64_t*)Scaleform_Render_StateBag_GetState(&states->m40, 4);
+            uint64_t* st = Scaleform_Render_StateBag_GetState(&states->m40, 4);
             uint64_t v = st[1];
             uint64_t base = v & 0xfffffffffffff000ULL;
             int64_t diff = (int64_t)(v - base) - 0x38;
@@ -2803,11 +2803,11 @@ bool TreeNodeArray::Insert(UPInt index, TreeNode* node)
             {
             case 0:
                 data->pNodes[1] = pNodes[0];
-                *(((TreeNode**)data->pNodes) + 2) = pNodes[1];
+                *((data->pNodes) + 2) = pNodes[1];
                 break;
             case 1:
                 data->pNodes[0] = pNodes[0];
-                *(((TreeNode**)data->pNodes) + 2) = pNodes[1];
+                *((data->pNodes) + 2) = pNodes[1];
                 break;
             case 2:
                 data->pNodes[0] = pNodes[0];

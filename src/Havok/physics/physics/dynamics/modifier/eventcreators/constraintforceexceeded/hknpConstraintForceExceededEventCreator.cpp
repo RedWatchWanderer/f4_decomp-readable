@@ -463,7 +463,7 @@ void hknpConstraintForceExceededEventCreator::postConstraintExport(
         event.m_secondaryType = 0x16;
         event.m_constraintId = input.m_constraintId;
 
-        hkBlockStreamCommandWriter* writer = static_cast<hkBlockStreamCommandWriter*>(tl.m_commandWriter);
+        hkBlockStreamCommandWriter* writer = tl.m_commandWriter;
         writer->exec(event);
     }
 }

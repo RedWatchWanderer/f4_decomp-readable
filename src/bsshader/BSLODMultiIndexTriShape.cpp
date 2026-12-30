@@ -55,7 +55,7 @@ public:
 uint8_t * BSLODMultiIndexTriShape_ctor_BSMeshLODTriShape(uint8_t *self,uint8_t *apTriShape,uint32_t *apNumIndices)
 {
 
-    BSMultiIndexTriShape_ctor_BSTriShape((uint8_t *)self,(uint8_t *)apTriShape);
+    BSMultiIndexTriShape_ctor_BSTriShape(self,apTriShape);
     *(uint8_t ***)self = (uint8_t **)(&BSLODMultiIndexTriShape_vftable);
     MemoryContextScope ctx0(0x24);
     *(uint32_t *)(self + 0x1f0) = *(uint32_t *)(apTriShape + 0x170);
@@ -153,14 +153,14 @@ int BSLODMultiIndexTriShape_GetStartIndex(__int64 obj, int value, int value2)
             value7 = (unsigned int)value12 + (unsigned int)value12;
             value8 = value12 + value12;
             do {
-                value5 += *(int*)((char*)cursor - 8);
+                value5 += *(int*)(cursor - 8);
                 value6 += *(int*)cursor;
                 cursor += 16;
                 --count;
             } while (count != 0);
         }
         if (value7 < value4) {
-            value3 = *(int*)((char*)obj + ((unsigned int)value2 + (value8 << 1)) * 4 + 496);
+            value3 = *(int*)(obj + ((unsigned int)value2 + (value8 << 1)) * 4 + 496);
         }
         value3 += value6 + value5;
     }

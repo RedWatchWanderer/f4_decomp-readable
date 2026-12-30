@@ -704,7 +704,7 @@ extern "C" void init_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames()
         p += 8;
         --count;
     } while (count >= 0);
-    atexit_atonexit(reinterpret_cast<void*>(&atexit_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames));
+    atexit_atonexit(&atexit_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames);
 }
 }   // namespace ns_init_BSFurnitureMarkerUtils_FurnitureAnimationFilterNames
 

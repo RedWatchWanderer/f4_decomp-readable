@@ -381,7 +381,7 @@ void hkcdPlanarCsgOperand::createGeometryFromGeometrySource(int geomSourceId, vo
     void* value4 = sub->m0;
     void* value5;
     value5 = sub->m0->m18;
-    if ((void*)value5 != (void*)(hkcdPlanarCsgOperand_getPlanesCollection(this)))
+    if (value5 != (void*)(hkcdPlanarCsgOperand_getPlanesCollection(this)))
     {
         void* result3 = hkcdPlanarCsgOperand_getPlanesCollection(this);
         hkcdPlanarGeometryPlanesCollection_computeMappingBetweenPlaneSets(value5, result3, remapTable);
@@ -656,7 +656,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkcdPlanarSolid(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -2321,7 +2321,7 @@ void *hkcdConvexCellsCollection_scalar_deleting_dtor(hkDerivedStub *self, unsign
     self->m_size = 0;
     if (self->m_capacityAndFlags >= 0)
         static_cast<hkMemoryAllocatorStub &>(hkContainerHeapAllocator_s_alloc).bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * (int)sizeof(int));
-    ::new (static_cast<void *>(self)) hkBaseObject();
+    ::new (self) hkBaseObject();
     self->m_data = 0;
     self->m_capacityAndFlags = 0x80000000;
     if (flags & 1) {
@@ -3028,7 +3028,7 @@ public:
     T* _bufAlloc(int& numInOut)
     {
         int numBytes = numInOut * int(sizeof(T));
-        T* p = static_cast<T*>(bufAlloc(numBytes));
+        T* p = bufAlloc(numBytes);
         numInOut = numBytes / int(sizeof(T));
         return p;
     }
@@ -3613,7 +3613,7 @@ struct hkArrayBase {
         int numConstruct = n - m_size;
         CellData* q = m_data + m_size;
         for (int i = 0; i < numConstruct; ++i) {
-            ::new (static_cast<void*>(q + i)) CellData();
+            ::new ((q + i)) CellData();
         }
         m_size = n;
     }

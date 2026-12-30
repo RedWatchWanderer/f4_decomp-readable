@@ -3938,7 +3938,7 @@ typedef BSResource::RHandleType<BSResource::Entry<ScaleformFile::FileData*, SFTr
 // src: PC_PDB_2019 0x142117da0
 template <>
 BSResource::ErrorCode BSResource::EntryDBBase<SFTraits>::Demand(const ID& arID, SFHandle& arHandle, bool abBlocking, const ScaleformFile::DBTraits::ArgsType& arArgs) {
-    return Demand(static_cast<const char*>(0), arID, arHandle, abBlocking, arArgs);
+    return Demand(0, arID, arHandle, abBlocking, arArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_ScaleformFile_ID_FileData_ArgsType
 
@@ -4012,7 +4012,7 @@ int BSResource_EntryDBBase_DemandEntry_TRI(void* first, const char* name, Contex
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(reinterpret_cast<long*>(&owned->refCount), desired, seen));
+            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -4235,7 +4235,7 @@ bool BSResource_EntryDBBase_GetEntry_ScaleformFile(uint8_t *self,uint8_t *arName
                 s18[0] = &home_18;
                 v2 = (uint8_t *)BSResource_REntryCache_Acquire_lambda_7706abfa((uint8_t *)(self + 0x80),arNameID,s18);
             }
-            BSResource_SDirectory2_HandlePolicy_ReleaseReader((uint8_t *)home_18);
+            BSResource_SDirectory2_HandlePolicy_ReleaseReader(home_18);
         }
     }
     *arpEntry = v2;
@@ -5829,7 +5829,7 @@ void* BSTObjectArena_Reserve_ScaleformFile(Object* apArg1)
     Object7* value8;
     if (apArg1->m18 != 0)
     {
-        if ((void*)apArg1->m28 != (void*)&apArg1->m18->m400)
+        if (apArg1->m28 != (void*)&apArg1->m18->m400)
         {
             goto L_72;
         }

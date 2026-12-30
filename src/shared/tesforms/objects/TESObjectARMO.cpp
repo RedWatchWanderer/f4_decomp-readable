@@ -5285,7 +5285,7 @@ TESObjectARMO* ConcreteFormFactory<TESObjectARMO, static_cast<ENUM_FORM_ID>(29)>
 // @f4 0x140335570
 namespace ns_TESObjectARMO_GetBaseInstanceData {
 struct Obj { char m_pad[1]; };
-Obj* TESObjectARMO_GetBaseInstanceData(Obj* self) { return (Obj*)((char*)self + 0x250); }
+Obj* TESObjectARMO_GetBaseInstanceData(Obj* self) { return (Obj*)(self + 0x250); }
 }   // namespace ns_TESObjectARMO_GetBaseInstanceData
 
 // @f4 0x140335580

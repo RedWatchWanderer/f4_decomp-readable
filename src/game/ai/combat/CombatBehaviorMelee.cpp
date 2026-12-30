@@ -1670,13 +1670,13 @@ void CombatStaticBlackboardMemberArray_AddMember_CombatBehaviorContextMelee(Obje
 	v3 = (Elem2_0*)r0;
 	if ((unsigned int)r0 != 0xffffffff)
 	{
-	Elem2_0* data2 = (Elem2_0*)((Elem2_0*)apThis->k0.data);
+	Elem2_0* data2 = (Elem2_0*)(apThis->k0.data);
 	Elem2_0* v2 = (Elem2_0*)&data2[(unsigned __int64)((unsigned int)r0)];
 	if (v2)
 	{
 	v2->p0 = apArg1;
 	}
-	v3 = (Elem2_0*)data2;
+	v3 = data2;
 	}
 	apThis->u18 = apThis->u18 + ((((v0 + 3) & 0xfffffffc) - v0) + 8);
 }
@@ -2485,7 +2485,7 @@ uint32_t CombatGroup_ForEachTargetT_lambda_6c9e92a3(OwnerArray* owner, void* con
         r.found = found;
         if (found)
         {
-            if ((void*)found != skip)
+            if (found != skip)
                 result = CombatBehaviorMelee_lambda_6c9e92a3_operator_call(context, found);
 
             CountedLock* lock = &found->lock;

@@ -908,7 +908,7 @@ HashSlot* hkArrayBase_BuildWorkStruct_reserve(HashTable* table, HashSlot* slot, 
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlotCopy*)((LocalHashSlot*)slot), key, (HashTableCopy*)((LocalHashTable*)table), capacity, 0x18);
+        hkArrayUtil_reserve((HashSlotCopy*)(slot), key, (HashTableCopy*)(table), capacity, 0x18);
     }
     else
     {
@@ -977,7 +977,7 @@ HashSlot* hkArrayBase_hkRadixSort_SortData32_reserve(HashTable* table, HashSlot*
         const int doubled = count * 2;
         if (capacity < doubled)
             capacity = doubled;
-        hkArrayUtil_reserve((HashSlotCopy*)((LocalHashSlot*)slot), key, (HashTableCopy*)((LocalHashTable*)table), capacity, 8);
+        hkArrayUtil_reserve((HashSlotCopy*)(slot), key, (HashTableCopy*)(table), capacity, 8);
     }
     else
     {

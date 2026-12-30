@@ -171,7 +171,7 @@ void* bnet_VCCS_Fulfillment_Item_operator_assign(Object2* apArg1, Object* apArg2
     (&sub->m20)[0] = 0;
     sub->m8 = sub->m0;
     void* value3 = apArg2->m8;
-    if ((void*)apArg2->m18 == (void*)apArg2->m8)
+    if (apArg2->m18 == apArg2->m8)
     {
         value3 = &apArg2->m28;
     }

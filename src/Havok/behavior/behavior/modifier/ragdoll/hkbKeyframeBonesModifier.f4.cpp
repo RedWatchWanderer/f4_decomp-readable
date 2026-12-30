@@ -128,7 +128,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)

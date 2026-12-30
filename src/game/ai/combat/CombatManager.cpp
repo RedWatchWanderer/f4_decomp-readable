@@ -1680,13 +1680,13 @@ unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigne
 	}
 	}
 	float health = TESObjectREFR_GetHealth(auiArg1);
-	Type3_10* p102 = (Type3_10*)apThis->p10;
+	Type3_10* p102 = apThis->p10;
 	float v1 = health + apThis->p8->f0;
 	apThis->p8->f0 = v1;
 	float calculateCombatStrength = Actor_CalculateCombatStrength(auiArg1, pPlayer_2);
 	float v2 = calculateCombatStrength + p102->f0;
 	p102->f0 = v2;
-	Type4_18* p182 = (Type4_18*)apThis->p18;
+	Type4_18* p182 = apThis->p18;
 	float calculateCombatStrength2 = Actor_CalculateCombatStrength(pPlayer_2, auiArg1);
 	float v4 = (calculateCombatStrength2 * health) + p182->f0;
 	p182->f0 = v4;

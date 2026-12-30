@@ -94,7 +94,7 @@ public:
   T &value() { return *(reinterpret_cast<T *>(&storage)); }
   Optional(Optional &&o) : valid(o.valid) {
     if (valid) {
-      ::new (reinterpret_cast<T *>(&storage)) T(o.value());
+      ::new (&storage) T(o.value());
       o.reset();
     }
   }
@@ -237,7 +237,7 @@ public:
   T &value() { return *(reinterpret_cast<T *>(&storage)); }
   Optional(Optional &&o) : valid(o.valid) {
     if (valid) {
-      ::new (reinterpret_cast<T *>(&storage)) T(o.value());
+      ::new (&storage) T(o.value());
       o.reset();
     }
   }

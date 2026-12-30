@@ -1172,10 +1172,10 @@ void Scaleform_GFx_AS3_Classes_fl_QName_Construct(__int64 obj, __int64 value, in
     __int64 value4;
     __int64 ptr;
     if (value2 == (unsigned int)1) {
-        value4 = *(__int64*)((char*)*(__int64*)((char*)obj + 0x28) + 0x80);
+        value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
         ptr = Scaleform_GFx_AS3_VM_GetValueTraits(value4, value3);
-        if (*(int*)((char*)ptr + 0x78) == 12) {
-            if (((unsigned char)(unsigned int)value2 & (unsigned char)~(unsigned char)((unsigned char)(unsigned int)*(unsigned char*)((char*)ptr + 0x70) >> 5)) != 0) {
+        if (*(int*)(ptr + 0x78) == 12) {
+            if (((unsigned char)(unsigned int)value2 & (unsigned char)~(unsigned char)((unsigned char)(unsigned int)*(unsigned char*)(ptr + 0x70) >> 5)) != 0) {
                 Scaleform_GFx_AS3_Value_Assign_AS3_All(value, value3);
                 return;
             }
@@ -1197,10 +1197,10 @@ void Scaleform_GFx_AS3_Classes_fl_XMLList_Construct(__int64 obj, __int64 value, 
     __int64 value4;
     __int64 ptr;
     if (value2 == (unsigned int)1) {
-        value4 = *(__int64*)((char*)*(__int64*)((char*)obj + 0x28) + 0x80);
+        value4 = *(__int64*)((char*)*(__int64*)(obj + 0x28) + 0x80);
         ptr = Scaleform_GFx_AS3_VM_GetValueTraits(value4, value3);
-        if (*(int*)((char*)ptr + 0x78) == 14) {
-            if (((unsigned char)(unsigned int)value2 & (unsigned char)~(unsigned char)((unsigned char)(unsigned int)*(unsigned char*)((char*)ptr + 0x70) >> 5)) != 0) {
+        if (*(int*)(ptr + 0x78) == 14) {
+            if (((unsigned char)(unsigned int)value2 & (unsigned char)~(unsigned char)((unsigned char)(unsigned int)*(unsigned char*)(ptr + 0x70) >> 5)) != 0) {
                 Scaleform_GFx_AS3_Value_Assign_AS3_All(value, value3);
                 return;
             }
@@ -1825,7 +1825,7 @@ protected:
     const ASString& InitializeText(const ASString& text)
     {
         const void* table = Scaleform_GFx_AS3_Instances_fl_XML_vftable;
-        memcpy(static_cast<void*>(this), &table, sizeof(table));
+        memcpy(this, &table, sizeof(table));
         return text;
     }
 
@@ -1840,7 +1840,7 @@ public:
         : XML(traits, text, parent)
     {
         const void* table = Scaleform_GFx_AS3_Instances_fl_XMLComment_vftable;
-        memcpy(static_cast<void*>(this), &table, sizeof(table));
+        memcpy(this, &table, sizeof(table));
     }
 
     virtual Pickable<XML> DeepCopy(XML* parent);
@@ -2559,7 +2559,7 @@ protected:
     const ASString& InitializeText(const ASString& text)
     {
         const void* table = Scaleform_GFx_AS3_Instances_fl_XML_vftable;
-        memcpy(static_cast<void*>(this), &table, sizeof(table));
+        memcpy(this, &table, sizeof(table));
         return text;
     }
 
@@ -2574,7 +2574,7 @@ public:
         : XML(traits, text, parent)
     {
         const void* table = Scaleform_GFx_AS3_Instances_fl_XMLText_vftable;
-        memcpy(static_cast<void*>(this), &table, sizeof(table));
+        memcpy(this, &table, sizeof(table));
     }
 
     virtual Pickable<XML> DeepCopy(XML* parent);
@@ -18685,7 +18685,7 @@ struct Object2
 
 bool Scaleform_GFx_AS3_Instances_fl_Namespace_IsVMPublic(Object* apArg1)
 {
-    return ((void*)apArg1 == (void*)apArg1->m30->m1a8);
+    return (apArg1 == apArg1->m30->m1a8);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Namespace_IsVMPublic
 
@@ -20733,7 +20733,7 @@ Pickable<Instances::fl::XMLComment> InstanceTraits::fl::XML::MakeInstanceComment
     Comment* comment = static_cast<Comment*>(GetVM().GetMemoryHeap()->Alloc(sizeof(Comment)));
     if (comment)
     {
-        new (static_cast<Instance*>(comment)) Instance(t);
+        new (comment) Instance(t);
         comment->InitializeText(n);
         comment->InitializeParent(p);
         result = MakePickable(comment);
@@ -21122,7 +21122,7 @@ Pickable<Instances::fl::XMLText> InstanceTraits::fl::XML::MakeInstanceText(
     Comment* comment = static_cast<Comment*>(GetVM().GetMemoryHeap()->Alloc(sizeof(Comment)));
     if (comment)
     {
-        new (static_cast<Instance*>(comment)) Instance(t);
+        new (comment) Instance(t);
         comment->InitializeText(n);
         comment->InitializeParent(p);
         result = MakePickable(comment);
@@ -22343,7 +22343,7 @@ uint8_t * Scaleform_GFx_AS3_Classes_fl_Date_MakePrototype(uint8_t *self,uint8_t 
     }
     this_02 = ((uint8_t *)(((Scaleform::GFx::AS3::Traits *)(acc_200_1((uint8_t *)(*(int64_t *)(self + 0x28)))))->Alloc()));
     if (this_02 != (uint8_t *)0x0) {
-        Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(this_02,(uint8_t *)this_01);
+        Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(this_02,this_01);
         *(uint32_t *)(this_02 + 0x40) = 0;
         *(uint8_t ***)this_02 = &Scaleform_GFx_AS3_Instances_fl_Date_vftable;
         this_02[0x44] = (uint8_t)0x0;
@@ -25283,7 +25283,7 @@ struct AllocatorGH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -25311,7 +25311,7 @@ struct AllocatorDH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -25330,13 +25330,13 @@ struct AllocatorDH_POD
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
     static bool IsMovable() { return true; }
     static void Construct(void* p) {}
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void ConstructArray(void*, UPInt) {}
     static void Destruct(T*) {}
     static void DestructArray(T*, UPInt) {}
@@ -25354,7 +25354,7 @@ struct AllocatorLH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }

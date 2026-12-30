@@ -2159,7 +2159,7 @@ void BGSSaveLoadGame_CancelInitPackageLocations(__int64 obj, __int64 obj2)
     value3 = *(__int64 *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_pTable;
     if (value3 != 0) {
         ptr = ((((unsigned int)*(int *)&((fields::BGSSaveLoadGame *)obj)->QueuedInitPackageLocationsActorMap_uiSize - 1) & (__int64)(unsigned int)(int)value2) << 4) + value3;
-        if (*(__int64*)((char*)ptr + 8) != 0) {
+        if (*(__int64*)(ptr + 8) != 0) {
             ptr2 = 0;
             again:
             if (*(int*)ptr != (int)value) {

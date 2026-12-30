@@ -1085,7 +1085,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
     const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
     void Clear()
@@ -2342,7 +2342,7 @@ struct ProcessOptions
 
     bool AllowsModeTwo() const
     {
-        const uint8_t lowFlags = *reinterpret_cast<const uint8_t*>(&flags);
+        const uint8_t lowFlags = *&flags;
         return (static_cast<uint8_t>(flags >> 1) & 1) && (lowFlags & 1);
     }
 };

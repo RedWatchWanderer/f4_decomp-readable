@@ -218,7 +218,7 @@ namespace BSScript
                     if (!(BSScript_Internal_VDescTable_QEmpty_local_static_guard & 1))
                     {
                         BSScript_Internal_VDescTable_QEmpty_local_static_guard |= 1;
-                        ::new (static_cast<void*>(&BSScript_Internal_VDescTable_QEmpty_instance)) BSTTuple<BSFixedString, TypeInfo>;
+                        ::new (&BSScript_Internal_VDescTable_QEmpty_instance) BSTTuple<BSFixedString, TypeInfo>;
                         atexit(atexit_BSScript_Internal_VDescTable_QEmpty_instance);
                     }
                     return BSScript_Internal_VDescTable_QEmpty_instance.First;

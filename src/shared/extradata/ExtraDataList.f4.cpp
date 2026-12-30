@@ -4545,8 +4545,8 @@ template<unsigned int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    __forceinline void* QBuffer() { return bLocal ? static_cast<void*>(ucLocal) : pHeap; }
-    __forceinline const void* QBuffer() const { return bLocal ? static_cast<const void*>(ucLocal) : pHeap; }
+    __forceinline void* QBuffer() { return bLocal ? ucLocal : pHeap; }
+    __forceinline const void* QBuffer() const { return bLocal ? ucLocal : pHeap; }
     __forceinline unsigned int QAllocSize() const { return uiCapacity; }
 
     unsigned int uiCapacity : 31;
@@ -4730,7 +4730,7 @@ public:
 
     iterator Erase(iterator aIter)
     {
-        uint32_t index = static_cast<uint32_t>(aIter.pPtr - static_cast<T*>(this->data));
+        uint32_t index = static_cast<uint32_t>(aIter.pPtr - this->data);
         Remove(index, 1);
         return iterator(this->size == 0 ? static_cast<T*>(0) : static_cast<T*>(this->data) + index);
     }
@@ -7849,7 +7849,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -7869,9 +7869,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = static_cast<T*>(rEntry.pObject);
+        arspPointer = rEntry.pObject;
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -8135,7 +8135,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -8155,9 +8155,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = static_cast<T*>(rEntry.pObject);
+        arspPointer = rEntry.pObject;
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -8336,7 +8336,7 @@ public:
 };
 inline uint32_t decref_28(uint8_t * v1, uint8_t * v3)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         ((void (*)(uint8_t *, uint64_t))((vfunc_t *)**(uint64_t **)v3))(v3,1);
     }
@@ -8554,7 +8554,7 @@ public:
 
     Iterator erase(Iterator aIt)
     {
-        unsigned int uiIdx = static_cast<unsigned int>(aIt.pCur - static_cast<T*>(this->data));
+        unsigned int uiIdx = static_cast<unsigned int>(aIt.pCur - this->data);
         Remove(uiIdx, 1);
         if (this->size == 0) {
             return Iterator(nullptr);
@@ -9599,7 +9599,7 @@ public:
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
-    __forceinline void* QBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(local) : pHeap; }
+    __forceinline void* QBuffer() { return (uiCapacity & 0x80000000) ? local : pHeap; }
     __forceinline const void* QBuffer() const
     {
         if (uiCapacity & 0x80000000)
@@ -10067,7 +10067,7 @@ class BSTSmallArrayHeapAllocator
 {
 public:
     // src: reasoned name (the elements: the local buffer, or the heap block)
-    void* GetBuffer() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetBuffer() { return (capacity & 0x80000000) ? local : heap; }
 
     uint32_t capacity;          // 00
     union

@@ -170,7 +170,7 @@ struct BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
   __forceinline void Add(const T &value) {
     ScrapFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.allocator = static_cast<BSScrapArrayAllocator *>(this);
+    functor.allocator = this;
     uint32_t index = AddUninitialized(reinterpret_cast<BSTArrayBase::IAllocatorFunctor &>(functor), capacity, sizeof(T));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xffffffff)
@@ -179,7 +179,7 @@ struct BSScrapArray : public BSScrapArrayAllocator, public BSTArrayBase {
   __forceinline void Insert(unsigned index, const T &value) {
     ScrapFunctor functor;
     functor.vtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    functor.allocator = static_cast<BSScrapArrayAllocator *>(this);
+    functor.allocator = this;
     bool ok = BSTArrayBase_InsertUninitialized(this, &functor, data, capacity, index, sizeof(T));
     functor.vtable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (ok)

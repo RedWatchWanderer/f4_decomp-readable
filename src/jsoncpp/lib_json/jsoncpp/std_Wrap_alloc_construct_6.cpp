@@ -37,6 +37,6 @@ namespace std
     void _Wrap_alloc<allocator<Json::PathArgument> >::construct<Json::PathArgument, Json::PathArgument>(
         Json::PathArgument* _Ptr, Json::PathArgument&& _V0)
     {
-        ::new ((void*)_Ptr) Json::PathArgument(_V0);
+        ::new (_Ptr) Json::PathArgument(_V0);
     }
 }

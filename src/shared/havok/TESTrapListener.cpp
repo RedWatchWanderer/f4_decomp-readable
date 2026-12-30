@@ -2763,7 +2763,7 @@ uint32_t EntryArray::Add(const Entry& src)
 {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor((BSTArrayHeapAllocator*)this);
     uint32_t index = array.AddUninitialized(functor, capacity, 0x28);
-    *(void**)&functor = (void*)BSTArrayBase_IAllocatorFunctor_vftable;
+    *(void**)&functor = BSTArrayBase_IAllocatorFunctor_vftable;
     if (index != 0xFFFFFFFF) {
         Entry* entry = &items[index];
         if (entry) {

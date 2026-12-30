@@ -17,8 +17,8 @@ public:
 
 class hkbVariableValue {
 public:
-    template <typename T> __forceinline T get() const { return *reinterpret_cast<const T*>(&m_value); }
-    template <typename T> __forceinline void set(T value) { *reinterpret_cast<T*>(&m_value) = value; }
+    template <typename T> __forceinline T get() const { return *&m_value; }
+    template <typename T> __forceinline void set(T value) { *&m_value = value; }
 
 private:
     int m_value;
@@ -72,7 +72,7 @@ public:
     {
         const hkbVariableValue& varValue = m_wordVariableValues[variableIndex];
         int quadIndex = varValue.get<int>();
-        return *reinterpret_cast<const T*>(m_quadVariableValues.begin() + quadIndex);
+        return *(m_quadVariableValues.begin() + quadIndex);
     }
     __forceinline hkReferencedObject* getObject(int variableIndex) const
     {

@@ -253,7 +253,7 @@ public:
         BSTArrayAllocatorFunctor<Allocator> functor(this);
         uint32_t uiIndex = AddUninitialized(functor, capacity, sizeof(T));
         if (uiIndex != (uint32_t)-1)
-            new (&static_cast<T*>(data)[uiIndex]) T();
+            new (&data[uiIndex]) T();
         return uiIndex;
     }
     uint32_t AddUninitialized_()
@@ -548,14 +548,14 @@ public:
 
     iterator EraseFast(iterator aIter)
     {
-        uint32_t index = static_cast<uint32_t>(aIter.pPtr - static_cast<T*>(this->data));
+        uint32_t index = static_cast<uint32_t>(aIter.pPtr - this->data);
         RemoveFast(index, 1);
         return iterator(this->size == 0 ? static_cast<T*>(0) : static_cast<T*>(this->data) + index);
     }
 
     iterator Erase(iterator aIter)
     {
-        uint32_t index = static_cast<uint32_t>(aIter.pPtr - static_cast<T*>(this->data));
+        uint32_t index = static_cast<uint32_t>(aIter.pPtr - this->data);
         Remove(index, 1);
         return iterator(this->size == 0 ? static_cast<T*>(0) : static_cast<T*>(this->data) + index);
     }

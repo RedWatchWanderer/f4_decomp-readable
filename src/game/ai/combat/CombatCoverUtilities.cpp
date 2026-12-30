@@ -1548,7 +1548,7 @@ Object2* CombatCoverSearchData_LoadGame(Object* apArg1, void* apArg2)
         } while ((cur2) != 0);
         value25 = cur2;
     }
-    Object2* result23 = (Object2*)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
+    Object2* result23 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
     if ((void*)apArg1->m70 != (void*)result23)
     {
         Object3* value28 = apArg1->m70;
@@ -2297,9 +2297,9 @@ void CombatCoverSearch_LoadGame(Object* apArg1, void* apArg2)
 {
     CombatObjectT_LoadGame_CombatObject(apArg1, apArg2);
     CombatCoverSearchData_LoadGame(&apArg1->m10, apArg2);
-    Object2* result3 = (Object2*)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
+    Object2* result3 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
     apArg1->m130 = result3;
-    Object2* result4 = (Object2*)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
+    Object2* result4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
     if ((void*)apArg1->m140 != (void*)result4)
     {
         Object3* value6 = apArg1->m140;
@@ -2327,7 +2327,7 @@ void CombatCoverSearch_LoadGame(Object* apArg1, void* apArg2)
     apArg1->m164 = 0;
     apArg1->m168 = 0xff7fffff;
     apArg1->m138 = 0;
-    Object2* result8 = (Object2*)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
+    Object2* result8 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
     if (result8 != 0)
     {
         _InterlockedIncrement((long*)&result8->m8);
@@ -3323,7 +3323,7 @@ extern "C" uint32_t CombatCoverUtilities_GetCoverOffsetDirection(float value)
         uioffset_CombatCoverUtilities_2 = 0;
     }
     uint32_t index = uioffset_CombatCoverUtilities_2;
-    uint8_t byte = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(&value) + index);
+    uint8_t byte = *(reinterpret_cast<uint8_t*>(&value) + index);
     return byte & 1;
 }
 }   // namespace ns_CombatCoverUtilities_GetCoverOffsetDirection
@@ -3341,7 +3341,7 @@ extern "C" uint32_t CombatCoverUtilities_GetCoverOffsetEdge(float value)
         uioffset_CombatCoverUtilities_3 = 0;
     }
     uint32_t index = uioffset_CombatCoverUtilities_3;
-    uint8_t byte = *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(&value) + index);
+    uint8_t byte = *(reinterpret_cast<uint8_t*>(&value) + index);
     return (byte >> 1) & 1;
 }
 }   // namespace ns_CombatCoverUtilities_GetCoverOffsetEdge
@@ -5400,7 +5400,7 @@ void* CombatObjectT_LoadGame_CombatObject(void*, void*);
 void CombatCoverSearchDebugData_LoadGame(Object* apArg1, void* apArg2)
 {
     CombatObjectT_LoadGame_CombatObject(apArg1, apArg2);
-    Object2* result2 = (Object2*)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
+    Object2* result2 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
     if ((void*)apArg1->m10 != (void*)result2)
     {
         Object3* value4 = apArg1->m10;
@@ -5421,7 +5421,7 @@ void CombatCoverSearchDebugData_LoadGame(Object* apArg1, void* apArg2)
         }
     }
     Object2* result4;
-    result4 = (Object2*)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
+    result4 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
     if ((void*)apArg1->m18 != (void*)result4)
     {
         Object4* value8 = apArg1->m18;
@@ -5440,7 +5440,7 @@ void CombatCoverSearchDebugData_LoadGame(Object* apArg1, void* apArg2)
             }
         }
     }
-    Object2* result6 = (Object2*)CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
+    Object2* result6 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
     if ((void*)apArg1->m20 != (void*)result6)
     {
         Object5* value12;
@@ -6056,7 +6056,7 @@ static inline const void* PointsOrNull(const PathSource* source)
 
 static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)((Reference*)reference), PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)(reference), PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
@@ -7069,7 +7069,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -7196,7 +7196,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -7295,7 +7295,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -9302,7 +9302,7 @@ public:
 
 unsigned char BSPathingStreamWrite_Write_BSNavmeshEdgeHandle(Object* apThis, Arg1* apArg1)
 {
-	Type1_0* v0 = (Type1_0*)apArg1->p0;
+	Type1_0* v0 = apArg1->p0;
 	unsigned int v1;
 	v1 = 0;
 	if (v0)
@@ -12202,7 +12202,7 @@ namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_24_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12241,7 +12241,7 @@ namespace ns_BSTArray_float_BSTSmallArrayHeapAllocator_128_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12293,7 +12293,7 @@ namespace ns_BSTArray_dtor_uchar_512 {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12493,7 +12493,7 @@ namespace ns_BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_dtor
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12602,7 +12602,7 @@ namespace ns_BSTArray_CoverSegment_BSTSmallArrayHeapAllocator_384_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12686,7 +12686,7 @@ namespace ns_BSTSmallArray_float_6_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12725,7 +12725,7 @@ namespace ns_BSTSmallArray_float_32_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12777,7 +12777,7 @@ namespace ns_BSTSmallArray_BSTTuple_unsigned_char_float_64_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12916,7 +12916,7 @@ namespace ns_BSTSmallArray_CoverSegment_32_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -13702,7 +13702,7 @@ namespace ns_CoverHeightArray_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -18012,7 +18012,7 @@ namespace ns_BSTArray_Clear_uchar_512 {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -18153,7 +18153,7 @@ namespace ns_BSTArray_CombatCoverEdgeSegment_BSTSmallArrayHeapAllocator_384_Clea
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -18236,7 +18236,7 @@ namespace ns_BSTArray_CoverSegment_BSTSmallArrayHeapAllocator_384_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00

@@ -31,7 +31,7 @@ struct FuncClass
     ~FuncClass() { _Tidy(); }
     void _Tidy();
     void _Set(FuncBase* p) { _Impl = p; }
-    bool _Local() const { return (void*)_Impl == (void*)&_Space; }
+    bool _Local() const { return _Impl == (void*)&_Space; }
     __forceinline void _Reset_copy(const FuncClass& rhs)
     {
         if (rhs._Impl == 0)

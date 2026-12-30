@@ -384,7 +384,7 @@ __int64 __fastcall PassengerInteraction_GetFirstUnoccupiedSeatKeyword(TESObjectR
     NiObjectNET* v3 = arMount->Get3D();
 
     if (v3 != nullptr) {
-        void* extraData = NiObjectNET_GetExtraData(v3, reinterpret_cast<const void*>(&BSConnectPoint_Parents_TagS));
+        void* extraData = NiObjectNET_GetExtraData(v3, &BSConnectPoint_Parents_TagS);
 
         if (extraData != nullptr) {
             GetFirstUnoccupiedSeatFunctor functor;

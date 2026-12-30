@@ -209,7 +209,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& aVal);
     T& operator[](uint32_t aIdx) { return static_cast<T*>(data)[aIdx]; }
-    const T& operator[](uint32_t aIdx) const { return static_cast<const T*>(data)[aIdx]; }
+    const T& operator[](uint32_t aIdx) const { return data[aIdx]; }
 };
 
 template <class T>

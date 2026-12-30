@@ -529,21 +529,21 @@ public:
     unsigned int QSize() const { return size; }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : this->QBuffer()); }
     BSTArrayIterator<T> end()
     {
-        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size);
+        return BSTArrayIterator<T>(size == 0 ? 0 : this->QBuffer() + size);
     }
 
     BSTArrayConstIterator<T> begin() const
     {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()));
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer());
     }
     BSTArrayConstIterator<T> end() const
     {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer() + size);
     }
 
     // Q14: our search helper, the index of the first equal item or 0xffffffff
@@ -986,7 +986,7 @@ public:
     T* QObject() const { return static_cast<T*>(pObject); }
     const typename T::InstanceData* QInstanceData() const
     {
-        return static_cast<const typename T::InstanceData*>(static_cast<const TBO_InstanceData*>(spInstanceData.pPtr));
+        return (static_cast<const TBO_InstanceData*>(spInstanceData.pPtr));
     }
 };
 

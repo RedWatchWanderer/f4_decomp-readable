@@ -148,7 +148,7 @@ public:
 
 void hkbDetectCloseToGroundModifier::activate(class hkbContext const &)
 {
-    *reinterpret_cast<unsigned char*>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x78) = 0;
+    *(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x78) = 0;
 }
 }   // namespace ns_hkbDetectCloseToGroundModifier_activate
 

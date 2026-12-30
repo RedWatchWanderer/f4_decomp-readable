@@ -367,7 +367,7 @@ class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
     BSTSmallArrayHeapAllocator() { uiCapacity = 0x80000000; }
-    void* GetBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+    void* GetBuffer() { return (uiCapacity & 0x80000000) ? cLocalBuffer : pHeapBuffer; }
 
     union
     {

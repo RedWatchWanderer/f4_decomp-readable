@@ -38,7 +38,7 @@ public:
     HK_FORCE_INLINE T* _bufAlloc(int& reqNumInOut)
     {
         int n = reqNumInOut * (int)sizeof(T);
-        T* p = static_cast<T*>(bufAlloc(n));
+        T* p = bufAlloc(n);
         reqNumInOut = n / (int)sizeof(T);
         return p;
     }
@@ -100,7 +100,7 @@ public:
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
@@ -255,7 +255,7 @@ public:
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
@@ -373,7 +373,7 @@ class hkResource : public hkReferencedObject {
 template <class T>
 HK_FORCE_INLINE void hkDeallocateChunk(T* p, int numElements)
 {
-    hkMemoryRouter::getInstance().heap().blockFree(static_cast<void*>(p), numElements * (int)sizeof(T));
+    hkMemoryRouter::getInstance().heap().blockFree(p, numElements * (int)sizeof(T));
 }
 // A resource holding one loaded object.  src: PC_PDB_2019 0x141940b80 (class, field names and types)
 class hkObjectResource : public hkResource {

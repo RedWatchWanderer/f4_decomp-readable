@@ -45,7 +45,7 @@ class BSTAtomicValue
 public:
     T CAS(T aNewValue, T aCompareValue)
     {
-        return _InterlockedCompareExchange(reinterpret_cast<long*>(&Value), (long)aNewValue, (long)aCompareValue);
+        return _InterlockedCompareExchange(&Value, (long)aNewValue, (long)aCompareValue);
     }
 
     T Value;

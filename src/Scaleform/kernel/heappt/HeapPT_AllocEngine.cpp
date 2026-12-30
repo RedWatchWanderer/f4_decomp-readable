@@ -450,7 +450,7 @@ public:
         T* pNext;
     };
 
-    bool IsEmpty() const { return Root.pNext == reinterpret_cast<const T*>(&Root); }
+    bool IsEmpty() const { return Root.pNext == &Root; }
     bool IsNull(const T* node) const { return node == reinterpret_cast<const T*>(&Root); }
     T* GetFirst() { return Root.pNext; }
     static void Remove(T* node) {
@@ -1044,7 +1044,7 @@ namespace Scaleform
     {
     public:
         const T* GetFirst() const { return Root.pNext; }
-        bool IsNull(const T* node) const { return node == static_cast<const T*>(&Root); }
+        bool IsNull(const T* node) const { return node == &Root; }
 
         ListNode<B> Root;
     };

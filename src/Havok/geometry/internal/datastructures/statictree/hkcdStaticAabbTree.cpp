@@ -1704,7 +1704,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 void hkDeallocateStack_DefaultTreeStorage6(hkbGeneratorOutput* ptr, int n) {
     int bytes = (n * 96 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    stack->fastBlockFree((char*)ptr, bytes);
+    stack->fastBlockFree(ptr, bytes);
 }
 
 // @f4 0x141f3f300
@@ -4078,13 +4078,13 @@ namespace hkcdDynamicTree
 
 		__forceinline void releaseNode(Handle idx)
 		{
-			*reinterpret_cast<Handle*>(&m_nodes[(int)idx]) = m_firstFree;
+			*&m_nodes[(int)idx] = m_firstFree;
 			m_firstFree = idx;
 		}
 
 		__forceinline Handle getNextFreeNode(Handle node) const
 		{
-			return *reinterpret_cast<const Handle*>(&m_nodes[(int)node]);
+			return *&m_nodes[(int)node];
 		}
 
 		__forceinline Handle allocateNode()
@@ -4942,13 +4942,13 @@ namespace hkcdDynamicTree
 
 		__forceinline void releaseNode(Handle idx)
 		{
-			*reinterpret_cast<Handle*>(&m_nodes[(int)idx]) = m_firstFree;
+			*&m_nodes[(int)idx] = m_firstFree;
 			m_firstFree = idx;
 		}
 
 		__forceinline Handle getNextFreeNode(Handle node) const
 		{
-			return *reinterpret_cast<const Handle*>(&m_nodes[(int)node]);
+			return *&m_nodes[(int)node];
 		}
 
 		__forceinline Handle allocateNode()

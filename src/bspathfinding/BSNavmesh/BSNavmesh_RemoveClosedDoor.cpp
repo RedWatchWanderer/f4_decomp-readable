@@ -446,7 +446,7 @@ template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
-    const T& operator[](uint32_t index) const { return static_cast<const T*>(this->data)[index]; }
+    const T& operator[](uint32_t index) const { return this->data[index]; }
 
     void RemoveFast(uint32_t index, uint32_t count = 1)
     {

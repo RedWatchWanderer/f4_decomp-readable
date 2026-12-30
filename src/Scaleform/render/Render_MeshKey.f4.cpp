@@ -445,8 +445,8 @@ namespace Scaleform
 
         void Clear() { Root.pNext = Root.pPrev = (T*)&Root; }
 
-        T* GetFirst() { return (T*)Root.pNext; }
-        T* GetLast() { return (T*)Root.pPrev; }
+        T* GetFirst() { return Root.pNext; }
+        T* GetLast() { return Root.pPrev; }
 
         bool IsEmpty() const { return Root.pNext == (const T*)(const Link*)&Root; }
 
@@ -676,8 +676,8 @@ public:
     {
         Root.pNext = Root.pPrev = (ValueType*)&Root;
     }
-    ValueType* GetFirst() { return (ValueType*)Root.pNext; }
-    ValueType* GetLast () { return (ValueType*)Root.pPrev; }
+    ValueType* GetFirst() { return Root.pNext; }
+    ValueType* GetLast () { return Root.pPrev; }
     bool IsEmpty() const { return Root.pVoidNext == (const T*)(const B*)&Root; }
     void PushListToFront(List<T>& src)
     {

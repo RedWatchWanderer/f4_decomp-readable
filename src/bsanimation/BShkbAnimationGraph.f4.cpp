@@ -1669,7 +1669,7 @@ public:
         void* pMem = Reserve();
         if (pMem)
         {
-            ::new (reinterpret_cast<hkPlacementNewArg*>(pMem)) T(arItem);
+            ::new (pMem) T(arItem);
         }
         return Size;
     }
@@ -5600,7 +5600,7 @@ public:
     {
         for (int i = 0; i < n; ++i)
         {
-            new (reinterpret_cast<hkPlacementNewArg*>(t + i)) T(tcopy[i]);
+            new ((t + i)) T(tcopy[i]);
         }
     }
 };
@@ -6279,7 +6279,7 @@ inline T* hkAllocateStackInline(int numElements)
 {
     hkLifoAllocator& allocator = hkStackAllocator();
     int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
-    return static_cast<T*>(allocator.blockAlloc(numBytes));
+    return allocator.blockAlloc(numBytes);
 }
 
 // Frees numElements Ts taken from the thread's Havok stack allocator.  src: modding community (Buffout 4 PDB)
@@ -6729,7 +6729,7 @@ public:
 
     unsigned int GetIndex(BSTArrayIterator<T> aWhere)
     {
-        return static_cast<unsigned int>(&*aWhere - static_cast<T*>(this->QBuffer()));
+        return static_cast<unsigned int>(&*aWhere - this->QBuffer());
     }
 
     bool Insert(unsigned int aiIndex, const T& aValue);

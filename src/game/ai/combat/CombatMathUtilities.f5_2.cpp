@@ -35,7 +35,7 @@ template <uint32_t SIZE>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
     BSTSmallArrayHeapAllocator() { ExtendedBuffer.uiAllocSize = 0; ExtendedBuffer.bLocal = 1; }
-    void* QBuffer() { return ExtendedBuffer.bLocal ? static_cast<void*>(ExtendedBuffer.Local) : ExtendedBuffer.pHeap; }
+    void* QBuffer() { return ExtendedBuffer.bLocal ? ExtendedBuffer.Local : ExtendedBuffer.pHeap; }
     uint32_t QAllocSize() const { return ExtendedBuffer.uiAllocSize; }
 
     // the PDB's one field: an unnamed type holding the size, the in-place flag and the buffer
@@ -192,7 +192,7 @@ template <uint32_t SIZE>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
     BSTSmallArrayHeapAllocator() { ExtendedBuffer.uiAllocSize = 0; ExtendedBuffer.bLocal = 1; }
-    void* QBuffer() { return ExtendedBuffer.bLocal ? static_cast<void*>(ExtendedBuffer.Local) : ExtendedBuffer.pHeap; }
+    void* QBuffer() { return ExtendedBuffer.bLocal ? ExtendedBuffer.Local : ExtendedBuffer.pHeap; }
     uint32_t QAllocSize() const { return ExtendedBuffer.uiAllocSize; }
 
     // the PDB's one field: an unnamed type holding the size, the in-place flag and the buffer
@@ -361,7 +361,7 @@ template <uint32_t SIZE>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
     BSTSmallArrayHeapAllocator() { ExtendedBuffer.uiAllocSize = 0; ExtendedBuffer.bLocal = 1; }
-    void* QBuffer() { return ExtendedBuffer.bLocal ? static_cast<void*>(ExtendedBuffer.Local) : ExtendedBuffer.pHeap; }
+    void* QBuffer() { return ExtendedBuffer.bLocal ? ExtendedBuffer.Local : ExtendedBuffer.pHeap; }
     uint32_t QAllocSize() const { return ExtendedBuffer.uiAllocSize; }
 
     // the PDB's one field: an unnamed type holding the size, the in-place flag and the buffer

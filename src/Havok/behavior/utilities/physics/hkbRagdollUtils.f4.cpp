@@ -564,7 +564,7 @@ void hkbRagdollUtils::setAnimationSkeletonClone(hkbCharacter *character, const h
     character->m_setup->setUnscaledSkeleton(animationSkeleton);
     if (!animationSkeleton)
     {
-        character->m_setup->m_animationSkeleton = static_cast<const hkaSkeleton *>(0);
+        character->m_setup->m_animationSkeleton = 0;
         return;
     }
     hkbCharacterSetup *setup = character->m_setup.val();

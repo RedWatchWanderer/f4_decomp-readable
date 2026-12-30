@@ -2960,7 +2960,7 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
-    const T* GetData() const { return static_cast<const T*>(this->data); }
+    const T* GetData() const { return this->data; }
     const T& operator[](unsigned int i) const { return GetData()[i]; }
 };
 
@@ -3819,7 +3819,7 @@ public:
     public:
         // The object, or none when the pointer has no stack.  src: reasoned
         template <class T>
-        T* Get() const { return stack ? reinterpret_cast<T*>(stack->buffer + offset) : 0; }
+        T* Get() const { return stack ? (stack->buffer + offset) : 0; }
 
         CombatBehaviorStack* stack;
         uint32_t offset;
@@ -3834,7 +3834,7 @@ public:
     {
         uint32_t newSize = size + sizeof(T);
         CombatBehaviorStack_CheckBuffer(newSize);
-        T* slot = reinterpret_cast<T*>(buffer + size);
+        T* slot = (buffer + size);
         size = newSize;
         *slot = value;
     }

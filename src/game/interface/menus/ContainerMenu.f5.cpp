@@ -627,11 +627,11 @@ public:
 
     BSTArrayIterator<T> RBegin()
     {
-        return BSTArrayIterator<T>(size == 0 ? 0 : &static_cast<T*>(this->QBuffer())[size - 1]);
+        return BSTArrayIterator<T>(size == 0 ? 0 : &this->QBuffer()[size - 1]);
     }
     BSTArrayIterator<T> REnd()
     {
-        return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) - 1);
+        return BSTArrayIterator<T>(size == 0 ? 0 : this->QBuffer() - 1);
     }
 
     unsigned int AddUninitialized()

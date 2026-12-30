@@ -1309,7 +1309,7 @@ uint32_t BSStorage_Read_unsigned_char(char* self, char* arkValue)
     uint32_t result2 = (*reinterpret_cast<uint32_t (***)(char*, uint32_t, uint8_t*)>(self))[4](self, 1, &out1);
     if (result2 == 0) {
         uint8_t value3 = out1;
-        *reinterpret_cast<uint8_t*>(arkValue) = value3;
+        *arkValue = value3;
     }
     return result2;
 }

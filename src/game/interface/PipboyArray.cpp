@@ -659,7 +659,7 @@ public:
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kFunctor(this);
         if (InsertUninitialized(kFunctor, data, capacity, auiIndex, sizeof(T)))
         {
-            T* pItem = &static_cast<T*>(data)[auiIndex];
+            T* pItem = &data[auiIndex];
             if (pItem)
                 *pItem = arItem;
         }

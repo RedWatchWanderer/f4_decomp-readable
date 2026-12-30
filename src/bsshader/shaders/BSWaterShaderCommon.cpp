@@ -209,7 +209,7 @@ char const* BSWaterShaderSamplers_GetString(unsigned int x)
     case 9:  return "SSRSampler";
     case 10: return "SSRBlendSampler";
     case 11: return "MaterialIdSampler";
-    default: return (char const*)str_Add_your_constant_to_BSWaterShaderSample;
+    default: return str_Add_your_constant_to_BSWaterShaderSample;
     }
 }
 

@@ -711,9 +711,9 @@ void NiTransformData_GetSequenceData(uint8_t* self, float fStartTime, float fEnd
     int32_t interlockedDecrement2;
     uint64_t t5;
     int32_t interlockedDecrement3;
-    *(uint64_t*)((uint8_t*)l30) = (uint64_t)0;
+    *(uint64_t*)(l30) = (uint64_t)0;
     NiObject_CreateDeepCopy(self, ((uint8_t*)l30));
-    t0 = *(uint64_t*)((uint8_t*)l30);
+    t0 = *(uint64_t*)(l30);
     if ((t0 != (uint64_t)0)) {
         _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
         v0 = t0;
@@ -763,7 +763,7 @@ void NiTransformData_GetSequenceData(uint8_t* self, float fStartTime, float fEnd
     } else {
         v3 = (uint64_t)0;
     }
-    t5 = *(uint64_t*)((uint8_t*)l30);
+    t5 = *(uint64_t*)(l30);
     if ((t5 != (uint64_t)0)) {
         interlockedDecrement3 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8));
         if ((interlockedDecrement3 == 0)) {

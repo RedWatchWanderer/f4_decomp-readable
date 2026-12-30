@@ -1108,7 +1108,7 @@ void hkDeallocateStack_hkBool(hkBool* ptr, int n)
     int numBytes = (n + 127) & ~127;
     hkLifoAllocatorState* lifo = static_cast<hkLifoAllocatorState*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     int alignedBytes = (numBytes + 15) & ~15;
-    if (numBytes <= lifo->m_slabSize && reinterpret_cast<char*>(ptr) + alignedBytes == lifo->m_cur && lifo->m_firstNonLifoEnd != ptr) {
+    if (numBytes <= lifo->m_slabSize && ptr + alignedBytes == lifo->m_cur && lifo->m_firstNonLifoEnd != ptr) {
         lifo->m_cur = ptr;
     } else {
         hkLifoAllocator_slowBlockFree(lifo, ptr, alignedBytes);
@@ -1288,7 +1288,7 @@ hkLocalArray::hkLocalArray(int32_t capacity)
         uint8_t* next = cur + alignedBytes;
         if (alignedBytes <= lifo->m_slabSize && next <= lifo->m_end) {
             lifo->m_cur = next;
-            mem = reinterpret_cast<uint8_t*>(cur);
+            mem = cur;
         } else {
             mem = static_cast<uint8_t*>(hkLifoAllocator_allocateFromNewSlab(lifo, alignedBytes));
         }
@@ -1553,7 +1553,7 @@ public:
         if (!(m_capacityAndFlags & DONT_DEALLOCATE_FLAG))
             Allocator::get().bufFree(m_data, getCapacity() * (int)sizeof(T));
         int numBytes = n * (int)sizeof(T);
-        m_data = (T*)Allocator::get().bufAlloc(numBytes);
+        m_data = Allocator::get().bufAlloc(numBytes);
         m_capacityAndFlags = numBytes / (int)sizeof(T);
     }
 
@@ -1838,7 +1838,7 @@ public:
     T* _bufAlloc(int& numInOut)
     {
         int numBytes = numInOut * int(sizeof(T));
-        T* p = static_cast<T*>(bufAlloc(numBytes));
+        T* p = bufAlloc(numBytes);
         numInOut = numBytes / int(sizeof(T));
         return p;
     }

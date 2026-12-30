@@ -378,7 +378,7 @@ namespace Scaleform
             pFile->Close();
             File* punopened = reinterpret_cast<File*>(new UnopenedFile);
             if (pFile)
-                static_cast<RefCountVImpl*>(pFile)->Release();
+                pFile->Release();
             pFile = punopened;
             return true;
         }

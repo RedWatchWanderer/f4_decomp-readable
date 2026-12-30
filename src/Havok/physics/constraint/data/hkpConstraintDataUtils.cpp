@@ -1996,7 +1996,7 @@ hkpConstraintData* hkpConstraintDataUtils::deepClone(const hkpConstraintData* da
     case 9: return hkpConstraintDataUtils_copyAtoms_hkpWheelConstraintData(static_cast<const hkpWheelConstraintData*>(data));
     case 14: return hkpConstraintDataUtils_copyAtoms_hkpPointToPlaneConstraintData(static_cast<const hkpPointToPlaneConstraintData*>(data));
     case 15: return hkpConstraintDataUtils_copyAtoms_hkpPulleyConstraintData(static_cast<const hkpPulleyConstraintData*>(data));
-    case 18: return hkpConstraintDataUtils_copyAtoms(static_cast<const hkpHingeLimitsData*>(data));
+    case 18: return hkpConstraintDataUtils_copyAtoms(data);
     case 19: return hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData(static_cast<const hkpRagdollLimitsData*>(data));
     case 2: {
         hkpLimitedHingeConstraintData* result=hkpConstraintDataUtils_copyAtoms_hkpLimitedHingeConstraintData(static_cast<const hkpLimitedHingeConstraintData*>(data));
@@ -2401,7 +2401,7 @@ ResultObject* hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData(SourceObject
 {
     TlsSlot* tls = (TlsSlot*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     AllocatorVtbl* vtbl = tls->vtbl;
-    void* mem = ((AllocatorVtbl*)vtbl)->unk08(0xf0);
+    void* mem = (vtbl)->unk08(0xf0);
 
     ResultObject* result;
     while (mem != 0) {
@@ -2411,7 +2411,7 @@ ResultObject* hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData(SourceObject
     if (mem == 0)
         result = 0;
 
-    hkString_memCpy(result->payload, (const void*)source->payload, 0xd0);
+    hkString_memCpy(result->payload, source->payload, 0xd0);
     return result;
 }
 }   // namespace ns_hkpConstraintDataUtils_copyAtoms_hkpRagdollLimitsData
@@ -2493,12 +2493,12 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 Object4* hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData(Object3* apArg1)
 {
-    Object* result = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0xd0);
     Object4* value5;
     if (result2 != 0)
     {
-        Object4* result3 = (Object4*)hkpPointToPathConstraintData_ctor(result2);
+        Object4* result3 = hkpPointToPathConstraintData_ctor(result2);
         value5 = result3;
     }
     else
@@ -2552,7 +2552,7 @@ Object* hkpConstraintDataUtils_copyAtoms_hkpPrismaticConstraintData(Object* arg)
 
     Object* result;
     if (allocation != 0)
-        result = (Object*)hkpPrismaticConstraintData_ctor(allocation);
+        result = hkpPrismaticConstraintData_ctor(allocation);
     else
         result = 0;
 

@@ -4495,7 +4495,7 @@ int LocationDiscoveryMiscStatHandler_ProcessEvent(void* apArg1, Object3* apArg2)
     if (apArg2->m14 != 0)
     {
         void* value6 = tmp;
-        if (value3 != 0 && (void*)value3 == (void*)WorldSpaceDLC03_DO_pForm)
+        if (value3 != 0 && value3 == WorldSpaceDLC03_DO_pForm)
         {
             void* value4 = tmp;
             MiscStatManager_Increment(TESTrackedEvents_strLocationsDiscoveredDLC03, 1);

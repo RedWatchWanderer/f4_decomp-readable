@@ -289,7 +289,7 @@ uint8_t ScriptCompileData_VerifyReferencedObjectList(int64_t self)
     }
     value2 = (uint64_t *)value2[1];
   } while ((value1[2] != 0) || (*(int *)(value1 + 3) != 0));
-  value4 = (uint8_t *)str_empty;
+  value4 = str_empty;
   if ((uint8_t *)*value1 != (uint8_t *)0x0) {
     value4 = (uint8_t *)*value1;
   }

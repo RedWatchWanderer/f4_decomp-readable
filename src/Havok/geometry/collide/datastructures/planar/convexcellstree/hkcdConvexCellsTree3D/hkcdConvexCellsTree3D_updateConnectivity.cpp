@@ -208,7 +208,7 @@ class hkcdConvexCellsCollection : public hkcdPlanarGeometryPrimitives::Collectio
 			const CellId cellId(blockAlloc(allocSize));
 			Cell& cell = accessCell(cellId);
 			cell.m_flags = 0;
-			hkUint32* polys = reinterpret_cast<hkUint32*>(&cell.m_flags);
+			hkUint32* polys = &cell.m_flags;
 			polys[numBoundaryPolys] |= END_PAYLOAD_FLAG;
 			return cellId;
 		}

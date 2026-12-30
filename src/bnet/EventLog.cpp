@@ -319,7 +319,7 @@ Object bnet_EventLog_DoLogEvent_chrono(void* owner, void* arg1, void* arg2,
 
 Object bnet_EventLog_LogDelayedGameStartEvent(void* arg1, void* arg2, void* arg3)
 {
-    return bnet_EventLog_DoLogEvent_chrono(0, arg1, arg2, reinterpret_cast<const char*>(&str_empty), reinterpret_cast<const char*>(&str_empty), arg3);
+    return bnet_EventLog_DoLogEvent_chrono(0, arg1, arg2, &str_empty, &str_empty, arg3);
 }
 }   // namespace ns_bnet_EventLog_LogDelayedGameStartEvent
 

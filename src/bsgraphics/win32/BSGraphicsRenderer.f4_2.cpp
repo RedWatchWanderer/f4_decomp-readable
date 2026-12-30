@@ -85,6 +85,6 @@ public:
 
 
 BSGraphics::Context::Context()
-    : pDeferredContext(0), ShadowState(), LastDrawCallShadowState(), uiCurrentDynamicVertexBuffer(0), uiCurrentDynamicVertexBufferOffset(0), InputLayoutMap((void*)BSTScatterTableKernel_deadbeef_ID3D11InputLayout), pParticleShaderInputLayout(0)
+    : pDeferredContext(0), ShadowState(), LastDrawCallShadowState(), uiCurrentDynamicVertexBuffer(0), uiCurrentDynamicVertexBufferOffset(0), InputLayoutMap(BSTScatterTableKernel_deadbeef_ID3D11InputLayout), pParticleShaderInputLayout(0)
 {
 }

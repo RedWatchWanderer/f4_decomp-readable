@@ -196,7 +196,7 @@ bool BGSStandardSoundDef::DoResolve(BSISoundDescriptor::Resolution& arResolution
     arResolution.uiFlags |= uiSoundFlags;
 
     arResolution.pPlayback = reinterpret_cast<const BSISoundDescriptor::BSIPlaybackCharacteristics*>(Playback);
-    arResolution.pOutput = static_cast<const BSISoundOutputModel*>(pOutputModel);
+    arResolution.pOutput = pOutputModel;
     arResolution.pCategory = pCategory ? reinterpret_cast<const BSISoundCategory*>(pCategory->category) : 0;
 
     if (BGSAudioMonitors::QAudioRumbleEnabled())

@@ -877,8 +877,8 @@ template <class T, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
 {
 public:
-    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(QBuffer())); }
-    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(QBuffer()) + size); }
+    BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : QBuffer()); }
+    BSTArrayIterator<T> end() { return BSTArrayIterator<T>(size == 0 ? 0 : QBuffer() + size); }
     BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(QBuffer())); }
     BSTArrayConstIterator<T> end() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(QBuffer()) + size); }
 
@@ -892,7 +892,7 @@ public:
     unsigned int Add(T&& amValue)
     {
         const unsigned int uiNewIndex = AddUninitialized();
-        new (static_cast<T*>(QBuffer()) + uiNewIndex) T(amValue);
+        new (QBuffer() + uiNewIndex) T(amValue);
         return uiNewIndex;
     }
 
@@ -2801,7 +2801,7 @@ public:
 // Ends the name edit after the virtual keyboard was cancelled.
 void ExamineMenu::OnVirtualKeyboardCancel()
 {
-    Scaleform::GFx::Value arg(static_cast<const char*>(editName));
+    Scaleform::GFx::Value arg(editName);
     menuObj.Invoke("CancelVirtualKeyboardNameEdit", 0, &arg, 1);
     virtualKeyboardOpen = false;
     BSTSingletonSDMBase_pinstanceS_ControlMap->SetTextEntryMode(false);
@@ -7922,7 +7922,7 @@ public:
     }
     __forceinline void DestructItems(uint32_t start, uint32_t count)
     {
-        T* item = static_cast<T*>(data) + start;
+        T* item = data + start;
         for (uint32_t i = 0; i < count; ++i, ++item) {
             item->~T();
         }
@@ -8585,7 +8585,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != (uint32_t)-1) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -10617,7 +10617,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 
@@ -11045,7 +11045,7 @@ public:
 
     ComponentSourceIterator RemoveAt(ComponentSourceIterator aIter)
     {
-        uint32_t uiIndex = static_cast<uint32_t>(aIter.pCurrent - static_cast<ComponentSourceEntry*>(this->QBuffer()));
+        uint32_t uiIndex = static_cast<uint32_t>(aIter.pCurrent - this->QBuffer());
         Remove(uiIndex, 1);
         return ComponentSourceIterator(size == 0 ? 0 : static_cast<ComponentSourceEntry*>(this->QBuffer()) + uiIndex);
     }
@@ -12608,13 +12608,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
@@ -13472,7 +13472,7 @@ public:
 
     void* QBuffer()
     {
-        return bLocal ? static_cast<void*>(aLocal) : pHeap;
+        return bLocal ? aLocal : pHeap;
     }
 
     uint32_t QAllocSize() const

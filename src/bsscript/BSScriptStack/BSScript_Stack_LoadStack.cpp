@@ -65,11 +65,11 @@ public:
 template <class T0, template <class> class T1>
 class BSTSmartPointer {
 public:
-    BSTSmartPointer(T0* apPtr) : pPtr(apPtr) { if (apPtr) _InterlockedIncrement(reinterpret_cast<long*>(&apPtr->uiRefCount)); }
+    BSTSmartPointer(T0* apPtr) : pPtr(apPtr) { if (apPtr) _InterlockedIncrement(&apPtr->uiRefCount); }
     ~BSTSmartPointer()
     {
         T0* p = pPtr;
-        if (p && _InterlockedDecrement(reinterpret_cast<long*>(&p->uiRefCount)) == 0) {
+        if (p && _InterlockedDecrement(&p->uiRefCount) == 0) {
             delete p;
         }
     }

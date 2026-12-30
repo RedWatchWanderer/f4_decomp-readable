@@ -667,7 +667,7 @@ void* NiParticleMeshesData_scalar_deleting_dtor(Object* object, uint32_t flags)
 
     if (flags & 1) {
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((MemoryManager*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), &MemoryManager_Instance_uiinitFence);
+            MemoryManager_UpdateInitState((MemoryManager*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
     }
 

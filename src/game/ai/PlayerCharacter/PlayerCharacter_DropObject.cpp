@@ -186,7 +186,7 @@ public:
             const unsigned int uiEntryIndex = aHandle.iBits & 0x1fffff;
             const unsigned int uiEntryAge = aHandle.iBits & 0x3e00000;
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
-            spSmartPointerOut = static_cast<T*>(rentry.spPointer.getPtr());
+            spSmartPointerOut = rentry.spPointer.getPtr();
             if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle.iBits = 0;
@@ -287,10 +287,10 @@ public:
     BSTArray() {}
     ~BSTArray() { Clear(true); }
 
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer()); }
     BSTArrayConstIterator<T> end() const
     {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer() + size);
     }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
@@ -407,13 +407,13 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 
     static void Release(T* apPtr)
     {
-        if (apPtr && const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->DecRef() == 0)
+        if (apPtr && const_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef() == 0)
             delete apPtr;
     }
 };
@@ -950,7 +950,7 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > PlayerCharacter::
 
 
         TESAmmo* pAmmo = GetCurrentAmmo(BGSEquipIndex_DEFAULT);
-        if (pAmmo && pAmmo == static_cast<TESAmmo*>(arObject.pObject) &&  pAmmo->data.uiHealth == 0 )
+        if (pAmmo && pAmmo == arObject.pObject &&  pAmmo->data.uiHealth == 0 )
         {
             unsigned int uiCount = GetInventoryObjectCount(static_cast<TESBoundObject*>(arObject.pObject));
             unsigned int uiAmmoCount = GetCurrentAmmoCount(BGSEquipIndex_DEFAULT);

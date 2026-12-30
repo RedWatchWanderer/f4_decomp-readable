@@ -400,7 +400,7 @@ void    ConstShapeWithStyles::SetStyles
         {
             Construct<FillStyleType>(destFillStyles, fillStyles[i]);
             if (destFillStyles->pFill)
-                destFillStyles->pFill = *new((Scaleform::MemAddressPtr)((void*)this)) ComplexFill(*destFillStyles->pFill);
+                destFillStyles->pFill = *new((Scaleform::MemAddressPtr)(this)) ComplexFill(*destFillStyles->pFill);
             ++destFillStyles;
         }
         StrokeStyleType* destStrokeStyles = (StrokeStyleType*)destFillStyles;
@@ -408,7 +408,7 @@ void    ConstShapeWithStyles::SetStyles
         {
             Construct<StrokeStyleType>(&destStrokeStyles[i], strokeStyles[i]);
             if (destStrokeStyles->pFill)
-                destStrokeStyles->pFill = *new((Scaleform::MemAddressPtr)((void*)this)) ComplexFill(*destStrokeStyles->pFill);
+                destStrokeStyles->pFill = *new((Scaleform::MemAddressPtr)(this)) ComplexFill(*destStrokeStyles->pFill);
         }
     }
     else

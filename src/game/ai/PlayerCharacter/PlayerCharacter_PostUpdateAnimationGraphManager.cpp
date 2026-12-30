@@ -198,7 +198,7 @@ public:
     unsigned int QSize() const { return size; }
 
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PDB 1.10.155 (base, members, Find and the bone accessors; the size, 0x180)

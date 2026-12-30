@@ -3326,7 +3326,7 @@ public:
     ~CombatBehaviorEventSink()
     {
         CombatBehaviorThread* thread = CombatBehaviorController_pCurrentThread;
-        Owner* context = static_cast<Owner*>(this);
+        Owner* context = this;
         CombatEventSource* source = thread->pController->pCombatController;
         CombatPtr ptr;
         const CombatPtr& owner = *CombatPtr_ctor_CombatBehaviorThread(&ptr, thread, context);
@@ -7546,7 +7546,7 @@ Arg1 Object::CombatBehaviorStack_Allocate_CombatBehaviorFallback()
 	unsigned int v1 = this->uc;
 	Arg1 kResult(this, v1);
 	this->uc = (unsigned int)v0;
-	Blob2* v2 = (Blob2*)((char*)this->u0 + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(this->u0 + (unsigned __int64)v1);
 	if (v2)
 	{
 	v2->u8 = 0xff7fffff;
@@ -7682,7 +7682,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -11491,7 +11491,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -19930,7 +19930,7 @@ struct CombatPathT : CombatPath, CombatPathDestinationActor, CombatPathRequestGe
 };
 
 CombatPathT::CombatPathT() {
-    initDestinationFields(static_cast<CombatPathDestinationActor*>(this));
+    initDestinationFields(this);
     this->CombatPath::vfptr = CombatPathT_vftable;
     static_cast<CombatPathDestinationActor*>(this)->vfptr = CombatPathT_vftable_2;
 }

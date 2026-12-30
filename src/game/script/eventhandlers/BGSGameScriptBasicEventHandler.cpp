@@ -1747,7 +1747,7 @@ int EventHandler::GameScript_BasicEventHandler_ProcessEvent_TESObjectLoadedEvent
     uint64_t handle = GameScript_HandlePolicy_GetHandleForFormID(event.formId);
     if (event.started) {
         ArgumentFunction arguments;
-        ::new (static_cast<void*>(&arguments)) FillerImpl(BSScript_ZeroFunctionArguments);
+        ::new (&arguments) FillerImpl(BSScript_ZeroFunctionArguments);
         arguments.impl = reinterpret_cast<FunctionImpl*>(&arguments);
         ArgumentFunction filter;
         filter.impl = 0;
@@ -1760,7 +1760,7 @@ int EventHandler::GameScript_BasicEventHandler_ProcessEvent_TESObjectLoadedEvent
     } else {
         {
             ArgumentFunction arguments;
-            ::new (static_cast<void*>(&arguments)) FillerImpl(BSScript_ZeroFunctionArguments);
+            ::new (&arguments) FillerImpl(BSScript_ZeroFunctionArguments);
             arguments.impl = reinterpret_cast<FunctionImpl*>(&arguments);
             ArgumentFunction filter;
             filter.impl = 0;
@@ -2442,7 +2442,7 @@ struct MemCtx {
 struct TypeInfo {
     uint64_t raw;
     TypeInfo() {}
-    TypeInfo(uint32_t ty) : raw(0) { *reinterpret_cast<uint32_t*>(&raw) = ty; }
+    TypeInfo(uint32_t ty) : raw(0) { *&raw = ty; }
 };
 
 struct Variable {

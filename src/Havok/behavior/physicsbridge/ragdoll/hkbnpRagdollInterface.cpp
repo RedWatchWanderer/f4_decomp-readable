@@ -1001,7 +1001,7 @@ public:
         {
             hkArrayUtil::_reserveMore(hkContainerHeapAllocator_s_alloc, this, sizeof(T));
         }
-        ::new (static_cast<void*>(m_data + m_size)) T();
+        ::new ((m_data + m_size)) T();
         return m_data[m_size++];
     }
 };
@@ -1242,7 +1242,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_hkbnpRagdollInterface(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 

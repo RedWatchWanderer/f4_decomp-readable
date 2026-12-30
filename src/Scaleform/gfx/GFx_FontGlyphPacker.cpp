@@ -120,7 +120,7 @@ template <class T>
 class FixedSizeHash {
 public:
     __forceinline uint64_t operator()(const T& data) const {
-        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        const uint8_t* p = &data;
         uint64_t h = 5381;
         uint64_t n = sizeof(T);
         while (n > 0) {
@@ -1877,7 +1877,7 @@ struct AllocatorDH : ConstructorMov<T>
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -3150,7 +3150,7 @@ template <class T, int SID>
 struct AllocatorDH {
     __forceinline static void* Alloc(void* pheapAddr, size_t size) {
         AllocInfo info(SID);
-        return static_cast<MemoryHeap*>(pheapAddr)->Alloc(size, &info);
+        return pheapAddr->Alloc(size, &info);
     }
     __forceinline static void Free(void* ptr) {
         Scaleform_Memory_pGlobalHeap->Free(ptr);

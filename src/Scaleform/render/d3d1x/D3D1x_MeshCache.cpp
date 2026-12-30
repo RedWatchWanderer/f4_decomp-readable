@@ -416,7 +416,7 @@ void Scaleform_Render_D3D1x_MeshCache_dtor(Object* apThis)
 	apThis->p0 = Scaleform_Render_D3D1x_MeshCache_vftable_CacheBase;
 	apThis->p8 = Scaleform_Render_D3D1x_MeshCache_vftable_MeshCacheConfig;
 	Scaleform_Render_D3D1x_MeshCache_Reset();
-	Type1_218* p2182 = (Type1_218*)apThis->p218;
+	Type1_218* p2182 = apThis->p218;
 	if (p2182)
 	{
 	p2182->V2();
@@ -427,12 +427,12 @@ void Scaleform_Render_D3D1x_MeshCache_dtor(Object* apThis)
 	apThis->p150 = Scaleform_Render_D3D1x_MeshBufferSet_vftable;
 	Scaleform_AllocAddr_dtor(&apThis->k170);
 	Scaleform_Memory_pGlobalHeap->V12(apThis->u158);
-	Type3_a8* pa82 = (Type3_a8*)apThis->pa8;
+	Type3_a8* pa82 = apThis->pa8;
 	if (pa82)
 	{
 	pa82->V2();
 	}
-	Type4_a0* pa02 = (Type4_a0*)apThis->pa0;
+	Type4_a0* pa02 = apThis->pa0;
 	if (pa02)
 	{
 	pa02->V2();
@@ -1937,7 +1937,7 @@ namespace Scaleform
     {
     public:
         const T* GetListRoot() const { return static_cast<const T*>(&Root); }
-        T* GetListRoot() { return static_cast<T*>(&Root); }
+        T* GetListRoot() { return &Root; }
         T* GetLast() { return Root.pPrev; }
         bool IsEmpty() const { return Root.pNext == GetListRoot(); }
         void PushBack(T* pnew)

@@ -264,7 +264,7 @@ namespace StreamContactSolver
     template <int BODY_A_ONLY, int NORMAL_MODE, int CLIP_ABOVE, int UPDATE_CONVERGE>
     void solvePairNormals(hknpCsUint8Reader& reader, const hknpStreamContactJacobian* header, VelocityAccumulator& accum, ImpulseClipper& clipper, SolveStateHdr* state, ConvergeState& converge, Stats& stats)
     {
-        const JacAngular* aj0 = reinterpret_cast<const JacAngular*>(header + 1);
+        const JacAngular* aj0 = (header + 1);
         for (int pi = 0; pi < header->m_numPoints; pi += 2, aj0 += 2)
         {
             solvePairNormal<BODY_A_ONLY, NORMAL_MODE, CLIP_ABOVE, UPDATE_CONVERGE>(header, aj0, pi, accum, clipper, state, converge, stats);

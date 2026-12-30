@@ -57,15 +57,15 @@ public:
     }
     BSTArrayConstIterator<T, TAllocator> begin() const
     {
-        return BSTArrayConstIterator<T, TAllocator>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()));
+        return BSTArrayConstIterator<T, TAllocator>(size == 0 ? 0 : this->QBuffer());
     }
     BSTArrayConstIterator<T, TAllocator> end() const
     {
-        return BSTArrayConstIterator<T, TAllocator>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+        return BSTArrayConstIterator<T, TAllocator>(size == 0 ? 0 : this->QBuffer() + size);
     }
 
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 
     void Clear(bool abFreeMemory)
     {
@@ -202,7 +202,7 @@ public:
     void Lock()
     {
         unsigned int uiSpins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&uiLock), 1, 0) != 0)
+        while (_InterlockedCompareExchange(&uiLock, 1, 0) != 0)
         {
             if (uiSpins < 0x2710)
             {
@@ -219,7 +219,7 @@ public:
     void Unlock()
     {
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&uiLock), 0);
+        _InterlockedExchange(&uiLock, 0);
     }
 
     unsigned int uiLock; // 0x00

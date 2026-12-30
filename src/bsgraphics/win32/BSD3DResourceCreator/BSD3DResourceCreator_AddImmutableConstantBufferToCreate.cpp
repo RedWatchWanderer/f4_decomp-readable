@@ -67,7 +67,7 @@ public:
 template <> struct BSTAtomicValue<unsigned int>
 {
     BSTAtomicValue() : value(0) {}
-    unsigned int operator++() { return _InterlockedIncrement(reinterpret_cast<long*>(&value)); }
+    unsigned int operator++() { return _InterlockedIncrement(&value); }
 
     unsigned int value;   // name is a guess
 };

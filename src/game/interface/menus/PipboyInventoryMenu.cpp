@@ -470,7 +470,7 @@ void PipboyInventoryMenu_ToggleComponentFavorite()
 {
     char* result1 = TESForm_GetFormByNumericID();
     if (result1 != 0) {
-        uint8_t value2 = *reinterpret_cast<uint8_t*>((result1 + 0x1A));
+        uint8_t value2 = *((result1 + 0x1A));
         if (value2 == 8) {
             char* value3 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
             FavoritesManager_ToggleComponentFavorite(value3, result1);

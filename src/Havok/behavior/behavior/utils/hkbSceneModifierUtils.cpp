@@ -268,7 +268,7 @@ void* hkbRagdollDriver_postPhysics(void*, void*, float, void*);
 void hkbRagdollSceneModifier_modify(Object3* apArg1, Object4* apArg2, float apArg3)
 {
     Object* result = ((Object* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = str_TthkbRagdollSceneModifier_modify;
@@ -317,7 +317,7 @@ void hkbRagdollSceneModifier_modify(Object3* apArg1, Object4* apArg2, float apAr
             value13 = cur3;
         }
     }
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value15 = result->m8;
         result->m8->m0 = str_Et;

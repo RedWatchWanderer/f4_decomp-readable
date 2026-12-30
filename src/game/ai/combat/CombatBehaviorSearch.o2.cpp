@@ -1643,7 +1643,7 @@ Holder* CombatBehaviorSearch_scalar_deleting_dtor(Holder* holder, uint32_t flags
 {
     RefCounted* object = holder->object;
     if (object) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (_InterlockedDecrement(&object->refCount) == 0)
             object->DeleteThis();
     }
 
@@ -1717,7 +1717,7 @@ Holder* CombatBehaviorSearchInvestigateDoor_scalar_deleting_dtor(Holder* holder,
 {
     RefCounted* object = holder->object;
     if (object) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (_InterlockedDecrement(&object->refCount) == 0)
             object->DeleteThis();
     }
 
@@ -1838,7 +1838,7 @@ Holder* CombatBehaviorSearchWander_scalar_deleting_dtor(Holder* holder, uint32_t
 {
     RefCounted* object = holder->object;
     if (object) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (_InterlockedDecrement(&object->refCount) == 0)
             object->DeleteThis();
     }
 
@@ -9037,13 +9037,13 @@ void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathin
 // @f4 0x1411b3110
 namespace ns_CombatGroup_GetSearchCenter {
 struct Obj { char m_pad[1]; };
-Obj* CombatGroup_GetSearchCenter(Obj* self) { return (Obj*)((char*)self + 0xc0); }
+Obj* CombatGroup_GetSearchCenter(Obj* self) { return (Obj*)(self + 0xc0); }
 }   // namespace ns_CombatGroup_GetSearchCenter
 
 // @f4 0x1411b3120
 namespace ns_CombatGroup_GetSearchLOSGridMap {
 struct Obj { char m_pad[1]; };
-Obj* CombatGroup_GetSearchLOSGridMap(Obj* self) { return (Obj*)((char*)self + 0xa0); }
+Obj* CombatGroup_GetSearchLOSGridMap(Obj* self) { return (Obj*)(self + 0xa0); }
 }   // namespace ns_CombatGroup_GetSearchLOSGridMap
 
 // @f4 0x1411b3130

@@ -778,7 +778,7 @@ public:
         uint32_t end = position + sizeof(T);
         if (end > capacity)
             BGSSaveGameBuffer_ExpandBuffer(end);
-        *reinterpret_cast<T*>(data + position) = value;
+        *(data + position) = value;
         position = end;
     }
 

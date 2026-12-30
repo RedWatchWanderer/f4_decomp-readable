@@ -258,7 +258,7 @@ public:
     void OnBeamAuthenticated(int64_t, UniquePtr<CdpAuthenticationResult> &, uint64_t, const HttpResponseInfo &);
     void bnet_AuthenticationFlow_OnCdpAuthenticated();
     // inline in the game: the collection subobject (this + 0x18) is computed after the handle is built
-    void AddJob(const JobHandle &handle) { static_cast<IJobCollection *>(this)->Add(handle); }
+    void AddJob(const JobHandle &handle) { this->Add(handle); }
 };
 
 class CdpAuthenticationRequest {
@@ -735,7 +735,7 @@ namespace bnet
 
 		T& Value()
 		{
-			return *reinterpret_cast<T*>(m_storage);
+			return *m_storage;
 		}
 
 		const T& Value() const
@@ -933,7 +933,7 @@ void AuthenticationFlow::OnGameAccountAuthenticated(unsigned __int64 requestId, 
 			}
 
 			Submit(bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(bnet_TransportFactory_Create(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(_impl::Memory::New<SessionResumeTokenRequest>(
-				(void*)&globalInfo, (void*)user, (void*)&bnet_MakeCallback_FixedString(this, &AuthenticationFlow::OnSessionResumeToken))), TransportOptions())));
+				(void*)&globalInfo, user, (void*)&bnet_MakeCallback_FixedString(this, &AuthenticationFlow::OnSessionResumeToken))), TransportOptions())));
 		}
 		else
 		{
@@ -1323,7 +1323,7 @@ namespace bnet
 
 		T& Value()
 		{
-			return *reinterpret_cast<T*>(m_storage);
+			return *m_storage;
 		}
 
 		const T& Value() const
@@ -1540,7 +1540,7 @@ void AuthenticationFlow::OnSessionAuthenticated(unsigned __int64 requestId, Sess
 			}
 
 			Submit(bnet_impl_UniquePtrFactory_StaticCast_bnet_Job_bnet_HttpTransport(bnet_TransportFactory_Create(bnet_impl_UniquePtrFactory_Create_bnet_BaseHttpRequest(_impl::Memory::New<SessionResumeTokenRequest>(
-				(void*)&globalInfo, (void*)user, (void*)&bnet_MakeCallback_FixedString(this, &AuthenticationFlow::OnSessionResumeToken))), TransportOptions())));
+				(void*)&globalInfo, user, (void*)&bnet_MakeCallback_FixedString(this, &AuthenticationFlow::OnSessionResumeToken))), TransportOptions())));
 
 			if (bnet_GlobalInfo_GetProduct(&globalInfo)->m_hasEntitlements && bnet_GlobalInfo_GetProduct(&globalInfo)->m_entitlements != 0)
 				bnet_EventLog_LogUserEvent(user, true, bnet_MakeCallback_lambda_bfa368bf(handler));

@@ -3759,7 +3759,7 @@ class MagicItem;
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return local ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return local ? localData : heapData; }
 
     uint32_t capacity : 31;
     uint32_t local : 1;
@@ -3789,7 +3789,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->GetData())); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->GetData()); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -3838,7 +3838,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -3902,7 +3902,7 @@ public:
         }
     }
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };
@@ -4739,7 +4739,7 @@ struct SmallArray
     };
     BSTArrayBase base;          // 0x28
 
-    void* Data() { return (flags & 0x80000000) ? (void*)inlineData : heapData; }
+    void* Data() { return (flags & 0x80000000) ? inlineData : heapData; }
 
     void BSTArray_MagicItem_BSTSmallArrayHeapAllocator_32_RemoveFast(uint32_t index, uint32_t count);
 };
@@ -6293,7 +6293,7 @@ struct Arr : public BSTArrayHeapAllocator {
 bool Arr::SetSize(uint32_t auiNewSize) {
     bool bResult = true;
     if (auiNewSize == 0) {
-        if (reinterpret_cast<Elem*>(data)) {
+        if (data) {
             uiSize = 0;
         }
     } else if (auiNewSize == uiSize) {

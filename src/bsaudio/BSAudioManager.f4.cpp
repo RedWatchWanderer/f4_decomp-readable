@@ -64,7 +64,7 @@ void GenerateCRC(unsigned &, unsigned, unsigned);
 }
 
 struct SyncedSeekInfo : BSIntrusiveRefCounted {
-  void IncRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
+  void IncRef() { _InterlockedIncrement(&uiRefCount); }
   BSTArray<unsigned, BSTArrayHeapAllocator> soundIDs;
   ~SyncedSeekInfo() {
     if (soundIDs.data) {
@@ -1598,7 +1598,7 @@ public:
         bLocal = 1;
     }
 
-    void* QBuffer() { return bLocal ? static_cast<void*>(cLocal) : pHeap; }
+    void* QBuffer() { return bLocal ? cLocal : pHeap; }
 
     union
     {
@@ -3261,7 +3261,7 @@ public:
     void Deallocate();
     void* QBuffer()
     {
-        return (uiCapacityAndFlags & 0x80000000u) ? static_cast<void*>(ucInlineBuf) : pHeap;
+        return (uiCapacityAndFlags & 0x80000000u) ? ucInlineBuf : pHeap;
     }
 
     unsigned int uiCapacityAndFlags;
@@ -3962,12 +3962,12 @@ struct BSTSmartPointerIntrusiveRefCount {
     static void Acquire(T* apObject)
     {
         if (apObject)
-            _InterlockedIncrement(reinterpret_cast<long*>(&apObject->uiRefCount));
+            _InterlockedIncrement(&apObject->uiRefCount);
     }
 
     static void Release(T* apObject)
     {
-        if (apObject && _InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
+        if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0)
             MemoryManager::Instance().Deallocate(apObject, false);
     }
 };

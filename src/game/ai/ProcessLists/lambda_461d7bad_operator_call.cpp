@@ -51,17 +51,17 @@ bool BSPointerHandleManagerInterface<T, U>::GetSmartPointer(
         uint32_t uiEntryFlags = rEntry.uiFlags;
         if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
         {
-            T* p = static_cast<T*>(spSmartPointerOut);
-            if (p && (static_cast<uint32_t>(static_cast<BSHandleRefObject*>(p)->m_uiRefCount) >> 11) == uiIndex)
+            T* p = spSmartPointerOut;
+            if (p && (static_cast<uint32_t>(p->m_uiRefCount) >> 11) == uiIndex)
             {
-                return static_cast<T*>(spSmartPointerOut) != 0;
+                return spSmartPointerOut != 0;
             }
         }
         spSmartPointerOut = 0;
-        return static_cast<T*>(spSmartPointerOut) != 0;
+        return spSmartPointerOut != 0;
     }
     spSmartPointerOut = 0;
-    return static_cast<T*>(spSmartPointerOut) != 0;
+    return spSmartPointerOut != 0;
 }
 
 

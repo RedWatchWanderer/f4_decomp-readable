@@ -441,7 +441,7 @@ extern "C" bool BSScript_NativeFunction1_StubHandler_CallStub_BGSSoundCategory(v
 
     if ((BSScript_Variable_QNoneValue_local_static_guard & 1) == 0) {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScriptValue();
+        new (&BSScript_Variable_QNoneValue_noneVar) BSScriptValue();
         atexit_atonexit(&atexit_BSScript_Variable_QNoneValue_noneVar_address);
     }
 

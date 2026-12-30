@@ -550,7 +550,7 @@ namespace BSScript
         }
         void* QVariableUserFlags()
         {
-            return reinterpret_cast<void*>(QNamedStates() + uiNamedStateCount);
+            return (QNamedStates() + uiNamedStateCount);
         }
 
     private:

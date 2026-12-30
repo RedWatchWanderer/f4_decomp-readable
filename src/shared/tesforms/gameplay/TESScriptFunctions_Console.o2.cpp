@@ -3115,7 +3115,7 @@ int PrintPapyrusObjectsOnMagicEffectToConsole_operator_call(Object3* apArg1, Obj
     {
         Object4* value2 = apArg1->m0;
         tmp = apArg2;
-        Object5* result = (Object5*)value2->unk198(apArg2);
+        Object5* result = value2->unk198(apArg2);
         void* result2 = result->unk38(0xa3, apArg2->m0);
         PrintPapyrusValues_lambda_28a33824(result2, apArg1, apArg1->m8, &tmp);
     }

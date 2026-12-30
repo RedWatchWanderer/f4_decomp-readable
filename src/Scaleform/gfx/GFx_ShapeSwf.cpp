@@ -1968,7 +1968,7 @@ void Scaleform_ArrayDataBase_dtor_FillStyleType_259(void*);
 unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, Arg1* apArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned char auiArg4)
 {
 	Localm48 kLocalm48;
-	Type1_38* p382 = (Type1_38*)apArg1->p38;
+	Type1_38* p382 = apArg1->p38;
 	kLocalm48.u0 = auiArg0;
 	unsigned __int64 u302 = p382->u30;
 	kLocalm48.u10 = 0;

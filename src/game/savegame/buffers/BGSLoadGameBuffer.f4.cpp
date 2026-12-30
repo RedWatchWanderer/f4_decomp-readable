@@ -48,7 +48,7 @@ public:
     template <class T>
     void LoadData(T& arData)
     {
-        arData = *reinterpret_cast<const T*>(m_pBuffer + m_uiPosition);
+        arData = *(m_pBuffer + m_uiPosition);
         m_uiPosition += sizeof(T);
     }
 

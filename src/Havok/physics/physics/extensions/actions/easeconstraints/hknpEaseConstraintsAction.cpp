@@ -544,7 +544,7 @@ private:
 
 void hknpArrayAction::getBodies(const hknpBodyId*& bodiesOut, int& numBodiesOut) const
 {
-    bodiesOut = (const hknpBodyId*)m_bodyIds.m_data;
+    bodiesOut = m_bodyIds.m_data;
     numBodiesOut = m_bodyIds.m_size;
 }
 }   // namespace ns_hknpArrayAction_getBodies

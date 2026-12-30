@@ -10,7 +10,7 @@ void *pcre_memmove(void *d, const void *s, size_t n)
     dest += n;
     src += n;
     for (i = 0; i < n; ++i) *(--dest) = *(--src);
-    return (void *)dest;
+    return dest;
   }
   else
   {

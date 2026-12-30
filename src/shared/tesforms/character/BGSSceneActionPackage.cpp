@@ -393,7 +393,7 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
                 Object4* sub = (Object4*)(tmp2->m1a == 0x41 ? tmp2 : 0);
                 void* value9 = tmp2;
                 void* value10 = sub->m300;
-                if (sub->m300 != 0 && (void*)sub->m300->m20 == (void*)value3)
+                if (sub->m300 != 0 && sub->m300->m20 == value3)
                 {
                     void* value5 = tmp2;
                     void* value6 = sub->m300;

@@ -59,7 +59,7 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) const_cast<BSIntrusiveRefCounted*>(static_cast<const BSIntrusiveRefCounted*>(apPtr))->IncRef();
+        if (apPtr) const_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
         return apPtr;
     }
 
@@ -250,7 +250,7 @@ template <class T, class TAllocator>
 class BSTArray : public TAllocator, public BSTArrayBase
 {
 public:
-    T& operator[](unsigned int uiIndex) { return reinterpret_cast<T*>(this->data)[uiIndex]; }
+    T& operator[](unsigned int uiIndex) { return this->data[uiIndex]; }
 
     template <class TFirstObject, class TSecondObject, class TScoreValue> unsigned int Add(TFirstObject aFirst, TSecondObject aSecond, TScoreValue fThird);
 };

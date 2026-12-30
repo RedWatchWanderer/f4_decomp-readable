@@ -176,7 +176,7 @@ private:
 	}
 	bool Local() const
 	{
-		return (void*)pImpl == (void*)&kSpace;
+		return pImpl == (void*)&kSpace;
 	}
 
 	union Space
@@ -196,7 +196,7 @@ public:
 	~BSTThreadScrapFunction()
 	{
 		if (pImpl != 0)
-			pImpl->_Delete_this((void*)pImpl != (void*)&kSpace);
+			pImpl->_Delete_this(pImpl != (void*)&kSpace);
 	}
 
 private:
@@ -279,7 +279,7 @@ int Handler::GameScript_BasicEventHandler_ProcessEvent_TESCommandModeCompleteCom
 	MemoryContextScope kContext(0x12);
 	unsigned __int64 uiHandle = pPolicy->GetHandleForObject(apEvent->pForm->GetFormType(), apEvent->pForm);
 	BSTThreadScrapFunction<bool (const BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount>&)> kFilter;
-	ArgsClosure kArgs = { apEvent, static_cast<HandlerBase*>(this) };
+	ArgsClosure kArgs = { apEvent, this };
 	BSTThreadScrapFunction<bool (BSScrapArray<BSScript::Variable>&)> kFunc(kArgs, BSTThreadScrapSTLAllocator<void>());
 	BSTSmartPointer<BSScript::IStackCallbackFunctor> spCallback;
 	pGameVM->SendEventToObjectAndRelated(uiHandle, sOnCommandModeCompleteCommandEventC, kFunc, kFilter, spCallback);

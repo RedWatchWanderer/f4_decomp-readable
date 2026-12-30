@@ -111,13 +111,13 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) static_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
+        if (apPtr) apPtr->IncRef();
         return apPtr;
     }
 
     static void Release(T* apPtr)
     {
-        if (apPtr && static_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef() == 0)
+        if (apPtr && apPtr->DecRef() == 0)
             delete apPtr;
     }
 };
@@ -558,7 +558,7 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 
     bool InitialReserve(unsigned int auiCount)
     {

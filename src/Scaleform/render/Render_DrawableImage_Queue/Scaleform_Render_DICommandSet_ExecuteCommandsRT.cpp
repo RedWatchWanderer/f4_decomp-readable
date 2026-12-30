@@ -95,7 +95,7 @@ namespace Scaleform
 
         void Clear() { Root.pNext = Root.pPrev = (ValueType*)&Root; }
 
-        ValueType* GetFirst() { return (ValueType*)Root.pNext; }
+        ValueType* GetFirst() { return Root.pNext; }
         bool IsEmpty() const { return Root.pVoidNext == (const T*)(const Link*)&Root; }
 
         void PushBack(ValueType* p)

@@ -529,11 +529,11 @@ static inline void AcquireSpinLock(BSSpinLock& lock) {
     uint32_t threadId = GetCurrentThreadId();
     if (lock.owningThread == threadId) {
         // BSSpinLock.h:26
-        _InterlockedIncrement(reinterpret_cast<volatile long*>(&lock.lockCount));
+        _InterlockedIncrement(&lock.lockCount);
     } else {
         uint32_t spinCount = 0;
         // BSSpinLock.h:24
-        while (_InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lock.lockCount), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&lock.lockCount, 1, 0) != 0) {
             if (spinCount < 10000) {
                 ++spinCount;
                 Sleep(0);

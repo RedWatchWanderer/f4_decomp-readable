@@ -538,7 +538,7 @@ void hkMultipleVertexBuffer_unlock(int64_t self)
       }
       pl3 = *(int64_t * *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr;
       if ((pl3 != (int64_t *)0x0)) {
-        HkRemoveReference((void *)pl3);
+        HkRemoveReference(pl3);
       }
       *(uint64_t *)&((fields::hkMultipleVertexBuffer *)self)->m_lockedBuffer_m_pntr = 0;
     }
@@ -1423,7 +1423,7 @@ public:
         int n = reqNumInOut * SIZE_ELEM;
         void* p = bufAlloc(n);
         reqNumInOut = n / SIZE_ELEM;
-        return static_cast<T*>(p);
+        return p;
     }
 };
 
@@ -1515,7 +1515,7 @@ public:
     static __forceinline void constructWithArray(T* t, int n, const T* tcopy)
     {
         for (int i = 0; i < n; ++i)
-            new (reinterpret_cast<hkPlacementNewArg*>(t + i)) T(tcopy[i]);
+            new ((t + i)) T(tcopy[i]);
     }
 
 protected:

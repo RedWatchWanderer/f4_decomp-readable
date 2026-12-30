@@ -1046,7 +1046,7 @@ class BSTSmallArrayHeapAllocator {
 public:
     void* GetBuffer() const
     {
-        return (uiCapacity & 0x80000000) ? (void*)kData.cLocalBuffer : kData.pHeapBuffer;
+        return (uiCapacity & 0x80000000) ? kData.cLocalBuffer : kData.pHeapBuffer;
     }
 
     uint32_t uiCapacity;
@@ -1504,7 +1504,7 @@ void CombatBehaviorCircle_SaveGame(void* self, void* apSaveGameBuffer) {
 
     AITimer_SaveGame((uint8_t*)self + 0x8);
 
-    void* arg_rdx = *(void**)((uint8_t*)param_rbx);
+    void* arg_rdx = *(void**)(param_rbx);
     CombatObjectT_Save_CombatObject(param_rdi, arg_rdx);
 }
 }   // namespace ns_CombatBehaviorCircle_SaveGame
@@ -1591,7 +1591,7 @@ void CombatBehaviorBackoff_SaveGame(void* self, void* apSaveGameBuffer) {
 
     AITimer_SaveGame((uint8_t*)self + 0x8);
 
-    void* arg_rdx = *(void**)((uint8_t*)param_rbx);
+    void* arg_rdx = *(void**)(param_rbx);
     CombatObjectT_Save_CombatObject(param_rdi, arg_rdx);
 }
 }   // namespace ns_CombatBehaviorBackoff_SaveGame
@@ -3639,7 +3639,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -3738,7 +3738,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -4358,7 +4358,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyRetreat_C
     policy->nStandardFlags = 0x10000;
 
     CombatPathingRequest* pRequest = this_->spRequest;
-    this_->vftable = (const void*)CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyRetreat;
+    this_->vftable = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyRetreat;
     if (!pRequest->vtable->SetupSearch(pRequest, this_))
         this_->eState = 2;
 
@@ -5480,7 +5480,7 @@ struct Req { void* vptr; char pad[0x160]; uint64_t f168; float f[3]; uint32_t f1
 Req* CombatPathingRequestGeneric_ctor_CombatBehaviorCloseMovement_2(Req* self)
 {
     CombatPathingRequest_ctor(self);
-    self->vptr = (void*)CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyRetreat;
+    self->vptr = CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyRetreat;
     uint64_t z = 0;
     self->f168 = z;
     self->f[0] = NiPoint3_ZERO;
@@ -11121,9 +11121,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
-    const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
+    const T& Back() const { return data[size - 1]; }
     void Clear()
     {
         if (data) {
@@ -11351,9 +11351,9 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
-    const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
+    const T& Back() const { return data[size - 1]; }
     void Clear()
     {
         if (data) {

@@ -1260,24 +1260,24 @@ void BGSStaticCollection_GenerateNIFID(__int64 obj, __int64 obj2, unsigned char 
     } locals;
     __int64 ptr2;
     __int64 value2;
-    __int64 ptr = *(__int64*)((char*)obj + 0x68);
+    __int64 ptr = *(__int64*)(obj + 0x68);
     __int64 value = obj + 104;
     if (flag != 0) {
-        BSModelDB_NameContext_ctor((__int64)&locals.third, ((Callback)*(__int64*)((char*)ptr + 0x38))(value));
+        BSModelDB_NameContext_ctor((__int64)&locals.third, ((Callback)*(__int64*)(ptr + 0x38))(value));
         ptr2 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)locals.item36);
-        *(int*)((char*)obj2 + 8) = (unsigned int)*(int*)((char*)ptr2 + 8);
+        *(int*)(obj2 + 8) = (unsigned int)*(int*)(ptr2 + 8);
         value2 = ((__int64)(unsigned int)*(int*)((char*)ptr2 + 4) << 32) | (unsigned int)*(int*)ptr2;
         *(int*)obj2 = (unsigned int)value2;
-        *(int*)((char*)obj2 + 4) = (unsigned int)(__int64)((unsigned __int64)value2 >> 32);
+        *(int*)(obj2 + 4) = (unsigned int)(__int64)((unsigned __int64)value2 >> 32);
         BSModelDB_NameContext_dtor((__int64)&locals.third);
         return;
     }
-    BSsprintf_char_uint64((__int64)&locals.third, 260, (__int64)str_Meshes_UCNL_s, ((Callback)*(__int64*)((char*)ptr + 0x38))(value));
+    BSsprintf_char_uint64((__int64)&locals.third, 260, (__int64)str_Meshes_UCNL_s, ((Callback)*(__int64*)(ptr + 0x38))(value));
     __int64 ptr3 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)&locals.third);
-    *(int*)((char*)obj2 + 8) = (unsigned int)*(int*)((char*)ptr3 + 8);
+    *(int*)(obj2 + 8) = (unsigned int)*(int*)(ptr3 + 8);
     __int64 value3 = ((__int64)(unsigned int)*(int*)((char*)ptr3 + 4) << 32) | (unsigned int)*(int*)ptr3;
     *(int*)obj2 = (unsigned int)value3;
-    *(int*)((char*)obj2 + 4) = (unsigned int)(__int64)((unsigned __int64)value3 >> 32);
+    *(int*)(obj2 + 4) = (unsigned int)(__int64)((unsigned __int64)value3 >> 32);
 }
 }   // namespace ns_BGSStaticCollection_GenerateNIFID
 
@@ -6877,7 +6877,7 @@ void* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_PageEnd(void* 
 // @f4 0x140305010
 namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* self) { return (Obj*)((char*)self + 0x80); }
+Obj* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* self) { return (Obj*)(self + 0x80); }
 }   // namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x140305020
@@ -6889,7 +6889,7 @@ void* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_PageEndT(void*
 // @f4 0x140305030
 namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* self) { return (Obj*)((char*)self + 0x80); }
+Obj* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* self) { return (Obj*)(self + 0x80); }
 }   // namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x140305040

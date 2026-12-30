@@ -518,7 +518,7 @@ public:
     unsigned int QSize() const { return size; }
 
     TItem& operator[](unsigned int auiIndex) { return static_cast<TItem*>(this->QBuffer())[auiIndex]; }
-    const TItem& operator[](unsigned int auiIndex) const { return static_cast<const TItem*>(this->QBuffer())[auiIndex]; }
+    const TItem& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PC_PDB_2019 layout: the small array, 0x80 (its block is the shared BSTSmallArrayHeapAllocator<112>)

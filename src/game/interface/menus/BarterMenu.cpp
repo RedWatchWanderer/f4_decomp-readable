@@ -2642,7 +2642,7 @@ struct Type3_8
 
 unsigned int BarterMenu_lambda_90691672_operator_call(Object* apThis, void*, unsigned int auiArg2)
 {
-	Type2_0* v0 = (Type2_0*)apThis->p0->p0;
+	Type2_0* v0 = apThis->p0->p0;
 	unsigned int hv0;
 	hv0 = 0;
 	Get(apThis->p0->p0->k0, (unsigned int)auiArg2, hv0);

@@ -1304,7 +1304,7 @@ struct BSTScatterTableDefaultKVStorage {
 template <class Key, class Value>
 BSTScatterTableDefaultKVStorage<Key, Value>::~BSTScatterTableDefaultKVStorage()
 {
-    hkbAnimationBindingWithTriggers* value = (hkbAnimationBindingWithTriggers*)this->Value.ptr;
+    hkbAnimationBindingWithTriggers* value = this->Value.ptr;
     if (value && value->flags) {
         unsigned long current, updated;
         do {

@@ -786,11 +786,11 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(__int64 obj, __int
     __int64 value7;
     __int64 fourth2;
     __int64 third2;
-    value4 = *(__int64*)((char*)obj + 8);
+    value4 = *(__int64*)(obj + 8);
     if (value4 != 0) {
         if (BSScript_Object_GetHandle(value4) == value2) {
             if ((unsigned int)BSFixedString_QLength(value3) != 0) {
-                if (BSScript_IsTypeOrParentType(value3, *(__int64*)((char*)obj + 8)) == 0) return;
+                if (BSScript_IsTypeOrParentType(value3, *(__int64*)(obj + 8)) == 0) return;
             }
             locals.fourth = value;
             locals.fifth = value3;
@@ -1510,7 +1510,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptDistanceEventHandl
     uint32_t value = 0;
     if (wrapper->node->shared) {
         shared = wrapper->node->shared;
-        _InterlockedIncrement(reinterpret_cast<long*>(&shared->refCount));
+        _InterlockedIncrement(&shared->refCount);
     }
     if (query->slot_60(&shared->field_10, &value)) {
         void* item = allocator->slot_38(0x40, owner);
@@ -1519,7 +1519,7 @@ void BSScript_Internal_BindCObject_TESObjectREFR_BGSGameScriptDistanceEventHandl
         }
     }
     if (shared) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&shared->refCount)) == 0) {
+        if (_InterlockedDecrement(&shared->refCount) == 0) {
             shared->destroy(1);
         }
     }
@@ -3584,7 +3584,7 @@ public:
     // src: PC_PDB_2019
     void Remove(uint32_t index, uint32_t count);
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

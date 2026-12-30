@@ -435,7 +435,7 @@ class BSTSmallArrayHeapAllocator
 public:
     const void* QBuffer() const
     {
-        return (uiAllocSize & 0x80000000) ? static_cast<const void*>(Buffer.LocalBuffer) : Buffer.pHeapBuffer;
+        return (uiAllocSize & 0x80000000) ? Buffer.LocalBuffer : Buffer.pHeapBuffer;
     }
 
     unsigned int uiAllocSize;   // 00
@@ -1080,7 +1080,7 @@ unsigned int TryRemoveBehaviorGraphSwap(const BShkbAnimationGraph& arAnimationGr
                                 {
                                     Object4* pStateClone = hkbBehaviorGraph_getNodeClone(pBehaviorGraph, pStateInfo);
                                     if (pStateClone != 0 &&
-                                        *(int32_t*)((uint8_t*)pStateClone + 0xf8) > 0 &&
+                                        *(int32_t*)(pStateClone + 0xf8) > 0 &&
                                         arSwapData.m_swapData[auiIndex].m8->mC0->mC0 != 0)
                                     {
                                         hkbStateMachine::ActiveTransitionInfo* pTransition = ((StateMachineClone*)pStateClone)->active.mData;
@@ -1303,7 +1303,7 @@ void CalculateStateIndexLookup(Object4* apArg1, Object* __restrict apArg2, void*
                 if (value6 > 0)
                 {
                     int value4 = value6;
-                    Object3* result = (Object3*)BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(apArg3);
+                    Object3* result = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(apArg3);
                     if (result)
                     {
                         result->m0 = value4 - 1;
@@ -1325,7 +1325,7 @@ void CalculateStateIndexLookup(Object4* apArg1, Object* __restrict apArg2, void*
                 Object5* sub2 = (Object5*)(((void**)apArg1->m0)[((unsigned __int64)(unsigned int)cur3) * 9 + 1]);
                 if ((((void**)apArg1->m0)[((unsigned __int64)(unsigned int)cur3) * 9 + 1]) != 0 && sub2->mc0)
                 {
-                    Object3* result2 = (Object3*)BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(apArg3);
+                    Object3* result2 = BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_32_Reserve(apArg3);
                     if (result2 != 0)
                     {
                         result2->m0 = cur3;
@@ -4080,7 +4080,7 @@ static inline void HkRemoveReference(void* p)
 
 Object2* BSTSmartPointer_operator_assign_BSBehaviorGraphSwapSingleton(Object2* apArg1, Object* apArg2)
 {
-    if ((void*)apArg2->m0 != (void*)apArg1->m0)
+    if (apArg2->m0 != apArg1->m0)
     {
         void* value3 = apArg2->m0;
         void* value4 = apArg1->m0;
@@ -4583,7 +4583,7 @@ void* hkbSymbolIdMap_scalar_deleting_dtor(Object* apArg1, int apArg2)
         {
             value2 = apArg1->ma;
         }
-        Object2* result2 = (Object2*)((Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        Object2* result2 = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         result2->m58->unk10(apArg1, value2);
         value5 = value2;
     }
@@ -4647,7 +4647,7 @@ uint32_t BSTArray_Add_SymbolMapCollection(SymbolMapArray* thisPtr, const SymbolM
     if (index != 0xFFFFFFFFu)
     {
         SmallArrayCore& core = thisPtr->ExtendedBuffer.Core;
-        void* storage = core.uiUsingInternalBuffer ? static_cast<void*>(&core.Buffer) : core.Buffer.pExternal;
+        void* storage = core.uiUsingInternalBuffer ? &core.Buffer : core.Buffer.pExternal;
         SymbolMapTuple* element = reinterpret_cast<SymbolMapTuple*>(
             static_cast<unsigned char*>(storage) + index * sizeof(SymbolMapTuple));
         if (element != nullptr)
@@ -5031,7 +5031,7 @@ struct BSTSmartPointer {
             for (;;) {
                 const uint32_t oldCount = graph->refCount.value;
                 newCount = (((oldCount - 1) ^ oldCount) & 0xffffu) ^ oldCount;
-                if (_InterlockedCompareExchange(reinterpret_cast<InterlockedLong*>(&graph->refCount.value),
+                if (_InterlockedCompareExchange(&graph->refCount.value,
                                                 static_cast<long>(newCount), static_cast<long>(oldCount))
                     == static_cast<long>(oldCount))
                     break;
@@ -5755,7 +5755,7 @@ void BSTObjectArena_ClearFront_hkRefPtr(Object* apArg1, unsigned char apArg2)
     value2->m0 = 0;
     Object3* value3 = apArg1->m0;
     (*(__int64*)&apArg1->m28) += 8;
-    if ((void*)apArg1->m28 >= (void*)&value3->m800)
+    if (apArg1->m28 >= (void*)&value3->m800)
     {
         BSTObjectArena_RemoveHeadPage_hkRefPtr(apArg1, apArg2);
     }

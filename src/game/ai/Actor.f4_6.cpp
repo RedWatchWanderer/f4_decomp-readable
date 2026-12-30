@@ -972,7 +972,7 @@ void Actor::ModifyMovementTypeBasedOnAnimationState(Movement::TypeData& arInOutM
 {
     BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount> spcontour;
     if (BGSAnimationSystemUtils::UseSpeedContoursForMovementCalculations(*this)
-        && AnimationSystemUtils::GetActiveContourFromHolder(*static_cast<const IAnimationGraphManagerHolder*>(this), spcontour))
+        && AnimationSystemUtils::GetActiveContourFromHolder(*this, spcontour))
     {
         lambda_8485bb643c65a7f99d9bba635dceec35 directionFindFunctor;
         for (uint32_t i = 0; i < 4; ++i)

@@ -302,7 +302,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - data);
         if (size == 1)
             Clear(false);
         else {

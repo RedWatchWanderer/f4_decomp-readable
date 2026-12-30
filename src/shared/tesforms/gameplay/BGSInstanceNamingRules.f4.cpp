@@ -641,7 +641,7 @@ public:
 
 
 private:
-    unsigned int GetIndex(BSTArrayIterator<T> aWhere) { return static_cast<unsigned int>(&(*aWhere) - static_cast<T*>(this->QBuffer())); }
+    unsigned int GetIndex(BSTArrayIterator<T> aWhere) { return static_cast<unsigned int>(&(*aWhere) - this->QBuffer()); }
 
     void DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
     {

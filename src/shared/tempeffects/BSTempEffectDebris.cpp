@@ -114,7 +114,7 @@ void TaskQueueInterface_QueueHavokRemove(uint8_t *, uint8_t *);
 
 inline uint32_t decref_18(int64_t * v1, int64_t * v3)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v3 + 8))(v3);
     }
@@ -146,11 +146,11 @@ void BSTempEffectDebris_dtor(uint8_t *self)
     v3 = *(int64_t * *)&((fields::BSTempEffectDebris *)self)->sp3D_m_pObject;
     if (v3 != (int64_t *)0x0) {
         v1 = v3 + 1;
-        if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {
+        if (_InterlockedDecrement((long *)&*v1) == 0) {
             (*(void (**)(int64_t *))(*v3 + 8))(v3);
         }
     }
-    BSTempEffect_dtor((uint8_t *)self);
+    BSTempEffect_dtor(self);
     return;
 }
 }   // namespace ns_BSTempEffectDebris_dtor

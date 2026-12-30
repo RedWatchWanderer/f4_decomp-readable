@@ -751,7 +751,7 @@ private:
 
         Name = qn->GetLocalName();
         PostProcessName(true);
-        Obj = (GASRefCountBase*)qn->Ns.GetPtr();
+        Obj = qn->Ns.GetPtr();
         Kind = static_cast<Abc::MultinameKind>(Kind & ~Abc::MN_NameLate & ~Abc::MN_NS_Multi);
     }
     // src: Scaleform GFx 4.3.28, Src/GFx/AS3/AS3_Object.cpp:653 (PostProcessName)

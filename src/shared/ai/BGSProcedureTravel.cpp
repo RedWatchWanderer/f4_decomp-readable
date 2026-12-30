@@ -832,7 +832,7 @@ unsigned __int64 BGSProcedureTravelExecState_ProcessHigh(unsigned __int64, Arg1*
 
 unsigned __int64 BGSProcedureTravelExecState_Process(unsigned __int64 auiArg0, Arg1* apArg1, unsigned char auiArg2)
 {
-	Type2_0* v0 = (Type2_0*)apArg1->p0->p0;
+	Type2_0* v0 = apArg1->p0->p0;
 	unsigned __int64 v1;
 	v1 = (unsigned __int64)apArg1->p0;
 	if (apArg1->p0->p0->u300)

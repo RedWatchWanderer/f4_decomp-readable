@@ -831,7 +831,7 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     T& operator[](uint32_t aIndex) { return static_cast<T*>(this->data)[aIndex]; }
-    const T& operator[](uint32_t aIndex) const { return static_cast<const T*>(this->data)[aIndex]; }
+    const T& operator[](uint32_t aIndex) const { return this->data[aIndex]; }
 };
 
 class MagicTarget {
@@ -1550,7 +1550,7 @@ bool FinishFrenzyFunctor_operator_call(Object* apArg1, void* apArg2)
     if (tmp != 0)
     {
         Object2* value4 = (Object2*)tmp;
-        if ((void*)tmp != (void*)apArg1->m0)
+        if (tmp != apArg1->m0)
         {
             void* value2 = tmp;
             Actor_RemoveFleeTarget(tmp, apArg1->m0);

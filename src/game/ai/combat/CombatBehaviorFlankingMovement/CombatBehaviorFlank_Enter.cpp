@@ -97,7 +97,7 @@ public:
 			const unsigned int uiAge = uiBits & BSUntypedPointerHandle<21, 5>::AGE_MASK;
 			BSHandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
 			arSmartPointerOut = static_cast<HandleType*>(rEntry.pPointer);
-			if (!rEntry.hBits.IsInUse() || rEntry.hBits.QAge() != uiAge || (static_cast<BSHandleRefObject*>(static_cast<HandleType*>(arSmartPointerOut))->m_uiRefCount >> 11) != uiIndex)
+			if (!rEntry.hBits.IsInUse() || rEntry.hBits.QAge() != uiAge || ((static_cast<HandleType*>(arSmartPointerOut))->m_uiRefCount >> 11) != uiIndex)
 				arSmartPointerOut = 0;
 		}
 		else
@@ -498,7 +498,7 @@ class BSTScatterTableBase
 {
 public:
 	BSTScatterTableBase()
-		: unknown004(0), unknown008(0), unknown00c(0), unknown010((uint8_t*)BSTScatterTableKernel_deadbeef_BSTTuple_uchar), fOuterRadius(0)
+		: unknown004(0), unknown008(0), unknown00c(0), unknown010(BSTScatterTableKernel_deadbeef_BSTTuple_uchar), fOuterRadius(0)
 	{
 	}
 

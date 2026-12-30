@@ -1530,7 +1530,7 @@ void hkbCompiledExpressionSet_dtor(hkbBlenderGeneratorInternalState_x* self)
 {
     hkArrayClear(self->weights, 4);
     hkArrayClear(self->children, 8);
-    new ((void*)self) hkBaseObject();
+    new (self) hkBaseObject();
 }
 }   // namespace ns_hkbCompiledExpressionSet_dtor
 
@@ -1950,7 +1950,7 @@ public:
     T* _bufAlloc(int& numInOut)
     {
         int numBytes = numInOut * int(sizeof(T));
-        T* p = static_cast<T*>(bufAlloc(numBytes));
+        T* p = bufAlloc(numBytes);
         numInOut = numBytes / int(sizeof(T));
         return p;
     }

@@ -167,5 +167,5 @@ extern const NiColorA NiColorA_WHITE; // the default sphere colour
 NiAVObject* BSTestObjects::CreateSphere(float afRadius, unsigned short aiSlices, unsigned short aiStacks, const NiColorA* apColor)
 {
 	const NiColorA& color = apColor ? *apColor : NiColorA_WHITE;
-	return (NiAVObject*)BSShaderUtil::GenerateSphere(afRadius, color, color, aiSlices, aiStacks);
+	return BSShaderUtil::GenerateSphere(afRadius, color, color, aiSlices, aiStacks);
 }

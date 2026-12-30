@@ -44,7 +44,7 @@ public:
 template <class T, class Alloc>
 class BSTArray : public Alloc, public BSTArrayBase {
 public:
-    BSTArray() { BSTArrayBase_ctor(static_cast<BSTArrayBase*>(this)); }
+    BSTArray() { BSTArrayBase_ctor(this); }
 
     ~BSTArray() {
         if (data) {
@@ -57,10 +57,10 @@ public:
                     ++item;
                 } while (--count);
             }
-            BSScrapArrayAllocator_Deallocate(static_cast<Alloc*>(this));
+            BSScrapArrayAllocator_Deallocate(this);
             size = 0;
         }
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
+        BSTArrayBase_dtor(this);
     }
 };
 
@@ -97,7 +97,7 @@ bool BSAnimationGraphManager::RemoveDependentManager(
     uint32_t boundCount = spBoundChannelA.size;
     ScrapChannelArray channelsToBind;
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> functor(&channelsToBind);
-    BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(&channelsToBind), &functor,
+    BSTArrayBase_InitialReserve(&channelsToBind, &functor,
                   boundCount + extraCount, sizeof(ChannelPtr));
     BSTArray_AppendTo_BSAnimationGraphChannel(&spBoundChannelA, &channelsToBind);
     BSTArray_AppendTo_BSAnimationGraphChannel(&arAdditionalChannelsToUnlink, &channelsToBind);

@@ -179,7 +179,7 @@ void Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor(Object* apArg1)
 {
     apArg1->m0 = Scaleform_Render_MatrixPoolImpl_MatrixPool_vftable;
     Object2* sub = (Object2*)&apArg1->m60;
-    if ((void*)sub->m8 != (void*)sub)
+    if (sub->m8 != sub)
     {
         Object3* value2;
         do
@@ -197,7 +197,7 @@ void Scaleform_Render_MatrixPoolImpl_MatrixPool_dtor(Object* apArg1)
                 Scaleform_Memory_pGlobalHeap->vf12(value6);
             }
             apArg1->m80 = value2;
-        } while ((void*)sub->m8 != (void*)sub);
+        } while (sub->m8 != sub);
     }
     if (apArg1->m80 != 0)
     {
@@ -429,7 +429,7 @@ MatrixPoolEntryHandle* Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEnt
         return nullptr;
 
     MatrixPoolHandlePage* page = (MatrixPoolHandlePage*)table->PartiallyFreePages.pNext;
-    MatrixPoolEntryHandle* freeEntry = (MatrixPoolEntryHandle*)page->pFreeList;
+    MatrixPoolEntryHandle* freeEntry = page->pFreeList;
     void* nextHeader = freeEntry->pHeader;
     ++page->UseCount;
     page->pFreeList = (MatrixPoolEntryHandle*)nextHeader;
@@ -440,10 +440,10 @@ MatrixPoolEntryHandle* Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEnt
         page->pPrev = (MatrixPoolListNode*)-1;
         page->pNext = (MatrixPoolListNode*)-1;
 
-        page->pPrev = (MatrixPoolListNode*)table->FullPages.pPrev;
+        page->pPrev = table->FullPages.pPrev;
         page->pNext = (MatrixPoolListNode*)&table->FullPages;
-        table->FullPages.pPrev->pNext = (MatrixPoolListNode*)page;
-        table->FullPages.pPrev = (MatrixPoolListNode*)page;
+        table->FullPages.pPrev->pNext = page;
+        table->FullPages.pPrev = page;
     }
     freeEntry->pHeader = header;
     return freeEntry;
@@ -3026,7 +3026,7 @@ extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData_D
 void* init_Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData()
 {
     Object* sub;
-    auto t1 = (uint8_t*)Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData_DataBytes_16;
+    auto t1 = Scaleform_Render_MatrixPoolImpl_HMatrix_DefaultMatrixData_DataBytes_16;
     sub = (Object*)(t1 + ((__int64)(Scaleform_Render_MatrixPoolImpl_HMatrixConstants_MatrixElementSizeTable_0_Offsets_4 << 4)));
     sub->m0 = Scaleform_Render_Matrix2x4_float_Identity;
     sub->m4 = Scaleform_Render_Matrix2x4_float_Identity_M_0_1;

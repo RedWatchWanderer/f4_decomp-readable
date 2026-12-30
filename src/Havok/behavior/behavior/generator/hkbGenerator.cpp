@@ -76,7 +76,7 @@ void* hkbGenerator_updateSync(Object* apArg1)
 {
     if (apArg1->m78 == 0)
     {
-        Object2* result = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* result2 = result->m58->vf1(0xa8);
         void* value4 = result2;
         if (result2 != 0)

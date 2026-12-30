@@ -340,7 +340,7 @@ void BSFlattenedBoneTree::CopyMembers(BSFlattenedBoneTree* apDest, NiCloningProc
         if (apDest->pBoneA[i].spGBNode)
         {
             NiObject* pClonedObject = 0;
-            arCloning.m_kCloneMap.GetAt((NiObject*)apDest->pBoneA[i].spGBNode.getPtr(), pClonedObject);
+            arCloning.m_kCloneMap.GetAt(apDest->pBoneA[i].spGBNode.getPtr(), pClonedObject);
             apDest->pBoneA[i].spGBNode = (NiNode*)pClonedObject;
         }
     }

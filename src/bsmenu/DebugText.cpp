@@ -268,7 +268,7 @@ struct DebugText
     {
         const size_t rowPositionsOffset = 0x44;
         return reinterpret_cast<const int32_t*>(
-            reinterpret_cast<const uint8_t*>(this) + rowPositionsOffset);
+            this + rowPositionsOffset);
     }
 
     void VAPrintX(int32_t x, int32_t row, uint32_t color,

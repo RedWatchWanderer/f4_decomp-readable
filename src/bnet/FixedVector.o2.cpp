@@ -1744,7 +1744,7 @@ Entry10* bnet_impl_FixedVector_StaticBuffer_JsonSubString_40_1_2(Entry10* apThis
 struct Obj {
     char m_pad[1];
 };
-void* bnet_impl_FixedVector_StaticBuffer_UgcComment(Obj* self, __int64 i) { return (char*)self + 0x20 + i * 0x4a0; }
+void* bnet_impl_FixedVector_StaticBuffer_UgcComment(Obj* self, __int64 i) { return self + 0x20 + i * 0x4a0; }
 
 // @f4 0x1426b2420
 // src: REASONED returns the last slot address using external storage or the buffer embedded in the object.

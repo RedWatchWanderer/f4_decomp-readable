@@ -297,7 +297,7 @@ void Profiler::UnregisterStackForProfile(unsigned int auiStackID)
                     break;
                 }
                 node = node->next;
-            } while (node && node != (BSLogEntry*)pListEnd);
+            } while (node && node != pListEnd);
         }
     }
 

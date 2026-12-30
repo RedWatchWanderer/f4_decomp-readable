@@ -181,13 +181,13 @@ void GFxConvertHandler::HandleEvent(const ButtonEvent* apEvent)
         if (apEvent->IsDown()) {
             unsigned int uiButton = apEvent->uiIDCode;
             if (uiButton - 1 <= 1) {
-                pEvent = (Scaleform::GFx::Event*)GetMouse(2, uiButton, 0.0f);
+                pEvent = GetMouse(2, uiButton, 0.0f);
             } else if ((uiButton - 0x800 & 0xfffffeff) == 0) {
                 float fDelta = uiButton == 0x800 ? 1.0f : -1.0f;
-                pEvent = (Scaleform::GFx::Event*)GetMouse(4, 0, fDelta);
+                pEvent = GetMouse(4, 0, fDelta);
             }
         } else if (apEvent->IsUp() && apEvent->uiIDCode - 1 <= 1) {
-            pEvent = (Scaleform::GFx::Event*)GetMouse(3, apEvent->uiIDCode, 0.0f);
+            pEvent = GetMouse(3, apEvent->uiIDCode, 0.0f);
         }
     } else if ((apEvent->eType == 0 && (!BSInputDeviceManager_QUsingGamepad(BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || BSTSingletonSDMBase_pinstanceS_ControlMap->ucTextEntryCount > 0)) || apEvent->eType == 2) {
         unsigned int uiCode = 0;

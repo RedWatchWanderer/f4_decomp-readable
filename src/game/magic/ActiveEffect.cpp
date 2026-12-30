@@ -480,7 +480,7 @@ public:
 void ActiveEffect::AdjustForPerks(Actor *apCaster, MagicTarget *apTarget) {
   Actor *ptarget = apTarget ? MagicTarget_GetTargetAsActor(apTarget) : 0;
   BGSObjectInstance spellInstance(reinterpret_cast<TESForm *>(pSpell), 0);
-  BGSObjectInstance targetInstance(reinterpret_cast<TESForm *>(ptarget), 0);
+  BGSObjectInstance targetInstance(ptarget, 0);
   if (apCaster) {
     BGSEntryPoint_HandleEntryPoint(0x1e, apCaster, &spellInstance, &targetInstance, &fDuration);
     BGSEntryPoint_HandleEntryPoint(0x1d, apCaster, &spellInstance, &targetInstance, &fMagnitude);
@@ -1796,7 +1796,7 @@ extern char* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 void ActiveEffect_ClearTarget(char* self)
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    uint8_t value2 = *reinterpret_cast<uint8_t*>((value1 + 0x100D));
+    uint8_t value2 = *((value1 + 0x100D));
     if (value2 == 0) {
         ActiveEffect_StopHitEffects();
         char* value4 = *reinterpret_cast<char**>((self + 0x58));
@@ -2557,7 +2557,7 @@ void MagicTarget_ForEachActiveEffect_CollectUsedUniqueIDsFunctor(char* self, cha
     char* value1 = *reinterpret_cast<char**>(self);
     char* result2 = (*reinterpret_cast<char* (***)(char*)>(self))[7](self);
     if (result2 != 0) {
-        *reinterpret_cast<uint8_t*>((result2 + 0x18)) += 1;
+        *((result2 + 0x18)) += 1;
         BSTArray_ForEach_CollectUsedUniqueIDsFunctor(result2, arFunc);
         *reinterpret_cast<uint8_t*>((result2 + 0x18)) -= 1;
     }
@@ -3176,7 +3176,7 @@ int FindAppropriateDisplaceEffect_operator_call(Matcher* apMatcher, Effect** app
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t StopHitEffectsVisitor_operator_call(void* arg0, char* arg1)
 {
-    *reinterpret_cast<uint8_t*>((arg1 + 0x40)) = 0x1;
+    *((arg1 + 0x40)) = 0x1;
     *reinterpret_cast<char**>((arg1 + 0x30)) = 0;
     return 1;
 }

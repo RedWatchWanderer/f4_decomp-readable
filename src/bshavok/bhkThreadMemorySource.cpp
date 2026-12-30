@@ -203,7 +203,7 @@ public:
 
 uint32_t bhkThreadMemorySource::getAllocatedSize(void* ptr, uint32_t size)
 {
-    if ((char*)ptr >= begin && (char*)ptr < end)
+    if (ptr >= begin && (char*)ptr < end)
         return (size + 15) & ~15u;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

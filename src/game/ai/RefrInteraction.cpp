@@ -577,7 +577,7 @@ class BSHandleRefObject : public NiRefObject {
   public:
     virtual void DeleteThis() throw();
     void Release() throw() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff))
+        if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
             DeleteThis();
     }
 };
@@ -819,7 +819,7 @@ class BSHandleRefObject : public NiRefObject {
 public:
   virtual void DeleteThis() throw();
   void Release() throw() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
+    if (!(_InterlockedDecrement(&m_uiRefCount) &
           0x3ff))
       DeleteThis();
   }
@@ -1271,7 +1271,7 @@ bool TESObjectREFR_GetInteraction(uint8_t *, uint8_t *);
 
 inline void decref_21(int64_t * v1, int64_t * home_8)
 {
-    if (_InterlockedDecrement((long *)&*(int *)v1) == 0) {
+    if (_InterlockedDecrement((long *)&*v1) == 0) {
         (*(void (**)(int64_t *, uint64_t))*home_8)(home_8,1);
     }
 }

@@ -317,10 +317,10 @@ int png_get_pixels_per_inch(__int64 value, __int64 obj)
     __int64 value3;
     if (value == 0) goto done;
     if (obj == 0) goto done;
-    if ((*(unsigned char*)((char*)obj + 8) & 128) == 0) goto done;
-    if (*(unsigned char*)((char*)obj + 0x90) != 1) goto done;
-    value2 = *(int*)((char*)obj + 0x88);
-    if (value2 != *(int*)((char*)obj + 0x8c)) goto done;
+    if ((*(unsigned char*)(obj + 8) & 128) == 0) goto done;
+    if (*(unsigned char*)(obj + 0x90) != 1) goto done;
+    value2 = *(int*)(obj + 0x88);
+    if (value2 != *(int*)(obj + 0x8c)) goto done;
     if (value2 <= 2147483647) goto done2;
     again:
     return 0;
@@ -381,9 +381,9 @@ int png_get_y_pixels_per_inch(__int64 value, __int64 obj)
     __int64 value3;
     if (value == 0) goto done;
     if (obj == 0) goto done;
-    if ((*(unsigned char*)((char*)obj + 8) & 128) == 0) goto done;
-    if (*(unsigned char*)((char*)obj + 0x90) != 1) goto done;
-    value2 = *(int*)((char*)obj + 0x8c);
+    if ((*(unsigned char*)(obj + 8) & 128) == 0) goto done;
+    if (*(unsigned char*)(obj + 0x90) != 1) goto done;
+    value2 = *(int*)(obj + 0x8c);
     if (value2 <= 2147483647) goto done2;
     again:
     return 0;

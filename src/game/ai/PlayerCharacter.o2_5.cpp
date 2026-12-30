@@ -6752,7 +6752,7 @@ int PlayerCharacter_lambda_1027b657_operator_call(Object* apArg1, Object2* apArg
         if (result != 0)
         {
             void* value6 = value4->m8;
-            Object6* result2 = (Object6*)BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(value4->m0);
+            Object6* result2 = BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_Reserve_Workshop(value4->m0);
             if (result2 != 0)
             {
                 result2->m0 = value6;
@@ -7890,7 +7890,7 @@ void BSTArray<MagicItem *, BSTSmallArrayHeapAllocator<32>>::ConditionalRemove<
                                 : static_cast<MagicItem **>(heap)));
         if (size == 1) {
           if ((local ? reinterpret_cast<MagicItem **>(buffer)
-                     : static_cast<MagicItem **>(heap)))
+                     : heap))
             size = 0;
         } else {
           unsigned remaining = size - index - 1;

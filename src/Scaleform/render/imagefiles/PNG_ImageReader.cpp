@@ -740,10 +740,10 @@ __int64 Scaleform_Render_PNG_FileReader_ReadImageSource(__int64 unused, __int64 
             ptr = ((VObject*)Scaleform_Memory_pGlobalHeap)->Unk_0A((int)(unsigned int)(0 + 72), 0);
             result = ptr;
             if (ptr != 0) {
-                Scaleform_Render_FileImageSource_ctor(ptr, obj, (unsigned int)*(int*)((char*)obj2 + 0x20), 0);
+                Scaleform_Render_FileImageSource_ctor(ptr, obj, (unsigned int)*(int*)(obj2 + 0x20), 0);
                 value = result;
-                *(int*)((char*)result + 0x38) = 0;
-                *(__int64*)((char*)result + 0x40) = 0;
+                *(int*)(result + 0x38) = 0;
+                *(__int64*)(result + 0x40) = 0;
                 *(__int64*)result = (__int64)Scaleform_Render_PNG_PNGFileImageSource_vftable;
                 if (Scaleform_Render_PNG_PNGFileImageSource_ReadHeader(value) != 0) goto done;
                 ((Callback2)*(__int64*)((char*)*(__int64*)result + 0x10))(result);

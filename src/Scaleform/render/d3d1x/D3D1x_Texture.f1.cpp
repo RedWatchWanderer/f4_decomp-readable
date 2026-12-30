@@ -216,9 +216,9 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
     RenderTargetImpl* target = pRendererData->pTarget;
     if (pFormatSource)
     {
-        uint32_t fmt = ((FormatSource*)pFormatSource)->vtable->GetFormat(pFormatSource);
+        uint32_t fmt = (pFormatSource)->vtable->GetFormat(pFormatSource);
         fmt &= 0xffefffff;
-        pHWTexture = ((RenderTargetImpl*)target)->vtable->GetTexture(target, fmt);
+        pHWTexture = (target)->vtable->GetTexture(target, fmt);
     }
 
     if (!pHWTexture)
@@ -230,7 +230,7 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
             {
                 if (entry->field4 == texDesc.field10)
                 {
-                    pHWTexture = ((RenderTargetImpl*)target)->vtable->GetTexture(target, entry->field0);
+                    pHWTexture = (target)->vtable->GetTexture(target, entry->field0);
                     break;
                 }
             }
@@ -264,7 +264,7 @@ bool Scaleform::Render::D3D1x::Texture::Initialize(ID3D11Texture2D* ptexture)
         return false;
     }
     state = 2;
-    return ((Scaleform::Render::Texture*)this)->Scaleform::Render::Texture::Initialize();
+    return (this)->Scaleform::Render::Texture::Initialize();
 }
 }   // namespace ns_Scaleform_Render_D3D1x_Texture_Initialize_ID3D11Texture2D
 

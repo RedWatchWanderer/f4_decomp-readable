@@ -1386,7 +1386,7 @@ void ActorMagicCaster_DetachCastingArt(Object* apThis, unsigned char auiArg1)
 	IAnimationGraphManagerHolder_ClearAnimationGraphManager(&apThis->k48);
 	}
 	ActorMagicCaster_DetachEnchantmentVisuals(apThis);
-	Type1_b0* pb02 = (Type1_b0*)apThis->pb0;
+	Type1_b0* pb02 = apThis->pb0;
 	if (pb02)
 	{
 	IOManager_TryCancelTask(pIOManager_2, pb02, 0);
@@ -5148,7 +5148,7 @@ namespace ns_BSTArray_MagicSystem_CastingSource_BSTSmallArrayHeapAllocator_4_Add
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 
     uint32_t capacity;  // 00
     uint32_t pad04;

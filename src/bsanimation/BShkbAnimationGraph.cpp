@@ -959,8 +959,8 @@ void BShkbAnimationGraph_BeforeWholePhysicsUpdate(Graph* graph, void* workingMem
     }
 
     if (!scratch.flag) {
-        if ((*reinterpret_cast<int*>(&MemoryManager_Instance_uiinitFence)) != 2)
-            MemoryManager_UpdateInitState((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), (void*)(reinterpret_cast<int*>(&MemoryManager_Instance_uiinitFence)));
+        if ((*&MemoryManager_Instance_uiinitFence) != 2)
+            MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), (void*)(&MemoryManager_Instance_uiinitFence));
         Heap* heap =MemoryManager_GetThreadScrapHeap(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer));
         ScrapHeap_Deallocate(heap, scratchPtr);
     }
@@ -1190,7 +1190,7 @@ void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
     int64_t *pl4 = *(int64_t **)(characterInstance_m_setup_m_pntr + 0x20);
     if (pl4 != (int64_t *)0x0) {
         uint64_t u5 = *(uint64_t *)&((fields::BShkbAnimationGraph *)self)->spSkeletonRoot_m_pObject;
-        HkAddReference((void *)pl4);
+        HkAddReference(pl4);
         int64_t *h8 = pl4;
         int64_t *s28[4];
         NonTransControllerTargetFinder_ctor((int64_t *)s28, (int64_t *)&h8, u5);
@@ -1213,7 +1213,7 @@ void BShkbAnimationGraph_RescanNonTransTargets(int64_t self)
                 }
             }
         }
-        HkRemoveReference((void *)pl4);
+        HkRemoveReference(pl4);
     }
 }
 }   // namespace ns_BShkbAnimationGraph_RescanNonTransTargets
@@ -1327,9 +1327,9 @@ class hkaSkeletonUtils { public: static void blendPoses(unsigned,const hkQsTrans
 class hkbGeneratorOutputUtils { public: static void blendOutputs(const hkaSkeleton*,const hkbGeneratorOutput&,const hkbGeneratorOutput&,float,hkbGeneratorOutput&); };
 void SetNumData(hkbGeneratorOutput&,unsigned,const hkaSkeleton*);
 class BShkbAnimationGraph { unsigned short BlendPoses(float,hkbGeneratorOutput&,unsigned short) const;
-    const hkaSkeleton* skeleton() const { return *(const hkaSkeleton**)(*(char**)((char*)this+0x240)+0x20); }
-    hkbGeneratorOutput& previous() const { return **(hkbGeneratorOutput**)((char*)this+0x398); }
-    hkbGeneratorOutput& current() const { return **(hkbGeneratorOutput**)((char*)this+0x390); }
+    const hkaSkeleton* skeleton() const { return *(const hkaSkeleton**)(*(char**)(this+0x240)+0x20); }
+    hkbGeneratorOutput& previous() const { return **(hkbGeneratorOutput**)(this+0x398); }
+    hkbGeneratorOutput& current() const { return **(hkbGeneratorOutput**)(this+0x390); }
 };
 // src: PC_PDB_2019 0x14161e410
 unsigned short BShkbAnimationGraph::BlendPoses(float afPercent,hkbGeneratorOutput& arBlendedOutput,unsigned short ausNumBones) const {
@@ -1389,7 +1389,7 @@ void Owner::BShkbAnimationGraph_ResetGeneratingInternals()
 // @f4 0x141620eb0
 namespace ns_BShkbAnimationGraph_GetProjectNameImpl {
 struct Obj { char m_pad[1]; };
-Obj* BShkbAnimationGraph_GetProjectNameImpl(Obj* self) { return (Obj*)((char*)self + 0x360); }
+Obj* BShkbAnimationGraph_GetProjectNameImpl(Obj* self) { return (Obj*)(self + 0x360); }
 }   // namespace ns_BShkbAnimationGraph_GetProjectNameImpl
 
 // @f4 0x141621380
@@ -1599,7 +1599,7 @@ void BShkbAnimationGraph::GenerateImpl(BSScrapArray<BSTTuple<BSFixedString, BSFi
     float fLocal = 1.0f;
     (void)fLocal;
 
-    hkbCharacterSetup* pSetup = static_cast<hkbCharacterSetup*>(CharacterInstance.m_setup);
+    hkbCharacterSetup* pSetup = CharacterInstance.m_setup;
     if (pSetup && pSetup->m_animationSkeleton)
     {
         hkbBehaviorGraph* pGraph = sphkbBehaviorGraph;
@@ -4716,7 +4716,7 @@ template <int N>
 class BSTSmallArrayHeapAllocator
 {
 public:
-    void* QBuffer() { return (uiAllocSize & 0x80000000) ? static_cast<void*>(cLocalBuffer) : pHeapBuffer; }
+    void* QBuffer() { return (uiAllocSize & 0x80000000) ? cLocalBuffer : pHeapBuffer; }
     uint32_t QAllocSize() const { return uiAllocSize & 0x7FFFFFFF; }
 
     uint32_t uiAllocSize;
@@ -10291,7 +10291,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkbAssetBundle(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 

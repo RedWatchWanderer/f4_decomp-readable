@@ -939,9 +939,9 @@ public:
 namespace Scaleform { namespace GFx {
 ImageShapeCharacterDef::ImageShapeCharacterDef(ImageResource* pimage, ImageCreator* imgCreator, bool bilinear)
 {
-    Ptr<Render::ShapeDataFloat> shapeData = *new((Scaleform::MemAddressPtr)((void*)this)) Render::ShapeDataFloat();
+    Ptr<Render::ShapeDataFloat> shapeData = *new((Scaleform::MemAddressPtr)(this)) Render::ShapeDataFloat();
     Render::FillStyleType fill;
-    fill.pFill = *new((Scaleform::MemAddressPtr)((void*)this)) Render::ComplexFill();
+    fill.pFill = *new((Scaleform::MemAddressPtr)(this)) Render::ComplexFill();
     if (pimage)
     {
         Ptr<Render::Image> img;
@@ -984,9 +984,9 @@ ImageShapeCharacterDef::ImageShapeCharacterDef(ImageResource* pimage, ImageCreat
         shapeData->ClosePath();
         shapeData->EndPath();
         shapeData->EndShape();
-        Ptr<ShapeMeshProvider> pr = *new((Scaleform::MemAddressPtr)((void*)this)) Render::ShapeMeshProvider(shapeData);
+        Ptr<ShapeMeshProvider> pr = *new((Scaleform::MemAddressPtr)(this)) Render::ShapeMeshProvider(shapeData);
         pShape = shapeData.GetPtr();
-        pShapeMeshProvider = *new((Scaleform::MemAddressPtr)((void*)this)) ShapeMeshProvider(pShape);
+        pShapeMeshProvider = *new((Scaleform::MemAddressPtr)(this)) ShapeMeshProvider(pShape);
     }
     else
         LogDebugMessage(Log_Warning, "Image is null in ImageShapeCharacterDef ctor.");

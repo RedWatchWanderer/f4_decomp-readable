@@ -222,7 +222,7 @@ RefCountedNode** BSFixedString_ctor(RefCountedNode** handle)
     if ((flags & 1) == 0) {
         BSFixedString_QEmptyString_empty = 0;
         BSFixedString_QEmptyString_local_static_guard = flags | 1;
-        GetEntry_char(&BSFixedString_QEmptyString_empty, reinterpret_cast<uint8_t*>(&str_empty), 0);
+        GetEntry_char(&BSFixedString_QEmptyString_empty, &str_empty, 0);
         atexit_atonexit(&atexit_BSFixedString_QEmptyString_empty);
     }
 

@@ -145,7 +145,7 @@ struct SmartRef {
     SmartRef() throw() : ptr(0) {}
     explicit SmartRef(TESObjectREFR* p) throw() : ptr(p)
     {
-        if (ptr) _InterlockedIncrement(&static_cast<BSHandleRefObject*>(ptr)->refCount);
+        if (ptr) _InterlockedIncrement(&ptr->refCount);
     }
     ~SmartRef() throw()
     {

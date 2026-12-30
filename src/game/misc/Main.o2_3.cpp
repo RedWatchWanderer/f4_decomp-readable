@@ -465,7 +465,7 @@ bool Main_StartUp()
     if (!BSTSingletonSDMBase_pinstanceS_BSFaceGenManager) {
         BSTSingletonSDMBase_pinstanceS_BSFaceGenManager = BSFaceGenManager_ctor(&BSTSingletonSDMOpStaticBuffer_BSFaceGenManager_QBuffer_cBuffer);
     }
-    BSFadeNode_pApplicationDefinedFrustrumTest = (void*)ScenegraphUtils_IsRigidBodyActive;
+    BSFadeNode_pApplicationDefinedFrustrumTest = ScenegraphUtils_IsRigidBodyActive;
     BSPointerHandleManager_BSUntypedPointerHandle_21_5_InitSDM();
 
     saved = etMemContextS;
@@ -530,12 +530,12 @@ bool Main_StartUp()
         BSTSingletonSDMBase_pinstanceS_NonActorMagicCaster = NonActorMagicCaster_Manager_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_NonActorMagicCaster);
     }
     LoadedAreaBound_InitSDM();
-    BSSoundHandle_pfnAddMovingSoundCallback = (void*)BSFadeNode_AddMovingSoundCallback;
+    BSSoundHandle_pfnAddMovingSoundCallback = BSFadeNode_AddMovingSoundCallback;
     RegisterBethesdaSceneObjectFactories();
-    NiSearchPath_spSearchPathCreateCallback = (void*)BSSearchPath_GetBSSearchPath;
-    BSSystemUtility_QInstance()->unk98 = (void*)SystemUtilityEventNotificationCallback;
+    NiSearchPath_spSearchPathCreateCallback = BSSearchPath_GetBSSearchPath;
+    BSSystemUtility_QInstance()->unk98 = SystemUtilityEventNotificationCallback;
     BSSystemUtility_QInstance();
-    BSSaveDataSystemUtility_QInstance()->unk08 = (void*)SystemUtilitySaveDataEventCallback;
+    BSSaveDataSystemUtility_QInstance()->unk08 = SystemUtilitySaveDataEventCallback;
     BSSystemUtility_QInstance();
     BSMsgDialogSystemUtility_QInstance()->unk10 = &SystemUtilityDialogIdleCallback;
 
@@ -614,11 +614,11 @@ bool Main_StartUp()
     }
     BSGraphics_Renderer_Lock(&BSGraphics_gRenderer);
     BSFadeNode_fActorAlphaFadeSeconds = fActorAlphaFadeSeconds_uValue_str;
-    BSShaderManager_pTimerFunction = (void*)ShaderTimer;
+    BSShaderManager_pTimerFunction = ShaderTimer;
     BSShaderManager_pShaderErrorCallback = 0;
     BSShaderManager_bUseHardDriveCache = bUseHardDriveCache_uValue_str;
     BSShaderManager_bDisplayLODLand = bDisplayLODLandINI_uValue_str;
-    BSShaderManager_pGarbageCollectorCallback = (void*)ShaderGarbageCollectorAdd;
+    BSShaderManager_pGarbageCollectorCallback = ShaderGarbageCollectorAdd;
     SetUnhandledExceptionFilter(&NoWin32FaultHandler);
     Main_InitSceneGraph(appMain);
     Main_Init_UI_Systems();
@@ -2217,7 +2217,7 @@ extern "C" void Main_CreateMenuRootNode()
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    void* obj = static_cast<void*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x170, 0x10, true));
+    void* obj = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x170, 0x10, true);
     if (obj != nullptr) {
         obj = SceneGraph_ctor(obj, str_Menu, true, 0);
     }
@@ -3212,7 +3212,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_PipboyCompanionService;
 
 extern "C" void Main_OnCompanionEnabledSettingChanged(void* self)
 {
-    if (*reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(self) + 8) != 0) {
+    if (*(reinterpret_cast<uint8_t*>(self) + 8) != 0) {
         return;
     }
     if (BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover != nullptr) {
@@ -3240,7 +3240,7 @@ uint32_t InitTESThread_ThreadProc(char* self)
     char* value2 = Main_spWorldRoot;
     char* value3 = appMain;
     Main_InitTES(value3, value2);
-    *reinterpret_cast<uint8_t*>((self + 0x48)) = 0x0;
+    *((self + 0x48)) = 0x0;
     BSThread_Exit(self, 0);
     return 0;
 }

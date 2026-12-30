@@ -403,8 +403,8 @@ BSTArray<MovementAvoidBoxOperation, BSTArrayHeapAllocator>::~BSTArray() {
         this->Deallocate();
         this->size = 0;
     }
-    BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
-    BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(this));
+    BSTArrayBase_dtor(this);
+    BSTArrayHeapAllocator_dtor(this);
 }
 }   // namespace ns_BSTArray_MovementAvoidBoxOperation_BSTArrayHeapAllocator_dtor
 

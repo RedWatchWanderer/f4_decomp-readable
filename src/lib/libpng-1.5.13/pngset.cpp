@@ -152,7 +152,7 @@ void png_set_sBIT(void* owner, void* target, const void* value)
 {
     if (owner && target) {
         *reinterpret_cast<uint32_t*>(static_cast<char*>(target) + 0x58) = *reinterpret_cast<const uint32_t*>(value);
-        *reinterpret_cast<uint8_t*>(static_cast<char*>(target) + 0x5c) = *reinterpret_cast<const uint8_t*>(static_cast<const char*>(value) + 4);
+        *(static_cast<char*>(target) + 0x5c) = *reinterpret_cast<const uint8_t*>(static_cast<const char*>(value) + 4);
         *reinterpret_cast<uint32_t*>(static_cast<char*>(target) + 8) |= 2;
     }
 }

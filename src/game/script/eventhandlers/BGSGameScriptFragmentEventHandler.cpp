@@ -2483,7 +2483,7 @@ public:
     void deallocate(T* p, size_t) throw() {}
 
     void construct(T* p, const T& val) throw() {
-        new ((void*)p) T(val);
+        new (p) T(val);
     }
     void destroy(T* p) throw() {
         p->~T();
@@ -2569,7 +2569,7 @@ FuncLayout* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleAc
     scratch.value = 0;
     BSTThreadScrapSTLAllocator<ImplType> al(alloc);
     ImplType* mem = al.allocate(1);
-    dst->impl = new ((void*)mem) ImplType(arg, alloc);
+    dst->impl = new (mem) ImplType(arg, alloc);
     return dst;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleActorArgument
@@ -2647,7 +2647,7 @@ public:
     void deallocate(T* p, size_t) throw() {}
 
     void construct(T* p, const T& val) throw() {
-        new ((void*)p) T(val);
+        new (p) T(val);
     }
     void destroy(T* p) throw() {
         p->~T();
@@ -2734,7 +2734,7 @@ FuncLayout* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleOb
     scratch.value = 0;
     BSTThreadScrapSTLAllocator<FuncImpl> al(alloc);
     FuncImpl* mem = al.allocate(1);
-    dst->impl = new ((void*)mem) FuncImpl(arg);
+    dst->impl = new (mem) FuncImpl(arg);
     return dst;
 }
 }   // namespace ns_std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_SingleObjectRefrHandleArgument
@@ -4411,7 +4411,7 @@ public:
     void deallocate(T* p, size_t) throw() {}
 
     void construct(T* p, const T& val) throw() {
-        new ((void*)p) T(val);
+        new (p) T(val);
     }
     void destroy(T* p) throw() {
         p->~T();
@@ -4477,7 +4477,7 @@ void std_Func_class_Reset_alloc_SingleObjectRefrHandleArgument(void* self, GameS
     FuncImpl* mem = al.allocate(1);
     FuncImpl** pSlot = reinterpret_cast<FuncImpl**>(static_cast<char*>(self) + 0x18);
     if (mem) {
-        new (reinterpret_cast<void*>(mem)) FuncImpl(val);
+        new (mem) FuncImpl(val);
         *pSlot = mem;
     } else {
         *pSlot = 0;
@@ -6525,7 +6525,7 @@ void* std_Func_impl_Copy_TopicInfoEventArguments(Entry* src, void* mem)
     Entry* dst = (Entry*)mem;
     if (dst != nullptr)
     {
-        dst->vtable = (void*)std_Func_impl_vftable_TopicInfoEventArguments;
+        dst->vtable = std_Func_impl_vftable_TopicInfoEventArguments;
         dst->ref = src->ref;
         Ref* r = src->ref;
         if (r != nullptr)

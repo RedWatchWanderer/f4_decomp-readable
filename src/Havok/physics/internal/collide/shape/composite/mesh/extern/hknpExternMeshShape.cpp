@@ -15986,7 +15986,7 @@ class hkRelArray
 public:
     __forceinline const T* begin() const
     {
-        return reinterpret_cast<const T*>(reinterpret_cast<const char*>(this) + m_offset);
+        return (reinterpret_cast<const char*>(this) + m_offset);
     }
     __forceinline T* begin()
     {

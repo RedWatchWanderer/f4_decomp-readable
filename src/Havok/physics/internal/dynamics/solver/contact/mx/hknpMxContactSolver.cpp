@@ -2014,7 +2014,7 @@ int hknpMxJacobianSorter::MxJacobianElement::initAndReserveEntry(uint32_t bodyId
 
     if (offset + 0x150 <= 0xfe0)
     {
-        jacobians = (hknpMxContactJacobianBase<1>*)((uint8_t*)jacWriter->m_currentBlock + 0x20 + offset);
+        jacobians = (hknpMxContactJacobianBase<1>*)(jacWriter->m_currentBlock + 0x20 + offset);
     }
     else
     {

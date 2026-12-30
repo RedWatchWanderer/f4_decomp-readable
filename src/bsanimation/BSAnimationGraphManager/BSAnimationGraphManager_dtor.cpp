@@ -31,7 +31,7 @@ public:
 template <unsigned int Bytes>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore {
 public:
-    void* GetBuffer() throw() { return (uiCapacityAndFlags >> 31) ? static_cast<void*>(local) : heap; }
+    void* GetBuffer() throw() { return (uiCapacityAndFlags >> 31) ? local : heap; }
     union {
         void* heap;
         char local[Bytes];

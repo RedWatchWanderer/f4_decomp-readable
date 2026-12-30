@@ -154,7 +154,7 @@ bool DoesNearFrustumCenterIntersectWaterPlane(NiCamera const& arCamera, TESWater
     {
         NiPointer<TESObjectREFR> spWater;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hwater, spWater);
-        arWaterForm = static_cast<TESBoundObject*>(spWater->data.pObjectReference)->GetWaterType();
+        arWaterForm = spWater->data.pObjectReference->GetWaterType();
     }
     else
     {

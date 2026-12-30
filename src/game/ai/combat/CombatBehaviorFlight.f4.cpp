@@ -1737,7 +1737,7 @@ public:
         bLocal = 1;
     }
 
-    void* QBuffer() { return bLocal ? static_cast<void*>(aLocal) : pHeap; }
+    void* QBuffer() { return bLocal ? aLocal : pHeap; }
 
     union
     {

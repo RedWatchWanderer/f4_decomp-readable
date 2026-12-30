@@ -1385,7 +1385,7 @@ void* Object::AlchemyItem_GetData()
 // @f4 0x14006acb0
 namespace ns_AlchemyItem_GetData_2 {
 struct Obj { char m_pad[1]; };
-Obj* AlchemyItem_GetData_2(Obj* self) { return (Obj*)((char*)self + 0x1a8); }
+Obj* AlchemyItem_GetData_2(Obj* self) { return (Obj*)(self + 0x1a8); }
 }   // namespace ns_AlchemyItem_GetData_2
 
 // @f4 0x14006acc0

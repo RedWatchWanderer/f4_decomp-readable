@@ -408,13 +408,13 @@ struct BSSafeSleep {
 template<> struct BSAutoLockDefaultPolicy<BSNonReentrantSpinLock> {
     static void Lock(BSNonReentrantSpinLock& arLock) {
         BSSafeSleep sleep;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&arLock.uiLock), 1, 0))
+        while (_InterlockedCompareExchange(&arLock.uiLock, 1, 0))
             sleep.Wait();
         _mm_mfence();
     }
     static void Unlock(BSNonReentrantSpinLock& arLock) {
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&arLock.uiLock), 0);
+        _InterlockedExchange(&arLock.uiLock, 0);
     }
 };
 
@@ -2185,7 +2185,7 @@ void BSResource_EntryQueue_BSResource_IEntryDB_PostFlushNotify_Push(FreeList* li
     }
     _mm_mfence();
 
-    *(void**)list->tail = item;
+    *list->tail = item;
     list->tail = (void**)((char*)item + 0x10);
 
     _mm_mfence();

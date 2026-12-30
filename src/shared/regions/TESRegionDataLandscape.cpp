@@ -50,7 +50,7 @@ void* TESRegionDataLandscape_ctor(Object* apArg1)
     Object2* value6;
     if (result3 != 0)
     {
-        Object2* result4 = (Object2*)TESTexture_ctor(result3);
+        Object2* result4 = TESTexture_ctor(result3);
         value6 = result4;
     }
     else

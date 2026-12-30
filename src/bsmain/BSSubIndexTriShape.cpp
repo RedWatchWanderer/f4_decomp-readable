@@ -135,7 +135,7 @@ void BSSubIndexTriShape_LoadBinary(Object* apArg1, Object4* apArg2)
     Object2* value5 = (Object2*)result3;
     if (result3 != 0)
     {
-        Object2* result4 = (Object2*)BSGeometrySegmentData_ctor(result3);
+        Object2* result4 = BSGeometrySegmentData_ctor(result3);
         value5 = result4;
     }
     if ((void*)apArg1->m170 != (void*)value5)

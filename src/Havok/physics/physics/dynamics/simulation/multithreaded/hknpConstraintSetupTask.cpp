@@ -297,7 +297,7 @@ struct hkMonitorStream {
   hkPadSpu<char *> m_start, m_end, m_capacity, m_capacityMinus16;
   char *getEnd() const { return m_end; }
   void setEnd(char *p) { m_end = p; }
-  bool memoryAvailable() const { return getEnd() < static_cast<char *>(m_capacityMinus16); }
+  bool memoryAvailable() const { return getEnd() < m_capacityMinus16; }
   void timer(const char *name);
 };
 
@@ -403,7 +403,7 @@ void hknpBuildConstraintJacobiansTask::process() {
   hknpConstraint *constraints = world->m_constraints;
   for (;;) {
     int index = _InterlockedExchangeAdd(
-        reinterpret_cast<long *>(&m_currentGroupIndex), 1);
+        &m_currentGroupIndex, 1);
     if (index >= m_constraintGroups->m_size)
       break;
     HK_TIMER_INTERN(*monitor, "TtSubTask");

@@ -954,7 +954,7 @@ class ExtraDataList;
 class BSHandleRefObject : public NiRefObject {
 public:
   void Release() {
-    if (!(_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) &
+    if (!(_InterlockedDecrement(&m_uiRefCount) &
           0x3ff))
       DeleteThis();
   }
@@ -2839,7 +2839,7 @@ void QueuedCharacter::AttachHeadParts()
     }
 
     RefCounted* ref = &refr->refCounted;
-    long previous = _InterlockedExchangeAdd(reinterpret_cast<interlocked_long*>(&ref->count), -1);
+    long previous = _InterlockedExchangeAdd(&ref->count, -1);
     if (((previous - 1) & 0x3ff) == 0) {
         void** vt = *reinterpret_cast<void***>(ref);
         reinterpret_cast<void (*)(RefCounted*)>(vt[1])(ref);
@@ -9110,7 +9110,7 @@ void* Scaleform_SysAllocBase_SingletonSupport_scalar_deleting_dtor(TriggerEnterE
     {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, (void*)sink, 0);
+        MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, sink, 0);
     }
     return sink;
 }
@@ -11598,7 +11598,7 @@ void* TESObjectWEAP_Get1stPersonModel(Obj* self) { return self->m_value; }
 // @f4 0x1400eeab0
 namespace ns_BSFaceGenNiNode_GetAnimationData {
 struct Obj { char m_pad[1]; };
-Obj* BSFaceGenNiNode_GetAnimationData(Obj* self) { return (Obj*)((char*)self + 0x170); }
+Obj* BSFaceGenNiNode_GetAnimationData(Obj* self) { return (Obj*)(self + 0x170); }
 }   // namespace ns_BSFaceGenNiNode_GetAnimationData
 
 // @f4 0x1400eeac0
@@ -12525,7 +12525,7 @@ void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_PageEnd(OffsetObje
 // @f4 0x1400eff30
 namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT(Obj* self) { return (Obj*)((char*)self + 0xc00); }
+Obj* BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT(Obj* self) { return (Obj*)(self + 0xc00); }
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_PageEndT
 
 // @f4 0x1400eff40

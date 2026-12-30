@@ -270,7 +270,7 @@ void DisguiseEffect_InitiateDetectionCheck(Object* apThis)
 	{
 	_InterlockedIncrement(&r2->u8);
 	}
-	v0 = (Result2*)r2;
+	v0 = r2;
 	}
 	else
 	{

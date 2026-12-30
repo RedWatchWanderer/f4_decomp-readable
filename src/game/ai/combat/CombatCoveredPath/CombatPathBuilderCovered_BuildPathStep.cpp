@@ -181,7 +181,7 @@ public:
     ~BSTArray() { Clear(true); }
 
     TElement& operator[](unsigned int auiIndex) { return static_cast<TElement*>(QBuffer())[auiIndex]; }
-    const TElement& operator[](unsigned int auiIndex) const { return static_cast<const TElement*>(QBuffer())[auiIndex]; }
+    const TElement& operator[](unsigned int auiIndex) const { return QBuffer()[auiIndex]; }
 
     void DestructItems(unsigned int auiStartIndex, unsigned int auiCount)
     {
@@ -435,7 +435,7 @@ template <>
 class BSTSmallArrayHeapAllocator<320>
 {
 public:
-    void* QBuffer() { return bLocal ? static_cast<void*>(Buffer.Local) : Buffer.pHeap; }
+    void* QBuffer() { return bLocal ? Buffer.Local : Buffer.pHeap; }
 
     unsigned int uiAllocSize : 31;
     unsigned int bLocal : 1;

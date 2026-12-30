@@ -62,7 +62,7 @@ class BSTArray : public Allocator, public BSTArrayBase
 {
 public:
     T* QData() { return static_cast<T*>(this->QBuffer()); }
-    const T* QData() const { return static_cast<const T*>(this->QBuffer()); }
+    const T* QData() const { return this->QBuffer(); }
 
     unsigned int QSize() const { return size; }
     bool QEmpty() const { return size == 0; }

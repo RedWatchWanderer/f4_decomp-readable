@@ -413,8 +413,8 @@ public:
             this->size = 0;
         }
 
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
-        BSTArrayHeapAllocator_dtor(static_cast<Allocator*>(this));
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
     }
 };
 

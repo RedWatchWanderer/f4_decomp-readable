@@ -83,7 +83,7 @@ void hknpGlobals_dtor(PairBuffer* buffer)
     }
     buffer->data = 0;
     buffer->count = static_cast<int32_t>(0x80000000u);
-    buffer->vtable = reinterpret_cast<const void* const*>(&hkBaseObject_vftable);
+    buffer->vtable = &hkBaseObject_vftable;
 }
 }   // namespace ns_hknpGlobals_dtor
 

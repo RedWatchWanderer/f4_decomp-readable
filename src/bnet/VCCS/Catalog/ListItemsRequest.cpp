@@ -185,7 +185,7 @@ void bnet_BaseHttpRequest_AddVCCSLanguage(void*);
 static inline const char* GetItems(const RequestBuildBuffer& buf)
 {
     const char* items = (const char*)buf.f0;
-    if ((const char*)buf.f10 == items)
+    if (buf.f10 == items)
     {
         items = (const char*)&buf.rest[1];
     }
@@ -216,8 +216,8 @@ bnet_VCCS_Catalog_ListItemsRequest_ctor_char_IncludeFulfillmentsT::bnet_VCCS_Cat
                   0, callback, false)
 {
     ((void**)this)[0] = (void*)&bnet_VCCS_Catalog_ListItemsRequest_vftable;
-    *(uint64_t*)((uint8_t*)this + 0x22668) = *(const uint64_t*)&pageInfo;
-    *(uint64_t*)((uint8_t*)this + 0x22670) = *((const uint64_t*)&pageInfo + 1);
+    *(uint64_t*)(this + 0x22668) = *(const uint64_t*)&pageInfo;
+    *(uint64_t*)(this + 0x22670) = *((const uint64_t*)&pageInfo + 1);
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
     bnet_BaseHttpRequest_AddVCCSLanguage(this);
@@ -271,7 +271,7 @@ void bnet_BaseHttpRequest_AddVCCSLanguage(void*);
 static inline const char* GetItems(const RequestBuildBuffer& buf)
 {
     const char* items = (const char*)buf.f0;
-    if ((const char*)buf.f10 == items)
+    if (buf.f10 == items)
     {
         items = (const char*)&buf.rest[1];
     }
@@ -301,8 +301,8 @@ bnet_VCCS_Catalog_ListItemsRequest_ctor_CatalogId::bnet_VCCS_Catalog_ListItemsRe
                   0, callback, false)
 {
     ((void**)this)[0] = (void*)&bnet_VCCS_Catalog_ListItemsRequest_vftable;
-    *(uint64_t*)((uint8_t*)this + 0x22668) = *(const uint64_t*)&pageInfo;
-    *(uint64_t*)((uint8_t*)this + 0x22670) = *((const uint64_t*)&pageInfo + 1);
+    *(uint64_t*)(this + 0x22668) = *(const uint64_t*)&pageInfo;
+    *(uint64_t*)(this + 0x22670) = *((const uint64_t*)&pageInfo + 1);
     bnet_BaseHttpRequest_AddBNETKey(this);
     bnet_BaseHttpRequest_AddFingerprint(this);
     bnet_BaseHttpRequest_AddVCCSLanguage(this);

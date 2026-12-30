@@ -326,11 +326,11 @@ struct BSTIntrusiveRefCountPolicy
 {
     static void IncRef(T* apObject)
     {
-        _InterlockedIncrement(reinterpret_cast<long*>(&apObject->uiRefCount));
+        _InterlockedIncrement(&apObject->uiRefCount);
     }
     static void DecRef(T* apObject)
     {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&apObject->uiRefCount)) == 0)
+        if (_InterlockedDecrement(&apObject->uiRefCount) == 0)
             delete apObject;
     }
 };
@@ -547,7 +547,7 @@ void CombatPath::GetSpeedName(char* apSpeedName, unsigned int auiLength) const
     float fCurrentSpeed;
     if (spRequest->spDefaultParameters.GetPtr())
     {
-        fCurrentSpeed = static_cast<const ActorState*>(spactor.spObject.getPtr())->DenormalizeSpeed(spRequest->spDefaultParameters->GetMaxSpeed());
+        fCurrentSpeed = spactor.spObject.getPtr()->DenormalizeSpeed(spRequest->spDefaultParameters->GetMaxSpeed());
     }
     else
         fCurrentSpeed = 0.0f;

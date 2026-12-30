@@ -739,7 +739,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_DropShadowFilter_14(const void* formal, V
     UnboxArgV0<bool> args;
 
     args.Vm = vm;
-    char* instance = (char*)obj->value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_14_at_8;
+    char* instance = obj->value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_14_at_8;
     args.Result = result;
     args.r = false;
     Scaleform_GFx_AS3_ThunkFunc0_Method_DropShadowFilter_14(instance, &args.r);
@@ -13345,7 +13345,7 @@ void BlurFilter::clone(SPtr<BitmapFilter>& result)
     ((BlurFilterData*)r->FilterData)->Passes = qual;
 
     BitmapFilter* old = result.pObject;
-    if ((void*)r != (void*)old) {
+    if ((void*)r != old) {
         if (old) {
             if ((uintptr_t)old & 1)
                 result.pObject = (BitmapFilter*)((uintptr_t)old - 1);

@@ -97,7 +97,7 @@ template <class TElement> class BSTArray<TElement, BSScrapArrayAllocator> : publ
 {
 public:
     TElement& operator[](unsigned int index) { return static_cast<TElement*>(data)[index]; }
-    const TElement& operator[](unsigned int index) const { return static_cast<const TElement*>(data)[index]; }
+    const TElement& operator[](unsigned int index) const { return data[index]; }
 
     void DestructItems(unsigned int auiStartIndex, unsigned int auiCount)
     {

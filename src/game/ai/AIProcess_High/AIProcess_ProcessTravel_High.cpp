@@ -106,7 +106,7 @@ public:
         }
         return *this;
     }
-    template <class U> BSTSmartPointer& operator=(const BSTSmartPointer<U, T1>& aspOther) { return *this = static_cast<T0*>(aspOther.pPtr); }
+    template <class U> BSTSmartPointer& operator=(const BSTSmartPointer<U, T1>& aspOther) { return *this = aspOther.pPtr; }
 
     T0* operator->() const { return pPtr; }
     T0& operator*() const { return *pPtr; }

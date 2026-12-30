@@ -777,8 +777,8 @@ extern "C" void AnimationObjects_FinishLoadGame(Cls* self)
         bool skip = true;
         if (rdx != nullptr &&
             *reinterpret_cast<void**>(static_cast<uint8_t*>(rdx) + 0x30) != nullptr &&
-            *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(rdx) + 0x41) != 0) {
-            *reinterpret_cast<uint8_t*>(static_cast<uint8_t*>(rdx) + 0x41) = 0;
+            *(static_cast<uint8_t*>(rdx) + 0x41) != 0) {
+            *(static_cast<uint8_t*>(rdx) + 0x41) = 0;
             void* rcx = self->data[i];
             void* arg = *reinterpret_cast<void**>(static_cast<uint8_t*>(rcx) + 0x30);
             skip = !AnimationObjects_Loaded(self, arg, 1);

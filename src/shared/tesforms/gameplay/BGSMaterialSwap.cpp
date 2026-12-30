@@ -110,7 +110,7 @@ extern "C" void BGSMaterialSwap_dtor(void* self)
 {
     uint8_t* p = reinterpret_cast<uint8_t*>(self);
     *reinterpret_cast<void**>(p) = &BGSMaterialSwap_vftable;
-    BSTScatterTableBase_KillTable_BGSMaterialSwap(p + 0x28, reinterpret_cast<void*>(&BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap), 1);
+    BSTScatterTableBase_KillTable_BGSMaterialSwap(p + 0x28, &BSTScatterTableKernel_NoOpFunctor_BGSMaterialSwap, 1);
     TESForm_dtor(self);
 }
 }   // namespace ns_BGSMaterialSwap_dtor

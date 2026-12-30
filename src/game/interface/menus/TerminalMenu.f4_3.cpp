@@ -30,7 +30,7 @@ public:
         capacity = 0;
         local = 1;
     }
-    void* GetData() { return local ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return local ? localData : heapData; }
 
     union {
         void* heapData;

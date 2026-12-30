@@ -348,7 +348,7 @@ static inline void CopyVector(Value* dst, const TempValue* src)
 {
     dst->Flags = src->Flags;
     dst->Bonus = src->Bonus;
-    const TempValue* raw = (const TempValue*)src;
+    const TempValue* raw = src;
     __m128 pair = _mm_loadu_ps(&raw->V[0]);
     dst->Vec = pair;
 }
@@ -669,7 +669,7 @@ public:
 	Ptr(T* p) : pObject(p)
 	{
 		if (pObject)
-			++*(long*)((char*)pObject + 0x18);
+			++*(long*)(pObject + 0x18);
 	}
 
 	T* pObject;
@@ -689,7 +689,7 @@ public:
 template <typename T>
 T VectorBase<T>::GetDefaultValue() const
 {
-	void* pTraits = *(void* const*)((const char*)this + 0x10);
+	void* pTraits = *(void* const*)(this + 0x10);
 	void* pGlobals = *(void* const*)((const char*)pTraits + 0x10);
 	unsigned char* pManager = *(unsigned char* const*)((const char*)pGlobals + 0x208);
 	return T((ASStringNode*)(pManager + 0x68));
@@ -4287,13 +4287,13 @@ struct AllocatorDH_POD
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
     static bool IsMovable() { return true; }
     static void Construct(void* p) {}
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void ConstructArray(void*, UPInt) {}
     static void Destruct(T*) {}
     static void DestructArray(T*, UPInt) {}
@@ -5941,7 +5941,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }
@@ -6019,7 +6019,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }
@@ -6097,7 +6097,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }
@@ -6238,7 +6238,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }

@@ -131,7 +131,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         uint32_t currentCapacity = capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        new (&static_cast<T*>(data)[index]) T(item);
+        new (&data[index]) T(item);
     }
     // Adds an item when there is room.  src: reasoned
     uint32_t Add(T item)
@@ -140,7 +140,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != uint32_t(-1)) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -2629,7 +2629,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
         if (index != (uint32_t)-1) {
-            new (&static_cast<T*>(data)[index]) T(item);
+            new (&data[index]) T(item);
         }
         return index;
     }
@@ -2638,7 +2638,7 @@ struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
         uint32_t currentCapacity = capacity;
         BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
         uint32_t index = BSTArrayBase::AddUninitialized(allocator, currentCapacity, sizeof(T));
-        new (&static_cast<T*>(data)[index]) T(static_cast<T&&>(item));
+        new (&data[index]) T(static_cast<T&&>(item));
         return index;
     }
 };
@@ -3702,7 +3702,7 @@ public:
     BSTOptional(const BSTOptional& arOther) : bHasValue(false)
     {
         if (arOther.bHasValue) {
-            new (static_cast<void*>(acStorage)) T(arOther.Get());
+            new (acStorage) T(arOther.Get());
             bHasValue = true;
         }
     }
@@ -3737,8 +3737,8 @@ public:
             this->Deallocate();
             this->size = 0;
         }
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
-        BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(this));
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
     }
 };
 
@@ -3793,7 +3793,7 @@ public:
     BSTOptional(const BSTOptional& arOther) : bHasValue(false)
     {
         if (arOther.bHasValue) {
-            new (static_cast<void*>(acStorage)) T(arOther.Get());
+            new (acStorage) T(arOther.Get());
             bHasValue = true;
         }
     }
@@ -3825,8 +3825,8 @@ public:
             this->Deallocate();
             this->size = 0;
         }
-        BSTArrayBase_dtor(static_cast<BSTArrayBase*>(this));
-        BSTArrayHeapAllocator_dtor(static_cast<BSTArrayHeapAllocator*>(this));
+        BSTArrayBase_dtor(this);
+        BSTArrayHeapAllocator_dtor(this);
     }
 };
 

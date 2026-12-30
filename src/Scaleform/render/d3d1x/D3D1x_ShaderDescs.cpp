@@ -1027,14 +1027,14 @@ uint32_t expand_workspace(int64_t a1)
         w_v3.v = 0x64000;
     }
     if ((v1 < 0x64000) && (100 <= w_v3.v - v1)) {
-        v2 = ((int64_t (*)(int64_t))((vfunc_t *)pcre_malloc))((int64_t)w_v3.v);
+        v2 = ((int64_t (*)(int64_t))(pcre_malloc))((int64_t)w_v3.v);
         if (v2 == 0) {
             return 0x15;
         }
         memcpy((void *)(v2),(const void *)(*(uint64_t *)(a1 + 0x20)),(int64_t)*(int *)(a1 + 0x60));
         *(int64_t *)(a1 + 0x48) = *(int64_t *)(a1 + 0x48) + (v2 - *(int64_t *)(a1 + 0x20));
         if (0x1000 < *(int *)(a1 + 0x60)) {
-            ((void (*)(int64_t))((vfunc_t *)pcre_free))(*(int64_t *)(a1 + 0x20));
+            ((void (*)(int64_t))(pcre_free))(*(int64_t *)(a1 + 0x20));
         }
         *(int64_t *)(a1 + 0x20) = v2;
         *(int *)(a1 + 0x60) = w_v3.v;

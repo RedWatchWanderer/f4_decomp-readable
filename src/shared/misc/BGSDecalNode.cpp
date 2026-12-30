@@ -863,7 +863,7 @@ int RemoveTempDecalFunctor_operator_call(__int64 obj, __int64 obj2, __int64 obj3
             value = *(__int64*)obj;
             ptr2 = *(__int64*)obj2;
             if (value != 0) {
-                if (value != *(__int64*)((char*)ptr2 + 0x48)) {
+                if (value != *(__int64*)(ptr2 + 0x48)) {
                     value2 = 0;
                     goto done;
                 }

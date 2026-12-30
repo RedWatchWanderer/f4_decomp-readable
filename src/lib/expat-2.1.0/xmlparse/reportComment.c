@@ -61,7 +61,7 @@ static void normalizeLines(char *s, ...)
 int reportComment(void *parserObject, const Encoding *encoding,
                    const char *start, const char *end)
 {
-   Parser *parser = (Parser *)parserObject;
+   Parser *parser = parserObject;
    const char *data;
 
    if (!parser->commentHandler) {
@@ -75,7 +75,7 @@ int reportComment(void *parserObject, const Encoding *encoding,
        end - encoding->minBytesPerChar * 3);
    if (!data)
       return 0;
-   normalizeLines((char *)data);
+   normalizeLines(data);
    parser->commentHandler(parser->handlerArg, data);
    poolClear(&parser->tempPool);
    return 1;

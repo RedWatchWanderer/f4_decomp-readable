@@ -1248,7 +1248,7 @@ void CombatBehaviorFindObject::EvaluateWeapon(
   if (ammo && !ExtraDataList_GetAmmoCount(apWeaponRef->extraList) &&
       !arSearchData.pCombatController->GetInventory()->HasItem(
           BGSObjectInstanceT<TESAmmo>(ammo))) {
-    FindObjectIterator ammoIterator(reinterpret_cast<TESForm *>(ammo),
+    FindObjectIterator ammoIterator(ammo,
                                     arSearchData.pAttacker,
                                     apWeaponRef->Location, fCombatAcquireWeaponFindAmmoDistance_uValue_str);
     BGSLoadedReferenceCollection_GatherObjects(pLoadedReferenceCollection, ammoIterator,

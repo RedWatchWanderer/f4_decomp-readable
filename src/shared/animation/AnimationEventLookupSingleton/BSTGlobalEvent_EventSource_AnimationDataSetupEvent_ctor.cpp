@@ -75,7 +75,7 @@ struct BSTSingletonSDM {
     BSTSingletonSDM()
     {
         if (this)
-            BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent = reinterpret_cast<T*>(reinterpret_cast<char*>(this) - 8);
+            BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent = (reinterpret_cast<char*>(this) - 8);
         else
             BSTSingletonSDMBase_pinstanceS_AnimationDataSetupEvent = NULL;
     }

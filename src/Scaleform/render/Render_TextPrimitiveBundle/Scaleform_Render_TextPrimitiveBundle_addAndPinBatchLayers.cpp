@@ -234,7 +234,7 @@ template<class T>
 class ConstructorPOD
 {
 public:
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void DestructArray(T*, UPInt) { }
     static bool IsMovable() { return true; }
 };
@@ -708,7 +708,7 @@ public:
     }
     // src: Render/Render_Containers.h:1295
     UPInt    GetSize() const { return Size; }
-    const C* GetBuffer() const { return (Size > InternalSize) ? AD.pData : (const C*)Raw; }
+    const C* GetBuffer() const { return (Size > InternalSize) ? AD.pData : Raw; }
           C* GetBuffer()       { return (Size > InternalSize) ? AD.pData : (C*)Raw; }
     // src: Render/Render_Containers.h:1299
     const C& operator [] (UPInt index) const { return GetBuffer()[index]; }

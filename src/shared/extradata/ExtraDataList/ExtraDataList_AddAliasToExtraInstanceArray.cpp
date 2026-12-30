@@ -45,6 +45,6 @@ void ExtraDataList_AddAliasToExtraInstanceArray(uint8_t *self,uint8_t *apQuest,u
         }
         ((::ExtraDataList *)(self))->AddExtra((::BSExtraData *)(this_00));
     }
-    ExtraAliasInstanceArray_AddAlias((uint8_t *)this_00,apQuest,apAlias,apPackageArrayA);
+    ExtraAliasInstanceArray_AddAlias(this_00,apQuest,apAlias,apPackageArrayA);
     return;
 }

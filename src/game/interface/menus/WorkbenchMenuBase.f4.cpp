@@ -942,7 +942,7 @@ public:
     }
     __forceinline void DestructItems(uint32_t start, uint32_t count)
     {
-        T* item = static_cast<T*>(data) + start;
+        T* item = data + start;
         for (uint32_t i = 0; i < count; ++i, ++item) {
             item->~T();
         }

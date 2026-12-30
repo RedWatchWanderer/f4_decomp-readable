@@ -611,7 +611,7 @@ void TaskQueueInterface_QueueNodeDetach(uint8_t *, uint8_t *);
 
 inline uint32_t decref_21(int64_t * v1, int64_t * v2)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*v2 + 8))(v2);
     }

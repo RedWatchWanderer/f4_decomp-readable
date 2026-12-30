@@ -147,7 +147,7 @@ extern void* imp_strcpy_s;
 void ExamineMenu_VirtualKeyboardDone(char* apData, char* apEnteredText)
 {
     if (apData != 0) {
-        *reinterpret_cast<uint8_t*>((apData + 0x5EC)) = 1;
+        *((apData + 0x5EC)) = 1;
         memset_2((apData + 0x5F1), 0, 0x104);
         if (apEnteredText != 0) {
             reinterpret_cast<void (*)(char*, uint32_t, char*)>(imp_strcpy_s)((apData + 0x5F1), 0x104, apEnteredText);
@@ -14725,7 +14725,7 @@ bool InspectModeRepeatHandler_ShouldHandleEvent(void* apArg1, Object* apArg2)
         if ((void*)result->m0 != (void*)UserEvents_QLTrigger_LTriggerStr)
         {
             Object3* result4 = (Object3*)UserEvents_QRTrigger();
-            if ((void*)result->m0 != (void*)result4->m0)
+            if (result->m0 != (void*)result4->m0)
             {
                 return false;
             }

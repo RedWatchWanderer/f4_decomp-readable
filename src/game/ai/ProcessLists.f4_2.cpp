@@ -48,7 +48,7 @@ public:
             size = 0;
         }
     }
-    T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
+    T& operator[](uint32_t auiIndex) { return data[auiIndex]; }
     bool SetSize(uint32_t auiSize);
     template <class U, class A>
     bool AppendTo(BSTArray<U, A>& arDest) const;

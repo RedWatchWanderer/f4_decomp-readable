@@ -865,7 +865,7 @@ bool Water::TESWaterForm_Load(TESFile* file)
             break;
 
         case kFULL:
-            TESFullName_LoadFullNameChunk(static_cast<FullName*>(this), file);
+            TESFullName_LoadFullNameChunk(this, file);
             break;
         case kDATA:
         case kDNAM:

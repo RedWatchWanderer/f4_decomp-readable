@@ -820,7 +820,7 @@ void ActiveEffect::EvaluateConditions(float afTimeDelta, bool abForceUpdate)
     BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer(hCasterCopy, spCaster);
     const EffectItem* const pEffectItem = pEffect;
     ConditionStatus eStatus;
-    if (pEffectItem->kConditions.IsTrue(GetTargetReference(), static_cast<Actor*>(spCaster))
+    if (pEffectItem->kConditions.IsTrue(GetTargetReference(), spCaster)
         && !CheckDisplacementSpellOnTarget())
         eStatus = CONDITION_STATUS_TRUE;
     else

@@ -569,7 +569,7 @@ bool FirstPersonState_ShouldHandleEvent(void* apArg1, Object* apArg2)
             BSFixedString_ctor_char(&UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
             atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
         }
-        Object2* result4 = (Object2*)apArg2->vf2();
+        Object2* result4 = apArg2->vf2();
         if ((void*)result4->m0 != (void*)UserEvents_QTogglePOV_TogglePOVStr)
         {
             Object3* result5 = (Object3*)UserEvents_QZoomOut(UserEvents_QTogglePOV_TogglePOVStr);

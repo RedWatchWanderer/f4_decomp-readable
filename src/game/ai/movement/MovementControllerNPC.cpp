@@ -851,7 +851,7 @@ void MovementControllerNPC_SetCrippled(Object* apArg1, unsigned char apArg2)
         BSFixedString_ctor_char(IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
         atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString);
     }
-    Object2* result3 = (Object2*)apArg1->vf3(IMovementSetSprinting_QClassType_typeString);
+    Object2* result3 = apArg1->vf3(IMovementSetSprinting_QClassType_typeString);
     if (result3 != 0)
     {
         result3->vf3(apArg2);

@@ -284,7 +284,7 @@ namespace Scaleform
     SF_INLINE void ConstructArray(void* p, UPInt count)
     {
         UPInt i;
-        T* pdata = (T*)p;
+        T* pdata = p;
         for (i = 0; i < count; ++i, ++pdata)
             Construct<T>(pdata);
     }
@@ -2738,7 +2738,7 @@ WideStringStorage::WideStringStorage(ASStringNode* pnode)
     this->vptr = (uint64_t)Scaleform_GFx_MovieImpl_WideStringStorage_vftable;
     ++pnode->RefCount;
     ASStringNode* n = this->pNode;
-    Scaleform_UTF8Util_DecodeString((uint64_t)&this->data, (const char*)n->pData, n->Size);
+    Scaleform_UTF8Util_DecodeString((uint64_t)&this->data, n->pData, n->Size);
 }
 }   // namespace ns_Scaleform_GFx_MovieImpl_WideStringStorage_ctor
 

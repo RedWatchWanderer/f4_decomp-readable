@@ -2341,7 +2341,7 @@ private:
 template <class Item, class Alloc, unsigned int BlockSize>
 Item* BSTObjectArena<Item, Alloc, BlockSize>::Allocate()
 {
-    Item* pNew = (Item*)Reserve();
+    Item* pNew = Reserve();
     if (pNew)
         return new (pNew) Item;
     return 0;
@@ -2481,7 +2481,7 @@ namespace ns_BSTArray_Clear_ParentSpaceNode {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00

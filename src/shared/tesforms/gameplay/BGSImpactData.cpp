@@ -412,7 +412,7 @@ bool Impact::BGSImpactData_Load(TESFile* file) {
             break;
         case kMODL:
         case kMODT:
-            TESModel_LoadModelChunk(static_cast<ImpactModel*>(this), file);
+            TESModel_LoadModelChunk(this, file);
             break;
         case kDODT:
             LoadDecalData(decal, file);

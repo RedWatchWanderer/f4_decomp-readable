@@ -347,17 +347,17 @@ void hkMonitorStreamFrameInfo_ctor_hkMonitorStreamAnalyzer(__int64);
 
 __int64 hkMonitorStreamAnalyzer_captureFrameDetails(__int64 obj, __int64 obj2, __int64 value, __int64 value2, __int64 obj3)
 {
-    unsigned int value3 = (unsigned int)*(int*)((char*)obj + 0x1c) & 1073741823;
+    unsigned int value3 = (unsigned int)*(int*)(obj + 0x1c) & 1073741823;
     unsigned int value4 = (unsigned int)value2 - (unsigned int)value;
     if ((int)(value3 - *(int*)((char*)obj + 0x18)) < (int)value4) {
         *(unsigned char*)obj2 = 0;
         return obj2;
     }
     __int64 ptr = ((__int64)*(int*)((char*)obj3 + 0x1c) << 4) + *(__int64*)obj;
-    if (*(int*)((char*)ptr + 8) == (int)((unsigned int)*(int*)((char*)ptr + 0xc) & 1073741823)) {
+    if (*(int*)(ptr + 8) == (int)((unsigned int)*(int*)((char*)ptr + 0xc) & 1073741823)) {
         hkArrayUtil_reserveMore((__int64)hkContainerHeapAllocator_s_alloc, ptr, 40);
     }
-    __int64 value5 = *(int*)((char*)ptr + 8);
+    __int64 value5 = *(int*)(ptr + 8);
     __int64 value6 = *(__int64*)ptr + ((value5 + (value5 << 2)) << 3);
     if (value6 != 0) {
         hkMonitorStreamFrameInfo_ctor_hkMonitorStreamAnalyzer(value6);
@@ -366,25 +366,25 @@ __int64 hkMonitorStreamAnalyzer_captureFrameDetails(__int64 obj, __int64 obj2, _
     __int64 ptr2 = *(__int64*)ptr + ((value7 + (value7 << 2)) << 3);
     unsigned int value8 = (unsigned int)value7 + 1;
     __int64 value9 = ptr2;
-    *(int*)((char*)ptr + 8) = value8;
+    *(int*)(ptr + 8) = value8;
     hkStringPtr_operator_assign(value9, obj3);
     unsigned int value10 = *(int*)((char*)obj3 + 8);
     unsigned int value11 = value4;
-    *(int*)((char*)ptr2 + 8) = value10;
-    *(int*)((char*)ptr2 + 0xc) = (unsigned int)*(int*)((char*)obj3 + 0xc);
-    *(int*)((char*)ptr2 + 0x10) = (unsigned int)*(int*)((char*)obj3 + 0x10);
-    *(int*)((char*)ptr2 + 0x14) = (unsigned int)*(int*)((char*)obj3 + 0x14);
-    *(int*)((char*)ptr2 + 0x18) = (unsigned int)*(int*)((char*)obj3 + 0x18);
-    *(int*)((char*)ptr2 + 0x1c) = (unsigned int)*(int*)((char*)obj3 + 0x1c);
-    *(int*)((char*)ptr2 + 0x20) = (unsigned int)*(int*)((char*)obj3 + 0x20);
-    *(int*)((char*)ptr2 + 0x24) = (unsigned int)*(int*)((char*)obj3 + 0x24);
+    *(int*)(ptr2 + 8) = value10;
+    *(int*)((char*)ptr2 + 0xc) = (unsigned int)*(int*)(obj3 + 0xc);
+    *(int*)((char*)ptr2 + 0x10) = (unsigned int)*(int*)(obj3 + 0x10);
+    *(int*)((char*)ptr2 + 0x14) = (unsigned int)*(int*)(obj3 + 0x14);
+    *(int*)((char*)ptr2 + 0x18) = (unsigned int)*(int*)(obj3 + 0x18);
+    *(int*)((char*)ptr2 + 0x1c) = (unsigned int)*(int*)(obj3 + 0x1c);
+    *(int*)((char*)ptr2 + 0x20) = (unsigned int)*(int*)(obj3 + 0x20);
+    *(int*)((char*)ptr2 + 0x24) = (unsigned int)*(int*)(obj3 + 0x24);
     unsigned int value12 = *(int*)((char*)obj + 0x18);
-    *(int*)((char*)ptr2 + 0x20) = value12;
+    *(int*)(ptr2 + 0x20) = value12;
     *(int*)((char*)ptr2 + 0x24) = value12 + value4;
-    __int64 value13 = *(int*)((char*)obj + 0x18);
+    __int64 value13 = *(int*)(obj + 0x18);
     unsigned int value14 = (unsigned int)value13 + value4;
     __int64 value15 = value13 + *(__int64*)((char*)obj + 0x10);
-    *(int*)((char*)obj + 0x18) = value14;
+    *(int*)(obj + 0x18) = value14;
     hkString_memCpy(value15, value, value11);
     *(unsigned char*)obj2 = 1;
     return obj2;
@@ -3615,7 +3615,7 @@ ItemArray* hkArray_scalar_deleting_dtor_hkMonitorStreamFrameInfo(ItemArray* arra
     array->capacity = 0x80000000;
 
     if (flags & 1) {
-        void* tls = reinterpret_cast<void*(__stdcall*)(DWORD)>(imp_TlsGetValue)((*reinterpret_cast<DWORD*>(&hkMemoryRouter_s_memoryRouter)));
+        void* tls = reinterpret_cast<void*(__stdcall*)(DWORD)>(imp_TlsGetValue)((*&hkMemoryRouter_s_memoryRouter));
         FreeList* freeList = *reinterpret_cast<FreeList**>(reinterpret_cast<uint8_t*>(tls) + 0x58);
         freeList->unk20(array, 16);
     }
@@ -6119,7 +6119,7 @@ public:
     void pushBackImpl(const T& e) {
         if (this->m_size == this->getCapacity())
             hkArrayUtil::_reserveMore(Allocator::get(), this, sizeof(T));
-        ::new (static_cast<void*>(this->m_data + this->m_size)) T(e);
+        ::new ((this->m_data + this->m_size)) T(e);
         this->m_size++;
     }
     ~hkArray() {

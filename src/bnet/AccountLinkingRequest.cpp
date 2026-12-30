@@ -67,7 +67,7 @@ const char* bnet_AccountLinkingRequest_GetAdditionalInfo(DataOwner* self, int a,
         return str_Possible_causes_Error_verifying_external;
     if (self->sub != 0)
         return (const char*)(self->sub->body + 0x258);
-    return (const char*)bnet_BaseHttpRequest_GetAdditionalInfo(self, a, b);
+    return bnet_BaseHttpRequest_GetAdditionalInfo(self, a, b);
 }
 
 // @f4 0x142650f90

@@ -26,38 +26,38 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_CopyConstruc
             result = 2;
             goto done;
         }
-        ptr2 = *(__int64*)((char*)ptr + 0x48);
+        ptr2 = *(__int64*)(ptr + 0x48);
         if (ptr2 != 0) {
             *(__int64*)ptr2 = *(__int64*)((char*)ptr + 0x50);
         }
-        ptr3 = *(__int64*)((char*)ptr + 0x50);
+        ptr3 = *(__int64*)(ptr + 0x50);
         if (ptr3 != 0) {
-            *(__int64*)((char*)ptr3 + 0x48) = *(__int64*)((char*)ptr + 0x48);
+            *(__int64*)(ptr3 + 0x48) = *(__int64*)(ptr + 0x48);
         }
-        *(__int64*)((char*)ptr + 0x48) = 0;
-        *(__int64*)((char*)ptr + 0x50) = 0;
+        *(__int64*)(ptr + 0x48) = 0;
+        *(__int64*)(ptr + 0x50) = 0;
         *(float*)*(__int64*)obj2 = x;
         result = (unsigned int)0 + 1;
         goto done;
     }
     value4 = *(__int64*)obj;
-    ptr4 = *(__int64*)((char*)obj + 8);
+    ptr4 = *(__int64*)(obj + 8);
     ptr5 = BSTObjectArena_Reserve_ParentSpaceNode(value4);
     if (ptr5 != 0) {
         *(__int64*)ptr5 = 0;
         *(__int64*)((char*)ptr5 + 8) = *(__int64*)ptr4;
-        *(__int64*)((char*)ptr5 + 0x10) = *(__int64*)((char*)ptr4 + 8);
-        value5 = *(__int64*)((char*)ptr4 + 0x10);
-        *(__int64*)((char*)ptr5 + 0x38) = 0;
-        *(__int64*)((char*)ptr5 + 0x40) = 0;
-        *(__int64*)((char*)ptr5 + 0x48) = 0;
-        *(__int64*)((char*)ptr5 + 0x50) = 0;
-        *(__int64*)((char*)ptr5 + 0x18) = value5;
+        *(__int64*)(ptr5 + 0x10) = *(__int64*)(ptr4 + 8);
+        value5 = *(__int64*)(ptr4 + 0x10);
+        *(__int64*)(ptr5 + 0x38) = 0;
+        *(__int64*)(ptr5 + 0x40) = 0;
+        *(__int64*)(ptr5 + 0x48) = 0;
+        *(__int64*)(ptr5 + 0x50) = 0;
+        *(__int64*)(ptr5 + 0x18) = value5;
     } else {
         ptr5 = 0;
     }
     *(__int64*)obj2 = ptr5;
-    *(__int64*)((char*)ptr5 + 0x38) = value2;
+    *(__int64*)(ptr5 + 0x38) = value2;
     ptr6 = *(__int64*)obj2;
     value6 = value3;
     *(float*)ptr6 = x;

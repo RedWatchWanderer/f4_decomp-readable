@@ -178,7 +178,7 @@ void SettingHandlerMap_UninstallSettingHandler(Setting* __restrict pSetting, voi
     }
 
 
-    (&functor.fn)[0] = (void*)apFn;
+    (&functor.fn)[0] = apFn;
 
 
     uint32_t crc;

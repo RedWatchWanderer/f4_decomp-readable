@@ -3189,7 +3189,7 @@ Arg1 Object::CombatBehaviorStack_Allocate_CombatBehaviorSearchInvestigateDoor()
 	unsigned int v1 = this->uc;
 	Arg1 kResult(this, v1);
 	this->uc = (unsigned int)v0;
-	Blob2* v2 = (Blob2*)((char*)this->u0 + (unsigned __int64)v1);
+	Blob2* v2 = (Blob2*)(this->u0 + (unsigned __int64)v1);
 	if (v2)
 		new (v2) Blob2;
 	return kResult;
@@ -3421,7 +3421,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -4590,8 +4590,8 @@ class CombatPathingRequest;
 // src: PDB 1.10.155 (the size, 0x4, the member, IncRef and DecRef)
 struct BSIntrusiveRefCounted
 {
-    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
+    void IncRef() { _InterlockedIncrement(&uiRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
 
     unsigned int uiRefCount;
 };
@@ -4636,8 +4636,8 @@ class BSPathingLOSGridMap
 public:
     virtual ~BSPathingLOSGridMap();
 
-    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&iRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&iRefCount)); }
+    void IncRef() { _InterlockedIncrement(&iRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement(&iRefCount); }
 
     uint8_t unknown008[0x78];
     unsigned int iRefCount;
@@ -4651,8 +4651,8 @@ public:
     BSPathingLOSMap(NiPoint3 aCenter, float afRadius);
     ~BSPathingLOSMap();
 
-    void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&iRefCount)); }
-    unsigned int DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&iRefCount)); }
+    void IncRef() { _InterlockedIncrement(&iRefCount); }
+    unsigned int DecRef() { return _InterlockedDecrement(&iRefCount); }
 
     uint8_t unknown000[0x70];
     unsigned int iRefCount;
@@ -5667,7 +5667,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -10128,7 +10128,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT::CombatNavmeshSearchT_ctor_CombatPath
   pPolicy->bCanFloat = false;
 
   CombatPathingRequest* pPtr = this->spRequest;
-  this->__vftable = (const void*)CombatNavmeshSearchT_vftable_CombatPathingGoalPolicySearchWander;
+  this->__vftable = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicySearchWander;
   if (!pPtr->SetupSearch(this))
     this->eState = 2;
 
@@ -12724,7 +12724,7 @@ struct BSTTuple {
 template <unsigned int SIZE>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(cLocal) : pHeap; }
+    void* GetBuffer() { return (uiCapacity & 0x80000000) ? cLocal : pHeap; }
 
     uint32_t uiCapacity;    // +0x00
     union {
@@ -13154,7 +13154,7 @@ struct BSTTuple {
 template <unsigned int SIZE>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetBuffer() { return (uiCapacity & 0x80000000) ? static_cast<void*>(cLocal) : pHeap; }
+    void* GetBuffer() { return (uiCapacity & 0x80000000) ? cLocal : pHeap; }
 
     uint32_t uiCapacity;    // +0x00
     union {

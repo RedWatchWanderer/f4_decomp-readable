@@ -142,7 +142,7 @@ int BGSTerrainVisibilityDataDB_Request(const char* path, void** holder, void* ar
     char* name = s.name = BSResource_PrepareName(s.buffer, 260, path, "vis\\");
     ResourceManager* manager = BSTSingletonSDMBase_pinstanceS_BGSTerrainVisibilityDataDB;
     int result;
-    void* entry = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(manager->table, BSResource::ID(name), (void*)BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData);
+    void* entry = BSResource_REntryCache_Acquire_BGSTerrainVisibilityData_BGSTerrainVisibilityDataDB(manager->table, BSResource::ID(name), BSResource_REntryCache_NoOpFunctor_BGSTerrainVisibilityData);
     if (entry) {
         if (*holder == entry)
             BSResource_RHandleType_operator_assign_BGSTerrainVisibilityData(holder, 0);
@@ -2962,7 +2962,7 @@ void BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_FlushReleases(void* 
 {
     char* p = (char*)base + 0x100;
     void* local = p;
-    BSResource_EntryBucketQueue_Process_lambda_6c1d3102((char*)p + 0x2600, &local);
+    BSResource_EntryBucketQueue_Process_lambda_6c1d3102(p + 0x2600, &local);
 }
 }   // namespace ns_BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_FlushReleases
 

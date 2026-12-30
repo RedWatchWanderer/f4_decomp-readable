@@ -272,7 +272,7 @@ void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ButtonHintData_SetButtonDisabled(char* self, uint8_t abDisabled)
 {
-    *reinterpret_cast<uint8_t*>((self + 0x91)) = abDisabled;
+    *((self + 0x91)) = abDisabled;
     BSGFxObject_SetMemberBool(self, "ButtonDisabled", abDisabled);
 }
 
@@ -283,7 +283,7 @@ void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ButtonHintData_SetSecondaryButtonDisabled(char* self, uint8_t abDisabled)
 {
-    *reinterpret_cast<uint8_t*>((self + 0x92)) = abDisabled;
+    *((self + 0x92)) = abDisabled;
     BSGFxObject_SetMemberBool(self, "SecondaryButtonDisabled", abDisabled);
 }
 }   // namespace ns_ButtonHintData_SetSecondaryButtonDisabled
@@ -295,7 +295,7 @@ void BSGFxObject_SetMemberBool(char*, const char*, uint8_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void ButtonHintData_SetButtonVisible(char* self, uint8_t abVisible)
 {
-    *reinterpret_cast<uint8_t*>((self + 0x93)) = abVisible;
+    *((self + 0x93)) = abVisible;
     BSGFxObject_SetMemberBool(self, "ButtonVisible", abVisible);
 }
 }   // namespace ns_ButtonHintData_SetButtonVisible
@@ -980,7 +980,7 @@ struct Sink
 {
     int ButtonBarMenu_ProcessEvent(const Event* event);
 
-    LocalOwner* Owner() { return (LocalOwner*)((char*)this - 0xe0); }
+    LocalOwner* Owner() { return (LocalOwner*)(this - 0xe0); }
 };
 
 int Sink::ButtonBarMenu_ProcessEvent(const Event* event)

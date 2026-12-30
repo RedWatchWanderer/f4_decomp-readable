@@ -2129,13 +2129,13 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static TSmartPointerTarget* Acquire(TSmartPointerTarget* apPtr)
     {
-        if (apPtr) static_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
+        if (apPtr) apPtr->IncRef();
         return apPtr;
     }
 
     static void Release(TSmartPointerTarget* apPtr)
     {
-        if (apPtr && static_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef() == 0)
+        if (apPtr && apPtr->DecRef() == 0)
             delete apPtr;
     }
 };

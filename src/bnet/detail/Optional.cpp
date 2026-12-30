@@ -275,7 +275,7 @@ void* bnet_detail_Optional_bnet_BNetServer_GetRefData_2(void* value)
 // @f4 0x14260ea50
 uint32_t bnet_detail_Optional_HasData(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xa0);
+    return *(static_cast<const unsigned char*>(self) + 0xa0);
 }
 
 // @f4 0x14260ea60
@@ -406,7 +406,7 @@ void* bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_GetRefData_2(void* va
 // @f4 0x14262d0d0
 uint32_t bnet_detail_Optional_bnet_Ugc_CreationClubAuthorData_HasData(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x128);
+    return *(static_cast<const unsigned char*>(self) + 0x128);
 }
 
 // @f4 0x1426597d0
@@ -448,7 +448,7 @@ public:
 
     pointer allocate(size_type n);
     void deallocate(pointer p, size_type n);
-    void construct(pointer p, const T& v) { ::new ((void*)p) T(v); }
+    void construct(pointer p, const T& v) { ::new (p) T(v); }
     template <class U> void destroy(U* p) { p->~U(); }
     size_type max_size() const { return (size_t)-1 / sizeof(T); }
 };
@@ -656,8 +656,8 @@ struct RecordState;
 // src: reasoned optional string record copy
 RecordState* bnet_detail_Optional_bnet_VCCS_Currency_Info_ctor(RecordState* self, const RecordState* other)
 {
-    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(self) + 0xd8) = *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(other) + 0xd8);
-    if (*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(other) + 0xd8))
+    *(reinterpret_cast<char*>(self) + 0xd8) = *(reinterpret_cast<const char*>(other) + 0xd8);
+    if (*(reinterpret_cast<const char*>(other) + 0xd8))
         { void* storage = self; new (storage) StringRecord(*reinterpret_cast<const StringRecord*>(other)); }
     return self;
 }
@@ -775,7 +775,7 @@ void bnet_VCCS_Currency_Info_operator_assign(LocalStringRecord* self, const Loca
 
 inline void construct(LocalStringRecord* where, const LocalStringRecord& value)
 {
-    ::new ((void*)where) LocalStringRecord(value);
+    ::new (where) LocalStringRecord(value);
 }
 
 struct Optional {

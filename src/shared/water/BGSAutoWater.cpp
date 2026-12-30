@@ -957,9 +957,9 @@ extern "C" bool BSTArrayBase_InitialReserve(BSTArrayBase* base, BSTArrayBase::IA
 bool BSTArray_SubBound_BSTArrayHeapAllocator_InitialSetup(SubBoundArray* pArray, uint32_t aiReserveSize, uint32_t aiInitialSize)
 {
     pArray->size = 0;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(static_cast<BSTArrayHeapAllocator*>(pArray));
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(pArray);
     uint32_t uiCapacity = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
-    bool bReserved = BSTArrayBase_InitialReserve(static_cast<BSTArrayBase*>(pArray), &allocator, uiCapacity, sizeof(SubBound));
+    bool bReserved = BSTArrayBase_InitialReserve(pArray, &allocator, uiCapacity, sizeof(SubBound));
     if (bReserved)
     {
         if (aiInitialSize)
@@ -1060,7 +1060,7 @@ public:
         }
     }
 
-    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - static_cast<T*>(this->data)); }
+    uint32_t IndexOf(BSTArrayIterator<T> it) { return static_cast<uint32_t>(it.ptr - this->data); }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> it);
 };

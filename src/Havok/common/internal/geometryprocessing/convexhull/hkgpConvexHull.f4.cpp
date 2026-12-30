@@ -2341,7 +2341,7 @@ inline hkgpConvexHullImpl::Vertex hkgpConvexHullImpl::transform(const hkVector4f
     hkVector4f r; r.setSelect(p.lessZero(), lo, hi);
     hkIntVector i;
     i.setConvertF32toS32(r);
-    i.store<3>((hkUint32*)v.m_x);
+    i.store<3>(v.m_x);
     return v;
 }
 

@@ -411,13 +411,13 @@ bool TreeCacheShapeLayer::updateMeshKey(Renderer2DImpl* r2D, ShapeMeshProvider* 
         Ptr<MeshBase> pmesh;
         if (ComplexShape)
         {
-            newKey->pMesh = *new((MemAddressPtr)((void*)this))
+            newKey->pMesh = *new((MemAddressPtr)(this))
                 ComplexMesh(r2D, newKey->GetKeySet(), &r2D->GetPrimitiveFillManager(),
                             viewMatrix, morphRatio, drawLayer, meshGenFlags);
         }
         else
         {
-            newKey->pMesh = *new((MemAddressPtr)((void*)this))
+            newKey->pMesh = *new((MemAddressPtr)(this))
                 Mesh(r2D, newKey->GetKeySet(), viewMatrix, morphRatio, drawLayer, meshGenFlags);
         }
 
@@ -429,7 +429,7 @@ bool TreeCacheShapeLayer::updateMeshKey(Renderer2DImpl* r2D, ShapeMeshProvider* 
 
         if (flags & MeshKey::KF_Scale9Grid)
         {
-            Ptr<Scale9GridData> p = *new((MemAddressPtr)((void*)this)) Scale9GridData(s9g);
+            Ptr<Scale9GridData> p = *new((MemAddressPtr)(this)) Scale9GridData(s9g);
             newKey->pMesh->SetScale9Grid(p);
         }
     }

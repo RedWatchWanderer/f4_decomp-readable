@@ -371,7 +371,7 @@ void* BSTextureDB_Request_char(void*, void*, unsigned char, unsigned char, int, 
 
 void Precipitation_SetWetnessEnvMap(Object* apArg1, Object2* apArg2)
 {
-    if ((void*)apArg2->m0 != (void*)apArg1->m70)
+    if (apArg2->m0 != apArg1->m70)
     {
         BSFixedString_operator_assign(&apArg1->m70, apArg2);
         BSResource_RHandleType_operator_assign_TESDataHandler(&apArg1->m78, 0);
@@ -569,7 +569,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     Object2* value8;
     if (result5 != 0)
     {
-        Object2* result6 = (Object2*)NiCamera_ctor(result5);
+        Object2* result6 = NiCamera_ctor(result5);
         value8 = result6;
     }
     else

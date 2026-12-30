@@ -395,7 +395,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_1(const voi
     UnboxArgV0<bool> args;
 
     args.Vm = vm;
-    char* instance = (char*)obj->value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1_at_8;
+    char* instance = obj->value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1_at_8;
     args.Result = result;
     args.r = false;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExternalInterface_1(instance, &args.r);

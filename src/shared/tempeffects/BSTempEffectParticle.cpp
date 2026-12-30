@@ -1235,7 +1235,7 @@ void* BSTempEffectParticle_ctor(BSTempEffectParticle* apThis, void* apCell, floa
     void* value2 = arModelHandle->m0;
     arModelHandle->m0 = 0;
     apThis->ModelHandle_pEntry = value2;
-    Object3* result2 = (Object3*)TESObjectCELL_Get3D(apCell);
+    Object3* result2 = TESObjectCELL_Get3D(apCell);
     Object5* value5;
     if (result2 != 0 && 4 < result2->m132)
     {

@@ -216,7 +216,7 @@ extern "C" void MovementHandlerAgentStairsHelper_Activate(Cls* self)
     typedef uint32_t(__fastcall* Fn)(void*);
     uint32_t id = reinterpret_cast<Fn>(vtable[1])(obj);
     void* result = TESForm_GetFormByNumericID(id);
-    if (result != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x41) {
+    if (result != nullptr && *(reinterpret_cast<uint8_t*>(result) + 0x1a) == 0x41) {
         self->result20 = result;
     } else {
         self->result20 = nullptr;

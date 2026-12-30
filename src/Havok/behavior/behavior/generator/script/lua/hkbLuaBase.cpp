@@ -2229,7 +2229,7 @@ bool hkbLuaBase_precompileFileContents(void* vL, void* outBytecode, void* fullPa
     LuaBufferWriter bufferWriter;
     hkbLuaBase_LuaBufferWriter_ctor(&bufferWriter, outBytecode);
     bool result = true;
-    if (hkbInternal_lua_dump(luaState, (void*)hkbLuaBase_LuaBufferWriter_write, &bufferWriter) != 0)
+    if (hkbInternal_lua_dump(luaState, hkbLuaBase_LuaBufferWriter_write, &bufferWriter) != 0)
     {
         Ostream ostr;
         char assertBuf[0x200];
@@ -5216,8 +5216,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void* hkbLuaBase_hkVector4_push(void* L, Object3* vv)
 {
     Object5* result = (Object5*)(hkbInternal_lua_newuserdata(L, 8));
-    Object* result2 = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object4* result3 = (Object4*)result2->m58->vf1(0x10);
+    Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object4* result3 = result2->m58->vf1(0x10);
     if (result3 != 0)
     {
         result3->m0 = vv->m0;
@@ -6124,10 +6124,10 @@ void hkQuaternionf_setAxisAngle_float(void* a, void* b, float angle);
 
 int hkbLuaBase_hkQuaternion_setAxisAngle(LocalQuaternion* self)
 {
-    hkbLuaBase_checkNumArgs((void*)self, 3, "hkQuaternion:setAxisAngle");
+    hkbLuaBase_checkNumArgs(self, 3, "hkQuaternion:setAxisAngle");
     float angle = hkbLuaBase_hkReal_check(self, 3);
-    void* axis = hkbLuaBase_hkVector4_check((void*)self, 2);
-    void* out = hkbLuaBase_hkQuaternion_check((void*)self, 1);
+    void* axis = hkbLuaBase_hkVector4_check(self, 2);
+    void* out = hkbLuaBase_hkQuaternion_check(self, 1);
     hkQuaternionf_setAxisAngle_float(out, axis, angle);
     return 0;
 }
@@ -6163,12 +6163,12 @@ void hkQuaternionf_setSlerp(void* first, void* second, void* third, const __m128
 
 int hkbLuaBase_hkQuaternion_setSlerp(ScriptRegistrar* registrar)
 {
-    hkbLuaBase_checkNumArgs((void*)registrar, 4, "hkQuaternion:setSlerp");
+    hkbLuaBase_checkNumArgs(registrar, 4, "hkQuaternion:setSlerp");
     float scalar = hkbLuaBase_hkReal_check((LocalQuaternion*)registrar, 4);
     __m128 broadcast = _mm_set1_ps(scalar);
-    void* third = hkbLuaBase_hkQuaternion_check((void*)registrar, 3);
-    void* second = hkbLuaBase_hkQuaternion_check((void*)registrar, 2);
-    void* first = hkbLuaBase_hkQuaternion_check((void*)registrar, 1);
+    void* third = hkbLuaBase_hkQuaternion_check(registrar, 3);
+    void* second = hkbLuaBase_hkQuaternion_check(registrar, 2);
+    void* first = hkbLuaBase_hkQuaternion_check(registrar, 1);
     hkQuaternionf_setSlerp(first, second, third, &broadcast);
     return 0;
 }
@@ -6397,8 +6397,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 void* hkbLuaBase_hkQuaternion_push(void* apArg1, Object3* apArg2)
 {
     Object5* result = (Object5*)(hkbInternal_lua_newuserdata(apArg1, 8));
-    Object* result2 = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object4* result3 = (Object4*)result2->m58->vf1(0x10);
+    Object* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object4* result3 = result2->m58->vf1(0x10);
     if (result3 != 0)
     {
         result3->m0 = apArg2->m0;

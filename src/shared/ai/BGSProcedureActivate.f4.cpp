@@ -518,7 +518,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                                     pActor->unk668(sptarget, uiMarker);
                             } else if (!PowerArmor::QActorInPowerArmor(*pActor) && !sptarget->IsDisabled()) {
                                 BGSKeyword* pKeyword = PowerArmor_GetFurnitureKeyword();
-                                if (static_cast<IKeywordFormBase*>(static_cast<TESObjectREFR*>(sptarget))->HasKeyword(pKeyword, 0))
+                                if ((static_cast<TESObjectREFR*>(sptarget))->HasKeyword(pKeyword, 0))
                                     PowerArmor::SwitchToPowerArmor(*pActor, sptarget, false);
                             }
                         } else {

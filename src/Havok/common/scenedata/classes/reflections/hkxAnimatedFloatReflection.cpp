@@ -198,7 +198,7 @@ Object* hkxAnimatedFloat_scalar_deleting_dtor(Object* apArg1, int apArg2)
         {
             value3 = apArg1->ma;
         }
-        Object3* result2 = (Object3*)((Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        Object3* result2 = (Object3*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         result2->m58->unk10(apArg1, value3);
         value6 = value3;
     }

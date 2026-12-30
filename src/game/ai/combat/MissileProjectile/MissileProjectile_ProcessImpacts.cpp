@@ -425,10 +425,10 @@ public:
     BSTArrayIterator<T0> begin() { return BSTArrayIterator<T0>(size == 0 ? 0 : static_cast<T0*>(this->QBuffer())); }
     BSTArrayIterator<T0> end() { return BSTArrayIterator<T0>(size == 0 ? 0 : static_cast<T0*>(this->QBuffer()) + size); }
 
-    BSTArrayConstIterator<T0> begin() const { return BSTArrayConstIterator<T0>(size == 0 ? 0 : static_cast<const T0*>(this->QBuffer())); }
+    BSTArrayConstIterator<T0> begin() const { return BSTArrayConstIterator<T0>(size == 0 ? 0 : this->QBuffer()); }
     BSTArrayConstIterator<T0> end() const
     {
-        return BSTArrayConstIterator<T0>(size == 0 ? 0 : static_cast<const T0*>(this->QBuffer()) + size);
+        return BSTArrayConstIterator<T0>(size == 0 ? 0 : this->QBuffer() + size);
     }
 
     T0& operator[](unsigned int auiIndex);

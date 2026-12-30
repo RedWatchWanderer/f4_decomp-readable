@@ -252585,6 +252585,7 @@
 "?DeferredDeleter_Add_BSPointerHandle@ns_RobotModMenu_dtor@@YAXAEBV?$BSPointerHandle@VTESObjectREFR@ns_RobotModMenu_dtor@@V?$BSUntypedPointerHandle@$0BF@$04@2@@@@Z":"0x140d241c0",
 "?FormatTextBuffer@ns_RobotModMenu_BaseBotBuildConfirmed@@YAHPEAD_KPEBDZZ":"0x1400431d0",
 "?GenerateBestRecipe@WorkbenchMenuBase@ns_RobotModMenu_BaseBotBuildConfirmed@@QEAA_NPEAV?$HeapArray@UFormValuePair@ns_RobotModMenu_BaseBotBuildConfirmed@@@2@PEBXPEAV?$ScrapArray@UFormValuePair@ns_RobotModMenu_BaseBotBuildConfirmed@@@2@@Z":"0x140beb170",
+"?GetDisplayFullName@TESObjectREFR@@QEAAPEBDXZ":"0x14040b760",
 "?GetDisplayFullName@TESObjectREFR@ns_RobotModMenu_BaseBotBuildConfirmed@@QEAAPEBDXZ":"0x14040b760",
 "?GetExtraData@BaseExtraList@@QEBAPEAVBSExtraData@@E@Z":"0x140080680",
 "?GetExtraData@BaseExtraList@ns_RobotModMenu_BaseBotBuildConfirmed@@QEBAPEAVBSExtraData@2@E@Z":"0x140080680",

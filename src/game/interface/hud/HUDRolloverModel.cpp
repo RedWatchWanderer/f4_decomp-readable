@@ -1701,7 +1701,7 @@ bool HUDRolloverModel_lambda_3aaf97cb_operator_call(Object* apArg1)
         if (apArg1->m8->m1 == 0)
         {
             Object3* value4 = apArg1->m8;
-            Object4* result2 = (Object4*)BSTCachedCalculation_lambda_eb92ed9c_operator_call(apArg1->m8->m8);
+            Object4* result2 = BSTCachedCalculation_lambda_eb92ed9c_operator_call(apArg1->m8->m8);
             value4->m0 = (result2->m0 != 0);
             if (value4->m1 == 0)
             {
@@ -3246,7 +3246,7 @@ class BSTOptional
 public:
     bool QHasValue() const { return hasValue; }
     T& QValue() { return *reinterpret_cast<T*>(&AlignedBuffer); }
-    const T& QValue() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
+    const T& QValue() const { return *&AlignedBuffer; }
 
     void SetValue(const T& arValue)
     {
@@ -4744,7 +4744,7 @@ bool HUDRolloverModel_lambda_8d899252_operator_call(Object* apArg1)
                                 if (apArg1->m48->m1 == 0)
                                 {
                                     Object12* value30 = apArg1->m48;
-                                    Object13* result8 = (Object13*)BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->m48->m8);
+                                    Object13* result8 = BSTCachedCalculation_lambda_074410dc_operator_call(apArg1->m48->m8);
                                     unsigned char result9 = result8->m0->vf49();
                                     value30->m0 = result9;
                                     if (value30->m1 == 0)
@@ -6126,7 +6126,7 @@ bool HUDRolloverModel_lambda_6153a362_operator_call(uint64_t *self)
   l4 = (**(code_t **)(*(int64_t *)*pu3 + 0x5b0))(*pu3);
   if (l4 != 0) {
     _Str2 = (uint8_t *)(sDisarm_uValue_str);
-    pl5 = (int64_t *)BSTCachedCalculation_lambda_de86d76b_operator_call((int64_t *)(self[1]));
+    pl5 = BSTCachedCalculation_lambda_de86d76b_operator_call((int64_t *)(self[1]));
     pc1 = (char *)*pl5;
     _Str1 = "";
     if (pc1 != (char *)0x0) {
@@ -6432,7 +6432,7 @@ class BSTOptional
 public:
     bool QHasValue() const { return hasValue; }
     T& QValue() { return *reinterpret_cast<T*>(&AlignedBuffer); }
-    const T& QValue() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
+    const T& QValue() const { return *&AlignedBuffer; }
 
     void SetValue(const T& arValue)
     {
@@ -6628,13 +6628,13 @@ struct BSTSmartPointerIntrusiveRefCount
 {
     static T* Acquire(T* apPtr)
     {
-        if (apPtr) static_cast<BSIntrusiveRefCounted*>(apPtr)->IncRef();
+        if (apPtr) apPtr->IncRef();
         return apPtr;
     }
 
     static void Release(T* apPtr)
     {
-        if (apPtr && static_cast<BSIntrusiveRefCounted*>(apPtr)->DecRef() == 0) delete apPtr;
+        if (apPtr && apPtr->DecRef() == 0) delete apPtr;
     }
 };
 
@@ -12964,7 +12964,7 @@ void BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_dtor(void* aThis
 void BSTGlobalEvent_EventSource_dtor_PlayerCommandTypeEvent(EventSourcePlayerCommand* this_)
 {
     BSTEventSource_BSTValueRequestEvent_PlayerCommandTypeEvent_dtor(&this_->eventSourceBase);
-    this_->vftable = (const void*)BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
+    this_->vftable = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCommandTypeEvent = 0;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_dtor_PlayerCommandTypeEvent
@@ -13641,7 +13641,7 @@ Object* BSTCachedCalculation_lambda_18a986fe_operator_call(Object* apArg1)
         if (apArg1->m10->m4 == 0)
         {
             value = apArg1->m10;
-            result = (Object3*)BSTCachedCalculation_lambda_e27444fe_operator_call(apArg1->m10->m8);
+            result = BSTCachedCalculation_lambda_e27444fe_operator_call(apArg1->m10->m8);
             if (value->m4 != 0)
             {
                 value->m0 = result->m0;
@@ -13954,7 +13954,7 @@ struct Optional
 
     Optional& operator=(const ResolvedValue& other)
     {
-        if ((const void*)&other == (const void*)this)
+        if ((const void*)&other == this)
             return *this;
 
         if (other.m_bEngaged)

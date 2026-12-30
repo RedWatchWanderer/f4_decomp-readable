@@ -253,7 +253,7 @@ bool BSTScatterTableBase_GetAtImpl_MELEE_ATTACK_SPEED(const void* table, const u
 // @f4 0x140359720
 namespace ns_TESObjectWEAP_GetBaseInstanceData {
 struct Obj { char m_pad[1]; };
-Obj* TESObjectWEAP_GetBaseInstanceData(Obj* self) { return (Obj*)((char*)self + 0x198); }
+Obj* TESObjectWEAP_GetBaseInstanceData(Obj* self) { return (Obj*)(self + 0x198); }
 }   // namespace ns_TESObjectWEAP_GetBaseInstanceData
 
 // @f4 0x140359730
@@ -676,7 +676,7 @@ extern const char* const weaponTypeString[];
 const char* TESObjectWEAP_GetObjectTypeName(const void* weapon)
 {
     const char* record = static_cast<const char*>(weapon);
-    const int8_t type = *reinterpret_cast<const int8_t*>(record + 0x2CF);
+    const int8_t type = *(record + 0x2CF);
     return weaponTypeString[type];
 }
 

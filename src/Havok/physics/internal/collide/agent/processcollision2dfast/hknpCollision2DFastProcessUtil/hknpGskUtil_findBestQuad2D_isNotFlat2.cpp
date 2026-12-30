@@ -62,7 +62,7 @@ int hknpGskUtil::findBestQuad2D_isNotFlat2(const float* __restrict contacts_u,
     } while (i < numContacts);
     *totalNumberOfValidPoints = numHits;
     hkVector4UtilImpl<float>::setXAtVectorMax(maxGradient, maxGradientDirIndices, point0.m_x, point0.m_y);
-    maxGradientDirIndices.store<1>(reinterpret_cast<hkUint32*>(quadOut));
+    maxGradientDirIndices.store<1>(quadOut);
     maxGradientDirIndices.setBroadcast<0>(maxGradientDirIndices);
     point0.selectVector<0>(point0);
 
@@ -97,7 +97,7 @@ int hknpGskUtil::findBestQuad2D_isNotFlat2(const float* __restrict contacts_u,
         return 0;
 
     hkVector4UtilImpl<float>::setXAtVectorMax(otherSideDots, otherSideIndices, point1.m_x, point1.m_y);
-    otherSideIndices.store<1>(reinterpret_cast<hkUint32*>(quadOut + 1));
+    otherSideIndices.store<1>((quadOut + 1));
     point1.selectVector<0>(point1);
     hk4xVector2f p0MinusP1;
     p0MinusP1.setSub(point0, point1);
@@ -140,8 +140,8 @@ int hknpGskUtil::findBestQuad2D_isNotFlat2(const float* __restrict contacts_u,
     maxGradientDirIndices_neighbor1.broadcastComponentAtVectorMax(maxGradientDirDots_neighbor1);
     maxGradientDirDots_neighbor2.setNeg<4>(maxGradientDirDots_neighbor2);
     maxGradientDirIndices_neighbor2.broadcastComponentAtVectorMax(maxGradientDirDots_neighbor2);
-    maxGradientDirIndices_neighbor1.store<1>(reinterpret_cast<hkUint32*>(quadOut + 2));
-    maxGradientDirIndices_neighbor2.store<1>(reinterpret_cast<hkUint32*>(quadOut + 3));
+    maxGradientDirIndices_neighbor1.store<1>((quadOut + 2));
+    maxGradientDirIndices_neighbor2.store<1>((quadOut + 3));
 
     if (quadOut[1] == quadOut[0])
         return 1;

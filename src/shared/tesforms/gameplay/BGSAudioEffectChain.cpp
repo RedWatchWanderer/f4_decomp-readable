@@ -264,7 +264,7 @@ void BGSAudioEffectChain::BGSAudioEffectChain_ClearData()
     EffectArray* pEffectA = &m_Effects;
     unsigned int uiSize = pEffectA->m_uiSize;
 
-    const BSIAudioEffectParameters** pBuffer = (uiSize == 0) ? (const BSIAudioEffectParameters**)nullptr : pEffectA->Items();
+    const BSIAudioEffectParameters** pBuffer = (uiSize == 0) ? nullptr : pEffectA->Items();
 
     const BSIAudioEffectParameters** pEnd;
     if (uiSize == 0)

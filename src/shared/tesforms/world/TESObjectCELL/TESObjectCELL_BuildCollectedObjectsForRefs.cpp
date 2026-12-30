@@ -745,7 +745,7 @@ void TESObjectCELL::BuildCollectedObjectsForRefs() {
             NiAVObject_SetCollisionObject(spNode, spColObj);
 
             void* flagsMem = MemoryManager::Instance().Allocate(0x20, 0, false);
-            NiObjectNET_AddExtraData(spNode, reinterpret_cast<NiExtraData*>(flagsMem ? BSXFlags_ctor_int(flagsMem, 2) : 0));
+            NiObjectNET_AddExtraData(spNode, (flagsMem ? BSXFlags_ctor_int(flagsMem, 2) : 0));
 
             NiPoint3 pos;
             pos.x = GetMaskedComponent(combinedBodyPos, hkVector4fComparison_maskToComparison_4_TESObjectCELL) * fHk2BSScaleSC_TESObjectCELL;

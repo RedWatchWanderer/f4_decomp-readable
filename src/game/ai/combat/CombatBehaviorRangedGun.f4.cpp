@@ -1795,7 +1795,7 @@ public:
     {
         if (m_pObject)
         {
-            static_cast<BSHandleRefObject*>(m_pObject)->DecRefCount();
+            m_pObject->DecRefCount();
         }
     }
 
@@ -1805,13 +1805,13 @@ public:
         {
             if (apObject)
             {
-                static_cast<BSHandleRefObject*>(apObject)->IncRefCount();
+                apObject->IncRefCount();
             }
             T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
             {
-                static_cast<BSHandleRefObject*>(pOld)->DecRefCount();
+                pOld->DecRefCount();
             }
         }
         return *this;
@@ -1843,7 +1843,7 @@ public:
             uint32_t uiEntryMeta = pEntry->m_uiNextFreeEntry;
             if (((uiEntryMeta >> 26) & 1) == 0 ||
                 (uiEntryMeta & 0x3e00000) != uiAge ||
-                (static_cast<uint32_t>(static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount) >> 11) != uiIndex)
+                (static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) != uiIndex)
             {
                 arSmartPointer = 0;
             }

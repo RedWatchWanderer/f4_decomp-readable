@@ -163,7 +163,7 @@ public:
     void RemoveAlt(const K& key);
 
 private:
-    Entry& E(unsigned __int64 index) { return reinterpret_cast<Entry*>(pTable + 1)[index]; }
+    Entry& E(unsigned __int64 index) { return (pTable + 1)[index]; }
 
     TableType* pTable;
 };
@@ -2676,7 +2676,7 @@ void Scaleform_Render_Text_TextFormat_SetFontList_String(Object* self, TaggedStr
 {
     if (((uint8_t)(self->flags >> 11) & 1) != 0) {
         void* first = Scaleform_String_GetLength((void*)&self->string);
-        void* second = Scaleform_String_GetLength((void*)other);
+        void* second = Scaleform_String_GetLength(other);
         if (first != second || Scaleform_String_CompareNoCase_SF_String((const char*)(stringData(self->string.data)), (const char*)(stringData(other->data)))) {
             if (self->cleanup)
                 Scaleform_RefCountImpl_Release(self->cleanup);

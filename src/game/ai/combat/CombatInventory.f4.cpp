@@ -359,7 +359,7 @@ struct CombatEquippedItem {
 };
 
 template <class T> struct EquippedArray : BSTArrayHeapAllocator, BSTArrayBase {
-  T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
+  T &operator[](unsigned i) { return data[i]; }
 };
 
 class CombatInventory {
@@ -619,7 +619,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         arSmartPointer = static_cast<T*>(rEntry.pObject);
         unsigned int uiEntryBits = rEntry.uiBits;
         if (!(uiEntryBits & 0x4000000) || (uiEntryBits & 0x3e00000) != uiAge
-            || static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11 != uiIndex)
+            || arSmartPointer.m_pObject->m_uiRefCount >> 11 != uiIndex)
             arSmartPointer = 0;
     } else {
         arSmartPointer = 0;
@@ -902,10 +902,10 @@ public:
     }
     uint32_t QAllocSize() const { return uiAllocSize; }
     void Deallocate();
-    void* QBuffer() { return uiUsingInternalBuffer ? static_cast<void*>(Buffer.InternalA) : Buffer.pExternal; }
+    void* QBuffer() { return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal; }
     const void* QBuffer() const
     {
-        return uiUsingInternalBuffer ? static_cast<const void*>(Buffer.InternalA) : Buffer.pExternal;
+        return uiUsingInternalBuffer ? Buffer.InternalA : Buffer.pExternal;
     }
 
     uint32_t uiAllocSize : 31;
@@ -1525,7 +1525,7 @@ bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arSmartPointer = static_cast<Actor*>(rEntry.pObject);
         if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
-            || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
+            || (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
             arSmartPointer = 0;
     } else {
         arSmartPointer = 0;
@@ -3295,7 +3295,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -3303,7 +3303,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -3441,7 +3441,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -3449,7 +3449,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }

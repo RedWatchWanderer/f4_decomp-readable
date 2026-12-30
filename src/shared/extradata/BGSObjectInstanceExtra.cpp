@@ -2388,7 +2388,7 @@ void DoUpdate(BSScrapArray<ModDamageData>& arModData, BSFadeNode& arRoot, BGSBod
 }
 }
 
-void* const g_DoUpdateRef = reinterpret_cast<void*>(&DoUpdate);
+void* const g_DoUpdateRef = &DoUpdate;
 }   // namespace ns_DoUpdate_BSScrapArray
 
 // @f4 0x14003eb90
@@ -8014,7 +8014,7 @@ void* LEVELED_OBJECT_vector_deleting_dtor(LEVELED_OBJECT* pObject, unsigned int 
     if (uiFlags & 2)
     {
         unsigned __int64* puiBlock = reinterpret_cast<unsigned __int64*>(pObject) - 1;
-        int iCount = *reinterpret_cast<int*>(puiBlock);
+        int iCount = *puiBlock;
         LEVELED_OBJECT* pElement = pObject + iCount;
         while (--iCount >= 0)
             (--pElement)->~LEVELED_OBJECT();
@@ -8963,7 +8963,7 @@ unsigned int BGSMod_Template_Item_QAltLevelsPerTier(UnkObject* self) {
 // @f4 0x140043b10
 namespace ns_BGSMod_Attachment_Mod_QAttachPoint {
 struct Obj { char m_pad[1]; };
-Obj* BGSMod_Attachment_Mod_QAttachPoint(Obj* self) { return (Obj*)((char*)self + 0xc0); }
+Obj* BGSMod_Attachment_Mod_QAttachPoint(Obj* self) { return (Obj*)(self + 0xc0); }
 }   // namespace ns_BGSMod_Attachment_Mod_QAttachPoint
 
 // @f4 0x140043b20

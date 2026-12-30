@@ -918,7 +918,7 @@ void* hkbnpRagdollSkeletonRemapData_scalar_deleting_dtor(Object* apArg1, int apA
         {
             value2 = apArg1->ma;
         }
-        Object2* result2 = (Object2*)((Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter));
+        Object2* result2 = (Object2*)(TlsGetValue(hkMemoryRouter_s_memoryRouter));
         result2->m58->unk10(apArg1, value2);
         value5 = value2;
     }

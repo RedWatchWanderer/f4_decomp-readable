@@ -109,7 +109,7 @@ Object5* hkNativePackfileUtils_load(void* apArg1, int apArg2, void* apArg3)
     }
     tmp.m8 = result;
     void* result3 = hkNativePackfileUtils_load_2(apArg1, apArg2, tmp.m0, result, apArg3);
-    Object* result4 = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Object5* result5 = (Object5*)result4->m58->vf1(0x30);
     Object5* value11;
     if (result5 != 0)

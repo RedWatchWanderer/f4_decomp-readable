@@ -1942,7 +1942,7 @@ int BGSGameScriptCustomEventHandler_lambda_6a5e608e_operator_call(const void* sr
     payload.c = (uint64_t)info;
     CachedError err;
     BSScript_ICachedErrorMessage_ctor(&err);
-    err.vptr = (void*)BSScript_Internal_CachedErrorMessageImpl_lambda_d238acb2_vftable;
+    err.vptr = BSScript_Internal_CachedErrorMessageImpl_lambda_d238acb2_vftable;
     err.data = &payload;
     BSFixedString_ctor(&err.str);
     BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(logger, &err, 0);

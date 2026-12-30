@@ -1275,7 +1275,7 @@ inline const BSScript::Variable& GetNoneVar()
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     return BSScript_Variable_QNoneValue_noneVar;
@@ -1367,7 +1367,7 @@ namespace BSScript {
         };
 
         TypeInfo() {}
-        TypeInfo(RawType eType) : uiRawType(0) { *reinterpret_cast<RawType*>(&uiRawType) = eType; }
+        TypeInfo(RawType eType) : uiRawType(0) { *&uiRawType = eType; }
 
         uint64_t uiRawType;
     };

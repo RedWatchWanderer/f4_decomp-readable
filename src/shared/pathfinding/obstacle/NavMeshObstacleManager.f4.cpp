@@ -1067,10 +1067,10 @@ public:
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
-        if (!_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)))
+        if (!_InterlockedDecrement(&m_uiRefCount))
             delete this;
     }
 };
@@ -3164,10 +3164,10 @@ public:
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
-        if (!_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)))
+        if (!_InterlockedDecrement(&m_uiRefCount))
             delete this;
     }
 };
@@ -3897,7 +3897,7 @@ public:
         uint32_t tail = size - index - count;
         uint32_t moved = tail < count ? tail : count;
         for (uint32_t i = 0; i < count; ++i)
-            static_cast<T*>(this->data)[index + i].~T();
+            this->data[index + i].~T();
         MoveItems(this->data, index, size - moved, moved, sizeof(T));
         size -= count;
     }
@@ -4143,10 +4143,10 @@ public:
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
-        if (!_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)))
+        if (!_InterlockedDecrement(&m_uiRefCount))
             delete this;
     }
 };
@@ -4513,8 +4513,8 @@ public:
         T* item;
     };
 
-    T* begin() { if (!size) return 0; return static_cast<T*>(this->data); }
-    T* end() { if (!size) return 0; return static_cast<T*>(this->data) + size; }
+    T* begin() { if (!size) return 0; return this->data; }
+    T* end() { if (!size) return 0; return this->data + size; }
     iterator ibegin() { return iterator(begin()); }
     iterator iend() { return iterator(end()); }
     T& operator[](uint32_t index) { return static_cast<T*>(this->data)[index]; }
@@ -5222,10 +5222,10 @@ public:
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
     bool IsDeleted() const { return (iFormFlags & 0x20) != 0; }
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
-        if (!_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)))
+        if (!_InterlockedDecrement(&m_uiRefCount))
             delete this;
     }
 };
@@ -5811,7 +5811,7 @@ public:
         uint32_t tail = size - index - count;
         uint32_t moved = tail < count ? tail : count;
         for (uint32_t i = 0; i < count; ++i)
-            static_cast<T*>(this->data)[index + i].~T();
+            this->data[index + i].~T();
         MoveItems(this->data, index, size - moved, moved, sizeof(T));
         size -= count;
     }
@@ -6083,10 +6083,10 @@ public:
 
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh {
 public:
-    void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&m_uiRefCount)); }
+    void IncRefCount() { _InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount()
     {
-        if (!_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)))
+        if (!_InterlockedDecrement(&m_uiRefCount))
             delete this;
     }
 };
@@ -6493,7 +6493,7 @@ template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 public:
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     uint32_t GetSize() const { return size; }
 };
 

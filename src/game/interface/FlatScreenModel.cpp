@@ -42,12 +42,12 @@ FlatScreenModel::~FlatScreenModel()
     if (source)
         BSTEventSource_UIAdvanceMenusFunctionCompleteEvent_UnregisterSink((char*)source + 0x10, this);
 
-    void* name = (char*)this + 0x10;
+    void* name = this + 0x10;
     void* renderer = Interface3D_Renderer_GetByName(name);
     if (renderer)
         Interface3D_Renderer_Release(renderer);
 
-    void* entry = *(void**)((char*)this + 0x18);
+    void* entry = *(void**)(this + 0x18);
     if (entry) {
         void* db = BSTSingletonSDMBase_pinstanceS_BSModelDB;
         if (BSResource_EntryDBBaseUtil_ReleaseEntryAction(entry)) {

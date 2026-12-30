@@ -78,7 +78,7 @@ public:
     Polygon &poly = accessPolygon(polyId);
     poly.setMaterialId(materialId);
     poly.setSupportPlaneId(supportPlaneId);
-    hkUint32 *planes = reinterpret_cast<hkUint32 *>(&poly.m_supportId);
+    hkUint32 *planes = &poly.m_supportId;
     planes[numDataElem] |= End;
     return polyId;
   }

@@ -1299,7 +1299,7 @@ namespace ns_BSTArray_IDLE_REPLAY_DELAY_BSTSmallArrayHeapAllocator_16_Add {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    __forceinline void* GetData() { return (capacityAndFlags & 0x80000000) ? static_cast<void*>(local) : heap; }
+    __forceinline void* GetData() { return (capacityAndFlags & 0x80000000) ? local : heap; }
     __forceinline uint32_t GetCapacity() const { return capacityAndFlags & 0x7fffffff; }
 
     uint32_t capacityAndFlags;

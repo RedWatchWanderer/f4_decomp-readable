@@ -342,11 +342,11 @@ public:
             result = aFunctor(*it, bShouldDelete);
             if (bShouldDelete) {
                 if (abRemoveFast) {
-                    unsigned int index = (unsigned int)(it.pItem - (T*)this->data);
+                    unsigned int index = (unsigned int)(it.pItem - this->data);
                     RemoveFast(index, 1);
                     it = at(index);
                 } else {
-                    unsigned int index = (unsigned int)(it.pItem - (T*)this->data);
+                    unsigned int index = (unsigned int)(it.pItem - this->data);
                     Remove(index, 1);
                     it = at(index);
                 }

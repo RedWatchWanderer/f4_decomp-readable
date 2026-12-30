@@ -834,7 +834,7 @@ float PathingDoor_GetAdditionalPathingCost(__int64 obj)
         ptr = Pathing_GetFormByNumericID(BSTSingletonSDMBase_pinstanceS_Pathing, (unsigned int)*(int *)&((fields::PathingDoor *)obj)->DoorID);
         ptr2 = 0;
         if (ptr != 0) {
-            ptr2 = *(unsigned char*)((char*)ptr + 0x1a) == 64 ? ptr : ptr2;
+            ptr2 = *(unsigned char*)(ptr + 0x1a) == 64 ? ptr : ptr2;
             if (ptr2 != 0) {
                 if ((*(int*)((char*)ptr2 + 0x28) & 1023) == 0) {
                     value2 = BSUntypedPointerHandle_21_5_hNull;

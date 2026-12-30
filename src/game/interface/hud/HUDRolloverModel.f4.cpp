@@ -2646,7 +2646,7 @@ class BSTOptional
 public:
     bool QHasValue() const { return hasValue; }
     T& QValue() { return *reinterpret_cast<T*>(&AlignedBuffer); }
-    const T& QValue() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
+    const T& QValue() const { return *&AlignedBuffer; }
 
     void SetValue(const T& arValue)
     {
@@ -2950,7 +2950,7 @@ class BSTOptional
 public:
     bool QHasValue() const { return hasValue; }
     T& QValue() { return *reinterpret_cast<T*>(&AlignedBuffer); }
-    const T& QValue() const { return *reinterpret_cast<const T*>(&AlignedBuffer); }
+    const T& QValue() const { return *&AlignedBuffer; }
 
     void SetValue(const T& arValue)
     {
@@ -3453,7 +3453,7 @@ struct BSTOptional {
     }
 
     T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
+    const T& GetValue() const { return *storage; }
 
     // The value's storage (a T only while hasValue is set).  src: reasoned
     union {
@@ -3587,7 +3587,7 @@ struct BSTOptional {
     }
 
     T& GetValue() { return *reinterpret_cast<T*>(storage); }
-    const T& GetValue() const { return *reinterpret_cast<const T*>(storage); }
+    const T& GetValue() const { return *storage; }
 
     // The value's storage (a T only while hasValue is set).  src: reasoned
     union {

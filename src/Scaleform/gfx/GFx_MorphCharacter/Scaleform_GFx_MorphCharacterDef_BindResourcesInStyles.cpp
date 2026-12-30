@@ -473,7 +473,7 @@ Ptr<Render::ShapeMeshProvider> MorphCharacterDef::BindResourcesInStyles(const GF
     Ptr<ShapeDataBase> newSh2 = *pShape2->Clone();
     newSh1->BindResourcesInStyles(resourceBinding);
     newSh2->BindResourcesInStyles(resourceBinding);
-    Ptr<Render::ShapeMeshProvider> shapeMeshProvider = *new((Scaleform::MemAddressPtr)((void*)this)) ShapeMeshProvider(newSh1, newSh2);
+    Ptr<Render::ShapeMeshProvider> shapeMeshProvider = *new((Scaleform::MemAddressPtr)(this)) ShapeMeshProvider(newSh1, newSh2);
     return shapeMeshProvider;
 }
 }}

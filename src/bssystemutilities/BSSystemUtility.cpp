@@ -42,7 +42,7 @@ BSSystemUtility::~BSSystemUtility()
     if (impl != nullptr)
     {
         CallbackVtbl* vtbl = *(CallbackVtbl**)impl;
-        bool local = (impl != (void*)cb);
+        bool local = (impl != cb);
         vtbl->DeleteThis(impl, local);
         cb->_Impl = nullptr;
     }
@@ -50,7 +50,7 @@ BSSystemUtility::~BSSystemUtility()
     if (impl != nullptr)
     {
         CallbackVtbl* vtbl = *(CallbackVtbl**)impl;
-        bool local = (impl != (void*)cb);
+        bool local = (impl != cb);
         vtbl->DeleteThis(impl, local);
         cb->_Impl = nullptr;
     }

@@ -11,7 +11,7 @@ bool BSTArrayBase_InsertUninitialized(BSTArrayBase* apBase, const BSTArrayBase::
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetBuffer() { return (uiCapacityAndFlag & 0x80000000) ? static_cast<void*>(Local) : pHeap; }
+    void* GetBuffer() { return (uiCapacityAndFlag & 0x80000000) ? Local : pHeap; }
     uint32_t GetCapacity() const { return uiCapacityAndFlag & 0x7FFFFFFF; }
 
     uint32_t uiCapacityAndFlag;

@@ -65,7 +65,7 @@ public:
     unsigned int QSize() const { return size; }
 
     T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 };
 
 // src: PDB 1.10.155 (the destructor, the constructor, parameter names, members at their offsets, the size, 0x8)

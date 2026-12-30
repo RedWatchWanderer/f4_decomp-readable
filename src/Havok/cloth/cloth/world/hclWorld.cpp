@@ -72,11 +72,11 @@ void hclWorld_registerWithJobQueue(void* arg)
     } else {
         storage.state.mode = 2;
         storage.state.context = &finishClothJob;
-        storage.state.handler = (void*)popClothJob;
+        storage.state.handler = popClothJob;
         storage.state.target = &s_clothProcessFuncs;
 
-        s_clothProcessFuncs = (void*)hclFullClothJobCpu;
-        s_clothProcessFuncs_1 = (void*)hclOperatorSequenceJobCpu;
+        s_clothProcessFuncs = hclFullClothJobCpu;
+        s_clothProcessFuncs_1 = hclOperatorSequenceJobCpu;
 
         hkJobQueue_registerJobHandler(arg, 8, storage.state);
     }
@@ -87,7 +87,7 @@ void hclWorld_registerWithJobQueue(void* arg)
 namespace ns_hclWorld_addClothInstance {
 class hclCollidable;
 class hclAction;
-class hclSimClothInstance { public: const hkArray<hclCollidable*>& getCollidables() const { return *reinterpret_cast<const hkArray<hclCollidable*>*>(reinterpret_cast<const char*>(this)+0xd0); } };
+class hclSimClothInstance { public: const hkArray<hclCollidable*>& getCollidables() const { return *reinterpret_cast<const hkArray<hclCollidable*>*>(this+0xd0); } };
 class hclClothInstance : public hkReferencedObject { public: const void* m_clothData; unsigned m_currentState; float m_stateTiming; hkArray<hclSimClothInstance*> m_simClothInstances; };
 class hclWorldListener { public: virtual ~hclWorldListener(); virtual void clothInstanceAdded(hclClothInstance*)=0; virtual void clothInstanceRemoved(hclClothInstance*)=0; virtual void collidableAdded(hclCollidable*)=0; };
 class hclWorld : public hkReferencedObject {
@@ -312,7 +312,7 @@ struct CountedEntry {
                 word.raw = static_cast<uint32_t>(oldValue);
                 word.bits.referenceCount = word.bits.referenceCount - 1;
                 newValue = static_cast<long>(word.raw);
-            } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&refWord.raw), newValue, oldValue) != oldValue);
+            } while (_InterlockedCompareExchange(&refWord.raw, newValue, oldValue) != oldValue);
             if (static_cast<uint16_t>(newValue) == 0) {
                 DeleteThis();
             }
@@ -450,7 +450,7 @@ void hclWorld_fullClothInitStep(Object3*, void*, float, bool, void*, void*);
 void hclWorld_addClothJobs(Object3* apArg1, void* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6)
 {
     Object* result = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         (&value2->m0)[0] = (const char*)str_TtAdd_Cloth_Jobs;
@@ -459,7 +459,7 @@ void hclWorld_addClothJobs(Object3* apArg1, void* apArg2, int apArg3, float apAr
     }
     hclWorld_allocateBuffers(apArg1, apArg5, apArg3);
     Object* result3 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
-    if ((void*)result3->m8 < (void*)result3->m18)
+    if (result3->m8 < result3->m18)
     {
         Object2* value5 = result3->m8;
         (&value5->m0)[0] = (const char*)str_TtPre_Simulation_Callbacks;
@@ -480,7 +480,7 @@ void hclWorld_addClothJobs(Object3* apArg1, void* apArg2, int apArg3, float apAr
     }
     Object* result5 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     const char* et = (const char*)str_Et;
-    if ((void*)result5->m8 < (void*)result5->m18)
+    if (result5->m8 < result5->m18)
     {
         Object2* value12 = result5->m8;
         (&value12->m0)[0] = et;
@@ -488,7 +488,7 @@ void hclWorld_addClothJobs(Object3* apArg1, void* apArg2, int apArg3, float apAr
         result5->m8 = (Object2*)&value12->m10;
     }
     Object* result6 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
-    if ((void*)result6->m8 < (void*)result6->m18)
+    if (result6->m8 < result6->m18)
     {
         Object2* value14 = result6->m8;
         (&value14->m0)[0] = (const char*)str_TtInitialize_Step;
@@ -497,7 +497,7 @@ void hclWorld_addClothJobs(Object3* apArg1, void* apArg2, int apArg3, float apAr
     }
     hclWorld_fullClothInitStep(apArg1, apArg2, apArg4, false, apArg5, apArg6);
     Object* result7 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
-    if ((void*)result7->m8 < (void*)result7->m18)
+    if (result7->m8 < result7->m18)
     {
         Object2* value16 = result7->m8;
         (&value16->m0)[0] = et;
@@ -505,7 +505,7 @@ void hclWorld_addClothJobs(Object3* apArg1, void* apArg2, int apArg3, float apAr
         result7->m8 = (Object2*)&value16->m10;
     }
     Object* result8 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
-    if ((void*)result8->m8 < (void*)result8->m18)
+    if (result8->m8 < result8->m18)
     {
         Object2* value18 = result8->m8;
         (&value18->m0)[0] = et;

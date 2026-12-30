@@ -60,7 +60,7 @@ public:
     };
 
     void* Data() {
-        return (capacity & 0x80000000) ? static_cast<void*>(localData) : heapData;
+        return (capacity & 0x80000000) ? localData : heapData;
     }
 };
 
@@ -296,9 +296,9 @@ public:
   virtual void CellOperation8() = 0;
   virtual void CellOperation9() = 0;
   virtual bool IsExterior() = 0;
-  void AddRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
+  void AddRef() { _InterlockedIncrement(&uiRefCount); }
   void Release() {
-    if (!_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)))
+    if (!_InterlockedDecrement(&uiRefCount))
       delete this;
   }
 };
@@ -333,9 +333,9 @@ public:
   BSPathingGoal Goal;
   char Restrictions[0x18];
   BSPathingSearchParameters SearchParameters;
-  void AddRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
+  void AddRef() { _InterlockedIncrement(&uiRefCount); }
   void Release() {
-    if (!_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount)))
+    if (!_InterlockedDecrement(&uiRefCount))
       delete this;
   }
 };
@@ -348,13 +348,13 @@ public:
   operator new(size_t size) throw() { // Q14: Allocation can return null before construction.
     return MemoryManager::Instance().Allocate(size, 0, false);
   }
-  void AddRef() { _InterlockedIncrement(reinterpret_cast<long *>(&uiRefCount)); }
+  void AddRef() { _InterlockedIncrement(&uiRefCount); }
   void Release();
 };
 
 extern void BSPathingSolution_dtor(BSPathingSolution *);
 inline void BSPathingSolution::Release() {
-  if (!_InterlockedDecrement(reinterpret_cast<long *>(&uiRefCount))) {
+  if (!_InterlockedDecrement(&uiRefCount)) {
     BSPathingSolution_dtor(this);
     MemoryManager::Instance().Deallocate(this, false);
   }

@@ -106,7 +106,7 @@ hkLocalArray::hkLocalArray(int32_t capacity)
         uint8_t* next = cur + alignedBytes;
         if (alignedBytes <= lifo->m_slabSize && next <= lifo->m_end) {
             lifo->m_cur = next;
-            mem = reinterpret_cast<uint8_t*>(cur);
+            mem = cur;
         } else {
             mem = static_cast<uint8_t*>(hkLifoAllocator_allocateFromNewSlab(lifo, alignedBytes));
         }
@@ -393,8 +393,8 @@ ClosestPointVisitor* ClosestPointVisitor::ClosestPointVisitor_ctor(void* query, 
 {
     __int64 shapeA = (__int64)this + 64;
     __int64 self = (__int64)this;
-    posInWorldSpace.store<4, HK_IO_BYTE_ALIGNED>((float*)((char*)this + 16));
-    halfExtentInWorldSpace.store<4, HK_IO_BYTE_ALIGNED>((float*)((char*)this + 32));
+    posInWorldSpace.store<4, HK_IO_BYTE_ALIGNED>((float*)(this + 16));
+    halfExtentInWorldSpace.store<4, HK_IO_BYTE_ALIGNED>((float*)(this + 32));
     hknpInplaceTriangleShape_ctor((void*)shapeA, 0.0f);
     __int64 shapeB = self + 304;
     hknpInplaceTriangleShape_ctor((void*)shapeB, 0.0f);

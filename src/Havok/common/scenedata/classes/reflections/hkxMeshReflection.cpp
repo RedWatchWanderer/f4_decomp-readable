@@ -368,7 +368,7 @@ void* hkxMesh_UserChannelInfo_scalar_deleting_dtor(Object* apArg1, int apArg2)
         {
             value4 = apArg1->ma;
         }
-        Object2* result4 = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result4->m58->vf2(apArg1, value4);
     }
     return apArg1;
@@ -433,7 +433,7 @@ Object* hkxAttribute_scalar_deleting_dtor(Object* apArg1, int apArg2)
     hkStringPtr_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Object2* result2 = (Object2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
         result2->m58->vf2(apArg1, 0x10);
     }
     return apArg1;
@@ -615,7 +615,7 @@ public:
     T* _bufAlloc(int& numInOut)
     {
         int numBytes = numInOut * int(sizeof(T));
-        T* p = static_cast<T*>(bufAlloc(numBytes));
+        T* p = bufAlloc(numBytes);
         numInOut = numBytes / int(sizeof(T));
         return p;
     }

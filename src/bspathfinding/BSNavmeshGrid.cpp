@@ -397,7 +397,7 @@ public:
         return static_cast<T*>(this->data)[i];
     }
     const T& operator[](uint32_t i) const {
-        return static_cast<const T*>(this->data)[i];
+        return this->data[i];
     }
 };
 

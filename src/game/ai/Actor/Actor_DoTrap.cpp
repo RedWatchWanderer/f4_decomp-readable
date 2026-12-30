@@ -171,7 +171,7 @@ public:
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
             arSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
             if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-                || (static_cast<BSHandleRefObject*>(static_cast<T*>(arSmartPointerOut))->m_uiRefCount >> 11) != iIndex)
+                || ((static_cast<T*>(arSmartPointerOut))->m_uiRefCount >> 11) != iIndex)
             {
                 arHandle.iBits = 0;
                 arSmartPointerOut = 0;
@@ -181,7 +181,7 @@ public:
         {
             arSmartPointerOut = 0;
         }
-        return static_cast<T*>(arSmartPointerOut) != 0;
+        return arSmartPointerOut != 0;
     }
 
     // src: PC_PDB_2019 0x14000ac90
@@ -195,7 +195,7 @@ public:
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
             arSmartPointerOut = static_cast<T*>(static_cast<BSHandleRefObject*>(rEntry.spPointer));
             if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-                || (static_cast<BSHandleRefObject*>(static_cast<T*>(arSmartPointerOut))->m_uiRefCount >> 11) != iIndex)
+                || ((static_cast<T*>(arSmartPointerOut))->m_uiRefCount >> 11) != iIndex)
             {
                 arSmartPointerOut = 0;
             }
@@ -204,7 +204,7 @@ public:
         {
             arSmartPointerOut = 0;
         }
-        return static_cast<T*>(arSmartPointerOut) != 0;
+        return arSmartPointerOut != 0;
     }
 };
 
@@ -264,7 +264,7 @@ void Actor_DoTrap(Actor* apThis, TrapEntry* apTrap, TargetEntry* apTarget)
 
     TESObjectREFR* trapRef = sptrapRef;
     TESObjectREFR* grabRef = spgrab;
-    if ((apThis != (Actor*)TESObjectREFR_pPlayerRefr || trapRef == nullptr || trapRef != grabRef)
+    if ((apThis != TESObjectREFR_pPlayerRefr || trapRef == nullptr || trapRef != grabRef)
         && (apTarget->uiFlags & 1) == 0)
     {
         bhkCharacterController* charController = nullptr;

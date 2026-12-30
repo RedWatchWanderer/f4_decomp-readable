@@ -1213,7 +1213,7 @@ struct hkArrayUtil
     static void hkArrayUtil_destruct_hkRefPtr_hkReferencedObject_CellHfCollision(T* t, int n)
     {
         for (int i = n - 1; i >= 0; --i)
-            static_cast<T*>(t)[i].~T();
+            t[i].~T();
     }
 };
 
@@ -1966,7 +1966,7 @@ void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_dtor(hkArray* self)
                 oldValue = object->m_count.m_value;
                 newValue = (oldValue & 0xffff0000) | ((oldValue - 1) & 0xffff);
             }
-            while (_InterlockedCompareExchange(reinterpret_cast<long*>(&object->m_count.m_value),
+            while (_InterlockedCompareExchange(&object->m_count.m_value,
                                                static_cast<long>(newValue),
                                                static_cast<long>(oldValue)) != static_cast<long>(oldValue));
             if ((newValue & 0xffff) == 0)

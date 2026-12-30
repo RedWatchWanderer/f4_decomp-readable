@@ -805,7 +805,7 @@ void TESActorBaseData::CalcTemplateForRef(TESObjectREFR* apRef, bool abSkipInit)
                 BSScrapArray<CALCED_OBJECT> calcobjA(16);
                 plevc->leveledList.CalculateCurrentFormListForRef(apRef, calcobjA, plegend != 0);
                 TESForm* pfirst = calcobjA.size ? calcobjA[0].pForm : 0;
-                ptemplate = (pfirst && pfirst->cFormType == 0x2d) ? pfirst : static_cast<TESForm*>(FallBackLeveledActorBase_pForm);
+                ptemplate = (pfirst && pfirst->cFormType == 0x2d) ? pfirst : FallBackLeveledActorBase_pForm;
                 if (!GetCalcForEachTemplate())
                     listpickmap.Insert(plevc, ptemplate);
                 if (i == 0 && calcobjA.size)

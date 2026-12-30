@@ -1911,7 +1911,7 @@ inline T* hkAllocateStackInline(int numElements)
 {
     hkLifoAllocator& allocator = hkStackAllocator();
     int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
-    return static_cast<T*>(allocator.blockAlloc(numBytes));
+    return allocator.blockAlloc(numBytes);
 }
 
 // Frees numElements Ts taken from the thread's Havok stack allocator.  src: modding community (Buffout 4 PDB)
@@ -2001,7 +2001,7 @@ inline T* hkAllocateStackInline(int numElements)
 {
     hkLifoAllocator& allocator = hkStackAllocator();
     int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
-    return static_cast<T*>(allocator.blockAlloc(numBytes));
+    return allocator.blockAlloc(numBytes);
 }
 
 // Frees numElements Ts taken from the thread's Havok stack allocator.  src: modding community (Buffout 4 PDB)
@@ -2091,7 +2091,7 @@ inline T* hkAllocateStackInline(int numElements)
 {
     hkLifoAllocator& allocator = hkStackAllocator();
     int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
-    return static_cast<T*>(allocator.blockAlloc(numBytes));
+    return allocator.blockAlloc(numBytes);
 }
 
 // Frees numElements Ts taken from the thread's Havok stack allocator.  src: modding community (Buffout 4 PDB)
@@ -2190,7 +2190,7 @@ inline T* hkAllocateStackInline(int numElements)
 {
     hkLifoAllocator& allocator = hkStackAllocator();
     int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
-    return static_cast<T*>(allocator.blockAlloc(numBytes));
+    return allocator.blockAlloc(numBytes);
 }
 
 // Frees numElements Ts taken from the thread's Havok stack allocator.  src: modding community (Buffout 4 PDB)
@@ -2281,7 +2281,7 @@ inline T* hkAllocateStackInline(int numElements)
 {
     hkLifoAllocator& allocator = hkStackAllocator();
     int numBytes = (numElements * static_cast<int>(sizeof(T)) + 127) & ~127;
-    return static_cast<T*>(allocator.blockAlloc(numBytes));
+    return allocator.blockAlloc(numBytes);
 }
 
 // Frees numElements Ts taken from the thread's Havok stack allocator.  src: modding community (Buffout 4 PDB)

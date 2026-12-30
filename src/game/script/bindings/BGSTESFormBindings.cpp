@@ -323,7 +323,7 @@ extern "C" void* BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(v
 
 extern "C" void* BGSTESFormBindings_lambda_29ca3d0a_operator_call(void* self, void* unused, void* r8)
 {
-    if (r8 != nullptr && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(r8) + 0x1A) == 4) {
+    if (r8 != nullptr && *(reinterpret_cast<uint8_t*>(r8) + 0x1A) == 4) {
         void* vtable = *reinterpret_cast<void**>(self);
         void* ptr = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(vtable);
         if (ptr != nullptr) {

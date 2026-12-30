@@ -1507,7 +1507,7 @@ extern "C" int32_t XmlInitEncoding(Target* self, void* param_rdx, void* param_r8
     }
     self->field8d = static_cast<uint8_t>(result);
     self->field90 = param_rdx;
-    self->vtable0 = reinterpret_cast<void*>(&initScanProlog);
+    self->vtable0 = &initScanProlog;
     self->vtable8 = reinterpret_cast<void*>(&initScanContent);
     self->field68 = reinterpret_cast<void*>(&initUpdatePosition);
     *reinterpret_cast<void**>(param_rdx) = self;

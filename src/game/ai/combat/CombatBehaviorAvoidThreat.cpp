@@ -1813,7 +1813,7 @@ static inline const void* PointsOrNull(const PathSource* source)
 
 static inline bool IsBeyondRadius(const Filter* self, ReferenceCopy* reference)
 {
-    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)((Reference*)reference), PointsOrNull(self->params->source));
+    float distance = CombatUtilities_CalculateDistanceSquared_NiPoint3((LocalReference*)(reference), PointsOrNull(self->params->source));
     float radius = self->params->radius;
     return distance > radius * radius;
 }
@@ -2526,7 +2526,7 @@ public:
 
     // The running node's object.  src: reasoned
     template <class T>
-    T* GetObject() { return reinterpret_cast<T*>(stack.buffer + objectOffset); }
+    T* GetObject() { return (stack.buffer + objectOffset); }
 
     CombatBehaviorStack stack;
     uint8_t pad010[0x110];
@@ -4091,7 +4091,7 @@ template <uint32_t LocalSize>
 class BSTSmallArrayHeapAllocator {
 public:
     // The items: the local storage while the flag is set, else the heap block.  src: reasoned
-    void* GetData() { return (capacityAndFlag & 0x80000000) ? static_cast<void*>(localData) : heapData; }
+    void* GetData() { return (capacityAndFlag & 0x80000000) ? localData : heapData; }
 
     uint32_t capacityAndFlag;
     union {
@@ -10095,7 +10095,7 @@ Holder* CombatBehaviorResetResource_scalar_deleting_dtor(Holder* holder, uint32_
 {
     RefCounted* object = holder->object;
     if (object) {
-        if (_InterlockedDecrement(reinterpret_cast<long*>(&object->refCount)) == 0)
+        if (_InterlockedDecrement(&object->refCount) == 0)
             object->DeleteThis();
     }
 
@@ -14377,7 +14377,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorImmediateFallbackSe
 	CombatBehaviorStack_CheckBuffer(apArg1, v0);
 	unsigned int v1 = apArg1->uc;
 	apArg1->uc = v0;
-	Blob1* v2 = (Blob1*)((char*)apArg1->u0 + (unsigned __int64)v1);
+	Blob1* v2 = (Blob1*)(apArg1->u0 + (unsigned __int64)v1);
 	if (v2)
 	{
 	v2->u4 = 0xffffffff;
@@ -14547,7 +14547,7 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAvoidThreatCover_LoadGame(vo
 	CombatBehaviorStack_CheckBuffer(apArg1, v0);
 	unsigned int v1 = apArg1->uc;
 	apArg1->uc = v0;
-	Blob1* v2 = (Blob1*)((char*)apArg1->u0 + (unsigned __int64)v1);
+	Blob1* v2 = (Blob1*)(apArg1->u0 + (unsigned __int64)v1);
 	if (v2)
 	{
 	v2->u10 = 0xff7fffff;
@@ -16805,7 +16805,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
     const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
     void Clear()
@@ -17042,7 +17042,7 @@ class BSTArray : public Allocator, public BSTArrayBase {
 public:
     uint32_t Add(const T& item);
     T& operator[](uint32_t i) { return static_cast<T*>(data)[i]; }
-    const T& operator[](uint32_t i) const { return static_cast<const T*>(data)[i]; }
+    const T& operator[](uint32_t i) const { return data[i]; }
     T& Back() { return static_cast<T*>(data)[size - 1]; }
     const T& Back() const { return static_cast<const T*>(data)[size - 1]; }
     void Clear()
@@ -17354,7 +17354,7 @@ struct CombatPathingSetup
     const PathingPolicySettings& PolicySettings() const
     {
         return *reinterpret_cast<const PathingPolicySettings*>(
-            reinterpret_cast<const unsigned char*>(this) + 0x168);
+            this + 0x168);
     }
 };
 

@@ -441,7 +441,7 @@ struct AllocatorDH
     static void* Alloc(void* pheap, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheap)->Alloc(size, &info);
+        return (pheap)->Alloc(size, &info);
     }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
@@ -1598,7 +1598,7 @@ LongFormatterLayout* Scaleform_LongFormatter_ctor_MsgFormat_long(LongFormatterLa
     p->Base &= 0xffffffeau;
     p->Base |= 0xau;
 
-    p->Vtbl0 = (void*)Scaleform_LongFormatter_vftable_Formatter;
+    p->Vtbl0 = Scaleform_LongFormatter_vftable_Formatter;
     p->Vtbl18 = (void*)Scaleform_LongFormatter_vftable_String;
 
     p->F34.b0 = 1;
@@ -4856,7 +4856,7 @@ void Scaleform_SwitchFormatter_Convert(__int64 obj)
             if (ptr2 != 0) {
                 if (ptr == 0) goto done2;
                 *(__int64*)ptr = *(__int64*)((char*)ptr2 + 8);
-                value3 = *(__int64*)((char*)ptr2 + 0x10);
+                value3 = *(__int64*)(ptr2 + 0x10);
                 goto done;
             }
         }
@@ -5038,7 +5038,7 @@ private:
         const ValueType& operator [] (UPInt index) const
         {
             if (index < SS)
-                return * reinterpret_cast<const ValueType*>(StaticArray + index * sizeof(T));
+                return * (StaticArray + index * sizeof(T));
 
             return DynamicArray[index - SS];
         }

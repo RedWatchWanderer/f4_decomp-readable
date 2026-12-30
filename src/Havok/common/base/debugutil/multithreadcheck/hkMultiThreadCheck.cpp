@@ -106,7 +106,7 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void* hkMultiThreadCheck_staticInit(void* apArg1)
 {
-    Object* result = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
     void* result2 = result->m58->vf1(0x28);
     if (result2 != 0)
     {

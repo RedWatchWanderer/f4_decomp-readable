@@ -7487,7 +7487,7 @@ int CreationClubMenuAddFileFunctor::operator()(const char* apFilePath) const
         newTextObj.SetMember("checked", Scaleform::GFx::Value(file->GetChecked()));
         unsigned int sortIndex = 0;
         bool found = false;
-        for (BSSimpleList<TESFile*>* entry = (BSSimpleList<TESFile*>*)((char*)BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0xfb0); !found && entry;
+        for (BSSimpleList<TESFile*>* entry = (BSSimpleList<TESFile*>*)(BSTSingletonSDMBase_pinstanceS_TESDataHandler + 0xfb0); !found && entry;
              entry = entry->m_pkNext)
         {
             if (entry->m_item == file)

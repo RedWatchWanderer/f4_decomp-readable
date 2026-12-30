@@ -1360,7 +1360,7 @@ extern DWORD hkMemoryRouter_s_memoryRouter;  // src: reasoned
 void hkDeallocateStack_hknpWeldingUtil_ManifoldData(hkbGeneratorOutput* ptr, int n) {
     int bytes = (n * 80 + 127) & ~127;
     hkLifoAllocator* stack = (hkLifoAllocator*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    stack->fastBlockFree((char*)ptr, bytes);
+    stack->fastBlockFree(ptr, bytes);
 }
 
 // @f4 0x141782000

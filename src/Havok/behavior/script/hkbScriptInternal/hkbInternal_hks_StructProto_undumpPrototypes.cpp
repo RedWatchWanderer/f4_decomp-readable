@@ -1227,9 +1227,9 @@ static inline void* hks_touserdata(lua_State* s, int index)
     if (o < s->m_apistack.base)
         return 0;
     if ((o->t & 0xf) == 7)
-        return (void*)o->v.userData->m_data;
+        return o->v.userData->m_data;
     if ((o->t & 0xf) == 2)
-        return (void*)o->v.ptr;
+        return o->v.ptr;
     return 0;
 }
 
@@ -1244,9 +1244,9 @@ static __forceinline const void* hks_topointer(lua_State* s, int index)
     case 2:
     case 7:
         if (type == 7)
-            return (const void*)o->v.userData->m_data;
+            return o->v.userData->m_data;
         else if (type == 2)
-            return (const void*)o->v.ptr;
+            return o->v.ptr;
         else
             return 0;
     case 5:
@@ -1254,7 +1254,7 @@ static __forceinline const void* hks_topointer(lua_State* s, int index)
     case 9:
     case 10:
     case 12:
-        return (const void*)o->v.ptr;
+        return o->v.ptr;
     default:
         return 0;
     }
@@ -1576,7 +1576,7 @@ int hks::StructProto::undumpPrototypes(lua_State* s, int storagePlace, hks::Byte
             st.top = top2 + 1;
             while (hksi_lua_next(s, storagePlace))
             {
-                const void* key = (const void*)hks_topointer(s, -2);
+                const void* key = hks_topointer(s, -2);
                 unsigned short idx = (unsigned short)(unsigned __int64)key;
                 hks_pushlightuserdata(s, (void*)(unsigned __int64)idx);
                 hks_rawget(s, tableIndex);

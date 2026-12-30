@@ -116,7 +116,7 @@ void TESObjectREFR::InitAnimation()
                 BSTArrayBase_ctor(&updateData.fadeNodeDepth);
 
                 AllocFunctor functor;
-                functor.vftable = (void*)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+                functor.vftable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 functor.allocator = &updateData;
                 BSTArrayBase_InitialReserve(&updateData.fadeNodeDepth, &functor, 2, 0x118);
 

@@ -2287,7 +2287,7 @@ int FindUnloadedUniqueActorForAliasVisitor_operator_call(FindUnloadedUniqueActor
     {
         value = 0;
     }
-    if ((void*)aData->m0 == (void*)value)
+    if (aData->m0 == (void*)value)
     {
         if ((((uint8_t)(apThis->m8->m1c >> 4) & 1)) != 0 || (TES_GetDeadCount(tes_2, aData->m0)) == 0)
         {
@@ -9175,7 +9175,7 @@ void Owner::TESQuest_RemoveAliasedRefAtFast(uint32_t listIndex, uint32_t index)
     uint32_t tail = list.base.size - index - 1;
     if (tail < count) count = tail;
     uint32_t newEnd = list.base.size - count;
-    void* data = (list.flags & 0x80000000) ? (void*)list.inlineData : list.heapData;
+    void* data = (list.flags & 0x80000000) ? list.inlineData : list.heapData;
     list.base.MoveItems(data, index, newEnd, count, 4);
     --list.base.size;
     --total;

@@ -1233,7 +1233,7 @@ extern void* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;  // the singl
 template <class T>
 struct BSTSingletonSDM
 {
-	BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = static_cast<T*>(this); }
+	BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = this; }
 	~BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = 0; }
 
 	bool unk00;  // 00

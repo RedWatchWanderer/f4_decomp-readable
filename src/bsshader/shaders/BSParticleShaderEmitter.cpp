@@ -813,7 +813,7 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 obj2, __int64 obj3)
     unsigned int iBone2;
     __int64 sixth2;
     int interlockedDecrement;
-    unsigned int value = *(int*)((char*)obj + 8);
+    unsigned int value = *(int*)(obj + 8);
     locals.second = obj;
     __int64 value2 = (__int64)&locals;
     __int64 value3 = obj + 16;
@@ -822,13 +822,13 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 obj2, __int64 obj3)
     if (result != -1) {
         ptr = *(__int64*)obj3;
         if (ptr != 0) {
-            _InterlockedIncrement((long*)((char*)ptr + 8));
+            _InterlockedIncrement((long*)(ptr + 8));
         }
         ptr2 = *(__int64*)obj2;
         locals.third = ptr;
         locals.fourth = (unsigned int)((fields::BSFlattenedBoneRef *)obj3)->iBone;
         if (ptr2 != 0) {
-            _InterlockedIncrement((long*)((char*)ptr2 + 8));
+            _InterlockedIncrement((long*)(ptr2 + 8));
         }
         locals.sixth = ptr2;
         iBone2 = ((fields::BSFlattenedBoneRef *)obj2)->iBone;
@@ -838,13 +838,13 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 obj2, __int64 obj3)
     }
     __int64 ptr3 = *(__int64*)obj2;
     if (ptr3 != 0) {
-        if (_InterlockedDecrement((long*)((char*)ptr3 + 8)) == 0) {
+        if (_InterlockedDecrement((long*)(ptr3 + 8)) == 0) {
             ((VObject*)ptr3)->Unk_01();
         }
     }
     __int64 ptr4 = *(__int64*)obj3;
     if (ptr4 != 0) {
-        interlockedDecrement = _InterlockedDecrement((long*)((char*)ptr4 + 8));
+        interlockedDecrement = _InterlockedDecrement((long*)(ptr4 + 8));
         if (interlockedDecrement == 0) {
             ((VObject2*)ptr4)->Unk_01();
         }

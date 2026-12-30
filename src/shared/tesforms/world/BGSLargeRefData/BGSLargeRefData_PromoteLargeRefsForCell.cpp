@@ -41,7 +41,7 @@ public:
     {
         uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<Allocator>(this), this->capacity, sizeof(T));
         if (index != 0xffffffff)
-            new (static_cast<T*>(this->data) + index) T(item);
+            new (this->data + index) T(item);
         return index;
     }
 };

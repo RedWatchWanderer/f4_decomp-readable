@@ -140,7 +140,7 @@ class BSTArray : protected TAllocator, public BSTArrayBase
 public:
     unsigned int QSize() const { return size; }
 
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
     const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
 };
 

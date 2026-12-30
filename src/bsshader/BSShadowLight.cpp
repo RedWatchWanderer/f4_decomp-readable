@@ -498,7 +498,7 @@ void BSShadowLight_SetGodrayEmitter(Obj* self, unsigned char v) { self->m_value 
 // @f4 0x1428c9aa0
 uint32_t BSShadowLight_QIsGodrayEmitter(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0x1dc);
+    return *(static_cast<const unsigned char*>(self) + 0x1dc);
 }
 
 // @f4 0x1428c9ab0

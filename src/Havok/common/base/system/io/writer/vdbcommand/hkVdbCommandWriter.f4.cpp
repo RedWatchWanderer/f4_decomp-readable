@@ -21,7 +21,7 @@ public:
         int n = reqNumInOut * int(sizeof(TYPE));
         void* p = bufAlloc(n);
         reqNumInOut = n / int(sizeof(TYPE));
-        return static_cast<TYPE*>(p);
+        return p;
     }
 };
 

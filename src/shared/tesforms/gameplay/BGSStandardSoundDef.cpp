@@ -803,7 +803,7 @@ template <uint32_t Size>
 class BSTSmallArrayHeapAllocator {
 public:
     __forceinline void* Data() {
-        return (capacityFlags & 0x80000000) ? static_cast<void*>(&storage) : storage.heap;
+        return (capacityFlags & 0x80000000) ? &storage : storage.heap;
     }
 
     uint32_t capacityFlags;

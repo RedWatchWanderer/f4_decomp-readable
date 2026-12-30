@@ -307,7 +307,7 @@ namespace bnet
 
                 bool empty() const { return _Myfirst == _Mylast; }
                 unsigned __int64 capacity() const { return !empty() ? (unsigned __int64)(_Myend - _Myfirst) : Capacity; }
-                StatusEntry* data() { return !empty() ? _Myfirst : (StatusEntry*)m_buffer; }
+                StatusEntry* data() { return !empty() ? _Myfirst : m_buffer; }
                 StatusEntry& back() { return !empty() ? _Myfirst[m_size - 1] : ((StatusEntry*)m_buffer)[m_size - 1]; }
 
                 void reserve(unsigned __int64 uiCount)

@@ -604,7 +604,7 @@ public:
         unsigned bLocal : 1;
     };
     BSTSmallArrayHeapAllocator() { Block.bLocal = 1; }
-    void* QBuffer() { return Block.bLocal ? static_cast<void*>(cBuffer) : pHeap; }
+    void* QBuffer() { return Block.bLocal ? cBuffer : pHeap; }
     Header Block;
     union
     {
@@ -2178,7 +2178,7 @@ public:
     // Removes the item the iterator is at and returns an iterator at the item that follows it
     __forceinline iterator RemoveAt(iterator aIter)
     {
-        uint32_t uiIndex = static_cast<uint32_t>(aIter.pItem - static_cast<T*>(this->data));
+        uint32_t uiIndex = static_cast<uint32_t>(aIter.pItem - this->data);
         Remove(uiIndex);
         if (QEmpty())
             return iterator(0);
@@ -2593,13 +2593,13 @@ public:
     // The iterator forms: remove the element and return an iterator to the element now in its place.
     BSTArrayIterator<T> RemoveAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         Remove(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }
     BSTArrayIterator<T> RemoveFastAt(const BSTArrayIterator<T>& arIter)
     {
-        const uint32_t uiIndex = (uint32_t)(arIter.pItem - static_cast<T*>(Allocator::data));
+        const uint32_t uiIndex = (uint32_t)(arIter.pItem - Allocator::data);
         RemoveFast(uiIndex, 1);
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(Allocator::data) + uiIndex);
     }

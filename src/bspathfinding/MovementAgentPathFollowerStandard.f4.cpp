@@ -2085,13 +2085,13 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
 
     bool result = true;
     const MovementState* state = *reinterpret_cast<const MovementState* const*>(
-        reinterpret_cast<const uint8_t*>(this) + 0x10);
+        this + 0x10);
 
     if (state->GetMaxSpeeds(maxSpeeds)) {
         BSPathingLocation curLoc;
 
         state = *reinterpret_cast<const MovementState* const*>(
-            reinterpret_cast<const uint8_t*>(this) + 0x10);
+            this + 0x10);
         state->GetLocation(curLoc);
 
         if (*reinterpret_cast<BSPathingCell* const*>(&BSPathingLocation_GetCell(&curLoc)) != 0) {
@@ -2115,7 +2115,7 @@ bool MovementAgentPathFollowerStandard::CanReachGoalAtRequestedSpeed(const BSPat
                     curEuler.z = NiPoint3_ZERO_z;
 
                     state = *reinterpret_cast<const MovementState* const*>(
-                        reinterpret_cast<const uint8_t*>(this) + 0x10);
+                        this + 0x10);
                     state->GetRotation(curEuler);
 
                     result = MovementUtils_CanReachGoalAtCurrentSpeed(

@@ -266,7 +266,7 @@ namespace Scaleform
                     obj.Info.Reserve(count);
                     for (int i = 0; i < count; ++i)
                     {
-                        obj.Info.PushBack(new (MemAddressPtr(static_cast<void*>(this))) ScriptInfo());
+                        obj.Info.PushBack(new (MemAddressPtr(this)) ScriptInfo());
 
                         result = result && Read(t, *obj.Info.Back());
                         if (!result)

@@ -157,7 +157,7 @@ TESObjectREFR* TESPackage::GetEscortTargetForPackage(Actor* apActor, bool abSkip
 
     const unsigned int eTargType = pPackTarg->GetTargType();
     NiPointer<TESObjectREFR> spTarget;
-    spTarget = static_cast<TESObjectREFR*>(0);
+    spTarget = 0;
     switch (eTargType)
     {
     case PACK_TARG_REF:

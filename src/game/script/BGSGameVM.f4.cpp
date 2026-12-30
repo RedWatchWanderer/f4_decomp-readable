@@ -921,7 +921,7 @@ public:
             }
             return result == BSStorageDefs::kSuccess;
         }
-        return Write(sizeof(T), reinterpret_cast<const unsigned char*>(&value)) == BSStorageDefs::kSuccess;
+        return Write(sizeof(T), &value) == BSStorageDefs::kSuccess;
     }
 
 protected:

@@ -2426,7 +2426,7 @@ public:
 
     static void Construct(Record_bnet_UgcNotification_ctor* ptr, const Record_bnet_UgcNotification_ctor& val)
     {
-        ::new ((void*)ptr) Record_bnet_UgcNotification_ctor(val);
+        ::new (ptr) Record_bnet_UgcNotification_ctor(val);
     }
 
     bool Inside(const Record_bnet_UgcNotification_ctor* ptr) const { return ptr < last && first <= ptr; }
@@ -3639,7 +3639,7 @@ struct Allocator
 
 void Allocator::std_Alloc_construct_Fn_Entitlements_Mapping_int(void* where, Value* p, const Value& value)
 {
-    ::new ((void*)p) Value(value);
+    ::new (p) Value(value);
 }
 }   // namespace ns_std_Alloc_construct_Fn_Entitlements_Mapping_int
 
@@ -3758,7 +3758,7 @@ struct Allocator
 
 void Allocator::std_Wrap_alloc_construct_Mapping(Value* p, const Value& value)
 {
-    ::new ((void*)p) Value(value);
+    ::new (p) Value(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_Mapping
 
@@ -3785,7 +3785,7 @@ struct Allocator
 
 void Allocator::std_allocator_traits_construct_Mapping(Value* p, const Value& value)
 {
-    ::new ((void*)p) Value(value);
+    ::new (p) Value(value);
 }
 }   // namespace ns_std_allocator_traits_construct_Mapping
 
@@ -4188,7 +4188,7 @@ struct Element {
 
 void std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia_2(void *allocator, void *unused, Element *ptr, Element *value)
 {
-	::new (static_cast<void *>(ptr)) Element(*value);
+	::new (ptr) Element(*value);
 }
 }   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_AssociatedMedia_2
 
@@ -4215,7 +4215,7 @@ struct ElementAllocator
 // a_where from a_value (nothing when a_where is null). The tag and the allocator are not used.
 void std_Alloc_construct_Fn_bnet_VCCS_Catalog_2(std::_Wrap_int, ElementAllocator&, Element* a_where, Element&& a_value)
 {
-    ::new (static_cast<void*>(a_where)) Element(std::forward<Element>(a_value));
+    ::new (a_where) Element(std::forward<Element>(a_value));
 }
 }   // namespace ns_std_Alloc_construct_Fn_bnet_VCCS_Catalog_2
 
@@ -4339,7 +4339,7 @@ typedef StringPair Pair;
 
 void std_Wrap_alloc_destroy_Catalog(void* al, Pair* p);
 
-inline void construct(Pair* where, const Pair& v) { ::new ((void*)where) Pair(v); }
+inline void construct(Pair* where, const Pair& v) { ::new (where) Pair(v); }
 
 Pair* std_Uninit_move_LocalizationData(Pair* first, Pair* last, Pair* dest, void* al)
 {
@@ -4508,7 +4508,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_bnet_VCCS_Catalog_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Catalog_2
 
@@ -4545,7 +4545,7 @@ struct FixedString64 {
 
 void std_allocator_traits_construct_bnet_VCCS_Fulfillment_2(void *allocator, FixedString64 *ptr, FixedString64 *value)
 {
-	::new (static_cast<void *>(ptr)) FixedString64(*value);
+	::new (ptr) FixedString64(*value);
 }
 }   // namespace ns_std_allocator_traits_construct_bnet_VCCS_Fulfillment_2
 
@@ -5034,7 +5034,7 @@ struct LocalElement
 template <class T>
 struct Alloc
 {
-    void construct(T* ptr) { ::new ((void*)ptr) T(); }
+    void construct(T* ptr) { ::new (ptr) T(); }
 };
 
 // Stand-in for the std::vector<Element> instantiation: its _Reserve (std_vector_Reserve_AssociatedMedia) is not in the
@@ -5088,7 +5088,7 @@ extern "C" void* std_vector_Reserve_Fulfillment(Object_6d3200*, int);
 
 void std_vector_emplace_back_Fulfillment(Object_6d3200* apArg1)
 {
-    if ((void*)apArg1->m8 == (void*)apArg1->m10)
+    if (apArg1->m8 == apArg1->m10)
     {
         std_vector_Reserve_Fulfillment(apArg1, 1);
     }
@@ -5172,7 +5172,7 @@ void bnet_VCCS_Price_bnet_impl_StdAllocator_bnet_VCCS_Price_Vector::emplace_back
 {
     if (_Mylast == _Myend)
         _Reserve(1);
-    ::new ((void*)_Mylast) VCCS_Price();
+    ::new (_Mylast) VCCS_Price();
     ++_Mylast;
 }
 }   // namespace ns_std_vector_emplace_back_Price
@@ -5277,7 +5277,7 @@ public:
 template <class T>
 struct Alloc
 {
-    void construct(T* ptr, const T& value) { ::new ((void*)ptr) T(value); }
+    void construct(T* ptr, const T& value) { ::new (ptr) T(value); }
 };
 
 class Vec;
@@ -6808,7 +6808,7 @@ struct Element {
 
 void std_Alloc_construct_Fn_LegalDocument(void *allocator, void *unused, Element *ptr, Element *value)
 {
-	::new (static_cast<void *>(ptr)) Element(*value);
+	::new (ptr) Element(*value);
 }
 }   // namespace ns_std_Alloc_construct_Fn_LegalDocument
 
@@ -6846,7 +6846,7 @@ Elem* std_Uninit_move_LegalDocument(Elem* first, Elem* last, Elem* dest)
     try
     {
         for (; first != last; ++dest, ++first)
-            new (static_cast<void*>(dest)) Elem(*first);
+            new (dest) Elem(*first);
     }
     catch (...)
     {
@@ -6890,7 +6890,7 @@ struct Element {
 void std_Wrap_alloc_construct_LegalDocument(void *allocator, Element *where, const Element &value)
 {
     (void)allocator;
-    ::new (static_cast<void *>(where)) Element(value);
+    ::new (where) Element(value);
 }
 }   // namespace ns_std_Wrap_alloc_construct_LegalDocument
 
@@ -7231,7 +7231,7 @@ namespace bnet
 
 			void construct(pointer p, const T& val)
 			{
-				::new (static_cast<void*>(p)) T(val);
+				::new (p) T(val);
 			}
 
 			void destroy(pointer p)
@@ -7347,7 +7347,7 @@ private:
 template <class T, class A>
 _Ref_count_obj_alloc<T, A>::_Ref_count_obj_alloc(int reserved)
 {
-    ::new ((void*)m_storage) T();
+    ::new (m_storage) T();
 }
 
 template std::_Ref_count_obj_alloc<bnet::InternalUser, bnet::_impl::StdAllocator<void> >::_Ref_count_obj_alloc(int);
@@ -8769,7 +8769,7 @@ inline char* jReadCountArray(char* pJson, jReadElement* pResult, bnet::ElementNo
         }
         ++i;
     }
-    pResult->bytelen = (int)(pJson - (char*)pResult->pValue);
+    pResult->bytelen = (int)(pJson - pResult->pValue);
     return pJson;
 }
 }   // namespace ns_jReadParam
@@ -12780,7 +12780,7 @@ struct BSFixedStringTarget {
 void BSTScatterTableEntry_dtor_MergedBoundScript(BSFixedStringTarget* self) {
     self->unk_field_18 = 0;
 
-    void* arg_rcx = static_cast<void*>(reinterpret_cast<uint8_t*>(self) + 0x8);
+    void* arg_rcx = (reinterpret_cast<uint8_t*>(self) + 0x8);
     BSScript_MergedBoundScript_dtor(arg_rcx);
 
     BSFixedString_dtor(self);
@@ -13412,13 +13412,13 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 	if (v2)
 	{
 	v2->p0 = apArg1->p0;
-	Type3_0* v3 = (Type3_0*)apArg1->p0;
+	Type3_0* v3 = apArg1->p0;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->u0);
 	}
 	v2->p8 = apArg1->p8;
-	Type4_8* v4 = (Type4_8*)apArg1->p8;
+	Type4_8* v4 = apArg1->p8;
 	if (v4)
 	{
 	_InterlockedIncrement(&v4->u0);

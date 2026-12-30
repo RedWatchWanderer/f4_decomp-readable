@@ -70,7 +70,7 @@ void BSScript_PropertyTypeInfo_GetGetFunction(uint8_t *self, uint8_t *arkFunctio
                 v3 = *(uint32_t *)(self + 0x30);
                 *(uint32_t *)(v6 + 1) = 0;
                 *v6 = (uint64_t)(&BSScript_Internal_AutoPropGetFunction_vftable);
-                BSFixedString_ctor_2((uint8_t *)(v6 + 2),(uint8_t *)self);
+                BSFixedString_ctor_2((uint8_t *)(v6 + 2),self);
                 BSFixedString_ctor_2((uint8_t *)(v6 + 3),(uint8_t *)(self + 8));
                 v6[4] = w_v5.v;
                 *(uint32_t *)(v6 + 5) = v3;
@@ -162,7 +162,7 @@ void BSScript_PropertyTypeInfo_GetSetFunction(uint8_t *self, uint8_t *arkFunctio
                 v3 = *(uint32_t *)(self + 0x30);
                 *(uint32_t *)(v6 + 1) = 0;
                 *v6 = (uint64_t)(&BSScript_Internal_AutoPropSetFunction_vftable);
-                BSFixedString_ctor_2((uint8_t *)(v6 + 2),(uint8_t *)self);
+                BSFixedString_ctor_2((uint8_t *)(v6 + 2),self);
                 BSFixedString_ctor_2((uint8_t *)(v6 + 3),(uint8_t *)(self + 8));
                 v6[4] = w_v5.v;
                 *(uint32_t *)(v6 + 5) = v3;
@@ -455,7 +455,7 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropGetFunction::Call(co
         if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
         {
             BSScript_Variable_QNoneValue_local_static_guard |= 1;
-            ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+            ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
             atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
         }
         apStack->kReturnValue = BSScript_Variable_QNoneValue_noneVar;
@@ -731,7 +731,7 @@ BSScript::IFunction::CallResult BSScript::Internal::AutoPropSetFunction::Call(co
     if (!(BSScript_Variable_QNoneValue_local_static_guard & 1))
     {
         BSScript_Variable_QNoneValue_local_static_guard |= 1;
-        ::new (static_cast<void*>(&BSScript_Variable_QNoneValue_noneVar)) BSScript::Variable;
+        ::new (&BSScript_Variable_QNoneValue_noneVar) BSScript::Variable;
         atexit(atexit_BSScript_Variable_QNoneValue_noneVar);
     }
     apStack->kReturnValue = BSScript_Variable_QNoneValue_noneVar;

@@ -247,7 +247,7 @@ template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
-    T& operator[](unsigned int aiIndex) { return static_cast<T*>(this->QBuffer())[aiIndex]; }
+    T& operator[](unsigned int aiIndex) { return this->QBuffer()[aiIndex]; }
     const T& operator[](unsigned int aiIndex) const { return static_cast<const T*>(this->QBuffer())[aiIndex]; }
 };
 

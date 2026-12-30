@@ -162,7 +162,7 @@ void StartMenuBase_ResetControlsToDefaults(char* self)
         uint32_t value10 = 0xC - 0xa;
         ControlMap_RemapButton(value9, UserEvents_QMove_MoveStr, value10, 0xC);
     }
-    *reinterpret_cast<uint8_t*>((self + 0x221)) = 1;
+    *((self + 0x221)) = 1;
 }
 }   // namespace ns_StartMenuBase_ResetControlsToDefaults
 

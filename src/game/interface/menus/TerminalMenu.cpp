@@ -1586,7 +1586,7 @@ __int64 TerminalMenuUtils_PrepareTextForDisplay(__int64 value)
     TerminalMenuUtils_StripCarriageReturns();
     __int64 result = TerminalMenuUtils_spTerminalRef;
     if (result != 0) {
-        result = ExtraDataList_GetTextData(*(__int64*)((char*)result + 0x100));
+        result = ExtraDataList_GetTextData(*(__int64*)(result + 0x100));
         if (result != 0) {
             return ExtraTextDisplayData_ReplaceTagsInString(result, value);
         }

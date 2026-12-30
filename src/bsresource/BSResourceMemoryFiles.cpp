@@ -400,7 +400,7 @@ extern "C" void BSTSmartPointer_operator_assign_MemoryFileBuffer(void* a5, void*
 // src: reasoned name
 bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles(void* self, void* apTable, void* auiHashValue, void* aKey, void* aValue)
 {
-    void* obj = (void*)BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles_2(self, apTable, auiHashValue);
+    void* obj = BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSResource_ID_BSResourceMemoryFiles_2(self, apTable, auiHashValue);
     bool ok = obj != NULL;
     if (ok)
         BSTSmartPointer_operator_assign_MemoryFileBuffer(aValue, (char*)obj + 0x10);

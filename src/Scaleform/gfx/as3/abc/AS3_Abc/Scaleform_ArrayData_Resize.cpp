@@ -13,7 +13,7 @@ namespace Scaleform
     {
         static void Construct(void* p, const T& source)
         {
-            *static_cast<T*>(p) = source;
+            *p = source;
         }
 
         static void ConstructArray(void*, UPInt)

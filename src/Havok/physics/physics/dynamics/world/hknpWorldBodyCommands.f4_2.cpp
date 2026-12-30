@@ -319,7 +319,7 @@ void hknpWorld::setBodyMotion(hknpBodyId bodyId, hknpMotionId motionId, RebuildC
     if (body.m_motionId.value() == hknpMotionId::STATIC)
     {
         // static -> dynamic
-        hkUint32* flags = reinterpret_cast<hkUint32*>(&body.m_flags);
+        hkUint32* flags = &body.m_flags;
         *flags &= ~hknpBody::IS_STATIC;
         *flags |= hknpBody::IS_DYNAMIC;
         if (body.isAddedToWorld())
@@ -388,7 +388,7 @@ void hknpWorld::setBodyMotion(hknpBodyId bodyId, hknpMotionId motionId, RebuildC
         {
             activateBody(bodyId);
         }
-        hkUint32* flags = reinterpret_cast<hkUint32*>(&body.m_flags);
+        hkUint32* flags = &body.m_flags;
         *flags &= ~(hknpBody::IS_DYNAMIC | hknpBody::IS_KEYFRAMED);
         *flags |= hknpBody::IS_STATIC;
 

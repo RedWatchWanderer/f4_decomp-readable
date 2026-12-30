@@ -348,7 +348,7 @@ bool TESObjectREFR::VoiceSoundFunction(BSSoundHandle &arOutHandle,
         soundHand.bAssumeSuccess = false;
         soundHand.eState = 0;
         BSAudioManager_GetSoundHandle(&BSAudioManager_QInstance(), soundHand,
-                      *static_cast<BSISoundDescriptor *>(sound), distance, 16,
+                      *sound, distance, 16,
                       0);
         if (model) {
           soundHand.SetPosition(Location);

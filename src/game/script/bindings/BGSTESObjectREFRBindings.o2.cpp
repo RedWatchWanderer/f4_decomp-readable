@@ -6138,7 +6138,7 @@ extern "C" {
 
 void GameScript_AnimCallbackMgr_dtor(void* self)
 {
-    void* param_rdx = (void*)BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks;
+    void* param_rdx = BSTScatterTableKernel_NoOpFunctor_AnimationCallbacks;
     void* param_rcx_adj = (void*)((uint8_t*)self + 0x18);
     uint8_t param_r8b = 1;
 

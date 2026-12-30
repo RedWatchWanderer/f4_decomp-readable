@@ -9606,13 +9606,13 @@ __int64 Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ctor(__int64 obj, 
     __int64 value6;
     __int64 value8;
     Scaleform_GFx_AS3_InstanceTraits_RTraits_ctor(obj, value, value2, value3, value4, (unsigned char)(unsigned int)flag, (unsigned char)(unsigned int)flag2);
-    *(__int64*)((char*)obj + 0x70) |= (__int64)1;
+    *(__int64*)(obj + 0x70) |= (__int64)1;
     *(int*)((char*)obj + 0x78) = 11;
-    *(int*)((char*)obj + 0x68) = 120;
+    *(int*)(obj + 0x68) = 120;
     *(__int64*)obj = (__int64)Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_vftable;
     __int64 ptr = *(__int64*)Scaleform_GFx_AS3_fl_vec_Vector_objectCI;
     unsigned char flag3 = 0;
-    unsigned int value5 = *(unsigned short*)((char*)ptr + 0xc);
+    unsigned int value5 = *(unsigned short*)(ptr + 0xc);
     if ((int)value5 > 0) {
         do {
             value6 = (unsigned int)flag3;
@@ -9621,7 +9621,7 @@ __int64 Scaleform_GFx_AS3_InstanceTraits_fl_vec_Vector_object_ctor(__int64 obj, 
         } while ((int)(unsigned int)flag3 < (int)value5);
         ptr = *(__int64*)Scaleform_GFx_AS3_fl_vec_Vector_objectCI;
     }
-    unsigned int value7 = *(unsigned short*)((char*)ptr + 0xa);
+    unsigned int value7 = *(unsigned short*)(ptr + 0xa);
     unsigned char flag4 = 0;
     if ((int)value7 > 0) {
         do {

@@ -168,8 +168,8 @@ found:
                         firstNode->next = 0;
                         BSSimpleList_TESRegionData_RemoveAll(firstNode, 0, 0);
                         if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), firstNode, 0);
+                            MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+                        MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), firstNode, 0);
                     }
                     else
                     {
@@ -182,8 +182,8 @@ found:
                     current->next = 0;
                     BSSimpleList_TESRegionData_RemoveAll(current, 0, 0);
                     if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate((void*)(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer)), current, 0);
+                        MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+                    MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), current, 0);
                 }
                 break;
             }
@@ -414,13 +414,13 @@ void* TESRegionDataList_Copy(TESRegionDataList* apThis, void* apCopyIntoList)
         }
         value6 = (Object3*)value5;
     }
-    cur = (TESRegionDataList*)apThis;
+    cur = apThis;
     while (cur != 0)
     {
         unsigned char value12;
         if (value6->m10 != 0)
         {
-            result3 = (Object5*)cur->m_item->vf4();
+            result3 = cur->m_item->vf4();
             result4 = TESRegionDataList_Add(value6, result3);
             if (!(result4 == 0 && result3 != 0))
             {

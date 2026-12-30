@@ -230,7 +230,7 @@ void DrawableImage::updateStagingTargetRT()
         pContext->GetRenderInterfacesRT(&rifs);
 
         unmapTextureRT();
-        pTexture->UpdateStagingData((RenderTargetData*)pRT->GetRenderTargetData());
+        pTexture->UpdateStagingData(pRT->GetRenderTargetData());
 
         if (rifs.pHAL->GetRenderSync())
             pFence = rifs.pHAL->GetRenderSync()->InsertFence();

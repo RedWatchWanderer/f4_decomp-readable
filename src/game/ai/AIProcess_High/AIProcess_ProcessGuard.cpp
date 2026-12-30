@@ -552,7 +552,7 @@ void AIProcess::ProcessGuard(Actor* apActor)
         NiPointer<TESObjectREFR> sptarget;
         BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hTarget, sptarget);
 
-        if ((TESObjectREFR*)sptarget != pTarget)
+        if (sptarget != pTarget)
         {
             SetTarget(apActor, BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetHandle(pTarget));
             sptarget = pTarget;

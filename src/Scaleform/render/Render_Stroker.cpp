@@ -298,7 +298,7 @@ public:
 
 
 Scaleform::Render::StrokeSorter::StrokeSorter(Scaleform::Render::LinearHeap* heap)
-    : Scaleform_Render_TessBase((void*)Scaleform_Render_StrokeSorter_vftable), pHeap((void*)heap), SrcVertices((void*)heap), SrcPaths((void*)heap), SortedPaths((void*)heap), OutVertices((void*)heap), OutPaths((void*)heap), LastVertex(0)
+    : Scaleform_Render_TessBase(Scaleform_Render_StrokeSorter_vftable), pHeap(heap), SrcVertices(heap), SrcPaths(heap), SortedPaths(heap), OutVertices(heap), OutPaths(heap), LastVertex(0)
 {
 }
 }   // namespace ns_Scaleform_Render_StrokeSorter_ctor

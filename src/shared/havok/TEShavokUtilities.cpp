@@ -3533,7 +3533,7 @@ public:
             m_propertyMap.insert(key, buffer);
         }
         buffer->m_occupancy.set(id.value());
-        static_cast<T*>(buffer->m_properties)[id.value()] = value;
+        buffer->m_properties[id.value()] = value;
     }
 
     hknpWorld* m_world;

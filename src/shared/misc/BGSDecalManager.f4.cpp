@@ -1550,7 +1550,7 @@ public:
     // Removes the item at the iterator, keeping the order; gives the iterator to the item now at its place.
     iterator RemoveAt(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         Remove(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -1558,7 +1558,7 @@ public:
     // Removes the item at the iterator by moving the last item into its place.
     iterator RemoveFast(iterator aIter)
     {
-        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - static_cast<T*>(this->data));
+        const uint32_t uiIndex = static_cast<uint32_t>(aIter.pEntry - this->data);
         RemoveFast(uiIndex, 1);
         return iterator(*this, uiIndex);
     }
@@ -2116,7 +2116,7 @@ public:
 
     void Remove(const Iterator& arPos, uint32_t auiCount, Iterator& arNext)
     {
-        uint32_t auiIndex = static_cast<uint32_t>(arPos.m_pItem - static_cast<T*>(this->data));
+        uint32_t auiIndex = static_cast<uint32_t>(arPos.m_pItem - this->data);
         if (size == auiCount) {
             Clear(false);
         } else {
@@ -2131,7 +2131,7 @@ public:
 
     void RemoveFast(const Iterator& arPos, uint32_t auiCount, Iterator& arNext)
     {
-        uint32_t auiIndex = static_cast<uint32_t>(arPos.m_pItem - static_cast<T*>(this->data));
+        uint32_t auiIndex = static_cast<uint32_t>(arPos.m_pItem - this->data);
         uint32_t uiMove = auiCount;
         if (size - auiIndex - auiCount < uiMove)
             uiMove = size - auiIndex - auiCount;

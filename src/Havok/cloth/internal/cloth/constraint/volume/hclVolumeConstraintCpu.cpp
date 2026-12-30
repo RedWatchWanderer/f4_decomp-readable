@@ -99,8 +99,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 Object3* hclVolumeConstraint_createInstanceData()
 {
-    Object* result = (Object*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object3* result2 = (Object3*)result->m58->vf1(0x80);
+    Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object3* result2 = result->m58->vf1(0x80);
     if (result2 != 0)
     {
         result2->m8 = 0xffff0001;

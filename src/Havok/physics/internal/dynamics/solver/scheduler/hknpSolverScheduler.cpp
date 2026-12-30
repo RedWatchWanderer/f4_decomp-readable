@@ -41,24 +41,24 @@ __int64 hknpSolverSchedulerTask_process(__int64 obj)
     __int64 ptr = ((Callback)imp_TlsGetValue)((int)value2);
     __int64 ptr2 = ptr;
     if ((int)(unsigned int)value3 > 0) {
-        ptr3 = *(__int64*)((char*)ptr + 8);
-        if ((unsigned __int64)ptr3 < (unsigned __int64)*(__int64*)((char*)ptr + 0x18)) {
+        ptr3 = *(__int64*)(ptr + 8);
+        if ((unsigned __int64)ptr3 < (unsigned __int64)*(__int64*)(ptr + 0x18)) {
             *(__int64*)ptr3 = (__int64)str_TtPhysics;
-            *(int*)((char*)ptr3 + 8) = (unsigned int)__rdtsc();
-            *(__int64*)((char*)ptr2 + 8) = ptr3 + 16;
+            *(int*)(ptr3 + 8) = (unsigned int)__rdtsc();
+            *(__int64*)(ptr2 + 8) = ptr3 + 16;
         }
-        ptr4 = *(__int64*)((char*)ptr2 + 8);
-        if ((unsigned __int64)ptr4 < (unsigned __int64)*(__int64*)((char*)ptr2 + 0x18)) {
+        ptr4 = *(__int64*)(ptr2 + 8);
+        if ((unsigned __int64)ptr4 < (unsigned __int64)*(__int64*)(ptr2 + 0x18)) {
             *(__int64*)ptr4 = (__int64)str_TtSolve;
-            *(int*)((char*)ptr4 + 8) = (unsigned int)__rdtsc();
-            *(__int64*)((char*)ptr2 + 8) = ptr4 + 16;
+            *(int*)(ptr4 + 8) = (unsigned int)__rdtsc();
+            *(__int64*)(ptr2 + 8) = ptr4 + 16;
         }
     }
     __int64 ptr5 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
     hknpSolverScheduler_executeTask((__int64)(int)value3 * 992 + (*(__int64*)((char*)ptr5 + 0x10) + 16), ptr5, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_subStep, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_microStep, (int)value3, obj + 24);
     __int64 ptr6 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
     unsigned int value4 = ((fields::hknpSolverSchedulerTask *)obj)->m_microStep;
-    __int64 result = (unsigned int)*(int*)((char*)*(__int64*)((char*)ptr6 + 0x28) + 0xbc) - 1;
+    __int64 result = (unsigned int)*(int*)((char*)*(__int64*)(ptr6 + 0x28) + 0xbc) - 1;
     if (value4 == (unsigned int)result) {
         ((fields::hknpSolverSchedulerTask *)obj)->m_subStep += (unsigned char)1;
         ((fields::hknpSolverSchedulerTask *)obj)->m_microStep = 0;
@@ -66,19 +66,19 @@ __int64 hknpSolverSchedulerTask_process(__int64 obj)
         ((fields::hknpSolverSchedulerTask *)obj)->m_microStep = (unsigned char)((unsigned char)value4 + 1);
     }
     if ((int)(unsigned int)value3 > 0) {
-        ptr7 = *(__int64*)((char*)ptr2 + 8);
-        if ((unsigned __int64)ptr7 < (unsigned __int64)*(__int64*)((char*)ptr2 + 0x18)) {
+        ptr7 = *(__int64*)(ptr2 + 8);
+        if ((unsigned __int64)ptr7 < (unsigned __int64)*(__int64*)(ptr2 + 0x18)) {
             *(__int64*)ptr7 = (__int64)str_Et;
-            *(int*)((char*)ptr7 + 8) = (unsigned int)__rdtsc();
+            *(int*)(ptr7 + 8) = (unsigned int)__rdtsc();
             result = ptr7 + 16;
-            *(__int64*)((char*)ptr2 + 8) = result;
+            *(__int64*)(ptr2 + 8) = result;
         }
-        ptr8 = *(__int64*)((char*)ptr2 + 8);
-        if ((unsigned __int64)ptr8 < (unsigned __int64)*(__int64*)((char*)ptr2 + 0x18)) {
+        ptr8 = *(__int64*)(ptr2 + 8);
+        if ((unsigned __int64)ptr8 < (unsigned __int64)*(__int64*)(ptr2 + 0x18)) {
             *(__int64*)ptr8 = (__int64)str_Et;
-            *(int*)((char*)ptr8 + 8) = (unsigned int)__rdtsc();
+            *(int*)(ptr8 + 8) = (unsigned int)__rdtsc();
             result = ptr8 + 16;
-            *(__int64*)((char*)ptr2 + 8) = result;
+            *(__int64*)(ptr2 + 8) = result;
         }
     }
     return result;
@@ -191,7 +191,7 @@ __declspec(align(16)) struct hknpSolverSchedulerTask : hkTask {
     hknpSolverSchedulerTask(hknpSolverSchedulerTaskData::ProcessType type, hknpSolverStepInfo* stepInfo)
         : m_stepInfo(stepInfo), m_iteration(0), m_subStep(0)
     {
-        ::new (reinterpret_cast<hkPlacementNewArg*>(&m_data)) hknpSolverSchedulerTaskData(type);
+        ::new (&m_data) hknpSolverSchedulerTaskData(type);
     }
 
     virtual void process();

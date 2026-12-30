@@ -330,7 +330,7 @@ void CommandEffect_FinishLoadGame(CommandEffect* apThis, void* apLoadGameBuffer)
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &tmp2);
     void* value7 = tmp;
     Object2* value8 = (Object2*)tmp2;
-    if ((tmp != 0 && tmp2 != 0) && (void*)tmp != (void*)tmp2)
+    if ((tmp != 0 && tmp2 != 0) && tmp != tmp2)
     {
         void* value4 = tmp;
         void* value5 = tmp2;

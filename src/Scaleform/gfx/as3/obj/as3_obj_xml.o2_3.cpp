@@ -4036,7 +4036,7 @@ namespace Scaleform
     {
         static void Construct(void* p, const T& source)
         {
-            *static_cast<T*>(p) = source;
+            *p = source;
         }
 
         static void ConstructArray(void*, UPInt)
@@ -5614,7 +5614,7 @@ struct AllocatorDH
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
         AllocInfo info(SID);
-        return ((MemoryHeap*)pheapAddr)->Alloc(size, &info);
+        return (pheapAddr)->Alloc(size, &info);
     }
     static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }

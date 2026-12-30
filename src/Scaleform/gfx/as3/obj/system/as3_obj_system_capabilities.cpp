@@ -107,7 +107,7 @@ void ThunkFunc0<Classes::fl_system::IME, 2, bool>::Func(const ThunkInfo& __forma
     UnboxArgV0<bool> callArgs;
 
     callArgs.Vm = &vm;
-    char* instance = (char*)obj.value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_2_at_8;
+    char* instance = obj.value.VS._1.VStr + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_2_at_8;
     callArgs.Result = &result;
     callArgs.r = false;
     Scaleform_GFx_AS3_ThunkFunc0_Method_fl_system_IME_2(instance, &callArgs.r);
@@ -1226,7 +1226,7 @@ public:
 	template <class T>
 	void Pick(Pickable<T> v)
 	{
-		Pick(static_cast<Object*>(v.m_ptr));
+		Pick(v.m_ptr);
 	}
 
 	void Pick(Object* p);
@@ -3489,7 +3489,7 @@ uint64_t* Scaleform_GFx_AS3_SPtr_SetPtr_fl_system(uint64_t* self, uint64_t p)
                 *self = value1 - 1;
             } else if ((*(uint32_t*)(value1 + 0x20) & 0x3fffff) != 0) {
                 *(uint32_t*)(value1 + 0x20) = *(uint32_t*)(value1 + 0x20) - 1;
-                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((void*)value1);
+                Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(value1);
             }
         }
         *self = p;
@@ -3611,7 +3611,7 @@ void Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_currentDomainGet(uint
             } else {
                 if (((*(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x20) & 0x3fffff) != 0)) {
                     *(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x20) - 1);
-                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t6);
+                    Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(t6);
                 }
             }
         }

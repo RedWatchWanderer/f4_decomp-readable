@@ -32,7 +32,7 @@ namespace Scaleform
     public:
         typedef T ValueType;
 
-        ValueType* GetFirst() const { return (ValueType*)Root.pNext; }
+        ValueType* GetFirst() const { return Root.pNext; }
         bool IsNull(const ValueType* p) const { return p == (const ValueType*)&Root; }
 
         ListNode<B> Root;

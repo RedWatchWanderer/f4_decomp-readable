@@ -411,8 +411,8 @@ public:
 // src: PC_PDB_2019 0x1416dc400
 void hknpLinearIntegrationClippedEvent::printCommand(hknpWorld* world, hkOstream& out) const
 {
-    uint32_t id = *(const uint32_t*)((const uint8_t*)this + 8);
-    const hkVector4f& stolenVelocity = *(const hkVector4f*)((const uint8_t*)this + 0x10);
+    uint32_t id = *(const uint32_t*)(this + 8);
+    const hkVector4f& stolenVelocity = *(const hkVector4f*)(this + 0x10);
     out << "LinearIntegrationClippedCommand Id=" << id << " StolenVel =" << stolenVelocity;
 }
 }   // namespace ns_hknpLinearIntegrationClippedEvent_printCommand

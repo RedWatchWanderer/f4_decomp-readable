@@ -230,7 +230,7 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     const T& operator[](uint32_t index) const {
-        return reinterpret_cast<const T*>(data)[index];
+        return data[index];
     }
     T& operator[](uint32_t index) {
         return reinterpret_cast<T*>(data)[index];

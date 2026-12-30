@@ -2193,7 +2193,7 @@ namespace ns_ReadyWeaponHandler_HandleEvent {
 class BSHandleRefObject : public NiRefObject {
 public:
     void Release() {
-        if (!(_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff))
+        if (!(_InterlockedDecrement(&m_uiRefCount) & 0x3ff))
             DeleteThis();
     }
 };
@@ -3025,14 +3025,14 @@ void ActivateHandler_HandleLoopingActivate(Object* apThis, Arg1* apArg1)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, 0x176, 2);
 	apThis->u34 = 1;
-	Type* v0 = (Type*)pPlayer_2;
+	Type* v0 = pPlayer_2;
 	Result1* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
 	v0->ua5c = activatePickRef->u0;
 	apArg1->u24 = 2;
 	if (!apThis->p28)
 	{
 	BSInputEnableManager_AllocateNewLayer(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, &apThis->p28, str_Activation_Handler_Disable);
-	Type5_28* p282 = (Type5_28*)apThis->p28;
+	Type5_28* p282 = apThis->p28;
 	if (p282)
 	{
 	BSInputEnableManager_EnableUserEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p282->u0, 0x100, 0, 2);

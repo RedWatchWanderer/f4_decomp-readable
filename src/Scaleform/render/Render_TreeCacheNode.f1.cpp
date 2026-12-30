@@ -3263,7 +3263,7 @@ MaskEffectState TreeCacheNode::calcMaskBounds(RectF* maskBounds, Matrix2F* bound
         RectF contentBounds;
         GetMask()->CalcViewMatrix(&m, &maskVP);
 
-        const Viewport& vp = ((TreeCacheRoot*)pRoot)->GetRootNodeData()->VP;
+        const Viewport& vp = (pRoot)->GetRootNodeData()->VP;
         *maskBounds = TransformBounds3D(maskVP, vp, m, maskNodeData->AproxLocalBounds);
         contentBounds = TransformBounds3D(viewProjMatrix, vp, viewMatrix, data->AproxLocalBounds);
 

@@ -56,7 +56,7 @@ template<class T, class B = T> class List
 public:
     typedef T ValueType;
 
-    ValueType* GetFirst()       { return (ValueType*)Root.pNext; }
+    ValueType* GetFirst()       { return Root.pNext; }
     bool IsNull (const ValueType* p) const { return p == (const T*)(const B*)&Root; }
 
 private:
@@ -1057,7 +1057,7 @@ class TreeCacheRoot : public TreeCacheContainer
 public:
     typedef TreeRoot::NodeData NodeData;
     inline TreeRoot*       GetNode() const { return (TreeRoot*)pNode; }
-    inline const NodeData* GetNodeData() const { return (const NodeData*)GetNode()->GetDisplayData(); }
+    inline const NodeData* GetNodeData() const { return GetNode()->GetDisplayData(); }
 };
 
 }} // Scaleform::Render

@@ -829,8 +829,8 @@ public:
             QLocal().~T();
     }
 
-    T& QLocal() { return *reinterpret_cast<T*>(&uiLocalStorage); }
-    const T& QLocal() const { return *reinterpret_cast<const T*>(&uiLocalStorage); }
+    T& QLocal() { return *&uiLocalStorage; }
+    const T& QLocal() const { return *&uiLocalStorage; }
 
     uint32_t uiSize;
     union
@@ -1066,7 +1066,7 @@ bool BSScript::Internal::VirtualMachine::LoadStacks(const BSStorage& akStorage, 
             {
                 bool bstackValid = true;
                 // Q14: the save/load interface passed through a pointer conversion (null-tested, as in the game)
-                bResult = spStack->LoadStack(akStorage, *static_cast<IVMSaveLoadInterface*>(this), *this, rkStackCallbackSaveInterface, bstackValid);
+                bResult = spStack->LoadStack(akStorage, *this, *this, rkStackCallbackSaveInterface, bstackValid);
                 if (!bResult || !bstackValid)
                 {
                     char serrorText[1024];

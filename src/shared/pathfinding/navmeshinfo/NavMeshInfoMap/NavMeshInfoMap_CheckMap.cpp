@@ -473,7 +473,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         ObjectHandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         arspSmartPointerOut = static_cast<T*>(entry.object);
         uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || (static_cast<BSHandleRefObject*>(static_cast<T*>(arspSmartPointerOut))->m_uiRefCount >> 11) != index)
+        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || ((static_cast<T*>(arspSmartPointerOut))->m_uiRefCount >> 11) != index)
             arspSmartPointerOut = 0;
     }
     else

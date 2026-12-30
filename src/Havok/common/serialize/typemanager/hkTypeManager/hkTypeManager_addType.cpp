@@ -28,7 +28,7 @@ public:
         if (m_free)
         {
             m_numFreeElements--;
-            void* data = reinterpret_cast<void*>(m_free);
+            void* data = m_free;
             m_free = m_free->m_next;
             return data;
         }
@@ -37,7 +37,7 @@ public:
             return addSpace();
         }
         m_numFreeElements--;
-        void* data = reinterpret_cast<void*>(m_top);
+        void* data = m_top;
         m_top += m_elementSize;
         return data;
     }

@@ -318,7 +318,7 @@ void TerminalUtils::EstablishTerminalLinks(TESObjectREFR& arReference)
                         // Q14: the terminal is read before the keyword lookup
                         TESObjectREFR* plinkTarget = pterminal;
                         BGSKeyword* pkeyword = GetTerminalLinkKeyword(*plink);
-                        if (static_cast<TESForm*>(plinkTarget->data.pObjectReference)->cFormType == 0x37 && pkeyword)
+                        if (plinkTarget->data.pObjectReference->cFormType == 0x37 && pkeyword)
                             TESObjectREFR_SetLinkedRef(plink, plinkTarget, pkeyword);
                     }
                 }

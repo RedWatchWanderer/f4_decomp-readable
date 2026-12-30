@@ -82,7 +82,7 @@ bool TESCamera_GetCameraRoot(uint8_t *, uint8_t *);
 
 inline uint32_t decref_16(int64_t * v1, int64_t * home_10)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*(int *)v1);
+    uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
         (*(void (**)(int64_t *))(*home_10 + 8))(home_10);
     }

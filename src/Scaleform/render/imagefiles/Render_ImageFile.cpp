@@ -175,7 +175,7 @@ public:
 // src: PC_PDB_2019 0x1422fc460
 void* Scaleform::Render::ImageFileHandlerRegistry::scalar_deleting_destructor(unsigned int flags)
 {
-    *(const void* const**)((uint8_t*)this + 0) = Scaleform_Render_ImageFileHandlerRegistry_vftable;
+    *(const void* const**)(this + 0) = Scaleform_Render_ImageFileHandlerRegistry_vftable;
     if (Handlers[0]) {
         Scaleform_Memory_pGlobalHeap->vtbl->Free(Scaleform_Memory_pGlobalHeap, Handlers[0]);
     }
@@ -432,7 +432,7 @@ namespace Scaleform
 
         static void ConstructArray(void* p, UPInt count)
         {
-            T* pdata = static_cast<T*>(p);
+            T* pdata = p;
             for (UPInt i = 0; i < count; ++i)
                 ::new (pdata + i) T;
         }

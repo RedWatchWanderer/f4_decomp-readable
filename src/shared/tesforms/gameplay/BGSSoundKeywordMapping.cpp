@@ -862,7 +862,7 @@ unsigned int BGSAudio_GetSoundKeywordPriority(unsigned __int64);
 unsigned int BGSSoundKeywordMapping_lambda_e2569c66_operator_call(Object* apThis, unsigned __int64 auiArg1)
 {
 	unsigned int soundKeywordPriority = BGSAudio_GetSoundKeywordPriority(auiArg1);
-	Type1_0* v0 = (Type1_0*)apThis->p0;
+	Type1_0* v0 = apThis->p0;
 	unsigned int capacity2 = v0->k0.capacity;
 	unsigned int v2 = (unsigned int)soundKeywordPriority;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->p0->k0);

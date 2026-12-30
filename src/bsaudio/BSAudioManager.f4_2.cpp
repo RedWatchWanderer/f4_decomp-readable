@@ -181,12 +181,12 @@ public:
   __forceinline T *beginN(unsigned n) {
     if (!n)
       return 0;
-    return (T *)this->GetData();
+    return this->GetData();
   }
   __forceinline T *endN(unsigned n) {
     if (!n)
       return 0;
-    return (T *)this->GetData() + n;
+    return this->GetData() + n;
   }
   ~BSTArray() {
     if (this->GetData()) {
@@ -324,7 +324,7 @@ template <uint32_t BUFFER_SIZE>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 
     union {
         void* heap;

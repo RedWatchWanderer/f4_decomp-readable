@@ -574,7 +574,7 @@ struct CallbackArguments
     bool HasException() const
     {
         const size_t exceptionOffset = 0xa8;
-        return *reinterpret_cast<const bool*>(reinterpret_cast<const char*>(this) + exceptionOffset);
+        return *(reinterpret_cast<const char*>(this) + exceptionOffset);
     }
 };
 
@@ -6534,7 +6534,7 @@ struct UnboxArgV2 {
     void* v1;
     ASString v2;
 
-    UnboxArgV2() : v2(static_cast<ASStringNode*>(0)) {}
+    UnboxArgV2() : v2(0) {}
 };
 
 // src: PC_PDB_2019 0x14240d9b0
@@ -7032,7 +7032,7 @@ Result* Scaleform_GFx_AS3_UnboxArgV2_ctor_DisplayObject_double(Result* result, u
     if (count != 0)
         Scaleform_GFx_AS3_Value_Convert2Number(&slots[0], &scratch, &result->value18);
     result->value20 = source[1];
-    if (*(uint8_t*)((uint8_t*)a + 0xa8) == 0 && count > 1)
+    if (*(uint8_t*)(a + 0xa8) == 0 && count > 1)
         Scaleform_GFx_AS3_Value_Convert2Number(&slots[1], &scratch, &result->value20);
     return result;
 }

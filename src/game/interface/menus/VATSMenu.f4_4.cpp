@@ -95,7 +95,7 @@ public:
 extern TESImageSpaceModifier* VATSMenuImageSpaceModifier_pForm;
 
 template <class T> struct BSTSmartPointerIntrusiveRefCount {
-  static void Acquire(T* apPtr) { _InterlockedIncrement(reinterpret_cast<long*>(&apPtr->uiRefCount)); }
+  static void Acquire(T* apPtr) { _InterlockedIncrement(&apPtr->uiRefCount); }
   static void Release(T* apPtr) {
     if (apPtr && _InterlockedDecrement(reinterpret_cast<long*>(&apPtr->uiRefCount)) == 0)
       delete apPtr;

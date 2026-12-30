@@ -379,7 +379,7 @@ void CombatBehaviorContextMelee::CalculateAnimationData()
 					{
 						uint32_t uiFirst = Find(attackAnimationArray, attackData.spAttackData->Event, 0, FindAttackAnimation);
 						uint32_t uiSecond = Find(attackAnimationArray, attackData.spAttackData->Event, uiFirst + 1, FindAttackAnimation);
-						uint32_t uiCharge = Find(ChargeAttackDataArray, static_cast<BGSAttackData*>(attackData.spAttackData), 0, [](const CombatAttackData& arData, BGSAttackData* const& apAttackData) { return arData.spAttackData == apAttackData; });
+						uint32_t uiCharge = Find(ChargeAttackDataArray, attackData.spAttackData, 0, [](const CombatAttackData& arData, BGSAttackData* const& apAttackData) { return arData.spAttackData == apAttackData; });
 						if (uiFirst != (uint32_t)-1 && uiSecond != (uint32_t)-1 && uiCharge != (uint32_t)-1)
 						{
 							const InteractionUtils::InteractionCombatData& attackAnimation = attackAnimationArray[uiFirst];

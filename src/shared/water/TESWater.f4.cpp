@@ -1787,7 +1787,7 @@ template<class T,class Allocator=BSTArrayHeapAllocator>class BSTArray:public All
 {
 public:
  T& operator[](unsigned int index){return static_cast<T*>(this->data)[index];}
- const T& operator[](unsigned int index)const{return static_cast<const T*>(this->data)[index];}
+ const T& operator[](unsigned int index)const{return this->data[index];}
  void DestructItems(unsigned int index,unsigned int count)
  {
   for(unsigned int i=0;i<count;++i)(*this)[index+i].~T();

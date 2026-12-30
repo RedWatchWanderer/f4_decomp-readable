@@ -340,7 +340,7 @@ int ItemArray::BSTArray_ForEach_NiProperty(Context* ctx)
     for (; it != last; ++it)
     {
         Item* item = *it;
-        if (item && item->GetType() == (const void*)BSLightingShaderProperty_ms_RTTI)
+        if (item && item->GetType() == BSLightingShaderProperty_ms_RTTI)
         {
             BSMultiIndexTriShape_CloneAdditionalShaderProperty(ctx->geometry, *it);
             ctx->geometry->property->extra = ctx->extra;

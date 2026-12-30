@@ -94,12 +94,12 @@ public:
             return 0;
         __int64 index = Scaleform_HashSetBase_findIndexCore_HashNode_Render_Text_Text_DocView(this, &key, AltHashF()(key) & ptable->SizeMask);
         if (index >= 0)
-            return &reinterpret_cast<const Entry*>(ptable + 1)[index].Value;
+            return &(ptable + 1)[index].Value;
         return 0;
     }
 
 private:
-    const Entry& E(unsigned __int64 index) const { return reinterpret_cast<const Entry*>(pTable + 1)[index]; }
+    const Entry& E(unsigned __int64 index) const { return (pTable + 1)[index]; }
 
     template <class K>
     __int64 findIndexAlt(const K& key) const
@@ -4556,7 +4556,7 @@ public:
     }
 
 private:
-    const Entry& E(unsigned __int64 index) const { return reinterpret_cast<const Entry*>(pTable + 1)[index]; }
+    const Entry& E(unsigned __int64 index) const { return (pTable + 1)[index]; }
 
     template <class K>
     __int64 findIndexAlt(const K& key) const
@@ -7315,9 +7315,9 @@ HighlightDesc* DocView_28a4b0::GetSelectionHighlighterDesc()
         HighlightDescLoc* created = Scaleform_Memory_pGlobalHeap->create(this, 0x48, &local);
         if (created) {
             Scaleform_Render_Text_Highlighter_ctor(created);
-            *(float*)((uint8_t*)created + 0x38) = -1.0f;
-            *(uint16_t*)((uint8_t*)created + 0x40) = 0;
-            *(float*)((uint8_t*)created + 0x3c) = -1.0f;
+            *(float*)(created + 0x38) = -1.0f;
+            *(uint16_t*)(created + 0x40) = 0;
+            *(float*)(created + 0x3c) = -1.0f;
         } else {
             created = nullptr;
         }
@@ -9169,9 +9169,9 @@ bool Scaleform_Render_Text_GFxLineCursor_IsInsideComposStr(Object* apArg1)
         {
             Object4* value = Scaleform_Render_Text_Paragraph_CharactersIterator_operator_mul(&apArg1->m70);
             void* rbx = (uint8_t*)apArg1->m50->m38 + value->m8;
-            if ((void*)rbx >= (void*)apArg1->m28->vf1())
+            if (rbx >= apArg1->m28->vf1())
             {
-                if ((void*)apArg1->m40 < (void*)apArg1->m28->vf2())
+                if (apArg1->m40 < apArg1->m28->vf2())
                 {
                     return true;
                 }
@@ -9684,7 +9684,7 @@ struct AllocatorGH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -9703,7 +9703,7 @@ struct AllocatorDH
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
@@ -9712,7 +9712,7 @@ struct AllocatorDH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -9731,13 +9731,13 @@ struct AllocatorDH_POD
 {
     static void* Alloc(const void* pheapAddr, UPInt size)
     {
-        return Memory::AllocInHeap((MemoryHeap*)pheapAddr, size, AllocInfo(SID));
+        return Memory::AllocInHeap(pheapAddr, size, AllocInfo(SID));
     }
     static void* Realloc(void* p, UPInt newSize) { return Memory::Realloc(p, newSize); }
     static void Free(void* p) { Memory::Free(p); }
     static bool IsMovable() { return true; }
     static void Construct(void* p) {}
-    static void Construct(void* p, const T& source) { *(T*)p = source; }
+    static void Construct(void* p, const T& source) { *p = source; }
     static void ConstructArray(void*, UPInt) {}
     static void Destruct(T*) {}
     static void DestructArray(T*, UPInt) {}
@@ -9755,7 +9755,7 @@ struct AllocatorLH
     static void Construct(void* p, const T& source) { ::new (p) T(source); }
     static void ConstructArray(void* p, UPInt count)
     {
-        UByte* pdata = (UByte*)p;
+        UByte* pdata = p;
         for (UPInt i = 0; i < count; ++i, pdata += sizeof(T))
             Construct(pdata);
     }
@@ -11722,7 +11722,7 @@ void Scaleform_Render_Text_DocView_SetDocumentListener(Holder* holder, RefCounte
 
     RefCounted* previous = holder->object;
     if (previous != 0)
-        Scaleform_RefCountNTSImpl_Release((void*)previous);
+        Scaleform_RefCountNTSImpl_Release(previous);
 
     holder->object = object;
 }
@@ -13446,7 +13446,7 @@ class FixedSizeHash {
 public:
     __forceinline size_t operator()(const T& data) const {
         size_t size = sizeof(T);
-        const uint8_t* p = reinterpret_cast<const uint8_t*>(&data);
+        const uint8_t* p = &data;
         size_t hash = 5381;
         while (size > 0) {
             --size;

@@ -615,7 +615,7 @@ Object2* BSPlatform_BSAsyncRequest_operator_assign(Object2* apArg1, Object* apAr
         apArg1->m38 = apArg2->m38;
         Object3* rhsCallback = (Object3*)&apArg2->m40;
         Object3* lhsCallback = (Object3*)&apArg1->m40;
-        if ((void*)lhsCallback != (void*)rhsCallback)
+        if (lhsCallback != rhsCallback)
         {
             if (lhsCallback->m18 != 0)
             {

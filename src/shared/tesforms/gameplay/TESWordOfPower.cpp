@@ -285,7 +285,7 @@ bool TESWordOfPower::Load(TESFile* file)
             LoadVMData(file);
             break;
         case CHUNK_FULL:
-            TESFullName::LoadFullNameChunk(static_cast<TESFullName*>(this), file);
+            TESFullName::LoadFullNameChunk(this, file);
             break;
         case CHUNK_TNAM:
             Translation.LoadChunk(*file);

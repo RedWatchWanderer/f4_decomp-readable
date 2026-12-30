@@ -249,9 +249,9 @@ struct NiCloningProcess
     {
         cloneMap.table.size = 0;
         cloneMap.table.freeSlots = 0;
-        cloneMap.table.terminator = (void*)BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
+        cloneMap.table.terminator = BSTScatterTableKernel_deadbeef_NiObject_BSTScatterTableHeapAllocator_256;
         cloneMap.table.lastFree = 0;
-        processMap.table.terminator = (void*)BSTScatterTableKernel_deadbeef_NiObject_bool_256;
+        processMap.table.terminator = BSTScatterTableKernel_deadbeef_NiObject_bool_256;
         cloneMap.table.table = nullptr;
         copyType = NiObjectNET_ms_eCopyType;
         processMap.table.size = 0;
@@ -312,7 +312,7 @@ struct ModelArgs
 // src: PC_PDB_2019 0x1402ed960
 void BGSExplosion::Clone3D(TESObjectREFR* apRequester, NiPointer<NiAVObject>& arsp3d, bool aDeepCopy)
 {
-    arsp3d = (NiAVObject*)nullptr;
+    arsp3d = nullptr;
 
     if (!HasWaterFlag(apRequester))
     {

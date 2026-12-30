@@ -6270,17 +6270,17 @@ __int64 Scaleform_HashSetBase_dtor_ShapeMeshProvider(__int64 obj)
     __int64 ptr2;
     __int64 result = *(__int64*)obj;
     if (result != 0) {
-        value = *(__int64*)((char*)result + 8);
+        value = *(__int64*)(result + 8);
         index = 0;
         count = value + 1;
         do {
             ptr = *(__int64*)obj;
-            if (*(__int64*)((char*)ptr + index + 16) != -2) {
-                ptr2 = *(__int64*)((char*)ptr + index + 40);
+            if (*(__int64*)(ptr + index + 16) != -2) {
+                ptr2 = *(__int64*)(ptr + index + 40);
                 if (ptr2 != 0) {
-                    ((Callback)*(__int64*)((char*)*(__int64*)((char*)ptr2 + 0x10) + 0x10))(ptr2 + 16);
+                    ((Callback)*(__int64*)((char*)*(__int64*)(ptr2 + 0x10) + 0x10))(ptr2 + 16);
                 }
-                *(__int64*)((char*)ptr + index + 16) = -2;
+                *(__int64*)(ptr + index + 16) = -2;
             }
             index += 32;
             --count;
@@ -6829,11 +6829,11 @@ void Scaleform_HashSetBase_dtor_StringLH_HashNode_ResourceHandle(Table** self)
 
             RefCounted* ref = (RefCounted*)((uintptr_t)slot.ref & ~(uintptr_t)3);
             if (_InterlockedDecrement(&ref->refCount) == 0)
-                ((Manager*)(*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap)))->unk60(ref);
+                ((Manager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(ref);
 
             slot.key = -2;
         }
-        ((Manager*)(*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap)))->unk60(*self);
+        ((Manager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(*self);
         *self = 0;
     }
 }
@@ -6889,12 +6889,12 @@ void Scaleform_HashSetBase_dtor_String_NoCaseHashFunctor_AllocatorGH_HashsetCach
             {
                 RefObject* obj = (RefObject*)((uintptr_t)slot.obj & ~(uintptr_t)3);
                 if (_InterlockedDecrement(&obj->refCount) == 0)
-                    ((MemoryManager*)(*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap)))->unk60(obj);
+                    ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(obj);
                 slot.key = -2;
             }
         }
         if (*self)
-            ((MemoryManager*)(*reinterpret_cast<HandleManager**>(&Scaleform_Memory_pGlobalHeap)))->unk60(*self);
+            ((MemoryManager*)(*&Scaleform_Memory_pGlobalHeap))->unk60(*self);
         *self = 0;
     }
 }
@@ -12085,7 +12085,7 @@ void Scaleform_ConstructorMov_Scaleform_GFx_MovieDataDef_SceneInfo_Construct(Des
     if (dest == 0)
         return;
 
-    Scaleform_StringDH_CopyConstructHelper((void*)dest, (void*)source, source->unk08);
+    Scaleform_StringDH_CopyConstructHelper(dest, source, source->unk08);
     dest->unk10 = source->unk10;
     dest->unk14 = source->unk14;
     void** slot = &dest->unk18;
@@ -12865,16 +12865,16 @@ __int64 Scaleform_StringHash_FindCaseInsensitive(__int64 obj, __int64 obj2, __in
     __int64 value = obj3;
     if (*(__int64*)obj != 0) {
         ptr = (*(__int64*)obj3 & -4) + 12;
-        bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS(ptr, *(__int64*)((char*)ptr - 0xc) & 9223372036854775807, 5381);
+        bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS(ptr, *(__int64*)(ptr - 0xc) & 9223372036854775807, 5381);
         noCaseKey = Scaleform_HashSetBase_findIndexCore_bool_NoCaseKey(obj, (__int64)&value, *(__int64*)((char*)*(__int64*)obj + 8) & bernsteinHashFunctionCIS);
         if (noCaseKey >= 0) {
-            *(__int64*)((char*)obj2 + 8) = noCaseKey;
+            *(__int64*)(obj2 + 8) = noCaseKey;
             *(__int64*)obj2 = obj;
             return obj2;
         }
     }
     *(__int64*)obj2 = 0;
-    *(__int64*)((char*)obj2 + 8) = 0;
+    *(__int64*)(obj2 + 8) = 0;
     return obj2;
 }
 }   // namespace ns_Scaleform_StringHash_FindCaseInsensitive
@@ -12892,16 +12892,16 @@ __int64 Scaleform_StringHashLH_FindCaseInsensitive(__int64 obj, __int64 obj2, __
     __int64 value = obj3;
     if (*(__int64*)obj != 0) {
         ptr = (*(__int64*)obj3 & -4) + 12;
-        bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS(ptr, *(__int64*)((char*)ptr - 0xc) & 9223372036854775807, 5381);
+        bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS(ptr, *(__int64*)(ptr - 0xc) & 9223372036854775807, 5381);
         noCaseKey = Scaleform_HashSetBase_findIndexCore_uint_NoCaseKey(obj, (__int64)&value, *(__int64*)((char*)*(__int64*)obj + 8) & bernsteinHashFunctionCIS);
         if (noCaseKey >= 0) {
-            *(__int64*)((char*)obj2 + 8) = noCaseKey;
+            *(__int64*)(obj2 + 8) = noCaseKey;
             *(__int64*)obj2 = obj;
             return obj2;
         }
     }
     *(__int64*)obj2 = 0;
-    *(__int64*)((char*)obj2 + 8) = 0;
+    *(__int64*)(obj2 + 8) = 0;
     return obj2;
 }
 }   // namespace ns_Scaleform_StringHashLH_FindCaseInsensitive_uint
@@ -15909,7 +15909,7 @@ namespace Scaleform
             UPInt operator()(const String& data) const
             {
                 UPInt size = data.GetSize();
-                return String::BernsteinHashFunctionCIS((const char*)data.ToCStr(), size);
+                return String::BernsteinHashFunctionCIS(data.ToCStr(), size);
             }
         };
     };

@@ -423,7 +423,7 @@ void* bnet_SessionAuthResult_operator_assign(Object* apArg1, Object2* apArg2)
     apArg1->m20 = 0;
     apArg1->m8 = (&apArg1->m0)[0];
     value = (&apArg2->m0)[0];
-    if ((void*)apArg2->m10 == (void*)apArg2->m0)
+    if (apArg2->m10 == apArg2->m0)
     {
         value = &apArg2->m20;
     }
@@ -455,7 +455,7 @@ L_b0:
     sub->m20 = 0;
     sub->m8 = (&sub->m0)[0];
     value6 = apArg2->m938;
-    if ((void*)apArg2->m948 == (void*)apArg2->m938)
+    if (apArg2->m948 == apArg2->m938)
     {
         value6 = &apArg2->m958;
     }
@@ -465,7 +465,7 @@ L_b0:
     sub2->m20 = 0;
     sub2->m8 = (&sub2->m0)[0];
     value9 = apArg2->m980;
-    if ((void*)apArg2->m990 == (void*)apArg2->m980)
+    if (apArg2->m990 == apArg2->m980)
     {
         value9 = &apArg2->m9a0;
     }
@@ -476,7 +476,7 @@ L_b0:
     (&sub3->m8)[0] = (&sub3->m0)[0];
     value12 = apArg2->m9c8;
     value13 = apArg2->m9e0;
-    if ((void*)apArg2->m9d8 == (void*)value12)
+    if (apArg2->m9d8 == value12)
     {
         value12 = &apArg2->m9e8;
     }

@@ -556,7 +556,7 @@ template <int N>
 class BSTSmallArrayHeapAllocator : public BSTSmallArrayHeapAllocatorCore
 {
 public:
-    void* QBuffer() { return bLocal ? static_cast<void*>(uiLocal) : pHeap; }
+    void* QBuffer() { return bLocal ? uiLocal : pHeap; }
     bool HasBuffer() const { return bLocal || pHeap; }
 };
 
@@ -2669,9 +2669,9 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         unsigned int uiIndex = uiHandle & 0x1FFFFF;
         unsigned int uiAge = uiHandle & 0x3E00000;
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-        arspPointer = static_cast<T*>(rEntry.pObject);
+        arspPointer = rEntry.pObject;
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -2693,7 +2693,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -4831,7 +4831,7 @@ BSContainer::ForEachResult PowerArmorUnequipLambda::PowerArmor_lambda_6da538b7_o
     data.pRotate = 0;
 
     if (uiStackID != 0xFFFFFFFF) {
-        const BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > allocator(reinterpret_cast<BSTSmallArrayHeapAllocator<16>*>(static_cast<BSTSmallArrayHeapAllocatorCore*>(&data.StackDataA)));
+        const BSTArrayAllocatorFunctor<BSTSmallArrayHeapAllocator<16> > allocator(reinterpret_cast<BSTSmallArrayHeapAllocator<16>*>(&data.StackDataA));
         unsigned int uiIndex = data.StackDataA.AddUninitialized(allocator, data.StackDataA.uiAllocSize, 4);
         if (uiIndex != 0xFFFFFFFF) {
             void* pBuffer = data.StackDataA.uiUsingInternalBuffer ? (void*)&data.StackDataA.Buffer
@@ -5519,7 +5519,7 @@ public:
             const unsigned int uiAge = uiBits & 0x3e00000;
             const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arSmartPointer = static_cast<T*>(rEntry.pObject);
-            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (static_cast<BSHandleRefObject*>(arSmartPointer.m_pObject)->m_uiRefCount >> 11) != uiIndex)
+            if (!rEntry.IsInUse() || rEntry.QAge() != uiAge || (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
                 arSmartPointer = 0;
         }
         else

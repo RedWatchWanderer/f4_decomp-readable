@@ -33,7 +33,7 @@ bool ExtraDataList::RemovePromotedRefOwner(::TESForm * apOwner)
     MemoryContextScope ctx0(0x5e);
     v3 = ((uint8_t *)(((::ExtraDataList *)(self))->GetExtraData(0x8c)));
     if (v3 != (uint8_t *)0x0) {
-        ((::ExtraPromotedRef *)((uint8_t *)v3))->RemoveOwner((::TESForm *)(a1));
+        ((::ExtraPromotedRef *)(v3))->RemoveOwner((::TESForm *)(a1));
         if (*(int *)(v3 + 0x28) != 0) {
             v2 = false;
             goto LAB;

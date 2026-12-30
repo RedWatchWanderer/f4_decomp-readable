@@ -236,7 +236,7 @@ Object* hkStringBuf_operator_assign_char(Object* object, void* argument)
 {
     if (argument != 0)
     {
-        uint32_t index = hkString_strLen((const void*)argument);
+        uint32_t index = hkString_strLen(argument);
         hkStringBuf_setLength((String*)object, index);
         hkString_memCpy((char*)object->buffer, (const void*)argument, index);
     }
@@ -555,7 +555,7 @@ static inline int lower(char c)
 
 int hkStringBuf_endsWithCase(String* str, const char* text)
 {
-    int start = hkString_strLen((const void*)text);
+    int start = hkString_strLen(text);
     int length = str->length;
     if (start > length - 1)
         return 0;
@@ -1018,9 +1018,9 @@ void hkStringBuf_insert(void* a, int b, void* c, int d)
 
     int value = d;
     if (value < 0)
-        value = hkString_strLen((const void*)c);
+        value = hkString_strLen(c);
 
-    hkArrayBase_char_insertAt(a, (const void*)&hkContainerTempAllocator_s_alloc, b, (const void*)c, value);
+    hkArrayBase_char_insertAt(a, (const void*)&hkContainerTempAllocator_s_alloc, b, c, value);
 }
 
 // @f4 0x14175c940

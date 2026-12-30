@@ -1008,8 +1008,8 @@ bool ThirdPersonState_ShouldHandleEvent(void* apArg1, Object* apArg2)
         BSFixedString_ctor_char(&UserEvents_QTogglePOV_TogglePOVStr, "TogglePOV");
         atexit_atonexit(atexit_UserEvents_QTogglePOV_TogglePOVStr);
     }
-    Object2* result3 = (Object2*)apArg2->vf2();
-    if ((void*)result3->m0 != (void*)UserEvents_QTogglePOV_TogglePOVStr)
+    Object2* result3 = apArg2->vf2();
+    if (result3->m0 != UserEvents_QTogglePOV_TogglePOVStr)
     {
         if ((UserEvents_QZoomIn_local_static_guard & 1) == 0)
         {
@@ -1017,12 +1017,12 @@ bool ThirdPersonState_ShouldHandleEvent(void* apArg1, Object* apArg2)
             BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
             atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
         }
-        Object2* result6 = (Object2*)apArg2->vf2();
-        if ((void*)result6->m0 != (void*)UserEvents_QZoomIn_ZoomInStr)
+        Object2* result6 = apArg2->vf2();
+        if (result6->m0 != UserEvents_QZoomIn_ZoomInStr)
         {
-            Object3* result7 = (Object3*)UserEvents_QZoomOut(UserEvents_QZoomIn_ZoomInStr);
-            Object2* result8 = (Object2*)apArg2->vf2();
-            if ((void*)result8->m0 != (void*)result7->m0)
+            Object3* result7 = UserEvents_QZoomOut(UserEvents_QZoomIn_ZoomInStr);
+            Object2* result8 = apArg2->vf2();
+            if (result8->m0 != result7->m0)
             {
                 goto tail_p2;
             }
@@ -1606,7 +1606,7 @@ bool ThirdPersonState_CameraParentUpdate(Cls_a* self, Cls_b* obj)
         void* r = reinterpret_cast<void* (*)(void*)>(
             *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(
                 *reinterpret_cast<void**>(p)) + 0x460))(p);
-        if (obj != static_cast<Cls_b*>(r)) {
+        if (obj != r) {
             ThirdPersonState_CameraParentUpdate(self, reinterpret_cast<Cls_b*>(v));
         }
         Cls_c local;

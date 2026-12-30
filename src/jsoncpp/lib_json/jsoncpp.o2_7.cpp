@@ -44,7 +44,7 @@ struct StandInStruct {
 
 void* Json_Exception_what(StandInStruct* obj)
 {
-    void* result = reinterpret_cast<void*>(&obj->field18);
+    void* result = &obj->field18;
     if (obj->field30 >= 0x10) {
         result = *reinterpret_cast<void**>(result);
     }

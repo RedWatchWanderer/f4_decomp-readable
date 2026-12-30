@@ -711,7 +711,7 @@ void* nsPlayBinkMenu_InitDataMessage_dtor(MessageHolder* self)
 {
     __assume(self != 0);
     BSFixedString_dtor(&self->payload);
-    ::new ((void*)self) IUIMessageData();
+    ::new (self) IUIMessageData();
     return UIMessage_dtor(self);
 }
 }   // namespace ns_nsPlayBinkMenu_InitDataMessage_dtor

@@ -153,7 +153,7 @@ void BSScript_Internal_VirtualMachine_dtor(uint8_t *self)
     BSTScatterTableBase_KillTable_AttachedScript ((uint8_t *)(self + 0xbe08),(vfunc_t *)BSTScatterTableKernel_NoOpFunctor_AttachedScript,true);
     this_02 = *(uint8_t **)(self + 0xbde8);
     if (this_02 != (uint8_t *)0x0) {
-        if (_InterlockedDecrement((long *)&*(int *)this_02) == 0) {
+        if (_InterlockedDecrement((long *)&*this_02) == 0) {
             BSScript_Stack_dtor(this_02);
             if (MemoryManager_Instance_uiinitFence != 2) {
                 ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
@@ -193,6 +193,6 @@ void BSScript_Internal_VirtualMachine_dtor(uint8_t *self)
     BSScript_IVMDebugInterface_dtor(self + 0x20);
     BSScript_IVMSaveLoadInterface_dtor(self + 0x18);
     BSScript_IVMObjectBindInterface_dtor(self + 0x10);
-    BSScript_IVirtualMachine_dtor((uint8_t *)self);
+    BSScript_IVirtualMachine_dtor(self);
     return;
 }

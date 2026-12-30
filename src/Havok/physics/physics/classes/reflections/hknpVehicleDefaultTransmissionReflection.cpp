@@ -113,7 +113,7 @@ void hknpVehicleDefaultTransmission_dtor(hkbBlenderGeneratorInternalState_x* sel
 {
     hkArrayClear(self->weights, 4);
     hkArrayClear(self->children, 4);
-    new ((void*)self) hkBaseObject();
+    new (self) hkBaseObject();
 }
 }   // namespace ns_hknpVehicleDefaultTransmission_dtor
 

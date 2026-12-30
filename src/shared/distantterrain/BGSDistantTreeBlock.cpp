@@ -2057,13 +2057,13 @@ void BSResource_EntryBucketQueue_Process_lambda_91b0d3ee(SlotRing* ring, Owner* 
     uint32_t index;
     do {
         index = ring->cursor;
-    } while (_InterlockedCompareExchange(reinterpret_cast<long*>(&ring->cursor), (index + 1) & 0x7f, index) != static_cast<long>(index));
+    } while (_InterlockedCompareExchange(&ring->cursor, (index + 1) & 0x7f, index) != static_cast<long>(index));
 
     QueueSlot* slot = &ring->slots[index];
     QueueNode* node = 0;
     for (;;) {
         uint32_t spins = 0;
-        while (_InterlockedCompareExchange(reinterpret_cast<long*>(&slot->lock), 1, 0) != 0) {
+        while (_InterlockedCompareExchange(&slot->lock, 1, 0) != 0) {
             if (spins < 10000) {
                 ++spins;
                 Sleep(0);
@@ -2077,7 +2077,7 @@ void BSResource_EntryBucketQueue_Process_lambda_91b0d3ee(SlotRing* ring, Owner* 
             slot->tail = &slot->head;
         }
         _mm_mfence();
-        _InterlockedExchange(reinterpret_cast<long*>(&slot->lock), 0);
+        _InterlockedExchange(&slot->lock, 0);
         if (!found) {
             return;
         }
@@ -4374,7 +4374,7 @@ unsigned int BSTArray_BGSDistantTreeBlock_TreeType_BSTArrayHeapAllocator_Add(Obj
 	v2->u14 = apArg1->u14;
 	v2->u18 = apArg1->u18;
 	v2->p20 = apArg1->p20;
-	Type3_20* p202 = (Type3_20*)apArg1->p20;
+	Type3_20* p202 = apArg1->p20;
 	if (p202)
 	{
 	_InterlockedIncrement(&p202->u8);

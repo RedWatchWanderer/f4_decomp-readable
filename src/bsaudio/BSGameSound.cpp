@@ -244,7 +244,7 @@ int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int val
     __int64 bSTArrayHeapAllocator;
     __int64 value9;
     value5 = value3;
-    value6 = *(int*)((char*)obj + 0x10);
+    value6 = *(int*)(obj + 0x10);
     value7 = value;
     result = value4;
     if (value6 != 0) {
@@ -432,7 +432,7 @@ public:
         }
     }
 
-    void* QBuffer() { return local ? (void*)buffer : heap; }
+    void* QBuffer() { return local ? buffer : heap; }
 };
 
 // SoundMessageList: its destructor clears the list
@@ -1478,7 +1478,7 @@ namespace ns_FindFirstGreaterThanSorted_uint {
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
-    T& operator[](uint32_t aiIndex) { return static_cast<T*>(Allocator::data)[aiIndex]; }
+    T& operator[](uint32_t aiIndex) { return Allocator::data[aiIndex]; }
     const T& operator[](uint32_t aiIndex) const { return static_cast<const T*>(Allocator::data)[aiIndex]; }
 };
 

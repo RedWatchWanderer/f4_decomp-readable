@@ -6463,7 +6463,7 @@ void BSTScatterTableKernel_NoOpFunctor_BGSConstructFormsInFileMap()
 // @f4 0x14017ee10
 namespace ns_TESDataHandler_QCompiledFiles {
 struct Obj { char m_pad[1]; };
-Obj* TESDataHandler_QCompiledFiles(Obj* self) { return (Obj*)((char*)self + 0xfc0); }
+Obj* TESDataHandler_QCompiledFiles(Obj* self) { return (Obj*)(self + 0xfc0); }
 }   // namespace ns_TESDataHandler_QCompiledFiles
 
 // @f4 0x14017ee20

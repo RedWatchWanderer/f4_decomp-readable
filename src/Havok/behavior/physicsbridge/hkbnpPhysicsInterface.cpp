@@ -1813,7 +1813,7 @@ hkbRagdollInterface * hkbnpPhysicsInterface::createRagdollInterface(hkbCharacter
         uint8_t s228[32];
         uint8_t s208 [512];
         hkErrStream_ctor(s228,s208,0x200);
-        hkOstream_operator_shl_char_2((uint8_t *)s228,"Could not find ragdoll data in root level container.");
+        hkOstream_operator_shl_char_2(s228,"Could not find ragdoll data in root level container.");
         hkError_messageWarning(0xabbae4d0,s208,"hkbnpPhysicsInterface.cpp",0x1a9);
         hkErrStream_dtor(s228);
     }
@@ -2228,7 +2228,7 @@ extern "C" void* imp_EnterCriticalSection;
 extern "C" void* imp_LeaveCriticalSection;
 
 struct LocalContext {
-    void* Section() { return reinterpret_cast<char*>(this) + 0x88; }
+    void* Section() { return this + 0x88; }
     uint8_t& Flag() { return *(reinterpret_cast<uint8_t*>(this) + 0xd9); }
 };
 
@@ -2347,8 +2347,8 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 
 void hkbnpPhysicsInterface_endFrame(void* apArg1)
 {
-    Object* result = (Object*)TlsGetValue(hkMonitorStream_m_instance);
-    if ((void*)result->m8 < (void*)result->m18)
+    Object* result = TlsGetValue(hkMonitorStream_m_instance);
+    if (result->m8 < result->m18)
     {
         Object2* value2 = result->m8;
         result->m8->m0 = "TtpEndFrame";
@@ -2356,7 +2356,7 @@ void hkbnpPhysicsInterface_endFrame(void* apArg1)
         result->m8 = (Object2*)&value2->m10;
     }
     hkbnpPhysicsInterface_cleanUpHandles(apArg1);
-    if ((void*)result->m8 < (void*)result->m18)
+    if (result->m8 < result->m18)
     {
         Object2* value4 = result->m8;
         result->m8->m0 = "Et";
@@ -4534,7 +4534,7 @@ public:
 template <typename T>
 T* hknpBodyManager::getProperty(hknpBodyId bodyId, unsigned short key) const
 {
-    PropertyBuffer* buffer = hkMapBase_getWithDefault_ushort((const hkMapBase*)((uint8_t*)this + 0x48), key, 0);
+    PropertyBuffer* buffer = hkMapBase_getWithDefault_ushort((const hkMapBase*)(this + 0x48), key, 0);
     if (buffer != 0)
     {
         uint32_t index = bodyId.value;

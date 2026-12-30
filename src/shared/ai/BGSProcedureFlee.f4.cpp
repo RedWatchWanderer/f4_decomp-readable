@@ -309,10 +309,10 @@ template <class T, class TAllocator>
 class BSTArray : protected TAllocator, public BSTArrayBase
 {
 public:
-    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer())); }
+    BSTArrayConstIterator<T> begin() const { return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer()); }
     BSTArrayConstIterator<T> end() const
     {
-        return BSTArrayConstIterator<T>(size == 0 ? 0 : static_cast<const T*>(this->QBuffer()) + size);
+        return BSTArrayConstIterator<T>(size == 0 ? 0 : this->QBuffer() + size);
     }
     BSTArrayIterator<T> begin() { return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer())); }
     BSTArrayIterator<T> end()
@@ -320,14 +320,14 @@ public:
         return BSTArrayIterator<T>(size == 0 ? 0 : static_cast<T*>(this->QBuffer()) + size);
     }
 
-    T& operator[](unsigned int auiIndex) { return static_cast<T*>(this->QBuffer())[auiIndex]; }
-    const T& operator[](unsigned int auiIndex) const { return static_cast<const T*>(this->QBuffer())[auiIndex]; }
+    T& operator[](unsigned int auiIndex) { return this->QBuffer()[auiIndex]; }
+    const T& operator[](unsigned int auiIndex) const { return this->QBuffer()[auiIndex]; }
 
     unsigned int Add(const T& arItem);
 
     unsigned int GetIndex(const BSTArrayIterator<T>& arIterator) const
     {
-        return static_cast<unsigned int>(arIterator.pCurrent - static_cast<const T*>(this->QBuffer()));
+        return static_cast<unsigned int>(arIterator.pCurrent - this->QBuffer());
     }
 
     BSTArrayIterator<T> RemoveAt(BSTArrayIterator<T> aWhere)
@@ -340,12 +340,12 @@ public:
         }
         else
         {
-            BSTArrayBase::MoveItems(static_cast<T*>(this->QBuffer()), uiIndex, uiIndex + 1, size - uiIndex - 1, sizeof(T));
+            BSTArrayBase::MoveItems(this->QBuffer(), uiIndex, uiIndex + 1, size - uiIndex - 1, sizeof(T));
             --size;
         }
         if (size == 0)
             return BSTArrayIterator<T>(0);
-        return BSTArrayIterator<T>(static_cast<T*>(this->QBuffer()) + uiIndex);
+        return BSTArrayIterator<T>(this->QBuffer() + uiIndex);
     }
 
     void Remove(unsigned int aiIndex, unsigned int aiHowMany)
@@ -357,7 +357,7 @@ public:
         }
         else
         {
-            BSTArrayBase::MoveItems(static_cast<T*>(this->QBuffer()), aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(T));
+            BSTArrayBase::MoveItems(this->QBuffer(), aiIndex, aiIndex + aiHowMany, size - aiIndex - aiHowMany, sizeof(T));
             size -= aiHowMany;
         }
     }

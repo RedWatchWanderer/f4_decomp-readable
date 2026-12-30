@@ -29,7 +29,7 @@ public:
     BSTSmartPointer() throw() : ptr(0) {}
     BSTSmartPointer(const BSTSmartPointer& o) throw() : ptr(o.ptr)
     {
-        if (o.ptr) _InterlockedIncrement(&((TESCameraState*)o.ptr)->refCount);
+        if (o.ptr) _InterlockedIncrement(&(o.ptr)->refCount);
     }
     BSTSmartPointer& operator=(const BSTSmartPointer& o) throw()
     {
@@ -37,9 +37,9 @@ public:
         T* old = ptr;
         if (p != old)
         {
-            if (p) _InterlockedIncrement(&((TESCameraState*)p)->refCount);
+            if (p) _InterlockedIncrement(&(p)->refCount);
             ptr = p;
-            if (old && _InterlockedDecrement(&((TESCameraState*)old)->refCount) == 0)
+            if (old && _InterlockedDecrement(&(old)->refCount) == 0)
                 ((void (**)(void*, int))*(void***)old)[0](old, 1);
         }
         return *this;

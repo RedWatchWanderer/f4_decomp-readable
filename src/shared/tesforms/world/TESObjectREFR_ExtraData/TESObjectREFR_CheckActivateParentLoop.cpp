@@ -88,7 +88,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     {
         spSmartPointerOut = 0;
     }
-    return static_cast<T*>(spSmartPointerOut) != 0;
+    return spSmartPointerOut != 0;
 }
 
 template <>

@@ -5154,10 +5154,10 @@ bool PairedStopHandler_executeHandler(uint8_t *self,uint8_t *arActor,uint8_t *a2
 LAB:
         (*(void (**)(uint8_t *, uint64_t))(*(int64_t *)(arActor + 0x128) + 0x118))(arActor + 0x128,3);
     }
-    RefrInteraction::BeginInteractionFinalize(*(TESObjectREFR *)((uint8_t *)arActor));
+    RefrInteraction::BeginInteractionFinalize(*(TESObjectREFR *)(arActor));
 LocalLAB:
     v1 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-    BGSSynchronizedAnimationManager_RemoveScenesContainingReference(v1,(uint8_t)((TESObjectREFR_GetHandle((uint8_t *)arActor,(uint8_t *)(&home_10)))));
+    BGSSynchronizedAnimationManager_RemoveScenesContainingReference(v1,(uint8_t)((TESObjectREFR_GetHandle(arActor,(uint8_t *)(&home_10)))));
     return true;
 }
 }   // namespace ns_PairedStopHandler_executeHandler
@@ -7902,12 +7902,12 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
         value2 = ((Callback)*(__int64*)((char*)*(__int64*)ptr + 0x170))(ptr);
         if ((unsigned char)value2 != 0) {
             if (value3 != 0) {
-                if (TESObjectREFR_HasObjectId(value3, (unsigned int)*(int*)((char*)ptr + 0x14), 0) != 0) {
+                if (TESObjectREFR_HasObjectId(value3, (unsigned int)*(int*)(ptr + 0x14), 0) != 0) {
                     BGSObjectInstance_ctor_TESForm((__int64)&locals, ptr, 0);
                     equipObject = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, value3, (__int64)&locals, 0, 1, 0, 0, 1, 1, 0, 0);
                     ptr2 = locals.second;
                     if (ptr2 != 0) {
-                        if ((unsigned int)(int)_InterlockedExchangeAdd((long*)((char*)ptr2 + 8), (long)(int)(equipObject | -1)) - 1 == 0) {
+                        if ((unsigned int)(int)_InterlockedExchangeAdd((long*)(ptr2 + 8), (long)(int)(equipObject | -1)) - 1 == 0) {
                             ((VObject*)ptr2)->Unk_00(1);
                         }
                     }
@@ -7916,13 +7916,13 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
                     return result;
                 }
             }
-            ptr3 = TESObjectREFR_HasObjectId(value, (unsigned int)*(int*)((char*)ptr + 0x14), 0);
+            ptr3 = TESObjectREFR_HasObjectId(value, (unsigned int)*(int*)(ptr + 0x14), 0);
             if ((unsigned char)ptr3 != 0) {
                 BGSObjectInstance_ctor_TESForm((__int64)&locals.third, ptr, 0);
                 ptr3 = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, value, (__int64)&locals.third, 0, 1, 0, 0, 1, 1, 0, 0);
                 ptr4 = locals.fourth;
                 if (ptr4 != 0) {
-                    ptr3 = (unsigned int)(int)_InterlockedExchangeAdd((long*)((char*)ptr4 + 8), (long)(int)((unsigned int)ptr3 | -1)) - 1;
+                    ptr3 = (unsigned int)(int)_InterlockedExchangeAdd((long*)(ptr4 + 8), (long)(int)((unsigned int)ptr3 | -1)) - 1;
                     if ((unsigned int)ptr3 == 0) {
                         ptr3 = ((VObject2*)ptr4)->Unk_00(1);
                     }
@@ -7930,7 +7930,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 value)
             }
             if (value == TESObjectREFR_pPlayerRefr) {
                 ptr3 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-                *(__int64*)((char*)ptr3 + 0x1b0) = 0;
+                *(__int64*)(ptr3 + 0x1b0) = 0;
             }
             result = 1;
             return result;
@@ -23740,7 +23740,7 @@ void BSTScatterTableBase_SetAtImpl_IHandlerFunctor_256(void* factories, const BS
 EjectShellCasingCreator* AutoRegisterFactory_ctor_EjectShellCasingHandler(EjectShellCasingCreator* creator,
                                        const BSFixedString* identifier)
 {
-    creator->vftable = (const void*)AutoRegisterFactory_vftable_EjectShellCasingHandler;
+    creator->vftable = AutoRegisterFactory_vftable_EjectShellCasingHandler;
 
     EjectShellCasingCreator* registered = creator;
     AnimationEventFactoryManager* manager = BSTSingletonImplicit_QInstance_IHandlerFunctor();

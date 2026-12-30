@@ -353,7 +353,7 @@ public:
 
 unsigned char hknpTriggerCollisionCache::getState() const
 {
-    return *reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 0xa);
+    return *(reinterpret_cast<const char*>(this) + 0xa);
 }
 }   // namespace ns_hknpTriggerCollisionCache_getState
 

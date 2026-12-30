@@ -32,7 +32,7 @@ class NiBoolData : public NiRefObject {
 public:
     __forceinline virtual ~NiBoolData() {
         if (keys) {
-            void* block = reinterpret_cast<uint8_t*>(keys) - 4;
+            void* block = keys - 4;
             GetMemoryManager()->Deallocate(block, false);
         }
     }

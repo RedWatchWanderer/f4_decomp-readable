@@ -482,7 +482,7 @@ struct State
 static inline void Lock(uint32_t* lock, uint32_t one, uint32_t zero)
 {
     uint32_t spin = zero;
-    while (_InterlockedCompareExchange((long*)lock, (long)one, (long)zero) != (long)zero) {
+    while (_InterlockedCompareExchange(lock, (long)one, (long)zero) != (long)zero) {
         if (spin < 10000) {
             ++spin;
             Sleep(0);
@@ -497,7 +497,7 @@ static inline void Unlock(uint32_t* lock, uint32_t zero)
 {
     if (lock != 0) {
         _mm_mfence();
-        _InterlockedExchange((long*)lock, (long)zero);
+        _InterlockedExchange(lock, (long)zero);
     }
 }
 

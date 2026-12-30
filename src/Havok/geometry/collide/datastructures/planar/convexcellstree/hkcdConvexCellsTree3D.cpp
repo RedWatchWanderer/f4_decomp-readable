@@ -868,8 +868,8 @@ void* hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant
     (&apArg1->m18)[0] = 0;
     HkAddReference(apArg2);
     apArg1->m20 = apArg2;
-    Object3* result = (Object3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object5* result2 = (Object5*)result->m58->vf1(0xd90);
+    Object3* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    Object5* result2 = result->m58->vf1(0xd90);
     Object5* value6;
     if (result2 != 0)
     {
@@ -885,7 +885,7 @@ void* hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant
     {
         value6 = 0;
     }
-    if (apArg1->m18 != 0 && (void*)apArg1->m18 != (void*)value6)
+    if (apArg1->m18 != 0 && apArg1->m18 != value6)
     {
         HkRemoveReference(apArg1->m18);
     }
@@ -1490,7 +1490,7 @@ public:
     T* _bufAlloc(int& numInOut)
     {
         int numBytes = numInOut * int(sizeof(T));
-        T* p = static_cast<T*>(bufAlloc(numBytes));
+        T* p = bufAlloc(numBytes);
         numInOut = numBytes / int(sizeof(T));
         return p;
     }
@@ -1804,7 +1804,7 @@ struct hkArrayBase {
         int numConstruct = n - m_size;
         CellData* q = m_data + m_size;
         for (int i = 0; i < numConstruct; ++i) {
-            ::new (static_cast<void*>(q + i)) CellData();
+            ::new ((q + i)) CellData();
         }
         m_size = n;
     }

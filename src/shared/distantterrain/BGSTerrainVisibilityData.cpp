@@ -42,7 +42,7 @@ BGSTerrainVisibilityData* BGSTerrainVisibilityData_ctor(BGSTerrainVisibilityData
 
     BSBitField* allocated = (BSBitField*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
     apThis->pVisData = allocated
-        ? (BSBitField*)BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(allocated, apVisibilityData->pVisData)
+        ? BSBitField_BSBitFieldHeapAllocator_ctor_BGSTerrainVisibilityData(allocated, apVisibilityData->pVisData)
         : allocated;
     return apThis;
 }

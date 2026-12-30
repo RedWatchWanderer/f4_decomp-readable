@@ -171,7 +171,7 @@ bool BSTScatterTableKernel_SetAt_BGSLocation_EnableParentData_NoOpPreviousValueF
                     break;
                 }
                 iter = iter->next;
-            } while (iter != static_cast<ParentEntry*>(self->pSentinel));
+            } while (iter != self->pSentinel);
             if (!inserted) {
                 ParentEntry* fresh = BSTScatterTableKernel_GetNewEntry_EnableParentData(self, apTable);
                 if (fresh) {

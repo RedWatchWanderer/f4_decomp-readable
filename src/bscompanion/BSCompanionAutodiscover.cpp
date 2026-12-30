@@ -191,7 +191,7 @@ struct Discovery {
 void* BSCompanionAutodiscover_Initialize(Discovery* discovery)
 {
     discovery->running = true;
-    return BSCompanionThread_Start(discovery->thread, (void*)BSCompanionAutodiscover_sRun, discovery, "Auto-discover");
+    return BSCompanionThread_Start(discovery->thread, BSCompanionAutodiscover_sRun, discovery, "Auto-discover");
 }
 }   // namespace ns_BSCompanionAutodiscover_Initialize
 
@@ -505,7 +505,7 @@ void* BSTSingletonSDMOpStaticBuffer_BSCompanionAutodiscover_Create(void* apArg1)
     *reinterpret_cast<void**>(instance) = vftable;
     BSUDPSocket_ctor(threadData);
     BSCompanionThread_ctor(cBuffer_24_BSCompanionAutodiscover);
-    *reinterpret_cast<char*>(cBuffer_120) = 0;
+    *cBuffer_120 = 0;
     return instance;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BSCompanionAutodiscover_Create

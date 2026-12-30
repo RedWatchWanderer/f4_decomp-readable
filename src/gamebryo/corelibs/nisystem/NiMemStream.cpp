@@ -32,7 +32,7 @@ public:
     bool m_bFreeze;
 };
 
-NiMemStream::NiMemStream(void* buffer, uint64_t size) : NiBinaryStream((void*)this) {
+NiMemStream::NiMemStream(void* buffer, uint64_t size) : NiBinaryStream(this) {
     this->m_pBuffer = buffer;
     this->m_uiPos = 0;
     this->m_uiAllocSize = size;

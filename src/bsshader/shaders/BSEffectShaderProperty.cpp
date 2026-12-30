@@ -1515,7 +1515,7 @@ uint32_t Flags::BSFadeNode_IsMeshLODLevelChanged() const
 // @f4 0x1427cc090
 uint32_t BSShaderAccumulator_Q1stPerson(const void* self)
 {
-    return *reinterpret_cast<const uint8_t*>(static_cast<const unsigned char*>(self) + 0xb0);
+    return *(static_cast<const unsigned char*>(self) + 0xb0);
 }
 
 // @f4 0x1427cc0a0
@@ -1688,7 +1688,7 @@ struct Object;
 
 uint8_t BSRenderPass_QNumLights(const Object *object)
 {
-    return *reinterpret_cast<const uint8_t *>(reinterpret_cast<const char *>(object) + 0x50);
+    return *(reinterpret_cast<const char *>(object) + 0x50);
 }
 
 // @f4 0x1427cc130

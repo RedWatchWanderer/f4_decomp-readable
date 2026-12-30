@@ -2603,7 +2603,7 @@ struct SmallArray400 : public BSTSmallArrayHeapAllocator<0x400>, public BSTArray
 // from srcIndex to destIndex within the array's storage (inline or heap).
 void BSTArray_MoveItems_PlayerActiveEffectData(SmallArray400* array, uint32_t destIndex, uint32_t srcIndex, uint32_t count)
 {
-    void* data = (array->capacityAndFlag & 0x80000000) ? static_cast<void*>(array->inlineData) : array->heapData;
+    void* data = (array->capacityAndFlag & 0x80000000) ? array->inlineData : array->heapData;
     array->MoveItems(data, destIndex, srcIndex, count, 0x10);
 }
 }   // namespace ns_BSTArray_MoveItems_PlayerActiveEffectData

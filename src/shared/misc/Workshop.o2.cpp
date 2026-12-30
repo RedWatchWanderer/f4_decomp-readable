@@ -1972,7 +1972,7 @@ public:
     HK_FORCE_INLINE T* _bufAlloc(int& reqNumInOut)
     {
         int n = reqNumInOut * (int)sizeof(T);
-        T* p = static_cast<T*>(bufAlloc(n));
+        T* p = bufAlloc(n);
         reqNumInOut = n / (int)sizeof(T);
         return p;
     }
@@ -1985,7 +1985,7 @@ extern unsigned long hkMemoryRouter_s_memoryRouter;
 template <class T>
 HK_FORCE_INLINE T* hkAllocateStack(int n)
 {
-    return static_cast<T*>(hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
+    return (hkMemoryRouter::getInstance().stack().fastBlockAlloc((n * (int)sizeof(T) + 127) & ~127));
 }
 template <class T>
 HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
@@ -2478,7 +2478,7 @@ namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -4331,7 +4331,7 @@ namespace ns_BSTSmallArray_unsigned_int_4_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -5358,7 +5358,7 @@ namespace ns_TESObjectREFR_RemoveItemData_dtor {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -8637,11 +8637,11 @@ struct WorkshopReferenceEventSink :
 WorkshopReferenceEventSink* WorkshopReferenceEventSink::Workshop_WorkshopReferenceEventSink_scalar_deleting_dtor(uint32_t flags)
 {
 #ifdef __clang__
-    typedef BSTEventSink<Bleedout::Event> Sink0; static_cast<Sink0*>(this)->Sink0::~Sink0();
-    typedef BSTEventSink<LocationLinked::Event> Sink1; static_cast<Sink1*>(this)->Sink1::~Sink1();
-    typedef BSTEventSink<TESHarvestEvent::ItemHarvested> Sink2; static_cast<Sink2*>(this)->Sink2::~Sink2();
-    typedef BSTEventSink<TESDestructionStageChangedEvent> Sink3; static_cast<Sink3*>(this)->Sink3::~Sink3();
-    typedef BSTEventSink<TESOpenCloseEvent> Sink4; static_cast<Sink4*>(this)->Sink4::~Sink4();
+    typedef BSTEventSink<Bleedout::Event> Sink0; this->Sink0::~Sink0();
+    typedef BSTEventSink<LocationLinked::Event> Sink1; this->Sink1::~Sink1();
+    typedef BSTEventSink<TESHarvestEvent::ItemHarvested> Sink2; this->Sink2::~Sink2();
+    typedef BSTEventSink<TESDestructionStageChangedEvent> Sink3; this->Sink3::~Sink3();
+    typedef BSTEventSink<TESOpenCloseEvent> Sink4; this->Sink4::~Sink4();
 #else
     this->BSTEventSink<Bleedout::Event>::~BSTEventSink();
     this->BSTEventSink<LocationLinked::Event>::~BSTEventSink();
@@ -9021,7 +9021,7 @@ namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Add {
 template <uint32_t N>
 class BSTSmallArrayHeapAllocator {
 public:
-    void* GetData() { return (capacity & 0x80000000) ? static_cast<void*>(local) : heap; }
+    void* GetData() { return (capacity & 0x80000000) ? local : heap; }
 
     uint32_t capacity;  // 00
     uint32_t pad04;
@@ -10684,7 +10684,7 @@ namespace ns_BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_16_Clear {
 
 // The allocator: bit 31 of its word says the inline buffer is in use; otherwise +0x08 holds the heap block.
 struct SmallArrayAllocator {
-    void* Data() { return (flags & 0x80000000) ? static_cast<void*>(&local) : heap; }
+    void* Data() { return (flags & 0x80000000) ? &local : heap; }
     void  BSTSmallArrayHeapAllocatorCore_Deallocate();  // frees the block
 
     uint32_t flags;  // 00
@@ -12088,7 +12088,7 @@ void PowerUtils_PowerGrid_CollectGridSaveArray(Object* apArg1, void* apArg2)
     BSTScatterTableBase_ForEachImpl_BSTSet(&apArg1->m8, &tmp2);
     if (tmp.m18 != 0)
     {
-        tmp.m18->vf4(((void*)tmp.m18 != (void*)&tmp));
+        tmp.m18->vf4((tmp.m18 != (void*)&tmp));
     }
 }
 }   // namespace ns_PowerUtils_PowerGrid_CollectGridSaveArray
@@ -12319,7 +12319,7 @@ struct Key { char pad[0x14]; int id; };
 
 unsigned char PowerUtils_PowerGrid_ContainsNode(HashMap* map, Key* k)
 {
-    unsigned int flags = (unsigned int)*(int*)((char*)pSaveLoadGame + 0x360) >> 1;
+    unsigned int flags = (unsigned int)*(int*)(pSaveLoadGame + 0x360) >> 1;
     if ((flags & 1) != 0) {
         PowerUtils_PowerGrid_InitLoadGameData((__int64)map, (__int64)k, flags);
     }
@@ -12613,7 +12613,7 @@ void* PowerUtils_PowerGrid_FindRadiatorToPowerItem(void* self, void* arRefr)
     BSTScatterTableBase_ForEachImpl_BSTSet((uint8_t*)self + 8, &pfn);
 
     if (fn.impl != nullptr)
-        fn.impl->destroy((void*)fn.impl != (void*)&fn);
+        fn.impl->destroy(fn.impl != (void*)&fn);
 
     return presult;
 }
@@ -13083,7 +13083,7 @@ float PowerUtils_PowerGrid_GetConditionalCapacity(void* self, const void* arGene
     BSTScatterTableBase_ForEachImpl_BSTSet((uint8_t*)self + 8, &pfn);
 
     if (fn.impl != nullptr)
-        fn.impl->destroy((void*)fn.impl != (void*)&fn);
+        fn.impl->destroy(fn.impl != (void*)&fn);
 
     return capacity;
 }

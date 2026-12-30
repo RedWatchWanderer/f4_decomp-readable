@@ -110,8 +110,8 @@ void init_hkbExpressionConditionTypeInfo()
     void* parent = getVtablehkbExpressionCondition();
     hkbExpressionConditionTypeInfo.name = "hkbExpressionCondition";
     hkbExpressionConditionTypeInfo.nameInverted = "!hkbExpressionCondition";
-    hkbExpressionConditionTypeInfo.construct = (void*)finishLoadedObjecthkbExpressionCondition;
-    hkbExpressionConditionTypeInfo.destruct = (void*)cleanupLoadedObjecthkbExpressionCondition;
+    hkbExpressionConditionTypeInfo.construct = finishLoadedObjecthkbExpressionCondition;
+    hkbExpressionConditionTypeInfo.destruct = cleanupLoadedObjecthkbExpressionCondition;
     hkbExpressionConditionTypeInfo.parent = parent;
     hkbExpressionConditionTypeInfo.size = 0x20;
 }

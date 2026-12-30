@@ -145,8 +145,8 @@ void BGSAudio_InitSDM()
 
     SettingHandlerMap_InstallSettingHandler(fSidechainAttackSecs, HandleSidechainAttackChange);
     SettingHandlerMap_InstallSettingHandler(fSidechainReleaseSecs, HandleSidechainReleaseChange);
-    SettingHandlerMap_InstallSettingHandler(fSidechainThresholdMinDB, (void*)HandleThresholdMinChange);
-    SettingHandlerMap_InstallSettingHandler(fSidechainThresholdMaxDB, (void*)HandleThresholdMaxChange);
+    SettingHandlerMap_InstallSettingHandler(fSidechainThresholdMinDB, HandleThresholdMinChange);
+    SettingHandlerMap_InstallSettingHandler(fSidechainThresholdMaxDB, HandleThresholdMaxChange);
 
     etMemContextS = scope.savedTag;
 }

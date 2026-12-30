@@ -2148,10 +2148,10 @@ NiExtraData* NiExtraDataContainer::GetOrCreate(const BSFixedString& name) {
     BSDismembermentExtraData* created = mem ? new (mem) BSDismembermentExtraData() : 0;
     if (created) {
         reinterpret_cast<BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>*>(this)->Add(
-            reinterpret_cast<NiExtraData*>(created));
+            created);
         CheckLargeSize();
     }
-    return reinterpret_cast<NiExtraData*>(created);
+    return created;
 }
 }   // namespace ns_NiExtraDataContainer_GetOrCreate_lambda_d2df51ce
 
@@ -2829,7 +2829,7 @@ public:
 
     void DecRefCount()
     {
-        long result = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
+        long result = _InterlockedDecrement(&m_uiRefCount);
         if (result == 0)
             DeleteThis();
     }

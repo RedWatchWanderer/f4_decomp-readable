@@ -1139,7 +1139,7 @@ bool BSScript::ObjectTypeInfo::StaticFunctionHasUserFlag(BSFixedString const& as
                 const char* pFlagName = BSFixedString_QString(&asFlagName);
                 const UserFlagInfo* pFound = BSScript_ObjectTypeInfo_LinearSearch(this, static_cast<const UserFlagInfo*>(pData), uiUserFlagCount, pFlagName);
                 if (pFound != nullptr) {
-                    uiFlagMask = 1 << (pFound - static_cast<const UserFlagInfo*>(pData));
+                    uiFlagMask = 1 << (pFound - pData);
                 }
             }
             bResult = (uiFlags & uiFlagMask) != 0;
