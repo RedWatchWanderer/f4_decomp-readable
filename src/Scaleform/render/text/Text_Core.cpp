@@ -2668,6 +2668,7 @@ struct TextFormat {
     void* cleanup;
     uint8_t unk40[0x0a];
     uint16_t PresentMask;
+    void SetFontList(String* other);
 };
 void* Scaleform_String_GetLength(void*);
 int Scaleform_String_CompareNoCase_SF_String(const char*,const char*);
@@ -2680,26 +2681,26 @@ static inline char* stringData(void* tagged)
     return (char*)((uintptr_t)tagged & ~(uintptr_t)3) + 0xc;
 }
 
-void Scaleform_Render_Text_TextFormat_SetFontList_String(TextFormat* self, String* other)
+void TextFormat::SetFontList(String* other)
 {
-    if (((uint8_t)(self->PresentMask >> 11) & 1) != 0) {
-        void* first = Scaleform_String_GetLength((void*)&self->string);
+    if (((uint8_t)(PresentMask >> 11) & 1) != 0) {
+        void* first = Scaleform_String_GetLength((void*)&string);
         void* second = Scaleform_String_GetLength(other);
-        if (first != second || Scaleform_String_CompareNoCase_SF_String((const char*)(stringData(self->string.data)), (const char*)(stringData(other->data)))) {
-            if (self->cleanup)
-                Scaleform_RefCountImpl_Release(self->cleanup);
-            self->cleanup = 0;
-            self->PresentMask &= 0xf7ff;
+        if (first != second || Scaleform_String_CompareNoCase_SF_String((const char*)(stringData(string.data)), (const char*)(stringData(other->data)))) {
+            if (cleanup)
+                Scaleform_RefCountImpl_Release(cleanup);
+            cleanup = 0;
+            PresentMask &= 0xf7ff;
         }
     }
 
-    Scaleform_String_operator_assign_SF_String(&self->string, other);
-    void* tagged = self->string.data;
-    self->PresentMask |= 4;
+    Scaleform_String_operator_assign_SF_String(&string, other);
+    void* tagged = string.data;
+    PresentMask |= 4;
     if (!strchr_2(stringData(tagged), ','))
-        self->PresentMask |= 0x1000;
+        PresentMask |= 0x1000;
     else
-        self->PresentMask &= 0xefff;
+        PresentMask &= 0xefff;
 }
 }   // namespace ns_Scaleform_Render_Text_TextFormat_SetFontList_String
 

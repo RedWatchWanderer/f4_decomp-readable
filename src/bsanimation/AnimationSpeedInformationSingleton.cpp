@@ -1287,6 +1287,7 @@ struct AnimationSpeedInformationHelperSingleton
     uint8_t m_auGap28[8];
     MapNode* SpeedInfoMap_pTable;       // 0x30
     BSSpinLock m_kLock;      // 0x38
+    uint64_t GetSpeedInformationForSubgraph(const SubgraphIdentifier* key);
 };
 
 // Holds the map's spin lock for the duration of the lookup.  src: reasoned name
@@ -1308,9 +1309,9 @@ struct ScopedLock
 };
 
 // src: reasoned name — looks the key up under the map's lock and returns its value.
-uint64_t AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph(AnimationSpeedInformationHelperSingleton* self, const SubgraphIdentifier* key)
+uint64_t AnimationSpeedInformationHelperSingleton::GetSpeedInformationForSubgraph(const SubgraphIdentifier* key)
 {
-    ScopedLock guard(&self->m_kLock);
+    ScopedLock guard(&m_kLock);
 
     uint64_t result = 0;
 
@@ -1318,10 +1319,10 @@ uint64_t AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph
     BSCRC32_GenerateCRC_uint64(&hash, key->ulIdentifier, 0);
 
     MapNode* found = NULL;
-    MapNode* table = self->SpeedInfoMap_pTable;
+    MapNode* table = SpeedInfoMap_pTable;
     if (table != NULL)
     {
-        MapNode* entry = &table[hash & (self->SpeedInfoMap_uiSize - 1)];
+        MapNode* entry = &table[hash & (SpeedInfoMap_uiSize - 1)];
         if (entry != NULL && entry->m_pNext != NULL)
         {
             do
@@ -1332,7 +1333,7 @@ uint64_t AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph
                     break;
                 }
                 entry = entry->m_pNext;
-            } while (entry != NULL && entry != self->SpeedInfoMap_pTerminator);
+            } while (entry != NULL && entry != SpeedInfoMap_pTerminator);
         }
     }
 

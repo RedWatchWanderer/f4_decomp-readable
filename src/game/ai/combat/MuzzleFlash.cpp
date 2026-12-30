@@ -288,6 +288,7 @@ struct MuzzleFlash
     NiAVObject* spAVObject;
     uint8_t pad18[0x10];
     BGSProjectile* pProjectile;
+    void Update(float apArg2, TESObjectREFR* apArg3);
 };
 
 struct NiAVObject
@@ -362,14 +363,14 @@ void MuzzleFlash_Position3D(MuzzleFlash*, void*, unsigned char);
 void MuzzleFlash_UpdateLight(MuzzleFlash*, int);
 unsigned char PlayerCamera_QCameraEquals(void*, int);
 
-void MuzzleFlash_Update(MuzzleFlash* apArg1, float apArg2, TESObjectREFR* apArg3)
+void MuzzleFlash::Update(float apArg2, TESObjectREFR* apArg3)
 {
-    if (apArg1->spAVObject == 0)
+    if (spAVObject == 0)
     {
         return;
     }
-    MuzzleFlash_Position3D(apArg1, apArg3, 1);
-    apArg1->spAVObject->SetAppCulled((apArg1->bEnabled == 0));
+    MuzzleFlash_Position3D(this, apArg3, 1);
+    spAVObject->SetAppCulled((bEnabled == 0));
     unsigned char value4;
     if (apArg3 != 0 && apArg3 == TESObjectREFR_pPlayerRefr && PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) != 0)
     {
@@ -379,24 +380,24 @@ void MuzzleFlash_Update(MuzzleFlash* apArg1, float apArg2, TESObjectREFR* apArg3
     {
         value4 = 0;
     }
-    if (apArg1->bEnabled != 0)
+    if (bEnabled != 0)
     {
-        if (apArg1->bMPSEnabled == 0)
+        if (bMPSEnabled == 0)
         {
-            void* result4 = apArg1->spAVObject->vf4();
+            void* result4 = spAVObject->vf4();
             TESObjectREFR_AddMasterParticleAddonNodes(result4, value4);
-            apArg1->bMPSEnabled = 1;
+            bMPSEnabled = 1;
         }
     }
-    if (apArg1->bEnabled == 0 && apArg1->bMPSEnabled != 0)
+    if (bEnabled == 0 && bMPSEnabled != 0)
     {
-        void* result6 = apArg1->spAVObject->vf4();
+        void* result6 = spAVObject->vf4();
         TESObjectREFR_RemoveMasterParticleAddonNodes(result6);
-        apArg1->bMPSEnabled = 0;
+        bMPSEnabled = 0;
     }
-    if (apArg1->bUpdateLight != 0)
+    if (bUpdateLight != 0)
     {
-        MuzzleFlash_UpdateLight(apArg1, value4);
+        MuzzleFlash_UpdateLight(this, value4);
     }
     float value11 = apArg2;
     Object3* settings = (Object3*)BSTSingletonSDMBase_pinstanceS_VATS;
@@ -404,21 +405,21 @@ void MuzzleFlash_Update(MuzzleFlash* apArg1, float apArg2, TESObjectREFR* apArg3
     {
         value11 = apArg2 / BSTimer_fGlobalTimeMultiplier;
     }
-    apArg1->fEnableTimer = apArg1->fEnableTimer - value11;
-    if (apArg1->bEnabled != 0)
+    fEnableTimer = fEnableTimer - value11;
+    if (bEnabled != 0)
     {
-        float value13 = apArg1->fDurationTimer - value11;
-        apArg1->fDurationTimer = value13;
+        float value13 = fDurationTimer - value11;
+        fDurationTimer = value13;
         if (value13 > 0.0f)
         {
             return;
         }
-        BGSProjectile* value12 = apArg1->pProjectile;
+        BGSProjectile* value12 = pProjectile;
         int value14 = value12->Data_fMuzzleFlashDuration;
-        (*(int*)&apArg1->fEnableTimer) = 0x3dcccccd;
-        apArg1->bEnabled = 0;
-        (*(int*)&apArg1->fDurationTimer) = value14;
-        apArg1->bUpdateLight = 1;
+        (*(int*)&fEnableTimer) = 0x3dcccccd;
+        bEnabled = 0;
+        (*(int*)&fDurationTimer) = value14;
+        bUpdateLight = 1;
     }
 }
 }   // namespace ns_MuzzleFlash_Update
@@ -540,6 +541,7 @@ struct MuzzleFlash
     bool bEnabled;
     uint8_t pad1[0x1f];
     NiLight* spLight;
+    void UpdateLight(bool abPlayerAdjust);
 };
 
 struct NiLight
@@ -559,29 +561,29 @@ extern float real_3f800000;
 void* ShadowSceneNode_GetLight_NiLight(void*, void*);
 NiLight* ShadowSceneNode_AddLight_NiLight(void*, void*, unsigned char);
 
-void MuzzleFlash_UpdateLight(MuzzleFlash* apThis, bool abPlayerAdjust)
+void MuzzleFlash::UpdateLight(bool abPlayerAdjust)
 {
-    if (apThis->spLight == nullptr)
+    if (spLight == nullptr)
     {
         return;
     }
 
     if (abPlayerAdjust)
     {
-        apThis->spLight->m_kWorld_m_Translate = NiPoint3(NiTransform_PlayerAdjust + apThis->spLight->m_kWorld_m_Translate.x,
-                                    NiTransform_PlayerAdjust_y + apThis->spLight->m_kWorld_m_Translate.y,
-                                    NiTransform_PlayerAdjust_z + apThis->spLight->m_kWorld_m_Translate.z);
+        spLight->m_kWorld_m_Translate = NiPoint3(NiTransform_PlayerAdjust + spLight->m_kWorld_m_Translate.x,
+                                    NiTransform_PlayerAdjust_y + spLight->m_kWorld_m_Translate.y,
+                                    NiTransform_PlayerAdjust_z + spLight->m_kWorld_m_Translate.z);
     }
 
-    if (apThis->bEnabled)
+    if (bEnabled)
     {
-        if (ShadowSceneNode_GetLight_NiLight(BSShaderManager_St, apThis->spLight) == nullptr)
+        if (ShadowSceneNode_GetLight_NiLight(BSShaderManager_St, spLight) == nullptr)
         {
-            ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, apThis->spLight, (unsigned char)1);
+            ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, spLight, (unsigned char)1);
         }
     }
 
-    apThis->spLight->m_fDimmer = apThis->bEnabled ? real_3f800000 : 0.0f;
+    spLight->m_fDimmer = bEnabled ? real_3f800000 : 0.0f;
 }
 }   // namespace ns_MuzzleFlash_UpdateLight
 

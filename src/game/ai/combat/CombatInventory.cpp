@@ -380,7 +380,6 @@ void CombatEquipment::RemoveItems(unsigned short ausSlots)
 namespace ns_CombatEquipment_GetItem {
 
 
-
 // src: PC_PDB_2019, ItemArray type in CombatEquipment.
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -522,6 +521,7 @@ struct CombatEquipment
     float fEquipmentOptimalRange;
     int fEquipmentMinimumRange;
     uint16_t usUsedSlots;
+    void Clear();
 };
 
 struct Object2
@@ -538,17 +538,17 @@ struct Object3
 
 extern float fCombatMaximumRange_uValue_str;
 
-void CombatEquipment_Clear(CombatEquipment* apArg1)
+void CombatEquipment::Clear()
 {
-    Object2* value8 = (Object2*)apArg1->ItemArray_pBuffer;
-    if (0 != apArg1->ItemArray_pBuffer)
+    Object2* value8 = (Object2*)ItemArray_pBuffer;
+    if (0 != ItemArray_pBuffer)
     {
-        Object2* value7 = (Object2*)apArg1->ItemArray_pBuffer;
-        if (apArg1->ItemArray_iSize)
+        Object2* value7 = (Object2*)ItemArray_pBuffer;
+        if (ItemArray_iSize)
         {
             Object2* cur;
-            cur = (Object2*)(apArg1->ItemArray_pBuffer);
-            unsigned __int64 cur2 = (unsigned int)((&apArg1->ItemArray_iSize)[0]);
+            cur = (Object2*)(ItemArray_pBuffer);
+            unsigned __int64 cur2 = (unsigned int)((&ItemArray_iSize)[0]);
             do
             {
                 if (cur->m0 != 0)
@@ -565,15 +565,15 @@ void CombatEquipment_Clear(CombatEquipment* apArg1)
             } while (0 != (cur2));
             value7 = cur;
         }
-        apArg1->ItemArray_iSize = 0;
+        ItemArray_iSize = 0;
         value8 = value7;
     }
-    apArg1->usUsedSlots = 0;
-    apArg1->fEquipmentScore = 0;
-    apArg1->fEquipmentMaxRange = fCombatMaximumRange_uValue_str;
+    usUsedSlots = 0;
+    fEquipmentScore = 0;
+    fEquipmentMaxRange = fCombatMaximumRange_uValue_str;
     float value = fCombatMaximumRange_uValue_str;
-    apArg1->fEquipmentMinimumRange = 0;
-    apArg1->fEquipmentOptimalRange = value;
+    fEquipmentMinimumRange = 0;
+    fEquipmentOptimalRange = value;
 }
 }   // namespace ns_CombatEquipment_Clear
 
@@ -595,6 +595,7 @@ struct CombatEquipment
     float fEquipmentOptimalRange;
     float fEquipmentMinimumRange;
     uint16_t usUsedSlots;
+    void SaveGame(Writer* writer) const;
 };
 
 void BGSSaveGameBuffer_SaveVariableSizedValue(Writer* writer, uint32_t count);
@@ -619,19 +620,19 @@ inline void WriterFloat(Writer* writer, float value)
     writer->used = end;
 }
 
-void CombatEquipment_SaveGame(const CombatEquipment* data, Writer* writer)
+void CombatEquipment::SaveGame(Writer* writer) const
 {
-    uint32_t count = data ? data->ItemArray.count : 0;
+    uint32_t count = this ? ItemArray.count : 0;
     BGSSaveGameBuffer_SaveVariableSizedValue(writer, count);
 
     for (uint32_t i = 0; i < count; ++i)
-        CombatObjectT_Save_CombatFormObject(writer, data->ItemArray.items[i]);
+        CombatObjectT_Save_CombatFormObject(writer, ItemArray.items[i]);
 
-    WriterU16(writer, data->usUsedSlots);
-    WriterFloat(writer, data->fEquipmentScore);
-    WriterFloat(writer, data->fEquipmentMaxRange);
-    WriterFloat(writer, data->fEquipmentOptimalRange);
-    WriterFloat(writer, data->fEquipmentMinimumRange);
+    WriterU16(writer, usUsedSlots);
+    WriterFloat(writer, fEquipmentScore);
+    WriterFloat(writer, fEquipmentMaxRange);
+    WriterFloat(writer, fEquipmentOptimalRange);
+    WriterFloat(writer, fEquipmentMinimumRange);
 }
 }   // namespace ns_CombatEquipment_SaveGame
 
@@ -862,8 +863,6 @@ public:
 
     volatile long m_refCount;   // 08
 };
-
-
 
 
 namespace BSCRC32
@@ -2287,7 +2286,6 @@ void CombatInventory::SaveGame(BGSSaveFormBuffer* writer) {
 namespace ns_CombatInventory_UpdateItemScores {
 
 
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -3508,7 +3506,6 @@ public:
 
     Handle kHandle;
 };
-
 
 
 class Actor;
@@ -9577,7 +9574,6 @@ namespace ns_BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_DestructItems {
 // (NiRefObject.h, NiSmartPointer.h); the array and its entries are in own words.
 
 
-
 struct ObjectEntry
 {
     NiPointer<NiRefObject> object;
@@ -10881,7 +10877,6 @@ namespace ns_BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_Remove {
 extern "C" long _InterlockedDecrement(long volatile* value);
 
 
-
 class CombatInventoryItem : public NiRefObject {};
 class CombatEquippedItem {
     NiPointer<CombatInventoryItem> item;
@@ -11417,7 +11412,6 @@ bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t c
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 
 
-
 // src: PC_PDB_2019 (class name)
 class CombatInventoryItem : public NiRefObject
 {
@@ -11491,10 +11485,6 @@ class BSUntypedPointerHandle {
 public:
     uint32_t uiHandle;
 };
-
-
-
-
 
 
 class CombatInventoryItem : public NiRefObject {

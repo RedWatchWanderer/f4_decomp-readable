@@ -470,6 +470,7 @@ struct TESIdleManager
 {
     void* vtable;
     EntryIndex* index;
+    NamedEntry* AddIdleAnimRoot(const char* name);
 };
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
@@ -489,16 +490,16 @@ inline void* AllocateNamedEntry()
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, entrySize, 0, false);
 }
 
-NamedEntry* TESIdleManager_AddIdleAnimRoot_char(TESIdleManager* catalog, const char* name)
+NamedEntry*TESIdleManager::AddIdleAnimRoot(const char* name)
 {
     struct LookupResult { NamedEntry* entry; } result = { 0 };
     if (name && *name)
     {
-        if (NamedEntry* existing = TESIdleManager_GetIdleAnimRoot_char(catalog, name))
+        if (NamedEntry* existing = TESIdleManager_GetIdleAnimRoot_char(this, name))
             return existing;
         if (void* storage = AllocateNamedEntry())
             result.entry = IDLE_ANIM_ROOT_ctor(storage, name);
-        NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(&catalog->index, name, result.entry);
+        NiTStringTemplateMap_NiTMap_char_IDLE_ANIM_ROOT_IDLE_ANIM_ROOT_SetAt(&index, name, result.entry);
     }
     return result.entry;
 }
@@ -546,7 +547,6 @@ public:
     const char* QString() const throw();
     const char* data;
 };
-
 
 
 class TESModel
@@ -1235,7 +1235,6 @@ namespace BSContainer {
 }
 
 
-
 class NiFormArray {
 public:
     virtual ~NiFormArray();
@@ -1254,7 +1253,6 @@ public:
     NiFormArray LooseAnimA;
     BSFixedString BehaviorGraphName;
 };
-
 
 
 class BGSDefaultObjectManager : public TESForm, public BSTSingletonImplicit<BGSDefaultObjectManager> {
@@ -2490,7 +2488,6 @@ void* NiMalloc_uint64(uint32_t size);
 class IDLE_ANIM_ROOT;
 
 
-
 // A hash map with a fixed bucket count.  src: RTTI; layout: modding community
 template <class Allocator, class K, class V>
 class NiTMapBase {
@@ -3500,7 +3497,6 @@ namespace ns_NiTMapBase_GetNext_IDLE_ANIM_ROOT {
 // src: claim signature (Gamebryo NiTMap iteration)
 
 class IDLE_ANIM_ROOT;
-
 
 
 template <class TheAllocator, class TKEY, class TVAL>

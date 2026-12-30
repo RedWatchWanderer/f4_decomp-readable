@@ -1351,26 +1351,27 @@ struct Projectile
     char pad18[0x1b0 - 0x18];
     char sub[0xb0];
     uint64_t uiFlags;
+    void Kill();
 };
 
-void Projectile_Kill(Projectile* self)
+void Projectile::Kill()
 {
-    bool b = (self->uiFlags >> 25) & 1;
+    bool b = (uiFlags >> 25) & 1;
     if (!b)
     {
-        BSSoundHandle_ClearFollowedObject(self->sub);
-        Inner* inner = self->Get460();
+        BSSoundHandle_ClearFollowedObject(sub);
+        Inner* inner = Get460();
         if (inner)
         {
             Node* n = inner->Get20();
             if (n && TESObjectREFR_HasAddonFlags(n))
                 TESObjectREFR_RemoveMasterParticleAddonNodes(n);
         }
-        self->Func140(true);
-        if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self->iFormID))
-            self->V580();
-        self->uiFlags |= 0x2000000;
-        self->Fin660();
+        Func140(true);
+        if (!TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID))
+            V580();
+        uiFlags |= 0x2000000;
+        Fin660();
     }
 }
 }   // namespace ns_Projectile_Kill
@@ -2679,14 +2680,15 @@ struct Projectile
     ScaleSource* data_pObjectReference;
     uint8_t unkE8[0x21c - 0xe8];
     float fSpeedMult;
+    float GetSpeed();
 };
 
-float Projectile_GetSpeed(Projectile* object)
+float Projectile::GetSpeed()
 {
-    float sourceScale = object->data_pObjectReference->scale;
+    float sourceScale = data_pObjectReference->scale;
     typedef float (*GetBaseScaleFn)(Projectile*);
-    float baseScale = ((GetBaseScaleFn)object->vtable[0x6a0 / sizeof(void*)])(object);
-    return baseScale * sourceScale * object->fSpeedMult;
+    float baseScale = ((GetBaseScaleFn)vtable[0x6a0 / sizeof(void*)])(this);
+    return baseScale * sourceScale * fSpeedMult;
 }
 }   // namespace ns_Projectile_GetSpeed
 
@@ -5660,6 +5662,7 @@ struct Projectile
     TESObjectREFR* spDroppedRefr; // +0x178
     uint8_t pad180[0x28];
     unsigned char m1a8; // +0x1a8
+    void DropRef(Tag);
 };
 
 struct TESObjectREFR
@@ -5698,30 +5701,30 @@ void* TESObjectREFR_Enable(void*, unsigned char);
 void* TESObjectREFR_SetOwner(void*, void*);
 
 // src: PC_PDB_2019 0x140fd3a20
-void Projectile_DropRef(Projectile* apArg1, Tag)
+void Projectile::DropRef(Tag)
 {
     void* tmp;
-    if (apArg1->spDroppedRefr != 0)
+    if (spDroppedRefr != 0)
     {
-        TESObjectREFR_Enable(apArg1->spDroppedRefr, 1);
-        TESObjectREFR_SetLocationOnReference(apArg1->spDroppedRefr, &apArg1->md0);
-        TESObjectREFR_SetAngleOnReference(apArg1->spDroppedRefr, &apArg1->mc0);
-        TESObjectREFR* value4 = apArg1->spDroppedRefr;
-        apArg1->spDroppedRefr->iFormFlags |= 0x8000000;
+        TESObjectREFR_Enable(spDroppedRefr, 1);
+        TESObjectREFR_SetLocationOnReference(spDroppedRefr, &md0);
+        TESObjectREFR_SetAngleOnReference(spDroppedRefr, &mc0);
+        TESObjectREFR* value4 = spDroppedRefr;
+        spDroppedRefr->iFormFlags |= 0x8000000;
         tmp = 0;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&apArg1->m1a8, &tmp);
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&m1a8, &tmp);
         void* value8 = tmp;
         if (tmp != 0)
         {
             void* value6 = tmp;
-            TESObjectREFR_SetOwner(apArg1->spDroppedRefr, tmp);
+            TESObjectREFR_SetOwner(spDroppedRefr, tmp);
             value8 = value6;
         }
         Object4* value12 = (Object4*)value8;
-        TESObjectREFR* value9 = apArg1->spDroppedRefr;
+        TESObjectREFR* value9 = spDroppedRefr;
         if (value9 != 0)
         {
-            apArg1->spDroppedRefr = 0;
+            spDroppedRefr = 0;
             Object3* sub = (Object3*)((char*)value9 + 0x20);
             long result6 = _InterlockedExchangeAdd((long*)&sub->m8, -1);
             if (((result6 - 1) & 0x3ff) == 0)

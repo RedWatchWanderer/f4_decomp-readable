@@ -1071,12 +1071,13 @@ struct IVMSaveLoadInterface {
 
 struct CustomEventRelay {
     Table events;
+    void PreSave(IVMSaveLoadInterface* arSaveLoadInterface) const;
 };
 
-void GameScript_Internal_CustomEventRelay_PreSave(const CustomEventRelay* relay, IVMSaveLoadInterface* arSaveLoadInterface)
+void CustomEventRelay::PreSave(IVMSaveLoadInterface* arSaveLoadInterface) const
 {
-    TableIterator it = relay->events.begin();
-    TableIterator last = relay->events.end();
+    TableIterator it = events.begin();
+    TableIterator last = events.end();
     while (it != last) {
         SaveLoadInterfaceVtbl* vtbl = arSaveLoadInterface->vtbl;
         void* scriptObject = vtbl->getScriptObject(arSaveLoadInterface);

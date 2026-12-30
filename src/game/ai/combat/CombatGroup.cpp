@@ -151,7 +151,6 @@ struct BSUntypedPointerHandle
 };
 
 
-
 template <class T>
 class CombatFlagsT
 {
@@ -701,8 +700,6 @@ namespace ns_CombatTarget_LoadGame {
 class CombatGroup;
 
 
-
-
 struct CombatTarget                            // src: PC_PDB_2019 0x1410247e0
 {
     void LoadGame(BGSLoadGameBuffer* apLoadGameBuffer, CombatGroup* apGroup);
@@ -795,26 +792,28 @@ public:
     float fB;
     uint32_t f3;
     NiRefObject* spCluster;
+public:
+    void MergeData(CombatMember* op);
 };
 
-void CombatMember_MergeData(CombatMember* self, CombatMember* op) {
+void CombatMember::MergeData(CombatMember* op) {
     CombatMember& o = *op;
     float a = o.fA;
-    self->fA = self->fA > a ? self->fA : a;
+    fA = fA > a ? fA : a;
     float b = o.fB;
-    self->fB = self->fB > b ? self->fB : b;
-    NiRefObject* old = self->spCluster;
+    fB = fB > b ? fB : b;
+    NiRefObject* old = spCluster;
     NiRefObject* nw = o.spCluster;
     if (old != nw) {
         if (nw) _InterlockedIncrement(&nw->m_uiRefCount);
-        self->spCluster = nw;
+        spCluster = nw;
         if (old) {
             long count = _InterlockedDecrement(&old->m_uiRefCount);
             if (count == 0)
                 old->DeleteThis();
         }
     }
-    self->f3 = o.f3;
+    f3 = o.f3;
 }
 }   // namespace ns_CombatMember_MergeData
 
@@ -1459,7 +1458,6 @@ extern "C" __declspec(thread) int etMemContextS; // thread-local marker // src: 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatManager;        // CombatManager::QInstancePtr // src: PDB 1.10.155
 
 
-
 // BSReadWriteLock::LockForWrite // src: PDB 1.10.155
 extern "C" void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 
@@ -1688,7 +1686,6 @@ class CombatTarget : public CombatActor {
 };
 
 
-
 template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     const T& operator[](uint32_t index) const { return static_cast<const T*>(data)[index]; }
@@ -1848,8 +1845,6 @@ public:
 };
 
 
-
-
 template <class T, class M>
 class BSPointerHandleManagerInterface
 {
@@ -1935,7 +1930,6 @@ class CombatCluster;
 class CombatMember : public CombatActor {
     NiPointer<CombatCluster> cluster;
 };
-
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator> class BSTArray : public Allocator, public BSTArrayBase {
@@ -2605,7 +2599,6 @@ struct CombatFlags
 };
 
 
-
 // src: PDB 1.10.155
 struct CombatActor
 {
@@ -2994,8 +2987,6 @@ class Actor {
 public:
     BSPointerHandle<Actor> GetActorHandle();
 };
-
-
 
 
 class CombatTarget {
@@ -3528,9 +3519,6 @@ namespace ns_CombatGroup_FindTargetNearLocation {
 // Decorated: ?FindTargetNearLocation@CombatGroup@@QEBAPEAVActor@@AEBVBGSWorldLocation@@M_N@Z
 // Locals: sptarget, targetWorldLoc
 // src: PC_PDB_2019 0x141029c70
-
-
-
 
 
 class NiRefObject {
@@ -5089,6 +5077,7 @@ struct CombatGroup {
     CombatSearchDoor* SearchTeleportDoors_pBuffer;
     uint64_t unk100;
     uint32_t SearchTeleportDoors_iSize;
+    CombatSearchDoor* GetCombatSearchDoor(TESObjectREFR* target);
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(uint32_t* handle, TESObjectREFR** result);
@@ -5102,11 +5091,11 @@ static inline void releaseRef(TESObjectREFR* object)
         ref->unk08();
 }
 
-CombatSearchDoor* CombatGroup_GetCombatSearchDoor(CombatGroup* owner, TESObjectREFR* target)
+CombatSearchDoor*CombatGroup::GetCombatSearchDoor(TESObjectREFR* target)
 {
-    for (uint32_t i = 0; i < owner->SearchTeleportDoors_iSize; ++i)
+    for (uint32_t i = 0; i < SearchTeleportDoors_iSize; ++i)
     {
-        CombatSearchDoor* pair = &owner->SearchTeleportDoors_pBuffer[i];
+        CombatSearchDoor* pair = &SearchTeleportDoors_pBuffer[i];
         TESObjectREFR* first = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&pair->hDoor, &first);
         TESObjectREFR* second = 0;
@@ -5888,6 +5877,7 @@ struct CombatGroup                             // src: PDB 1.10.155
     char pad34[0x04];
     Actor* listener;                           // 0x38
     char pad40[0x08];
+    void AddDetectionListenerForTarget(Actor* target) const;
 };
 
 extern "C" void __declspec(noalias) BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(uint32_t* handle, NiPointerActor* out);
@@ -5895,21 +5885,21 @@ extern "C" int Actor_GetProcessLevel(Actor* actor);
 extern "C" int Actor_AddDetectionListener(Actor* actor, Actor* target, Actor* listener, int priority);
 
 // CombatGroup::AddDetectionListenerForTarget // src: PDB 1.10.155
-void CombatGroup_AddDetectionListenerForTarget(const CombatGroup* group, Actor* target)
+void CombatGroup::AddDetectionListenerForTarget(Actor* target) const
 {
     uint32_t i;
-    for (i = 0; i < group->count; ++i)
+    for (i = 0; i < count; ++i)
     {
         CombatHandlePtr spmember;
         spmember.spObject.m_pObject = nullptr;
-        uint32_t handle = group->members[i].handle;
+        uint32_t handle = members[i].handle;
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&handle, &spmember.spObject);
         Actor* member = spmember.spObject.m_pObject;
         spmember.pObject = member;
         if (member)
         {
             if (Actor_GetProcessLevel(member) == 0)
-                Actor_AddDetectionListener(member, target, group->listener, 3);
+                Actor_AddDetectionListener(member, target, listener, 3);
             HandleRefObject* ref = &member->handleRef;
             long newRefCount = _InterlockedDecrement(&ref->refCount);
             if ((newRefCount & 0x3ff) == 0)
@@ -6517,7 +6507,6 @@ public:
 
     Handle kHandle;
 };
-
 
 
 class Actor;
@@ -7827,7 +7816,6 @@ public:
 };
 
 
-
 namespace BSContainer
 {
     enum ForEachResult
@@ -8323,7 +8311,6 @@ extern "C" uint32_t BSTObjectArena_Add_BSTTuple3(Cls* self, uint32_t a, uint32_t
 namespace ns_BSTArray_Add_BSTTuple_float_BGSWorldLocation {
 
 
-
 // src: PC_PDB_2019 0x141032db0
 template <class First, class Second>
 struct BSTTuple {
@@ -8530,8 +8517,6 @@ inline void operator delete(void*, void*) throw() {}
 struct BSTObjectArenaScrapAlloc;
 
 
-
-
 template <class T>
 class CombatHandlePtr {
 public:
@@ -8725,9 +8710,6 @@ namespace ns_BSTArray_ConstructItems_CombatSearchLocation {
 // (Game/AI/Combat/CombatGroup.cpp)
 
 
-
-
-
 template <class T>
 struct CombatFlagsT {
     T value;
@@ -8769,9 +8751,6 @@ namespace ns_BSTArray_CombatTarget_BSTArrayHeapAllocator_ConstructItems_CombatTa
 // src: PC_PDB_2019 0x141033a00
 // BSTArray<CombatTarget,BSTArrayHeapAllocator>::ConstructItems<CombatTarget const&>
 // (Game/AI/Combat/CombatGroup.cpp)
-
-
-
 
 
 struct ActorHandle {
@@ -12020,7 +11999,6 @@ public:
 };
 
 
-
 namespace BSContainer
 {
     enum ForEachResult
@@ -12222,7 +12200,6 @@ class BSPointerHandle
 public:
     Handle kHandle;
 };
-
 
 
 namespace BSContainer
@@ -14212,8 +14189,6 @@ public:
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) throw() : iBits(other.iBits) {}
     uint32_t iBits;
 };
-
-
 
 
 template <class T, class M>
@@ -16722,9 +16697,6 @@ namespace ns_BSTArray_CombatSearchLocation_BSTArrayHeapAllocator_Add_CombatGroup
 class TESWorldSpace;
 
 
-
-
-
 // src: PC_PDB_2019 (BSTArray<T, Allocator>)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -17880,7 +17852,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatCluster;
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)

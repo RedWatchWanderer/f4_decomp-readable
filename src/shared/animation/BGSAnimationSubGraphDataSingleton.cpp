@@ -381,6 +381,7 @@ struct BGSAnimationSubGraphDataSingleton
     uint64_t reserved40;
     uint64_t reserved48;
     BSReadWriteLock DataLock;
+    bool RetrieveSubGraphData(uint32_t id, const LookupContext* context, BSFixedString& output, ReferenceQueue* references);
 };
 
 struct ReferenceList
@@ -431,13 +432,13 @@ struct ReadGuard
     }
 };
 
-bool BGSAnimationSubGraphDataSingleton_RetrieveSubGraphData(BGSAnimationSubGraphDataSingleton* table, uint32_t id, const LookupContext* context,
+bool BGSAnimationSubGraphDataSingleton::RetrieveSubGraphData(uint32_t id, const LookupContext* context,
                   BSFixedString& output, ReferenceQueue* references)
 {
     bool found = false;
     ReadGuard guard;
-    guard.Enter(table->DataLock);
-    SubGraphData* entry = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(table, id, context);
+    guard.Enter(DataLock);
+    SubGraphData* entry = BGSAnimationSubGraphDataSingleton_RetrieveSubGraphDataHelper(this, id, context);
     if (entry)
     {
         found = true;
@@ -1259,7 +1260,6 @@ private:
 
 template <class T, size_t Count>
 class BSTSmallArray : public BSTArray<T, BSTSmallArrayHeapAllocator<sizeof(T) * Count> > {};
-
 
 
 template <class T, class F, class Allocator1, class Allocator2>

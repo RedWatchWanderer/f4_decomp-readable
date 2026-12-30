@@ -454,11 +454,6 @@ Object2::Object2(const Object& arQuery, unsigned char aucResultCount)
 namespace ns_bhkCollisionQueryRequest_ctor_hknpShapeCastQuery {
 
 
-
-
-
-
-
 struct hknpCollisionQuery
 {
     char pad00[0x0c];
@@ -2753,11 +2748,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -2868,6 +2859,7 @@ struct bhkCollisionQueryRequest
     hknpShape* spShape;
     uint8_t pad40[0x4];
     int uiFlags;
+    void Cancel();
 };
 
 static inline void HkRemoveReference(void* p)
@@ -2889,16 +2881,16 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void bhkCollisionQueryRequest_Cancel(bhkCollisionQueryRequest* apArg1)
+void bhkCollisionQueryRequest::Cancel()
 {
-    int* pFlags = &apArg1->uiFlags;
+    int* pFlags = &uiFlags;
     *pFlags |= 7;
-    void* p = apArg1->spShape;
+    void* p = spShape;
     if (p != 0)
     {
         HkRemoveReference(p);
     }
-    apArg1->spShape = 0;
+    spShape = 0;
 }
 }   // namespace ns_bhkCollisionQueryRequest_Cancel
 
@@ -3077,9 +3069,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-
-
-
 namespace hkArrayUtil
 {
     // (Havok declares this HK_FORCE_INLINE.)
@@ -3129,10 +3118,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
-
-
-
 
 
 class hknpCollisionFilter : public hkReferencedObject
@@ -3353,8 +3338,6 @@ public:
 };
 
 
-
-
 struct hknpShapeCastQuery : public hknpCollisionQuery
 {
     hkPadSpu<const hknpShape*> m_shape;
@@ -3433,9 +3416,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-
-
-
 namespace hkArrayUtil
 {
     // (Havok declares this HK_FORCE_INLINE.)
@@ -3485,10 +3465,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
-
-
-
 
 
 class hknpCollisionFilter : public hkReferencedObject
@@ -3620,7 +3596,6 @@ extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 extern hkContainerTempAllocator hkContainerTempAllocator_s_alloc;
 
 
-
 struct Elem
 {
 	char m_pad[96];
@@ -3701,7 +3676,6 @@ struct hkContainerHeapAllocator {
 };
 
 extern "C" hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
 
 
 template <typename T, typename Allocator>
@@ -4085,9 +4059,6 @@ struct hkArrayUtil
 {
     static void _reserveMore(hkMemoryAllocator& alloc, void* arr, int elemSize);
 };
-
-
-
 
 
 template <typename T, typename Allocator>

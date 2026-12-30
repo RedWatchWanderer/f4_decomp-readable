@@ -429,12 +429,13 @@ struct BSAnimationGraphManager
 {
     unsigned __int64 field00, field08;
     unsigned __int64 spBoundChannelA_pBuffer;
+    bool AddDependentManager(void* const* object, bool enabled);
 };
 extern bool BSAnimationGraphManager_AddDependentManagerHelper_BSTArrayHeapAllocator(BSAnimationGraphManager* context, void* const* object, bool enabled, void* member);
 
-bool BSAnimationGraphManager_AddDependentManager(BSAnimationGraphManager* context, void* const* object, bool enabled)
+bool BSAnimationGraphManager::AddDependentManager(void* const* object, bool enabled)
 {
-    return BSAnimationGraphManager_AddDependentManagerHelper_BSTArrayHeapAllocator(context, object, enabled, &context->spBoundChannelA_pBuffer);
+    return BSAnimationGraphManager_AddDependentManagerHelper_BSTArrayHeapAllocator(this, object, enabled, &spBoundChannelA_pBuffer);
 }
 }   // namespace ns_BSAnimationGraphManager_AddDependentManager_bool
 
@@ -457,12 +458,13 @@ struct BSAnimationGraphManager
 {
     unsigned __int64 field00, field08;
     unsigned __int64 spBoundChannelA_pBuffer;
+    bool RemoveDependentManager(void* const* object);
 };
 extern bool BSAnimationGraphManager_RemoveDependentManagerHelper(BSAnimationGraphManager* context, void* const* object, void* member);
 
-bool BSAnimationGraphManager_RemoveDependentManager(BSAnimationGraphManager* context, void* const* object)
+bool BSAnimationGraphManager::RemoveDependentManager(void* const* object)
 {
-    return BSAnimationGraphManager_RemoveDependentManagerHelper(context, object, &context->spBoundChannelA_pBuffer);
+    return BSAnimationGraphManager_RemoveDependentManagerHelper(this, object, &spBoundChannelA_pBuffer);
 }
 }   // namespace ns_BSAnimationGraphManager_RemoveDependentManager
 
@@ -770,7 +772,6 @@ struct BSTArray : Allocator, BSTArrayBase {
         return found;
     }
 }; // src: PDB 1.10.155
-
 
 
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
@@ -1151,8 +1152,6 @@ public:
 
     T* pPtr;
 };
-
-
 
 
 // src: PDB 1.10.155 (members, Initialize, QAllocSize, QBuffer and Deallocate)

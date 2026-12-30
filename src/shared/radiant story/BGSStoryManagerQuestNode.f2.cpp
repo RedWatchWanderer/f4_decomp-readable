@@ -26,6 +26,7 @@ struct BGSStoryManagerQuestNode {
     KeyedValueEntry* PerQuestHoursUntilReset_pTerminator;    // A8
     char unkB0[0x08];             // B0
     KeyedValueEntry* PerQuestHoursUntilReset_pTable;     // B8
+    float GetQuestHoursUntilReset(const void* key);
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, const void* key, uint32_t seed);  // hashes a key
@@ -54,17 +55,17 @@ __forceinline KeyedValueEntry* KeyedValueFind(BGSStoryManagerQuestNode* owner, c
 
 // src: reasoned name (a keyed value with a default; the real name is not known yet).
 // The value filed under the key; when there is none (or it is zero), the value filed under no key, else zero.
-float BGSStoryManagerQuestNode_GetQuestHoursUntilReset(BGSStoryManagerQuestNode* owner, const void* key)
+float BGSStoryManagerQuestNode::GetQuestHoursUntilReset(const void* key)
 {
     float value = 0.0f;
-    KeyedValueEntry* entry = KeyedValueFind(owner, key);
+    KeyedValueEntry* entry = KeyedValueFind(this, key);
     if (entry) {
         value = entry->value;
         if (value != 0.0f) {
             return value;
         }
     }
-    entry = KeyedValueFind(owner, NULL);
+    entry = KeyedValueFind(this, NULL);
     if (entry) {
         return entry->value;
     }

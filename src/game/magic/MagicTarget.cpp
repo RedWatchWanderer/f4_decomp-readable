@@ -139,13 +139,14 @@ struct ActiveEffectList
     uint32_t DataA_iAllocSize;
     uint32_t unk0C;
     uint32_t DataA_iSize;
+    void Remove(void* value);
 };
 
 void BSTArray_Remove_ActiveEffect(ActiveEffectList* array, uint32_t index, int mode);
 
-void ActiveEffectList_Remove(ActiveEffectList* array, void* value)
+void ActiveEffectList::Remove(void* value)
 {
-    uint32_t size = array->DataA_iSize;
+    uint32_t size = DataA_iSize;
     uint32_t found = UINT32_MAX;
     uint32_t index = 0;
     if (size != 0)
@@ -154,13 +155,13 @@ void ActiveEffectList_Remove(ActiveEffectList* array, void* value)
         {
             if (found != UINT32_MAX)
                 break;
-            if (array->DataA_pBuffer[index] == value)
+            if (DataA_pBuffer[index] == value)
                 found = index;
             ++index;
         } while (index < size);
     }
     if (found != UINT32_MAX)
-        BSTArray_Remove_ActiveEffect(array, found, 1);
+        BSTArray_Remove_ActiveEffect(this, found, 1);
 }
 }   // namespace ns_ActiveEffectList_Remove
 
@@ -4606,9 +4607,6 @@ public:
 };
 
 
-
-
-
 class TESBoundObject : public TESObject
 {
     int16_t bounds[6];
@@ -7936,7 +7934,6 @@ namespace ns_BSTArray_ForEach_lambda_777eb10d {
 // BSTArray<BSTSmartPointer<ActiveEffect>,BSTArrayHeapAllocator>::ForEach<<lambda_777eb10d8304d61b253faf882e59cba2> >
 // src: PC_PDB_2019 0x140c703b0
 namespace BSContainer { enum ForEachResult { kStop = 0, kContinue = 1 }; }
-
 
 
 template <class T> class BSTSmartPointer

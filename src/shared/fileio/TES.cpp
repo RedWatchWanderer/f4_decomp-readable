@@ -1404,6 +1404,7 @@ struct TES
     int32_t iCurrentGridY;
     char pad50[0x88];
     TESWorldSpace* pWorldSpace;
+    Cell* GetGridCellCell(int32_t x, int32_t y);
 };
 
 extern int32_t uGridsToLoad_uValue_str;
@@ -1412,21 +1413,21 @@ extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 Cell** GridCellArray_Get(void* cells, int32_t x, int32_t y);
 Cell* TESDataHandler_GetCellFromCellCoord(void* p, int x, int y, void* owner, bool flag);
 
-Cell* TES_GetGridCellCell(TES* self, int32_t x, int32_t y)
+Cell*TES::GetGridCellCell(int32_t x, int32_t y)
 {
     int32_t size = uGridsToLoad_uValue_str;
     int32_t half = (uint32_t)size >> 1;
-    int32_t cx = half - self->iCurrentGridX + x;
-    int32_t cy = half - self->iCurrentGridY + y;
+    int32_t cx = half - iCurrentGridX + x;
+    int32_t cy = half - iCurrentGridY + y;
     Cell* result = 0;
     if (cx < size && cy < size && cx >= 0 && cy >= 0)
     {
-        result = *GridCellArray_Get(self->pGridCellA, cx, cy);
+        result = *GridCellArray_Get(pGridCellA, cx, cy);
         if (result)
             return result;
     }
-    if (self->pWorldSpace)
-        result = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, (short)x, (short)y, self->pWorldSpace, false);
+    if (pWorldSpace)
+        result = TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, (short)x, (short)y, pWorldSpace, false);
     return result;
 }
 }   // namespace ns_TES_GetGridCellCell
@@ -6705,6 +6706,7 @@ struct TES
     uint64_t unkC8;                      // C8
     uint64_t unkD0;                      // D0
     TESWorldSpace* pWorldSpace; // D8
+    void LoadGridCell(int32_t gridX, int32_t gridY, int32_t cellX, int32_t cellY);
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -6734,40 +6736,40 @@ float TESObjectCELL_GetExteriorWaterHeight(TESObjectCELL* cell);
 void BGSAutoWater_GeneratePlaceableWaterForCell(UnkLoadQueue* queue, TESObjectCELL* cell);
 void TESObjectLAND_DrawLandBorder(UnkCellData* data, bool value, bool other);
 
-void TES_LoadGridCell_int(TES* loader, int32_t gridX, int32_t gridY, int32_t cellX, int32_t cellY)
+void TES::LoadGridCell(int32_t gridX, int32_t gridY, int32_t cellX, int32_t cellY)
 {
-    if (loader->pWorldSpace == 0)
+    if (pWorldSpace == 0)
     {
         return;
     }
 
-    TESObjectCELL* cell = TESWorldSpace_LoadCell(loader->pWorldSpace, cellX, cellY);
+    TESObjectCELL* cell = TESWorldSpace_LoadCell(pWorldSpace, cellX, cellY);
     if (cell == 0)
     {
         cell = static_cast<TESObjectCELL*>(
             TESDataHandler_GetCellFromCellCoord(BSTSingletonSDMBase_pinstanceS_TESDataHandler, static_cast<int16_t>(cellX), static_cast<int16_t>(cellY),
-                          loader->pWorldSpace, true));
-        TESWorldSpace_AssignPersistentRefsToCell(loader->pWorldSpace, cell);
+                          pWorldSpace, true));
+        TESWorldSpace_AssignPersistentRefsToCell(pWorldSpace, cell);
         TESObjectCELL_SetHasTempData(cell, true);
         UnkCellExtra* extra = TESObjectCELL_GetLocation(cell);
         if (extra != 0)
         {
             BGSLocation_LoadLocation(extra);
         }
-        BGSLargeRefData_PromoteLargeRefsForCell(reinterpret_cast<char*>(loader->pWorldSpace) + 0x258, cell);
+        BGSLargeRefData_PromoteLargeRefsForCell(reinterpret_cast<char*>(pWorldSpace) + 0x258, cell);
     }
 
-    if (GridCellArray_GetAttached(loader->pGridCellA, gridX, gridY))
+    if (GridCellArray_GetAttached(pGridCellA, gridX, gridY))
     {
         if (cell != 0)
         {
             if (cell->sCellFlags & 1)
             {
-                TES_AddToInteriorBuffer(loader, cell);
+                TES_AddToInteriorBuffer(this, cell);
             }
             else
             {
-                TES_AddToExteriorBuffer(loader, cell);
+                TES_AddToExteriorBuffer(this, cell);
             }
         }
         return;
@@ -6779,8 +6781,8 @@ void TES_LoadGridCell_int(TES* loader, int32_t gridX, int32_t gridY, int32_t cel
     char message[260];
     BSsprintf_char_uint64(message, sizeof(message), "Loading cell...%s (%i, %i) (%08X)", str_empty,
                   cellGridX, cellGridY, formID);
-    GridCellArray_Set_TESObjectCELL(loader->pGridCellA, gridX, gridY, cell);
-    GridCellArray_AttachToWorld(loader->pGridCellA, loader->pObjRoot, gridX, gridY);
+    GridCellArray_Set_TESObjectCELL(pGridCellA, gridX, gridY, cell);
+    GridCellArray_AttachToWorld(pGridCellA, pObjRoot, gridX, gridY);
 
     UnkCellData* data = TESObjectCELL_GetLand(cell);
     TESObjectLAND_LoadVertices(data, true, true);
@@ -6805,7 +6807,7 @@ void TES_LoadGridCell_int(TES* loader, int32_t gridX, int32_t gridY, int32_t cel
             BGSAutoWater_GeneratePlaceableWaterForCell(BSTSingletonSDMBase_pinstanceS_BGSAutoWater, cell);
         }
     }
-    TESObjectLAND_DrawLandBorder(data, loader->bShowLANDborders, false);
+    TESObjectLAND_DrawLandBorder(data, bShowLANDborders, false);
 }
 }   // namespace ns_TES_LoadGridCell_int
 
@@ -7178,22 +7180,23 @@ struct TES {
     uint8_t unk00[0x58];
     Cell* pInteriorCell;
     Cell** pInteriorBuffer;
+    uint32_t FreeInteriorBuffer(bool flag);
 };
 
-uint32_t TES_FreeInteriorBuffer(TES* manager, bool flag)
+uint32_t TES::FreeInteriorBuffer(bool flag)
 {
     uint32_t removed = 0;
     for (uint32_t i = 0; i < iInteriorBufferSize_uValue_str; ++i) {
-        Cell* cell = manager->pInteriorBuffer[i];
+        Cell* cell = pInteriorBuffer[i];
         if (!cell)
             continue;
-        if (flag && manager->pInteriorCell && cell == manager->pInteriorCell)
+        if (flag && pInteriorCell && cell == pInteriorCell)
             continue;
         if (TESObjectCELL_IsRefListLocked(cell))
             continue;
-        TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, manager->pInteriorBuffer[i]);
+        TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pInteriorBuffer[i]);
         ++removed;
-        manager->pInteriorBuffer[i] = 0;
+        pInteriorBuffer[i] = 0;
     }
     return removed;
 }
@@ -7209,15 +7212,16 @@ extern void** PreloadedExtCellA;
 struct TES {
     uint8_t unk00[0x68];
     void** pExteriorBuffer;
+    bool IsExteriorBuffered(TESObjectCELL* value);
 };
 
-bool TES_IsExteriorBuffered(TES* object, TESObjectCELL* value)
+bool TES::IsExteriorBuffered(TESObjectCELL* value)
 {
     uint32_t count = iExteriorBufferSize_uValue_str;
     uint32_t i = 0;
     bool found = false;
     while (i < count && !found) {
-        found = object->pExteriorBuffer[i] == value;
+        found = pExteriorBuffer[i] == value;
         ++i;
     }
 

@@ -1165,7 +1165,6 @@ public:
 };
 
 
-
 extern NiPointer<Actor> pPlayer_2;
 extern BSInputEnableManager* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 
@@ -1646,7 +1645,6 @@ private:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
 
-
 template <class T>
 class NiPointer {
 public:
@@ -2049,6 +2047,7 @@ struct VatsMenuObj
 {
     uint8_t pad0[0x1228];
     int field_1228;
+    void StartPlayback();
 };
 
 struct RefCounted
@@ -2061,15 +2060,15 @@ struct RefCounted
 extern "C" __declspec(noalias) bool VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(VatsMenuObj* a1, SmartPtr** a2);
 extern "C" void VATSMenuPrivate_VatsMenuObj_SetMenuState(VatsMenuObj* a1, int state);
 
-void VATSMenuPrivate_VatsMenuObj_StartPlayback(VatsMenuObj* __restrict self)
+void VatsMenuObj::StartPlayback()
 {
     RefCounted* target = 0;
     {
         union { SmartPtr* sptarget; unsigned char pad_1[8]; }; sptarget = 0;
 
-        if (VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(self, &sptarget) && self->field_1228 != 0)
+        if (VATSMenuPrivate_VatsMenuObj_GetCurrentTarget(this, &sptarget) && field_1228 != 0)
         {
-            VATSMenuPrivate_VatsMenuObj_SetMenuState(self, 5);
+            VATSMenuPrivate_VatsMenuObj_SetMenuState(this, 5);
         }
         target = (RefCounted*)sptarget;
     }
@@ -2236,6 +2235,7 @@ struct VatsMenuObj
     unsigned char m6a0;
     uint8_t pad6a1[0xb87];
     int m1228;
+    void CancelTargetSelect();
 };
 
 struct Object2
@@ -2265,11 +2265,11 @@ void UIUtils_PlayMenuSound_char(const char*);
 void* InterfaceStrings_QVATSMenu();
 void UIMessageQueue_AddMessage(void*, void*, int);
 
-void VATSMenuPrivate_VatsMenuObj_CancelTargetSelect(VatsMenuObj* apThis)
+void VatsMenuObj::CancelTargetSelect()
 {
-    if (apThis->m1228 != 0)
+    if (m1228 != 0)
     {
-        Object2* sub = (Object2*)((uint8_t*)apThis + 0x6a0);
+        Object2* sub = (Object2*)((uint8_t*)this + 0x6a0);
         void* value2;
         if ((sub->m0 & 0x80000000) != 0)
         {
@@ -2323,7 +2323,7 @@ void VATSMenuPrivate_VatsMenuObj_CancelTargetSelect(VatsMenuObj* apThis)
         }
         BSTArray_DestructItems_3_2944(sub, sub->mb88 - 1, 1);
         --sub->mb88;
-        VATSMenuPrivate_VatsMenuObj_RefreshActions(apThis, 1);
+        VATSMenuPrivate_VatsMenuObj_RefreshActions(this, 1);
         UIUtils_PlayMenuSound_char("UIMenuCancel");
         return;
     }
@@ -2340,7 +2340,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Continue = 0,
     BSEventNotify_Stop = 1
 };
-
 
 
 class ActorValueInfo;
@@ -2555,7 +2554,6 @@ enum BSEventNotifyControl {
     BSEventNotify_Continue = 0,
     BSEventNotify_Stop = 1
 };
-
 
 
 class ActorValueInfo;
@@ -6313,7 +6311,6 @@ struct BSPointerHandle {
 };
 
 
-
 // Only the handle-tracking base of a reference is needed here.  src: PDB 1.10.155
 struct Actor {
     char pad[0x20];                     // +0x00
@@ -7386,7 +7383,6 @@ extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
 extern void* operator_new(unsigned __int64 aSize) throw();
 
 
-
 class VatsEffectTarget {
 public:
     VatsEffectTarget(NiAVObject* object) throw();
@@ -8129,7 +8125,6 @@ namespace ActionPoints {  // src: PDB 1.10.155
         kActionNone = 0
     };
 }
-
 
 
 class BGSBodyPart;
@@ -11656,7 +11651,6 @@ public:
             delete old;
     }
 };
-
 
 
 class BGSBodyPart;

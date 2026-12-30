@@ -2163,7 +2163,6 @@ struct FindAssociationType {
 };
 
 
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -2242,7 +2241,6 @@ struct FindFamilyType {
         return BSContainer::Continue;
     }
 };
-
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -2632,8 +2630,6 @@ public:
     virtual ~TESRaceForm();
     TESRace* pFormRace;
 };
-
-
 
 
 class TESNPC
@@ -7322,7 +7318,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019 (BGSListForm, 72 bytes: ArrayOfForms at 0x20)
 class BGSListForm : public TESForm
 {
@@ -9252,6 +9247,7 @@ struct TESNPC {
     uint32_t actorData_iActorBaseFlags;
     uint8_t unk74[0x21c];
     ItemArray* pSoundCreature;
+    void SetSoundCreature(ItemArray* newArray);
 };
 
 extern uint8_t MemoryManager_Instance_cbuffer;
@@ -9262,11 +9258,11 @@ void BSTArrayBase_dtor(void* base);
 void BSTArrayHeapAllocator_dtor(void* allocator);
 void TESActorBaseData_SetFlagBit(void* target, uint32_t size, uint32_t count, bool flag);
 
-void TESNPC_SetSoundCreature(TESNPC* object, ItemArray* newArray)
+void TESNPC::SetSoundCreature(ItemArray* newArray)
 {
-    uint32_t flags = object->actorData_iActorBaseFlags;
+    uint32_t flags = actorData_iActorBaseFlags;
     if (((uint8_t)(flags >> 8) & 1) != 0) {
-        ItemArray* array = object->pSoundCreature;
+        ItemArray* array = pSoundCreature;
         if (array) {
             if (array->data) {
                 array->Deallocate();
@@ -9278,11 +9274,11 @@ void TESNPC_SetSoundCreature(TESNPC* object, ItemArray* newArray)
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(array, false);
         }
-        TESActorBaseData_SetFlagBit(&object->unk68, 0x100, 0, true);
-        object->pSoundCreature = newArray;
+        TESActorBaseData_SetFlagBit(&unk68, 0x100, 0, true);
+        pSoundCreature = newArray;
         return;
     }
-    object->pSoundCreature = newArray;
+    pSoundCreature = newArray;
 }
 }   // namespace ns_TESNPC_SetSoundCreature
 
@@ -9551,7 +9547,6 @@ public:
 } // namespace BGSMod
 
 class BGSTransform;
-
 
 
 class TESObject : public TESForm {};
@@ -17195,7 +17190,6 @@ extern "C" bool TESFile_GetChunkFormID_TESFurniture(void* self, uint64_t* out)
 // @f4 0x1405c8760
 namespace ns_TESForm_InitItemTT_BGSHeadPart_TESForm_DefaultFormIDResolver_BGSHeadPart {
 class TESFile;
-
 
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);

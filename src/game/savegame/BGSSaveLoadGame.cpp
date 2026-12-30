@@ -5935,13 +5935,14 @@ struct BGSSaveLoadReferencesMap {
     uint8_t unk00[0x30];
     uint8_t sub30[0x60];
     BSSpinLock lock;
+    void RemoveReference(uint32_t a, uint32_t b);
 };
 
 extern "C" void BGSCellNumericIDArrayMap_RemoveReference(void* sub, uint32_t a, uint32_t b);
 
-void BGSSaveLoadReferencesMap_RemoveReference_BGSSaveLoadGame(BGSSaveLoadReferencesMap* self, uint32_t a, uint32_t b) {
-    LockGuard guard(&self->lock);
-    BGSCellNumericIDArrayMap_RemoveReference(self->sub30, a, b);
+void BGSSaveLoadReferencesMap::RemoveReference(uint32_t a, uint32_t b) {
+    LockGuard guard(&lock);
+    BGSCellNumericIDArrayMap_RemoveReference(sub30, a, b);
 }
 }   // namespace ns_BGSSaveLoadReferencesMap_RemoveReference_BGSSaveLoadGame
 

@@ -1034,6 +1034,7 @@ struct Array {
 struct BGSInventoryInterface {
     uint8_t data[0xb8];
     Array AgentArray;
+    void DecRefCount(void* arg);
 };
 
 uint32_t FindFirstGreaterEqualSorted_BGSInventoryInterface(Array*, void*, BGSInventoryInterface*, bool*);
@@ -1056,10 +1057,10 @@ static inline void RemoveEntry(Array* arr, void* arg, BGSInventoryInterface* sel
     }
 }
 
-void BGSInventoryInterface_DecRefCount(BGSInventoryInterface* self, void* arg)
+void BGSInventoryInterface::DecRefCount(void* arg)
 {
     EnterCriticalSection(&AgentLock_cs);
-    RemoveEntry(&self->AgentArray, arg, self);
+    RemoveEntry(&AgentArray, arg, this);
     LeaveCriticalSection(&AgentLock_cs);
 }
 }   // namespace ns_BGSInventoryInterface_DecRefCount

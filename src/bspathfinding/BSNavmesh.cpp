@@ -1123,9 +1123,6 @@ public:
 };
 
 
-
-
-
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
     virtual ~BSNavmesh();
@@ -1351,8 +1348,6 @@ bool BSNavmesh_GetMatchingTri_ushort(BSNavmesh* a, void* b, void* c, void** out,
 
 // @f4 0x1424af030
 namespace ns_BSNavmesh_GetMatchingTri_BSNavmeshEdgeHandle {
-
-
 
 
 // BSNavmesh::GetMatchingEdge  // src: PDB 1.10.155
@@ -2612,7 +2607,6 @@ struct BSNavmeshTriangle {
 struct BSNavmeshVertex : NiPoint3 {};
 
 
-
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
     virtual ~BSNavmesh();
@@ -3094,7 +3088,6 @@ struct BSNavmeshTriangle {
     uint32_t TriangleFlags;
     uint8_t ucTraversalFlags;
 };
-
 
 
 // A navmesh.  src: PC_PDB_2019 (layout, up to the triangles)
@@ -4966,6 +4959,7 @@ struct BSNavmesh
     Slot* PortalSwapsA_pTerminator;
     uint8_t unk1b8[8];
     Slot* PortalSwapsA_pTable;
+    void ResolvePortal(uint16_t value, int key, uint16_t* out, uint32_t* resultOut);
 };
 
 void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
@@ -4997,7 +4991,7 @@ static inline bool Find(BSNavmesh* table, uint32_t key, uint32_t* value)
     return any;
 }
 
-void BSNavmesh_ResolvePortal(BSNavmesh* table, uint16_t value, int key, uint16_t* out, uint32_t* resultOut)
+void BSNavmesh::ResolvePortal(uint16_t value, int key, uint16_t* out, uint32_t* resultOut)
 {
     int combined = key;
     if (value == 0xffff || key == 3)
@@ -5006,7 +5000,7 @@ void BSNavmesh_ResolvePortal(BSNavmesh* table, uint16_t value, int key, uint16_t
         combined = key % 3 | ((int)value << 2);
         for (;;) {
             uint32_t slotValue;
-            if (Find(table, (uint32_t)combined, &slotValue)) {
+            if (Find(this, (uint32_t)combined, &slotValue)) {
                 combined = (int)slotValue;
                 continue;
             }

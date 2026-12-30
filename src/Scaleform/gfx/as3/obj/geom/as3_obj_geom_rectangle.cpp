@@ -4271,7 +4271,6 @@ struct Value
 };
 
 
-
 struct ASStringNode : public HandlerBaseA, public HandlerBaseB
 {
 };
@@ -16817,23 +16816,24 @@ struct PerspectiveProjection {
     char gap[0x10];
     float first;
     float second;
+    void projectionCenterGet(void* destination);
 };
 
 typedef void (*QueryFn)(void*, LocalValue*, uint32_t, LocalValue*, bool);
 
-void Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_projectionCenterGet_SPtr(PerspectiveProjection* self, void* destination) {
+void PerspectiveProjection::projectionCenterGet(void* destination) {
     LocalValue inputs[2];
     LocalValue result;
     inputs[0].type = 4;
     inputs[0].value = nullptr;
-    inputs[0].extra.number = (double)self->first;
+    inputs[0].extra.number = (double)first;
     inputs[1].type = 4;
     inputs[1].value = nullptr;
-    inputs[1].extra.number = (double)self->second;
+    inputs[1].extra.number = (double)second;
     result.type = 0;
     result.value = nullptr;
 
-    DispatchObject* manager = self->subsystem->bridge->manager;
+    DispatchObject* manager = subsystem->bridge->manager;
     ((QueryFn)manager->vtable[12])(manager, &result, 2, inputs, true);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_geom_Point_SetPtr(destination, result.extra.pointer);
 
@@ -18455,19 +18455,20 @@ struct Matrix3D
     char pad30[0x10];
     double mat4[4][4];   // 40
     void* pDispObj;   // c0
+    void transformVector(Object2& result, Vector3D* v);
 };
 
 // Transforms v by the matrix (rotation, scale and translation) into a new vector object.
-void Scaleform_GFx_AS3_Instances_fl_geom_Matrix3D_transformVector_SPtr(Matrix3D* self, Object2& result, Vector3D* v)
+void Matrix3D::transformVector(Object2& result, Vector3D* v)
 {
     if (!v) {
-        LocalVM* vm = self->pTraits->pVM;
+        LocalVM* vm = pTraits->pVM;
         LocalError err;
         Scaleform_GFx_AS3_VM_ThrowTypeError(vm, *Scaleform_GFx_AS3_VM_Error_ctor(&err, 1009, vm));
         err.Message->Release();
         return;
     }
-    const double (*m)[4] = self->mat4;
+    const double (*m)[4] = mat4;
     const double x = v->x;
     const double y = v->y;
     const double z = v->z;

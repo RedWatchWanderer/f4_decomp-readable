@@ -9990,19 +9990,20 @@ struct XMLList {
     uint64_t TargetProperty;
     uint64_t TargetNamespace;
     ItemArray List;
+    void Apppend(XML* object);
 };
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_Instances_fl_XML(ItemArray* array, ItemArray* array2, uint64_t minCount);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefCounted*);
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_Apppend_XML(XMLList* container, XML* object)
+void XMLList::Apppend(XML* object)
 {
     if (object != 0) {
         object->RefCount = (object->RefCount + 1) & 0x8fbfffff;
     }
 
-    uint64_t minCount = container->List.count + 1;
-    ItemArray* array = &container->List;
+    uint64_t minCount = List.count + 1;
+    ItemArray* array = &List;
     Scaleform_ArrayDataBase_ResizeNoConstruct_SPtr_Instances_fl_XML(array, array, minCount);
 
     XML** slot = &array->items[array->count - 1];
@@ -19279,7 +19280,6 @@ struct MovieRoot
     uint8_t pad00[0x48];
     ASVM* pAVM;
 };
-
 
 
 union V1U

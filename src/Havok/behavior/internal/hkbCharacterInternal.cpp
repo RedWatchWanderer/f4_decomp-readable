@@ -14,17 +14,18 @@ struct hkbCharacter
 {
     uint8_t pad0[0xc0];
     void* mc0; // +0xc0
+    void clearLuaState();
 };
 
 void hkbLuaBase_closeLua(void*);
 
-void hkbCharacter_clearLuaState(hkbCharacter* apArg1)
+void hkbCharacter::clearLuaState()
 {
-    if (apArg1->mc0 != 0)
+    if (mc0 != 0)
     {
-        hkbLuaBase_closeLua(apArg1->mc0);
+        hkbLuaBase_closeLua(mc0);
     }
-    apArg1->mc0 = 0;
+    mc0 = 0;
 }
 }   // namespace ns_hkbCharacter_clearLuaState
 
@@ -138,16 +139,17 @@ struct hkbCharacter
     hkbWorld* inner;
     uint8_t unkA8[0x18];
     void* target;
+    bool connectLuaDebugger();
 };
 
 bool hkbLuaBase_initDebugger(void* target, uint32_t value);
 
-bool hkbCharacter_connectLuaDebugger(hkbCharacter* obj)
+bool hkbCharacter::connectLuaDebugger()
 {
-    void* target = obj->target;
+    void* target = this->target;
     if (target)
     {
-        hkbWorld* inner = obj->inner;
+        hkbWorld* inner = this->inner;
         uint32_t value = inner ? inner->m_scriptDebuggerPort : 0xffffffff;
         return hkbLuaBase_initDebugger(target, value);
     }
@@ -160,13 +162,14 @@ namespace ns_hkbCharacter_disconnectLuaDebugger {
 struct hkbCharacter {
     char pad00[0xc0];
     void* m_characterLuaState;
+    void disconnectLuaDebugger();
 };
 
 void hkbLuaBase_closeLuaDebugger(hkbCharacter* object);
 
-void hkbCharacter_disconnectLuaDebugger(hkbCharacter* object)
+void hkbCharacter::disconnectLuaDebugger()
 {
-    hkbCharacter* target = (hkbCharacter*)object->m_characterLuaState;
+    hkbCharacter* target = (hkbCharacter*)m_characterLuaState;
     if (target != 0)
         hkbLuaBase_closeLuaDebugger(target);
 }
@@ -177,13 +180,14 @@ namespace ns_hkbCharacter_isLuaDebuggerConnected {
 struct hkbCharacter {
     char pad00[0xc0];
     void* pTarget;
+    bool isLuaDebuggerConnected() const;
 };
 
 bool hkbLuaBase_isLuaDebuggerConnected(void* target);
 
-bool hkbCharacter_isLuaDebuggerConnected(const hkbCharacter* object)
+bool hkbCharacter::isLuaDebuggerConnected() const
 {
-    void* target = object->pTarget;
+    void* target = pTarget;
     if (target != 0)
         return hkbLuaBase_isLuaDebuggerConnected(target);
     return false;

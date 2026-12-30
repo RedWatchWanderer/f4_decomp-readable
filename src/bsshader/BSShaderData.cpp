@@ -47,7 +47,6 @@ struct BSIntrusiveRefCounted {
 };
 
 
-
 struct NiPoint2 {
     NiPoint2() {}
     NiPoint2(float xx, float yy) : x(xx), y(yy) {}
@@ -1794,6 +1793,7 @@ struct BSShaderData {
     NiColor HairTintColor;
     BSTextureSet* spTextureSet;
     uint32_t eClampMode;
+    bool LoadFromJSON(Value* properties, int32_t materialType);
 };
 
 struct MemoryManager;
@@ -1987,23 +1987,23 @@ inline bool HasTexture(BSTextureSet* textures, int32_t index)
 }
 
 // src: JSON property reads for the lighting and effect material branches.
-bool BSShaderData_LoadFromJSON(BSShaderData* material, Value* properties, int32_t materialType)
+bool BSShaderData::LoadFromJSON(Value* properties, int32_t materialType)
 {
     Value empty;
     Value current;
     Json_Value_ctor_ValueType(&empty, 0);
     Json_Value_ctor_ValueType(&current, 0);
 
-    if (!material->spTextureSet) {
+    if (!spTextureSet) {
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSShaderTextureSet), 0, false);
         BSTextureSet* textureSet = storage ? BSShaderTextureSet_ctor(storage) : nullptr;
-        BSTextureSet* previous = material->spTextureSet;
+        BSTextureSet* previous = spTextureSet;
         if (previous != textureSet) {
             if (textureSet)
                 textureSet->Retain();
-            material->spTextureSet = textureSet;
+            spTextureSet = textureSet;
             if (previous)
                 previous->Release();
         }
@@ -2012,135 +2012,135 @@ bool BSShaderData_LoadFromJSON(BSShaderData* material, Value* properties, int32_
     const bool tileU = ReadToggle(properties, current, TILE_U_JSON_NAME, true);
     const bool tileV = ReadToggle(properties, current, TILE_V_JSON_NAME, true);
     if (tileU)
-        material->eClampMode = (tileV ? 1u : 0u) + 2;
+        eClampMode = (tileV ? 1u : 0u) + 2;
     else
-        material->eClampMode = tileV ? 1u : 0u;
+        eClampMode = tileV ? 1u : 0u;
 
     if (Json_Value_isMember_jsoncpp_2(properties, U_OFFSET_JSON_NAME))
-        material->UVoffset_x = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, U_OFFSET_JSON_NAME));
+        UVoffset_x = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, U_OFFSET_JSON_NAME));
     if (Json_Value_isMember_jsoncpp_2(properties, V_OFFSET_JSON_NAME))
-        material->UVoffset_y = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, V_OFFSET_JSON_NAME));
+        UVoffset_y = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, V_OFFSET_JSON_NAME));
     if (Json_Value_isMember_jsoncpp_2(properties, U_SCALE_JSON_NAME))
-        material->UVScale_x = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, U_SCALE_JSON_NAME));
+        UVScale_x = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, U_SCALE_JSON_NAME));
     if (Json_Value_isMember_jsoncpp_2(properties, V_SCALE_JSON_NAME))
-        material->UVScale_y = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, V_SCALE_JSON_NAME));
+        UVScale_y = Json_Value_asFloat(Json_Value_operator_index_char_jsoncpp(properties, V_SCALE_JSON_NAME));
 
-    material->fAlpha = ReadFloat(properties, current, ALPHA_JSON_NAME, 1.0);
+    fAlpha = ReadFloat(properties, current, ALPHA_JSON_NAME, 1.0);
     const char* blendMode = ReadText(properties, current, ALPHA_BLEND_MODE_JSON_NAME, BLEND_MODE_NONE);
-    material->bAlphaBlend = blendMode && *blendMode && _stricmp(blendMode, BLEND_MODE_NONE) != 0;
+    bAlphaBlend = blendMode && *blendMode && _stricmp(blendMode, BLEND_MODE_NONE) != 0;
     if (_stricmp(blendMode, BLEND_MODE_STANDARD) == 0) {
-        material->eAlphaSrcBlendMode = 6;
-        material->eAlphaDestBlendMode = 7;
+        eAlphaSrcBlendMode = 6;
+        eAlphaDestBlendMode = 7;
     } else if (_stricmp(blendMode, BLEND_MODE_ADDITIVE) == 0) {
-        material->eAlphaSrcBlendMode = 6;
-        material->eAlphaDestBlendMode = 0;
+        eAlphaSrcBlendMode = 6;
+        eAlphaDestBlendMode = 0;
     } else if (_stricmp(blendMode, BLEND_MODE_MULTIPLICATIVE) == 0) {
-        material->eAlphaSrcBlendMode = 4;
-        material->eAlphaDestBlendMode = 1;
+        eAlphaSrcBlendMode = 4;
+        eAlphaDestBlendMode = 1;
     }
 
-    material->ucAlphaTestRef = static_cast<uint8_t>(ReadInteger(properties, current, ALPHA_TEST_REF_JSON_NAME, 128));
-    material->bAlphaTest = ReadToggle(properties, current, ALPHA_TEST_JSON_NAME, false);
-    material->bZBufferWrite = ReadToggle(properties, current, ZBUFFER_WRITE_JSON_NAME, true);
-    material->bZBufferTest = ReadToggle(properties, current, ZBUFFER_TEST_JSON_NAME, true);
-    material->bScreenSpaceReflections = ReadToggle(properties, current, SCREENSPACEREFLECTION_JSON_NAME, false);
-    material->bWetnessControl_ScreenSpaceReflections = ReadToggle(properties, current, WETNESS_CONTROL_SCREENSPACEREFLECTION_JSON_NAME, false);
-    material->bDecal = ReadToggle(properties, current, DECAL_JSON_NAME, false);
-    material->bTwoSided = ReadToggle(properties, current, TWO_SIDED_JSON_NAME, false);
-    material->bNoFade = ReadToggle(properties, current, DECAL_NO_FADE_JSON_NAME, false);
-    material->bNonOccluder = ReadToggle(properties, current, NONOCCLUDER_JSON_NAME, false);
-    material->bSkewSpecularAlpha = ReadToggle(properties, current, SKEW_SPECULAR_ALPHA_JSON_NAME, false);
-    material->bRefraction = ReadToggle(properties, current, REFRACTION_JSON_NAME, false);
-    material->bRefractionFalloff = ReadToggle(properties, current, REFRACTION_FALLOFF_JSON_NAME, false);
-    material->fRefractionPower = ReadFloat(properties, current, REFRACTION_POWER_JSON_NAME, 0.0);
-    material->bEnvironmentMapping = ReadToggle(properties, current, ENVIRONMENT_MAPPING_JSON_NAME, false);
-    material->fEnvironmentMappingMaskScale = ReadFloat(properties, current, ENVIRONMENT_MAPPING_MASK_SCALE_JSON_NAME, 1.0);
-    material->bGrayscaleToPaletteColor = ReadToggle(properties, current, GRAYSCALE_TO_PALETTE_COLOR_JSON_NAME, false);
+    ucAlphaTestRef = static_cast<uint8_t>(ReadInteger(properties, current, ALPHA_TEST_REF_JSON_NAME, 128));
+    bAlphaTest = ReadToggle(properties, current, ALPHA_TEST_JSON_NAME, false);
+    bZBufferWrite = ReadToggle(properties, current, ZBUFFER_WRITE_JSON_NAME, true);
+    bZBufferTest = ReadToggle(properties, current, ZBUFFER_TEST_JSON_NAME, true);
+    bScreenSpaceReflections = ReadToggle(properties, current, SCREENSPACEREFLECTION_JSON_NAME, false);
+    bWetnessControl_ScreenSpaceReflections = ReadToggle(properties, current, WETNESS_CONTROL_SCREENSPACEREFLECTION_JSON_NAME, false);
+    bDecal = ReadToggle(properties, current, DECAL_JSON_NAME, false);
+    bTwoSided = ReadToggle(properties, current, TWO_SIDED_JSON_NAME, false);
+    bNoFade = ReadToggle(properties, current, DECAL_NO_FADE_JSON_NAME, false);
+    bNonOccluder = ReadToggle(properties, current, NONOCCLUDER_JSON_NAME, false);
+    bSkewSpecularAlpha = ReadToggle(properties, current, SKEW_SPECULAR_ALPHA_JSON_NAME, false);
+    bRefraction = ReadToggle(properties, current, REFRACTION_JSON_NAME, false);
+    bRefractionFalloff = ReadToggle(properties, current, REFRACTION_FALLOFF_JSON_NAME, false);
+    fRefractionPower = ReadFloat(properties, current, REFRACTION_POWER_JSON_NAME, 0.0);
+    bEnvironmentMapping = ReadToggle(properties, current, ENVIRONMENT_MAPPING_JSON_NAME, false);
+    fEnvironmentMappingMaskScale = ReadFloat(properties, current, ENVIRONMENT_MAPPING_MASK_SCALE_JSON_NAME, 1.0);
+    bGrayscaleToPaletteColor = ReadToggle(properties, current, GRAYSCALE_TO_PALETTE_COLOR_JSON_NAME, false);
 
     if (materialType == 0) {
-        material->bNonOccluder = material->bNonOccluder || !material->bZBufferWrite;
-        LoadJSONTexture(BASE_TEXTURE_JSON_NAME, EffectTexture::Base, properties, material->spTextureSet);
+        bNonOccluder = bNonOccluder || !bZBufferWrite;
+        LoadJSONTexture(BASE_TEXTURE_JSON_NAME, EffectTexture::Base, properties, spTextureSet);
         if (Json_Value_isMember_jsoncpp_2(properties, GRAYSCALE_TEXTURE_JSON_NAME))
-            LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME, EffectTexture::Grayscale, properties, material->spTextureSet);
+            LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME, EffectTexture::Grayscale, properties, spTextureSet);
         else
-            LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME_ALT, EffectTexture::Grayscale, properties, material->spTextureSet);
-        LoadJSONTexture(ENVIRONMENT_MAP_TEXTURE_JSON_NAME, EffectTexture::Environment, properties, material->spTextureSet);
-        if (HasTexture(material->spTextureSet, EffectTexture::Environment))
-            material->bEnvironmentMapping = true;
-        LoadJSONTexture(NORMAL_TEXTURE_JSON_NAME, EffectTexture::Normal, properties, material->spTextureSet);
-        LoadJSONTexture(ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, EffectTexture::EnvironmentMask, properties, material->spTextureSet);
+            LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME_ALT, EffectTexture::Grayscale, properties, spTextureSet);
+        LoadJSONTexture(ENVIRONMENT_MAP_TEXTURE_JSON_NAME, EffectTexture::Environment, properties, spTextureSet);
+        if (HasTexture(spTextureSet, EffectTexture::Environment))
+            bEnvironmentMapping = true;
+        LoadJSONTexture(NORMAL_TEXTURE_JSON_NAME, EffectTexture::Normal, properties, spTextureSet);
+        LoadJSONTexture(ENVIRONMENT_MAP_MASK_TEXTURE_JSON_NAME, EffectTexture::EnvironmentMask, properties, spTextureSet);
 
-        material->bBloodEnabled = ReadToggle(properties, current, BLOOD_ENABLED_JSON_NAME, false);
-        material->bEffectLightingEnabled = ReadToggle(properties, current, EFFECT_LIGHTING_ENABLED_JSON_NAME, false);
-        material->bFalloffEnabled = ReadToggle(properties, current, FALLOFF_ENABLED_JSON_NAME, false);
-        material->bRGBFalloffEnabled = ReadToggle(properties, current, FALLOFF_COLOR_JSON_NAME, false);
-        material->bGrayscaleToPaletteAlpha = ReadToggle(properties, current, GRAYSCALE_TO_PALETTE_ALPHA_JSON_NAME, false);
-        material->bSoftEnabled = ReadToggle(properties, current, SOFT_ENABLED_JSON_NAME, false);
+        bBloodEnabled = ReadToggle(properties, current, BLOOD_ENABLED_JSON_NAME, false);
+        bEffectLightingEnabled = ReadToggle(properties, current, EFFECT_LIGHTING_ENABLED_JSON_NAME, false);
+        bFalloffEnabled = ReadToggle(properties, current, FALLOFF_ENABLED_JSON_NAME, false);
+        bRGBFalloffEnabled = ReadToggle(properties, current, FALLOFF_COLOR_JSON_NAME, false);
+        bGrayscaleToPaletteAlpha = ReadToggle(properties, current, GRAYSCALE_TO_PALETTE_ALPHA_JSON_NAME, false);
+        bSoftEnabled = ReadToggle(properties, current, SOFT_ENABLED_JSON_NAME, false);
         if (Json_Value_isMember_jsoncpp_2(properties, BASE_COLOR_JSON_NAME))
             ReadMaterialProperty(properties, current, BASE_COLOR_JSON_NAME, "#ffffff");
         else
             ReadMaterialProperty(properties, current, BASE_COLOR_JSON_NAME_ALT, "#ffffff");
-        ParseColor(Json_Value_asCString(&current), &material->EmittanceColor);
-        material->fEmittanceColorScale = ReadFloat(properties, current, BASE_COLOR_SCALE_JSON_NAME, 1.0);
-        material->FalloffData_r = cosf(ReadFloat(properties, current, FALLOFF_START_ANGLE_JSON_NAME, 0.0) * degreesToRadians);
-        material->FalloffData_g = cosf(ReadFloat(properties, current, FALLOFF_STOP_ANGLE_JSON_NAME, 0.0) * degreesToRadians);
-        material->FalloffData_b = ReadFloat(properties, current, FALLOFF_START_OPACITY_JSON_NAME, 0.0);
-        material->FalloffData_a = ReadFloat(properties, current, FALLOFF_STOP_OPACITY_JSON_NAME, 0.0);
-        material->fLightingInfluence = ReadFloat(properties, current, LIGHTING_INFLUENCE_JSON_NAME, 0.0);
-        material->ucEnvmapMinLOD = static_cast<uint8_t>(ReadInteger(properties, current, ENVMAP_MIN_LOD_JSON_NAME, 0));
-        material->fSoftDepth = ReadFloat(properties, current, SOFT_DEPTH_JSON_NAME, 0.0);
+        ParseColor(Json_Value_asCString(&current), &EmittanceColor);
+        fEmittanceColorScale = ReadFloat(properties, current, BASE_COLOR_SCALE_JSON_NAME, 1.0);
+        FalloffData_r = cosf(ReadFloat(properties, current, FALLOFF_START_ANGLE_JSON_NAME, 0.0) * degreesToRadians);
+        FalloffData_g = cosf(ReadFloat(properties, current, FALLOFF_STOP_ANGLE_JSON_NAME, 0.0) * degreesToRadians);
+        FalloffData_b = ReadFloat(properties, current, FALLOFF_START_OPACITY_JSON_NAME, 0.0);
+        FalloffData_a = ReadFloat(properties, current, FALLOFF_STOP_OPACITY_JSON_NAME, 0.0);
+        fLightingInfluence = ReadFloat(properties, current, LIGHTING_INFLUENCE_JSON_NAME, 0.0);
+        ucEnvmapMinLOD = static_cast<uint8_t>(ReadInteger(properties, current, ENVMAP_MIN_LOD_JSON_NAME, 0));
+        fSoftDepth = ReadFloat(properties, current, SOFT_DEPTH_JSON_NAME, 0.0);
     } else if (materialType == 8) {
-        LoadJSONTexture(DIFFUSE_TEXTURE_JSON_NAME, LightingTexture::Diffuse, properties, material->spTextureSet);
-        LoadJSONTexture(NORMAL_TEXTURE_JSON_NAME, LightingTexture::Normal, properties, material->spTextureSet);
-        LoadJSONTexture(SMOOTHSPEC_TEXTURE_JSON_NAME, LightingTexture::SmoothSpecular, properties, material->spTextureSet);
-        LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME, LightingTexture::Grayscale, properties, material->spTextureSet);
-        LoadJSONTexture(ENVIRONMENT_MAP_TEXTURE_JSON_NAME, LightingTexture::Environment, properties, material->spTextureSet);
-        LoadJSONTexture(GLOW_TEXTURE_JSON_NAME, LightingTexture::Glow, properties, material->spTextureSet);
-        LoadJSONTexture(INNER_LAYER_TEXTURE_JSON_NAME, LightingTexture::InnerLayer, properties, material->spTextureSet);
-        LoadJSONTexture(WRINKLES_TEXTURE_JSON_NAME, LightingTexture::Wrinkles, properties, material->spTextureSet);
-        LoadJSONTexture(DISPLACEMENT_TEXTURE_JSON_NAME, LightingTexture::Displacement, properties, material->spTextureSet);
+        LoadJSONTexture(DIFFUSE_TEXTURE_JSON_NAME, LightingTexture::Diffuse, properties, spTextureSet);
+        LoadJSONTexture(NORMAL_TEXTURE_JSON_NAME, LightingTexture::Normal, properties, spTextureSet);
+        LoadJSONTexture(SMOOTHSPEC_TEXTURE_JSON_NAME, LightingTexture::SmoothSpecular, properties, spTextureSet);
+        LoadJSONTexture(GRAYSCALE_TEXTURE_JSON_NAME, LightingTexture::Grayscale, properties, spTextureSet);
+        LoadJSONTexture(ENVIRONMENT_MAP_TEXTURE_JSON_NAME, LightingTexture::Environment, properties, spTextureSet);
+        LoadJSONTexture(GLOW_TEXTURE_JSON_NAME, LightingTexture::Glow, properties, spTextureSet);
+        LoadJSONTexture(INNER_LAYER_TEXTURE_JSON_NAME, LightingTexture::InnerLayer, properties, spTextureSet);
+        LoadJSONTexture(WRINKLES_TEXTURE_JSON_NAME, LightingTexture::Wrinkles, properties, spTextureSet);
+        LoadJSONTexture(DISPLACEMENT_TEXTURE_JSON_NAME, LightingTexture::Displacement, properties, spTextureSet);
 
-        material->bEnableEditorAlphaRef = ReadToggle(properties, current, ENABLE_EDITOR_ALPHA_REF_JSON_NAME, false);
-        material->bRimLighting = ReadToggle(properties, current, RIM_LIGHTING_JSON_NAME, false);
-        material->fRimPower = ReadFloat(properties, current, RIM_POWER_JSON_NAME, 2.0);
-        material->fBackLightPower = ReadFloat(properties, current, BACK_LIGHT_POWER_JSON_NAME, 0.0);
-        material->bSubSurfaceLighting = ReadToggle(properties, current, SUBSURFACE_LIGHTING_JSON_NAME, false);
-        material->fSubSurfaceRolloff = ReadFloat(properties, current, SUBSURFACE_LIGHTING_ROLLOFF_JSON_NAME, 0.30000001192092896);
-        material->bSpecularEnabled = ReadToggle(properties, current, SPECULAR_ENABLED_JSON_NAME, true);
-        ParseColor(ReadText(properties, current, SPECULAR_COLOR_JSON_NAME, "#ffffff"), &material->SpecularColor);
-        material->fSpecularMult = ReadFloat(properties, current, SPECULAR_MULT_JSON_NAME, 80.0);
-        material->fSmoothness = ReadFloat(properties, current, SMOOTHNESS_JSON_NAME, 1.0);
-        material->fFresnelPower_ShaderDataEntry = ReadFloat(properties, current, FRESNEL_POWER_JSON_NAME, 5.0);
-        material->fWetnessControl_SpecScale_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_SPEC_SCALE_JSON_NAME, -1.0);
-        material->fWetnessControl_SpecPowerScale_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_SPEC_POWER_SCALE_JSON_NAME, -1.0);
-        material->fWetnessControl_SpecMin_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_SPEC_MIN_JSON_NAME, -1.0);
-        material->fWetnessControl_EnvMapScale_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_ENV_MAP_SCALE_JSON_NAME, -1.0);
-        material->fWetnessControl_FresnelPower_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_FRESNEL_POWER_JSON_NAME, -1.0);
-        material->fWetnessControl_Metalness_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_METALNESS_JSON_NAME, -1.0);
+        bEnableEditorAlphaRef = ReadToggle(properties, current, ENABLE_EDITOR_ALPHA_REF_JSON_NAME, false);
+        bRimLighting = ReadToggle(properties, current, RIM_LIGHTING_JSON_NAME, false);
+        fRimPower = ReadFloat(properties, current, RIM_POWER_JSON_NAME, 2.0);
+        fBackLightPower = ReadFloat(properties, current, BACK_LIGHT_POWER_JSON_NAME, 0.0);
+        bSubSurfaceLighting = ReadToggle(properties, current, SUBSURFACE_LIGHTING_JSON_NAME, false);
+        fSubSurfaceRolloff = ReadFloat(properties, current, SUBSURFACE_LIGHTING_ROLLOFF_JSON_NAME, 0.30000001192092896);
+        bSpecularEnabled = ReadToggle(properties, current, SPECULAR_ENABLED_JSON_NAME, true);
+        ParseColor(ReadText(properties, current, SPECULAR_COLOR_JSON_NAME, "#ffffff"), &SpecularColor);
+        fSpecularMult = ReadFloat(properties, current, SPECULAR_MULT_JSON_NAME, 80.0);
+        fSmoothness = ReadFloat(properties, current, SMOOTHNESS_JSON_NAME, 1.0);
+        fFresnelPower_ShaderDataEntry = ReadFloat(properties, current, FRESNEL_POWER_JSON_NAME, 5.0);
+        fWetnessControl_SpecScale_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_SPEC_SCALE_JSON_NAME, -1.0);
+        fWetnessControl_SpecPowerScale_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_SPEC_POWER_SCALE_JSON_NAME, -1.0);
+        fWetnessControl_SpecMin_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_SPEC_MIN_JSON_NAME, -1.0);
+        fWetnessControl_EnvMapScale_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_ENV_MAP_SCALE_JSON_NAME, -1.0);
+        fWetnessControl_FresnelPower_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_FRESNEL_POWER_JSON_NAME, -1.0);
+        fWetnessControl_Metalness_ShaderDataEntry = ReadFloat(properties, current, WETNESS_CONTROL_METALNESS_JSON_NAME, -1.0);
         BSFixedString rootPath;
         BSFixedString* loadedPath = BSFixedString_ctor_char(&rootPath, ReadText(properties, current, ROOT_MATERIAL_PATH_JSON_NAME, ""));
-        BSFixedString_operator_assign_2(&material->rootMaterialPath, loadedPath);
+        BSFixedString_operator_assign_2(&rootMaterialPath, loadedPath);
         BSFixedString_dtor(&rootPath);
-        if (BSFixedString_QLength(&material->rootMaterialPath) == 0)
-            BSFixedString_operator_shl(&material->rootMaterialPath, BSShaderDataUtils_DefaultRootMaterialName);
-        material->bAnisoLighting = ReadToggle(properties, current, ANISO_LIGHTING_JSON_NAME, false);
-        material->bEmitEnabled = ReadToggle(properties, current, EMIT_ENABLED_JSON_NAME, false);
-        if (material->bEmitEnabled)
-            ParseColor(ReadText(properties, current, EMIT_COLOR_JSON_NAME, "#ffffff"), &material->EmittanceColor);
+        if (BSFixedString_QLength(&rootMaterialPath) == 0)
+            BSFixedString_operator_shl(&rootMaterialPath, BSShaderDataUtils_DefaultRootMaterialName);
+        bAnisoLighting = ReadToggle(properties, current, ANISO_LIGHTING_JSON_NAME, false);
+        bEmitEnabled = ReadToggle(properties, current, EMIT_ENABLED_JSON_NAME, false);
+        if (bEmitEnabled)
+            ParseColor(ReadText(properties, current, EMIT_COLOR_JSON_NAME, "#ffffff"), &EmittanceColor);
         else
-            material->EmittanceColor = NiColor_BLACK;
-        material->fEmittanceMult = ReadFloat(properties, current, EMITTANCE_MULT_JSON_NAME, 1.0);
-        material->bModelSpaceNormals = ReadToggle(properties, current, MODEL_SPACE_NORMALS_JSON_NAME, false);
-        material->bExternalEmittance = ReadToggle(properties, current, EXTERNAL_EMITTANCE_JSON_NAME, false);
-        material->bBackLighting = ReadToggle(properties, current, BACK_LIGHTING_JSON_NAME, false);
-        material->bReceiveShadows = ReadToggle(properties, current, RECEIVE_SHADOWS_JSON_NAME, false);
-        material->bHideSecret = ReadToggle(properties, current, HIDE_SECRET_JSON_NAME, false);
-        material->bCastShadows = ReadToggle(properties, current, CAST_SHADOWS_JSON_NAME, false);
-        material->bDissolveFade = ReadToggle(properties, current, DISSOLVE_FADE_JSON_NAME, false);
-        material->bAssumeShadowmask = ReadToggle(properties, current, ASSUME_SHADOWMASK_JSON_NAME, false);
+            EmittanceColor = NiColor_BLACK;
+        fEmittanceMult = ReadFloat(properties, current, EMITTANCE_MULT_JSON_NAME, 1.0);
+        bModelSpaceNormals = ReadToggle(properties, current, MODEL_SPACE_NORMALS_JSON_NAME, false);
+        bExternalEmittance = ReadToggle(properties, current, EXTERNAL_EMITTANCE_JSON_NAME, false);
+        bBackLighting = ReadToggle(properties, current, BACK_LIGHTING_JSON_NAME, false);
+        bReceiveShadows = ReadToggle(properties, current, RECEIVE_SHADOWS_JSON_NAME, false);
+        bHideSecret = ReadToggle(properties, current, HIDE_SECRET_JSON_NAME, false);
+        bCastShadows = ReadToggle(properties, current, CAST_SHADOWS_JSON_NAME, false);
+        bDissolveFade = ReadToggle(properties, current, DISSOLVE_FADE_JSON_NAME, false);
+        bAssumeShadowmask = ReadToggle(properties, current, ASSUME_SHADOWMASK_JSON_NAME, false);
         ReadMaterialProperty(properties, current, GLOWMAP_JSON_NAME, false);
-        const char* glowTexture = material->spTextureSet->GetPath(LightingTexture::Glow);
-        material->bGlowmap = glowTexture && *glowTexture ? Json_Value_asBool(&current) : false;
+        const char* glowTexture = spTextureSet->GetPath(LightingTexture::Glow);
+        bGlowmap = glowTexture && *glowTexture ? Json_Value_asBool(&current) : false;
         ReadMaterialProperty(properties, current, PARALLAX_TYPE_JSON_NAME, "None");
         ReadMaterialProperty(properties, current, PARALLAX_OCCLUSION_HEIGHT_SCALE_JSON_NAME, 1.0);
         ReadMaterialProperty(properties, current, PARALLAX_OCCLUSION_MAX_PASSES_JSON_NAME, 4.0);
@@ -2148,26 +2148,26 @@ bool BSShaderData_LoadFromJSON(BSShaderData* material, Value* properties, int32_
         ReadMaterialProperty(properties, current, PARALLAX_INNER_LAYER_VSCALE_JSON_NAME, 1.0);
         ReadMaterialProperty(properties, current, PARALLAX_REFRACTION_SCALE_JSON_NAME, 1.0);
         ReadMaterialProperty(properties, current, PARALLAX_LAYER_THICKNESS_JSON_NAME, 0.0);
-        material->bEnvironmentMappingWindow = ReadToggle(properties, current, ENVIRONMENT_MAPPING_WINDOW_JSON_NAME, false);
-        material->bEnvironmentMappingEye = ReadToggle(properties, current, ENVIRONMENT_MAPPING_EYE_JSON_NAME, false);
+        bEnvironmentMappingWindow = ReadToggle(properties, current, ENVIRONMENT_MAPPING_WINDOW_JSON_NAME, false);
+        bEnvironmentMappingEye = ReadToggle(properties, current, ENVIRONMENT_MAPPING_EYE_JSON_NAME, false);
         ReadMaterialProperty(properties, current, ENVIRONMENT_MAPPING_LIGHT_FADE_JSON_NAME, true);
-        material->bHair = ReadToggle(properties, current, HAIR_JSON_NAME, false);
-        ParseColor(ReadText(properties, current, HAIR_TINT_COLOR_JSON_NAME, "#808080"), &material->HairTintColor);
-        material->bTree = ReadToggle(properties, current, TREE_JSON_NAME, false);
-        material->bFacegen = ReadToggle(properties, current, FACEGEN_JSON_NAME, false);
-        material->SkinTint = ReadToggle(properties, current, SKINTINT_JSON_NAME, false);
-        material->Tessellate = ReadToggle(properties, current, TESSELLATE_JSON_NAME, false);
-        material->fDisplacementTextureBias = ReadFloat(properties, current, DISPLACEMENT_BIAS_JSON_NAME, -0.5);
-        material->fDisplacementTextureScale = ReadFloat(properties, current, DISPLACEMENT_SCALE_JSON_NAME, 10.0);
-        material->fTessellationPNScale = ReadFloat(properties, current, TESSELLATION_PNSCALE_JSON_NAME, 1.0);
-        material->fTessellationBaseFactor = ReadFloat(properties, current, TESSELLATION_BASEFACTOR_JSON_NAME, 1.0);
-        material->fTessellationFadeDistance = ReadFloat(properties, current, TESSELLATION_FADEDISTANCE_JSON_NAME, 0.0);
-        material->bTessellationNeedsDominantUVs = ReadToggle(properties, current, TESSELLATION_DOMINANTUV_JSON_NAME, false);
-        material->bTessellationNeedsCrackFreeNormals = ReadToggle(properties, current, TESSELLATION_NORMALS_JSON_NAME, false);
+        bHair = ReadToggle(properties, current, HAIR_JSON_NAME, false);
+        ParseColor(ReadText(properties, current, HAIR_TINT_COLOR_JSON_NAME, "#808080"), &HairTintColor);
+        bTree = ReadToggle(properties, current, TREE_JSON_NAME, false);
+        bFacegen = ReadToggle(properties, current, FACEGEN_JSON_NAME, false);
+        SkinTint = ReadToggle(properties, current, SKINTINT_JSON_NAME, false);
+        Tessellate = ReadToggle(properties, current, TESSELLATE_JSON_NAME, false);
+        fDisplacementTextureBias = ReadFloat(properties, current, DISPLACEMENT_BIAS_JSON_NAME, -0.5);
+        fDisplacementTextureScale = ReadFloat(properties, current, DISPLACEMENT_SCALE_JSON_NAME, 10.0);
+        fTessellationPNScale = ReadFloat(properties, current, TESSELLATION_PNSCALE_JSON_NAME, 1.0);
+        fTessellationBaseFactor = ReadFloat(properties, current, TESSELLATION_BASEFACTOR_JSON_NAME, 1.0);
+        fTessellationFadeDistance = ReadFloat(properties, current, TESSELLATION_FADEDISTANCE_JSON_NAME, 0.0);
+        bTessellationNeedsDominantUVs = ReadToggle(properties, current, TESSELLATION_DOMINANTUV_JSON_NAME, false);
+        bTessellationNeedsCrackFreeNormals = ReadToggle(properties, current, TESSELLATION_NORMALS_JSON_NAME, false);
         if (Json_Value_isMember_jsoncpp_2(properties, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME))
-            material->fLookupScale = ReadFloat(properties, current, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME, material->fLookupScale);
+            fLookupScale = ReadFloat(properties, current, GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME, fLookupScale);
         else
-            material->fLookupScale = material->HairTintColor.r;
+            fLookupScale = HairTintColor.r;
     }
 
     Json_Value_dtor(&current);

@@ -1433,9 +1433,6 @@ public:
 };
 
 
-
-
-
 // src: PC_PDB_2019 0x1405d5e60
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName {
 public:
@@ -1529,7 +1526,6 @@ class TESGlobal;
 class TESQuest;
 
 
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1566,7 +1562,6 @@ class BSTSmallArray {
     unsigned int capacity;
     unsigned int size;
 };
-
 
 
 class BGSQuestObjective {
@@ -3915,8 +3910,6 @@ public:
 };
 
 
-
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -4597,7 +4590,6 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 public:
     T& operator[](unsigned int auiIndex) const { return static_cast<T*>(data)[auiIndex]; }
 };
-
 
 
 // The alias returned for the special alias ID -2, and the type names of reference and reference collection aliases.
@@ -6727,7 +6719,6 @@ public:
 };
 
 
-
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
 {
@@ -8125,7 +8116,6 @@ public:
 };
 
 
-
 typedef BSTScatterTableTraits<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*, BSTScatterTableDefaultKVStorage,
                               BSTScatterTableDefaultHashPolicy<BGSDialogueBranch*>,
                               BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSDialogueBranch*,
@@ -8984,6 +8974,7 @@ struct TESQuest {
     char unk184[0x04];                   // 184
     uint32_t AliasesTable_uiAvail;                 // 188
     uint32_t AliasesTable_uiLastFree;                 // 18C
+    void ClearAliasArray();
 };
 
 inline bool E0600Bit(uint32_t flags, int bit)
@@ -8994,26 +8985,26 @@ inline bool E0600Bit(uint32_t flags, int bit)
 // src: reasoned name (clears an object's pending work; the real name is not known yet).
 // Takes every pending item off the front of the list (the last one takes its place), shuts it down unless the
 // object is shutting down and deletes it; resets the buffer unless it is the empty one; destroys every element.
-void TESQuest_ClearAliasArray(TESQuest* object)
+void TESQuest::ClearAliasArray()
 {
-    while (object->pAliasesA.base.size) {
-        E0600Item* item = static_cast<E0600Item**>(object->pAliasesA.allocator.data)[0];
-        object->pAliasesA.RemoveFirst();
+    while (pAliasesA.base.size) {
+        E0600Item* item = static_cast<E0600Item**>(pAliasesA.allocator.data)[0];
+        pAliasesA.RemoveFirst();
         if (item) {
-            if (!E0600Bit(object->iFormFlags, 3)) {
+            if (!E0600Bit(iFormFlags, 3)) {
                 item->Shutdown();
             }
             delete item;
         }
     }
-    if (object->AliasesTable_pTableA != &BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
-        BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(object->AliasesTable_pTableA, object->AliasesTable_uiSize);
-        object->AliasesTable_uiAvail = object->AliasesTable_uiSize;
-        object->AliasesTable_uiLastFree = object->AliasesTable_uiSize - 1;
+    if (AliasesTable_pTableA != &BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
+        BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(AliasesTable_pTableA, AliasesTable_uiSize);
+        AliasesTable_uiAvail = AliasesTable_uiSize;
+        AliasesTable_uiLastFree = AliasesTable_uiSize - 1;
     }
-    E0600Element* element = object->hAliasedHandlesA_pBuffer;
+    E0600Element* element = hAliasedHandlesA_pBuffer;
     if (element) {
-        const uint32_t count = object->hAliasedHandlesA_iSize;
+        const uint32_t count = hAliasedHandlesA_iSize;
         if (count) {
             uint64_t i = count;
             do {
@@ -9021,7 +9012,7 @@ void TESQuest_ClearAliasArray(TESQuest* object)
                 ++element;
             } while (--i);
         }
-        object->hAliasedHandlesA_iSize = 0;
+        hAliasedHandlesA_iSize = 0;
     }
 }
 }   // namespace ns_TESQuest_ClearAliasArray
@@ -9445,7 +9436,6 @@ class BSUntypedPointerHandle {
 
 template <class T, unsigned int InlineCapacity>
 class BSTSmallArray;
-
 
 
 // src: reasoned names for the packed index table's bucket storage and mask
@@ -15191,7 +15181,6 @@ public:
 };
 
 
-
 template<class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -15674,7 +15663,6 @@ struct BSTSmallArray {
 };
 
 
-
 struct AliasedLocationMap {
     void* allocator;
     uint32_t size;
@@ -16060,7 +16048,6 @@ public:
     TESQuest* pOwningQuest;       // 0x10
     unsigned int uiAliasID;   // 0x18
 };
-
 
 
 class TESQuest : public BGSStoryManagerTreeForm, public TESFullName
@@ -16585,7 +16572,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor);
 };
-
 
 
 // A quest.  src: RTTI; layout src: reasoned (flags at +0xf4)
@@ -18924,11 +18910,6 @@ public:
 };
 
 
-
-
-
-
-
 class TESTopic : public TESForm, public TESFullName
 {
 public:
@@ -19142,7 +19123,6 @@ public:
 };
 
 
-
 template <class T, class A>
 class BSTArray : public A, public BSTArrayBase
 {
@@ -19254,7 +19234,6 @@ public:
     char pad00[0x32];
     unsigned short usSubtype;   // +0x32
 };
-
 
 
 template <class T, class A>
@@ -21268,10 +21247,6 @@ namespace ns_TESTopic_VisitTopicInfos_lambda_58211eaf {
 // Layouts from the 1.10.155 PDB (data\pdb155_types.h).  // src: PDB 1.10.155
 
 
-
-
-
-
 class TESGlobal;
 
 class TESQuest;
@@ -21375,7 +21350,6 @@ int32_t TESTopic::TESTopic_VisitTopicInfos_lambda_7d47fbdd()
 
 // @f4 0x1405ed180
 namespace ns_TESTopic_VisitTopicInfos_lambda_b1cbd501 {
-
 
 
 extern BGSSaveLoadGame* pSaveLoadGame;

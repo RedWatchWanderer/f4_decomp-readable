@@ -2711,14 +2711,15 @@ struct MovieImpl {
     float currentY;
     float targetX;
     float targetY;
+    void UpdateViewAndPerspective();
 };
 
-void Scaleform_GFx_MovieImpl_UpdateViewAndPerspective(MovieImpl* panel)
+void MovieImpl::UpdateViewAndPerspective()
 {
-    if (panel->targetX == panel->currentX && panel->targetY == panel->currentY)
+    if (targetX == currentX && targetY == currentY)
         return;
-    for (uint32_t i = 0; i < panel->count; ++i) {
-        InteractiveObject* child = panel->entries[i].pSprite;
+    for (uint32_t i = 0; i < count; ++i) {
+        InteractiveObject* child = entries[i].pSprite;
         if (child)
             child->Refresh();
     }

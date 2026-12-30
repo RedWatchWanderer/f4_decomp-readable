@@ -752,23 +752,24 @@ struct PlayerControls {
     uint32_t HeldStateHandlersA_iSize;            // +0x0b8
     uint8_t m_padBC[0x194];     // +0x0bc
     uint8_t bNotifyingHandlers;            // +0x250
+    void SetupHeldStatesForForceRelease();
 };
 
 // Marks every queued entry that is pending as touched.
 // src: reasoned name
-void PlayerControls_SetupHeldStatesForForceRelease(PlayerControls* self)
+void PlayerControls::SetupHeldStatesForForceRelease()
 {
-    if (self->bNotifyingHandlers == 0)
+    if (bNotifyingHandlers == 0)
     {
         BSSpinLock* pLock = &nsPlayerControls_HeldStateHandlerArrayLock;
         BSReadWriteLock_LockForRead(pLock);
 
         PendingEntry** pEnd = NULL;
         PendingEntry** pBegin = NULL;
-        if (self->HeldStateHandlersA_iSize != 0)
-            pBegin = self->HeldStateHandlersA_pBuffer;
-        if (self->HeldStateHandlersA_iSize != 0)
-            pEnd = self->HeldStateHandlersA_pBuffer + self->HeldStateHandlersA_iSize;
+        if (HeldStateHandlersA_iSize != 0)
+            pBegin = HeldStateHandlersA_pBuffer;
+        if (HeldStateHandlersA_iSize != 0)
+            pEnd = HeldStateHandlersA_pBuffer + HeldStateHandlersA_iSize;
 
         for (PendingEntry** p = pBegin; p != pEnd; ++p)
         {
@@ -781,7 +782,7 @@ void PlayerControls_SetupHeldStatesForForceRelease(PlayerControls* self)
         return;
     }
 
-    self->Data_bSetupHeldStatesForRelease = 1;
+    Data_bSetupHeldStatesForRelease = 1;
 }
 }   // namespace ns_PlayerControls_SetupHeldStatesForForceRelease
 

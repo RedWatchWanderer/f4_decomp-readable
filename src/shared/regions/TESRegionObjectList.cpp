@@ -152,6 +152,7 @@ struct TESRegionObjectList
     BSSimpleList_TESRegionObject* m_pkNext;             // +0x10 // src: PDB 1.10.155
     bool bOwnsTESRegionObjectMemory;                     // +0x18 // src: PDB 1.10.155
     unsigned int iCount;                                 // +0x1c // src: PDB 1.10.155
+    void Clear();
 };
 
 extern void BSSimpleList_TESRegionObject_RemoveAll(BSSimpleList_TESRegionObject* a, void* b, void* c);
@@ -159,18 +160,18 @@ extern void MemoryManager_Deallocate(unsigned char* a, void* b, bool c);
 extern void MemoryManager_UpdateInitState(unsigned char* a, unsigned int* b);
 
 // TESRegionObjectList::Clear  // src: PDB 1.10.155
-void TESRegionObjectList_Clear(TESRegionObjectList* self)
+void TESRegionObjectList::Clear()
 {
-    TESRegionObject* item = self->m_item;
+    TESRegionObject* item = m_item;
     if (item != nullptr)
     {
         do
         {
-            BSSimpleList_TESRegionObject* next = self->m_pkNext;
+            BSSimpleList_TESRegionObject* next = m_pkNext;
             if (next != nullptr)
             {
-                self->m_pkNext = next->m_pkNext;
-                self->m_item = next->m_item;
+                m_pkNext = next->m_pkNext;
+                m_item = next->m_item;
                 next->m_pkNext = nullptr;
                 BSSimpleList_TESRegionObject_RemoveAll(next, nullptr, nullptr);
                 if (MemoryManager_Instance_uiinitFence != 2)
@@ -179,17 +180,17 @@ void TESRegionObjectList_Clear(TESRegionObjectList* self)
             }
             else
             {
-                self->m_item = nullptr;
+                m_item = nullptr;
             }
-            if (self->bOwnsTESRegionObjectMemory && item != nullptr)
+            if (bOwnsTESRegionObjectMemory && item != nullptr)
                 delete item;
-            item = self->m_item;
+            item = m_item;
         } while (item != nullptr);
-        self->iCount = 0;
+        iCount = 0;
     }
     else
     {
-        self->iCount = 0;
+        iCount = 0;
     }
 }
 }   // namespace ns_TESRegionObjectList_Clear
@@ -292,6 +293,7 @@ struct Object {
 struct TESRegionObjectList {
     void* unk00;
     Object head;
+    void* FindByFormID(uint32_t id);
 };
 
 static inline Object* HeadFor(TESRegionObjectList* list)
@@ -301,12 +303,12 @@ static inline Object* HeadFor(TESRegionObjectList* list)
     return &list->head;
 }
 
-void* TESRegionObjectList_FindByFormID(TESRegionObjectList* list, uint32_t id)
+void*TESRegionObjectList::FindByFormID(uint32_t id)
 {
     if (id == 0)
         return 0;
 
-    for (Object* entry = HeadFor(list); entry != 0; entry = entry->next)
+    for (Object* entry = HeadFor(this); entry != 0; entry = entry->next)
     {
         if (entry->item == 0)
             break;
@@ -319,7 +321,7 @@ void* TESRegionObjectList_FindByFormID(TESRegionObjectList* list, uint32_t id)
         }
 
         TESRegionObjectList* context = entry->item->unk40;
-        void* result = TESRegionObjectList_FindByFormID(context, id);
+        void* result = context->FindByFormID(id);
         if (result != 0)
             return result;
     }
@@ -368,11 +370,12 @@ struct TESRegionObjectList
 {
     void* vtable;
     RegionObjectNode head;
+    TESRegionObject* CheckForZeroRadius(TESRegionObject* parent);
 };
 
-TESRegionObject* TESRegionObjectList_CheckForZeroRadius(TESRegionObjectList* objects, TESRegionObject* parent)
+TESRegionObject*TESRegionObjectList::CheckForZeroRadius(TESRegionObject* parent)
 {
-    const RegionObjectNode* node = objects ? &objects->head : 0;
+    const RegionObjectNode* node = this ? &head : 0;
     while (node)
     {
         TESRegionObject* object = node->object;
@@ -391,7 +394,7 @@ TESRegionObject* TESRegionObjectList_CheckForZeroRadius(TESRegionObjectList* obj
 
         if (object->pChildren)
         {
-            TESRegionObject* match = TESRegionObjectList_CheckForZeroRadius(object->pChildren, object);
+            TESRegionObject* match = object->pChildren->CheckForZeroRadius(object);
             if (match)
                 return match;
         }

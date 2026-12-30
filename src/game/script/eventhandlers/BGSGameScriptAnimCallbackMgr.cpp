@@ -246,6 +246,7 @@ namespace ns_GameScript_Internal_AnimationEventCallback_DumpEventInformationToLo
 struct AnimationEventCallback {
     char pad00[8];   // 0x00
     void* state;     // 0x08
+    void DumpEventInformationToLog(void* request, void* expected, void* value, void* sink);
 };
 
 // The two values captured by the cached error's message callback.  src: reasoned name
@@ -273,22 +274,22 @@ extern "C" char BSScript_Internal_CachedErrorMessageImpl_lambda_3dbd811f_vftable
 
 // Emits a cached script error for the request when the owner's state belongs to
 // the expected object.  src: reasoned name
-void GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog(AnimationEventCallback* self, void* request, void* expected, void* value, void* sink)
+void AnimationEventCallback::DumpEventInformationToLog(void* request, void* expected, void* value, void* sink)
 {
-    if (self->state == NULL)
+    if (state == NULL)
         return;
 
-    if (BSScript_Object_GetHandle(self->state) != expected)
+    if (BSScript_Object_GetHandle(state) != expected)
         return;
 
     if (BSFixedString_QLength(value) != 0) {
-        if (!BSScript_IsTypeOrParentType(value, self->state))
+        if (!BSScript_IsTypeOrParentType(value, state))
             return;
     }
 
     ErrorCapture capture;
     capture.request = request;
-    capture.owner = self;
+    capture.owner = this;
 
     CachedErrorMessage message;
     BSScript_ICachedErrorMessage_ctor(&message);
@@ -581,6 +582,7 @@ struct ObjectSmartPointer {
 struct AnimationCallbacks {
     char pad0[0x18];
     char kCallbackList;
+    void RemoveAllEvents(const ObjectSmartPointer* aspTargetObj);
 };
 
 void BSScript_Object_IncRef(void* pObject);                       // BSScript::Object::IncRef  // src: PDB 1.10.155
@@ -594,7 +596,7 @@ extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // GameScript::Internal::AnimationCallbacks::RemoveAllEvents  // src: PDB 1.10.155
-void GameScript_Internal_AnimationCallbacks_RemoveAllEvents(AnimationCallbacks* thisPtr, const ObjectSmartPointer* aspTargetObj)
+void AnimationCallbacks::RemoveAllEvents(const ObjectSmartPointer* aspTargetObj)
 {
     void* pPtr = aspTargetObj->pPtr;
     void* cleanupFunctor = pPtr;
@@ -602,7 +604,7 @@ void GameScript_Internal_AnimationCallbacks_RemoveAllEvents(AnimationCallbacks* 
     if (pPtr != nullptr)
         BSScript_Object_IncRef(pPtr);
 
-    BSTScatterTableBase_ConditionalRemoveImpl_CallbackList(&thisPtr->kCallbackList, &cleanupFunctor);
+    BSTScatterTableBase_ConditionalRemoveImpl_CallbackList(&kCallbackList, &cleanupFunctor);
 
     if (pPtr != nullptr && BSScript_Object_DecRef(pPtr) == 0)
     {
@@ -905,8 +907,6 @@ public:
     void CastToString(char* apBuffer, unsigned int auiBufferSize, bool abQuoteStrings) const;
 };
 }
-
-
 
 
 // The script object registered for an animation event of a form.

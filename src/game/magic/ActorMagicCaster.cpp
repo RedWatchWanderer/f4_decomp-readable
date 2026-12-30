@@ -2186,7 +2186,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019
 class BGSSaveGameBuffer;
 
@@ -2195,8 +2194,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     static void SaveControllerManager(NiControllerManager* apManager, BGSSaveGameBuffer* apSaveGameBuffer, float afTime);
 };
-
-
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -2310,7 +2307,6 @@ public:
 
     BGSSaveGameBuffer* pSaveGameBuffer;     // 08
 };
-
 
 
 // src: PC_PDB_2019 (BSTEventSink<BSAnimationGraphEvent>)
@@ -2714,15 +2710,17 @@ public:
 
     uint8_t data08[0xec];
     int mode;  // 0xf4
+public:
+    void InterruptCastingAnimation();
 };
 
 void SourceActionMap_DoAction(ModeTarget* target, uint32_t actionId);
 
 // Applies the current mode's action to the target, except for modes 3 and 4 and the 0x18a action.
-void ActorMagicCaster_InterruptCastingAnimation(ActorMagicCaster* owner)
+void ActorMagicCaster::InterruptCastingAnimation()
 {
-    int mode = owner->mode;
-    ModeTarget* target = owner->GetTarget();
+    int mode = this->mode;
+    ModeTarget* target = GetTarget();
     if (mode != 3 && mode != 4)
     {
         uint32_t actionId = gSourceActionMap_0_eInterruptAction[mode].actionId;
@@ -2937,6 +2935,7 @@ struct ActorMagicCaster
 {
     uint8_t pad0[0xc8];
     unsigned char mc8; // +0xc8
+    void DetachLight();
 };
 
 struct Object2
@@ -3029,9 +3028,9 @@ struct Object5
 extern void* BSShaderManager_St;
 void* ShadowSceneNode_RemoveLight_NiPointer(void*, Object2*);
 
-void ActorMagicCaster_DetachLight(ActorMagicCaster* apArg1)
+void ActorMagicCaster::DetachLight()
 {
-    Object2* sub = (Object2*)&apArg1->mc8;
+    Object2* sub = (Object2*)&mc8;
     if (sub->m0 != 0)
     {
         ShadowSceneNode_RemoveLight_NiPointer(BSShaderManager_St, sub);

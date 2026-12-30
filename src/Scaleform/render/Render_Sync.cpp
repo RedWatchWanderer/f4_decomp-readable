@@ -1180,14 +1180,15 @@ struct RenderSync {
     ListNode* FenceFrameAlloc_FirstEmptySlot;
     uint8_t unk40[0x60];
     int32_t OutstandingFrames;
+    void ReleaseOutstandingFrames();
 };
 
 void Scaleform_Render_FenceFrame_dtor(ListNode* node);
 
-void Scaleform_Render_RenderSync_ReleaseOutstandingFrames(RenderSync* owner)
+void RenderSync::ReleaseOutstandingFrames()
 {
-    ListNode* sentinel = &owner->FenceFrames;
-    ListNode* node = owner->FenceFrames.next;
+    ListNode* sentinel = &FenceFrames;
+    ListNode* node = FenceFrames.next;
 
     while (node != sentinel)
     {
@@ -1200,10 +1201,10 @@ void Scaleform_Render_RenderSync_ReleaseOutstandingFrames(RenderSync* owner)
 
         Scaleform_Render_FenceFrame_dtor(node);
 
-        ListNode** freeSlot = &owner->FenceFrameAlloc_FirstEmptySlot;
+        ListNode** freeSlot = &FenceFrameAlloc_FirstEmptySlot;
         node->prev = *freeSlot;
         *freeSlot = node;
-        --owner->OutstandingFrames;
+        --OutstandingFrames;
 
         node = following;
     }

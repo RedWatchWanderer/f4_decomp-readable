@@ -7736,6 +7736,7 @@ struct BGSDecalManager
 {
     uint8_t pad0[0x21d8];
     unsigned char m21d8; // +0x21d8
+    void RemoveAllPermanentDecals();
 };
 
 struct Object2
@@ -7760,9 +7761,9 @@ struct Object4
 
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 
-void BGSDecalManager_RemoveAllPermanentDecals(BGSDecalManager* apThis)
+void BGSDecalManager::RemoveAllPermanentDecals()
 {
-    Object2* sub = (Object2*)&apThis->m21d8;
+    Object2* sub = (Object2*)&m21d8;
     Object3* value10 = (Object3*)sub->m0;
     if (sub->m0 != 0)
     {

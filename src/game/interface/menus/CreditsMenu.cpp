@@ -185,6 +185,7 @@ struct CreditsMenu
     uint32_t MenuObj_Type;
     uint32_t unk2c;
     void* MenuObj_mValue;
+    void SendCreditsText(void* source);
 };
 
 struct Value
@@ -240,7 +241,7 @@ static inline void ReleaseAndClear(Value& state)
     }
 }
 
-void CreditsMenu_SendCreditsText(CreditsMenu* context, void* source)
+void CreditsMenu::SendCreditsText(void* source)
 {
     Value state;
     uint64_t readerStorage[6];
@@ -262,10 +263,10 @@ void CreditsMenu_SendCreditsText(CreditsMenu* context, void* source)
             {
                 ReleaseAndClear(state);
 
-                void* arg1 = context->MenuObj_pObjectInterface;
-                void* arg2 = context->MenuObj_mValue;
+                void* arg1 = MenuObj_pObjectInterface;
+                void* arg2 = MenuObj_mValue;
                 state.mValue = line;
-                uint32_t raw = context->MenuObj_Type;
+                uint32_t raw = MenuObj_Type;
                 uint32_t masked = raw & 0x8f;
                 state.Type = 6;
                 bool flag = (masked == 0xa);

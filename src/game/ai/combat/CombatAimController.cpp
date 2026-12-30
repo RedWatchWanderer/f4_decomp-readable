@@ -2004,6 +2004,7 @@ struct CombatProjectileAimController
     AITimer UpdateTimer;  // 0x38
     uint8_t pad40[0x58];
     NiPoint3 AimOffset;     // 0x98
+    void SetAim(const NiPoint3& position);
 };
 
 extern float AITimer_fTimer;
@@ -2015,12 +2016,12 @@ inline void SetTarget(CombatProjectileAimController* object, const NiPoint3& tar
 }
 
 // Sets the target (offset by the origin when relative), restarts the timer and marks the target pending.
-void CombatProjectileAimController_SetAim(CombatProjectileAimController* object, const NiPoint3& position)
+void CombatProjectileAimController::SetAim(const NiPoint3& position)
 {
-    NiPoint3 target = object->IsRelative() ? object->AimOffset + position : NiPoint3(position.x, position.y, position.z);
-    SetTarget(object, target);
-    object->UpdateTimer.Start(AITimer_fTimer);
-    object->Flags |= 1;
+    NiPoint3 target = IsRelative() ? AimOffset + position : NiPoint3(position.x, position.y, position.z);
+    SetTarget(this, target);
+    UpdateTimer.Start(AITimer_fTimer);
+    Flags |= 1;
 }
 }   // namespace ns_CombatProjectileAimController_SetAim
 
@@ -2345,7 +2346,6 @@ namespace ns_CombatProjectileAimController_CalculateFireLocationOffset {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
-
 
 
 bool Actor_GetFireLocationOffset(const Actor *apActor, BGSEquipIndex aEquipIndex, const ActorStance &arStance,
@@ -2917,7 +2917,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019 (NiPointer<Actor>)
 // Q14: this stand-in has no destructor; the reference it holds is dropped by hand where it is used.
 template <class T>
@@ -3201,7 +3200,6 @@ public:
   BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > hObject;
   explicit CombatHandlePtrProxy(T *object) : pObject(object), hObject() {}
 };
-
 
 
 template<class T> class CombatHandlePtr {
@@ -8199,7 +8197,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatAimController;
-
 
 
 // src: RTTI (slot 2 of BSTDerivedCreator<CombatAimController, CombatObjectBase>'s vtable, shared by the factory classes built on it). Destroys an object

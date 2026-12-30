@@ -795,9 +795,10 @@ struct BGSDebris
     EntryNode SourceFiles;
     EntryNode secondaryEntries;
     EntryNode DataList;
+    bool AddDebrisData(BGSDebrisData* entry);
 };
 
-bool BGSDebris_AddDebrisData_BGSDebrisData(BGSDebris* registry, BGSDebrisData* entry)
+bool BGSDebris::AddDebrisData(BGSDebrisData* entry)
 {
     if (!entry || !entry->cPercentage)
         return false;
@@ -805,7 +806,7 @@ bool BGSDebris_AddDebrisData_BGSDebrisData(BGSDebris* registry, BGSDebrisData* e
     if (!name || !strlen(name))
         return false;
 
-    EntryNode* root = &registry->DataList;
+    EntryNode* root = &DataList;
     bool inserted = false;
     EntryNode* node = root;
     EntryNode* previous = 0;

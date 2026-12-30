@@ -481,6 +481,7 @@ struct MultiCellVisibilityData
     uint8_t padd8[0x8];
     TomeCollection* spUmbraTomeCollection;
     Object7* spPendingUmbraTomeCollection;
+    void ClearAllData();
 };
 
 struct Object2
@@ -527,18 +528,18 @@ extern "C" void* BSPrecomputedVisibility_TomeCollection_dtor(void*);
 extern "C" void* BSTArray_DestructItems_CellVisibilityDataRecord(void*, int, int);
 extern "C" void* BSTScatterTableKernel_NoOpFunctor_NiAVObject_BSTSetKeyValuePolicy(void*, void*);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(MultiCellVisibilityData* apArg1)
+void MultiCellVisibilityData::ClearAllData()
 {
-    if (apArg1->ActiveCellVisibilityDataA_pBuffer != 0)
+    if (ActiveCellVisibilityDataA_pBuffer != 0)
     {
-        BSTArray_DestructItems_CellVisibilityDataRecord(&apArg1->ActiveCellVisibilityDataA_pBuffer, 0, apArg1->ActiveCellVisibilityDataA_iSize);
-        BSTArrayHeapAllocator_Deallocate(&apArg1->ActiveCellVisibilityDataA_pBuffer);
-        (&apArg1->ActiveCellVisibilityDataA_iSize)[0] = 0;
+        BSTArray_DestructItems_CellVisibilityDataRecord(&ActiveCellVisibilityDataA_pBuffer, 0, ActiveCellVisibilityDataA_iSize);
+        BSTArrayHeapAllocator_Deallocate(&ActiveCellVisibilityDataA_pBuffer);
+        (&ActiveCellVisibilityDataA_iSize)[0] = 0;
     }
-    void* value12 = apArg1->DynamicObjectsA_pTable;
+    void* value12 = DynamicObjectsA_pTable;
     if (value12 != 0)
     {
-        int value3 = apArg1->DynamicObjectsA_uiSize;
+        int value3 = DynamicObjectsA_uiSize;
         Object2* cur = (Object2*)value12;
         int count = value3;
         while (count != 0)
@@ -551,23 +552,23 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(MultiCellVisib
             }
             cur = (Object2*)((uint8_t*)cur + 0x10);
         }
-        void* value10 = apArg1->DynamicObjectsA_pTable;
+        void* value10 = DynamicObjectsA_pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value10, 0);
-        (&apArg1->DynamicObjectsA_pTable)[0] = 0;
+        (&DynamicObjectsA_pTable)[0] = 0;
     }
-    (&apArg1->DynamicObjectsA_uiSize)[0] = 0;
-    (&apArg1->m98)[0] = 0;
-    Object3* value21 = (Object3*)apArg1->PendingDynamicObjectUpdatesA_pBuffer;
+    (&DynamicObjectsA_uiSize)[0] = 0;
+    (&m98)[0] = 0;
+    Object3* value21 = (Object3*)PendingDynamicObjectUpdatesA_pBuffer;
     if (value21 != 0)
     {
-        if (apArg1->PendingDynamicObjectUpdatesA_iSize != 0)
+        if (PendingDynamicObjectUpdatesA_iSize != 0)
         {
             void* value13 = value21;
-            uint64_t value14 = (uint64_t)apArg1->PendingDynamicObjectUpdatesA_iSize;
+            uint64_t value14 = (uint64_t)PendingDynamicObjectUpdatesA_iSize;
             uint64_t cur3 = value14;
             Object3* cur4 = (Object3*)value13;
             while (cur3 != 0)
@@ -584,23 +585,23 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(MultiCellVisib
                 cur3--;
             }
         }
-        BSTArrayHeapAllocator_Deallocate(&apArg1->PendingDynamicObjectUpdatesA_pBuffer);
-        (&apArg1->PendingDynamicObjectUpdatesA_iSize)[0] = 0;
+        BSTArrayHeapAllocator_Deallocate(&PendingDynamicObjectUpdatesA_pBuffer);
+        (&PendingDynamicObjectUpdatesA_iSize)[0] = 0;
     }
-    if (apArg1->spTomeCollectionBuildTask != 0)
+    if (spTomeCollectionBuildTask != 0)
     {
-        TomeCollectionBuildTask* value22 = apArg1->spTomeCollectionBuildTask;
-        (&apArg1->spTomeCollectionBuildTask)[0] = 0;
+        TomeCollectionBuildTask* value22 = spTomeCollectionBuildTask;
+        (&spTomeCollectionBuildTask)[0] = 0;
         if (_InterlockedDecrement((long*)&value22->iRefCount) == 0)
         {
             value22->vf0(1);
         }
     }
-    void* value28 = apArg1->spUmbraTomeCollection;
+    void* value28 = spUmbraTomeCollection;
     if (value28 != 0)
     {
         TomeCollection* value24 = (TomeCollection*)value28;
-        (&apArg1->spUmbraTomeCollection)[0] = 0;
+        (&spUmbraTomeCollection)[0] = 0;
         if (_InterlockedDecrement((long*)&value24->uiRefCount) == 0)
         {
             BSPrecomputedVisibility_TomeCollection_dtor(value24);
@@ -611,11 +612,11 @@ void BSPrecomputedVisibility_MultiCellVisibilityData_ClearAllData(MultiCellVisib
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value24, 0);
         }
     }
-    void* value33 = apArg1->spPendingUmbraTomeCollection;
+    void* value33 = spPendingUmbraTomeCollection;
     if (value33 != 0)
     {
         Object7* value29 = (Object7*)value33;
-        (&apArg1->spPendingUmbraTomeCollection)[0] = 0;
+        (&spPendingUmbraTomeCollection)[0] = 0;
         long count3 = _InterlockedDecrement((long*)&value29->m0);
         if (count3 == 0)
         {

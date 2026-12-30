@@ -314,7 +314,6 @@ namespace ns_LockpickingMenu_ShouldHandleEvent {
 // its menu flag 0x80000 is set, the menu passes IsMenuDisplayEnabled, the pick is ready and neither break nor exit is pending.
 
 
-
 // src: RTTI (BSInputEventUser)
 class BSInputEventUser
 {
@@ -566,6 +565,7 @@ struct LockpickingMenu
 	unsigned char bModelsInit;
 	char pad1b1[0x2];
 	unsigned char bMenuCleanedUp;
+    void CleanupMenu();
 };
 
 extern unsigned int LockpickingMenu_uiPickDamageRumbleID_S;
@@ -580,15 +580,15 @@ unsigned __int64 Interface3D_Renderer_GetByName(unsigned __int64);
 void Interface3D_Renderer_Release(unsigned __int64);
 void BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(void*, unsigned int);
 
-void LockpickingMenu_CleanupMenu(LockpickingMenu* apThis)
+void LockpickingMenu::CleanupMenu()
 {
-	if (!apThis->bMenuCleanedUp)
+	if (!bMenuCleanedUp)
 	{
 	Rumble_ModifyContinuous(LockpickingMenu_uiPickDamageRumbleID_S, 0.0f);
 	Rumble_ModifyContinuous(LockpickingMenu_uiRotateLockRumbleID_S, 0.0f);
 	unsigned __int64 lockpickingMode = HUDMode_QLockpickingMode();
 	SendHUDMessage_PopHudMode(lockpickingMode);
-	BSSoundHandle_Release(&apThis->hPickTensionSound, 1);
+	BSSoundHandle_Release(&hPickTensionSound, 1);
 	unsigned __int64 lockpickingMenu3D = InterfaceStrings_QLockpickingMenu3D();
 	unsigned __int64 byName = Interface3D_Renderer_GetByName(lockpickingMenu3D);
 	if (byName)
@@ -596,13 +596,13 @@ void LockpickingMenu_CleanupMenu(LockpickingMenu* apThis)
 	Interface3D_Renderer_Release(byName);
 	}
 	LockpickingMenu_eLockLevel_S = 9;
-	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&apThis->hPickModel, 0);
-	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&apThis->hLockModel, 0);
-	apThis->bModelsInit = 0;
-	apThis->bMenuCleanedUp = 1;
+	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&hPickModel, 0);
+	BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&hLockModel, 0);
+	bModelsInit = 0;
+	bMenuCleanedUp = 1;
 	return;
 	}
-	apThis->bMenuCleanedUp = 1;
+	bMenuCleanedUp = 1;
 }
 }   // namespace ns_LockpickingMenu_CleanupMenu
 
@@ -737,9 +737,10 @@ struct LockpickingMenu
     int fCurrLockAnimElapsedSecs;
     char pad188[0x29];
     bool bAnimating;
+    void PlayAnimation(NiControllerManager* key, NiControllerSequence* obj);
 };
 
-void LockpickingMenu_PlayAnimation(LockpickingMenu* self, NiControllerManager* key, NiControllerSequence* obj)
+void LockpickingMenu::PlayAnimation(NiControllerManager* key, NiControllerSequence* obj)
 {
     if (!key)
         return;
@@ -748,17 +749,17 @@ void LockpickingMenu_PlayAnimation(LockpickingMenu* self, NiControllerManager* k
 
     NiControllerSequence_Activate(obj, 0, true, real_3f800000, 0.0f, 0, false);
 
-    if (key == self->pLockAnimManager)
+    if (key == pLockAnimManager)
     {
-        self->pCurrLockAnim = obj;
-        self->fCurrLockAnimElapsedSecs = 0;
+        pCurrLockAnim = obj;
+        fCurrLockAnimElapsedSecs = 0;
     }
     else
     {
-        self->pCurrPickAnim = obj;
-        self->fCurrPickAnimElapsedSecs = 0;
+        pCurrPickAnim = obj;
+        fCurrPickAnimElapsedSecs = 0;
     }
-    self->bAnimating = true;
+    bAnimating = true;
 }
 }   // namespace ns_LockpickingMenu_PlayAnimation
 

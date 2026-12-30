@@ -489,6 +489,7 @@ struct ScopeMenu
     uint8_t pad0[0xf0];
     ImageSpaceModifierInstance* spImageSpaceMod_m_pObject;
     unsigned char bWasIn3rdPerson;
+    void OnEnteringFade();
 };
 
 struct Object2
@@ -551,7 +552,7 @@ extern "C" int BGSEquipIndex_DEFAULT;
 extern "C" Object7* pPlayer_2;
 extern "C" float real_3f800000;
 
-void ScopeMenu_OnEnteringFade(ScopeMenu* apThis)
+void ScopeMenu::OnEnteringFade()
 {
     StackObj20 weapon;
     Object4* value6;
@@ -564,8 +565,8 @@ void ScopeMenu_OnEnteringFade(ScopeMenu* apThis)
     void* result5;
     void* result6;
     void* result7;
-    result = IMenu_SetMenuCanBeVisible(apThis, true);
-    if (0 != apThis->bWasIn3rdPerson)
+    result = IMenu_SetMenuCanBeVisible(this, true);
+    if (0 != bWasIn3rdPerson)
     {
         result2 = PlayerCamera_Force1stPerson(BSTSingletonSDMBase_pinstanceS_PlayerCamera);
     }
@@ -586,20 +587,20 @@ void ScopeMenu_OnEnteringFade(ScopeMenu* apThis)
     }
     value6 = (Object4*)value5;
 L_82:
-    if ((apThis->spImageSpaceMod_m_pObject == 0 && value6 != 0) && value6->m38 != 0)
+    if ((spImageSpaceMod_m_pObject == 0 && value6 != 0) && value6->m38 != 0)
     {
         result5 = ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(value6->m38);
         result6 = ImageSpaceModifierInstanceForm_Trigger(value6->m38, real_3f800000, 0);
-        if (apThis->spImageSpaceMod_m_pObject != result6)
+        if (spImageSpaceMod_m_pObject != result6)
         {
-            value10 = apThis->spImageSpaceMod_m_pObject;
+            value10 = spImageSpaceMod_m_pObject;
             if (result6 != 0)
             {
-                void* value9 = apThis->spImageSpaceMod_m_pObject;
+                void* value9 = spImageSpaceMod_m_pObject;
                 _InterlockedIncrement((long*)((uint8_t*)result6 + 8));
                 value10 = (ImageSpaceModifierInstance*)value9;
             }
-            apThis->spImageSpaceMod_m_pObject = (ImageSpaceModifierInstance*)result6;
+            spImageSpaceMod_m_pObject = (ImageSpaceModifierInstance*)result6;
             if (value10 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
@@ -1003,7 +1004,6 @@ namespace ns_ScopeMenu_vector_deleting_dtor {
 class UIMessage;
 
 
-
 // src: RTTI ScopeMenu
 // The two virtual destructors require an adjustment through BSInputEventUser.
 class ScopeMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
@@ -1089,17 +1089,18 @@ struct FadeCallback
     unsigned int m_u10;  // 0x10
     char pad014[0x04];
     void* m_p18;         // 0x18
+    void Disable();
 };
 
 // Releases the held object and clears the state.
 // src: reasoned name
-void ScopeMenuUtil_FadeCallback_Disable(FadeCallback* self)
+void FadeCallback::Disable()
 {
-    if (self->m_p18 != NULL)
-        Scaleform_RefCountImpl_Release(self->m_p18);
-    void** pObject = &self->m_p18;
+    if (m_p18 != NULL)
+        Scaleform_RefCountImpl_Release(m_p18);
+    void** pObject = &m_p18;
     *pObject = NULL;
-    self->m_u10 = 6;
+    m_u10 = 6;
 }
 }   // namespace ns_ScopeMenuUtil_FadeCallback_Disable
 
@@ -1192,6 +1193,7 @@ struct FadeCallback
     int32_t unk14;
     Object1_140bb8340* spMenu;
     int8_t bFadeInterrupted;
+    void Transition(int32_t nextState);
 };
 
 struct EffectData_140bb8340
@@ -1250,16 +1252,16 @@ static inline void BSScript_NativeFunction0_Actor_int_HasStub_helper_140bb8340(W
 }
 
 // src: PC_PDB_2019 0x140bb8340
-void ScopeMenuUtil_FadeCallback_Transition(FadeCallback* callback, int32_t nextState)
+void FadeCallback::Transition(int32_t nextState)
 {
-    int32_t previousState = callback->eState;
-    callback->eState = nextState;
+    int32_t previousState = eState;
+    eState = nextState;
 
     switch (nextState)
     {
     case 1:
         if (previousState != 0)
-            callback->bFadeInterrupted = 1;
+            bFadeInterrupted = 1;
         {
             WeaponResult_140bb8340 weapon;
             Actor_GetCurrentWeapon(pPlayer_2, &weapon, BGSEquipIndex_DEFAULT);
@@ -1281,7 +1283,7 @@ void ScopeMenuUtil_FadeCallback_Transition(FadeCallback* callback, int32_t nextS
             {
                 fade = fScopeEnteringFadeInSec_uValue_str;
             }
-            SendUIMessage_ShowFaderMenu(true, true, fade, true, 0.0f, callback, false, 1u);
+            SendUIMessage_ShowFaderMenu(true, true, fade, true, 0.0f, this, false, 1u);
             BSFadeNode_bMeshLODEnabled = 0;
             if (weapon.weapon != 0)
                 BSScript_NativeFunction0_Actor_int_HasStub_helper_140bb8340(weapon.weapon);
@@ -1289,23 +1291,23 @@ void ScopeMenuUtil_FadeCallback_Transition(FadeCallback* callback, int32_t nextS
         break;
 
     case 2:
-        if (callback->spMenu != 0)
-            ScopeMenu_OnEnteringFade(callback->spMenu);
-        SendUIMessage_ShowFaderMenu(false, true, fScopeEnteringFadeOutSec_uValue_str, false, 0.0f, callback, false, 1u);
+        if (spMenu != 0)
+            ScopeMenu_OnEnteringFade(spMenu);
+        SendUIMessage_ShowFaderMenu(false, true, fScopeEnteringFadeOutSec_uValue_str, false, 0.0f, this, false, 1u);
         return SendHUDMessage_PushHudMode(HUDMode_QScopeMenu());
 
     case 4:
         if (previousState == 4)
             break;
         if (previousState != 3)
-            callback->bFadeInterrupted = 1;
-        if (callback->spMenu != 0)
-            ScopeMenu_OnExitingFade(callback->spMenu);
-        if (callback->spMenu != 0)
-            Scaleform_RefCountImpl_Release(callback->spMenu);
-        callback->spMenu = 0;
+            bFadeInterrupted = 1;
+        if (spMenu != 0)
+            ScopeMenu_OnExitingFade(spMenu);
+        if (spMenu != 0)
+            Scaleform_RefCountImpl_Release(spMenu);
+        spMenu = 0;
         SendHUDMessage_PopHudMode(HUDMode_QScopeMenu());
-        SendUIMessage_ShowFaderMenu(false, true, fScopeExitingFadeOutSec_uValue_str, false, 0.0f, callback, false, 1u);
+        SendUIMessage_ShowFaderMenu(false, true, fScopeExitingFadeOutSec_uValue_str, false, 0.0f, this, false, 1u);
         BSFadeNode_bMeshLODEnabled = 1;
         break;
 

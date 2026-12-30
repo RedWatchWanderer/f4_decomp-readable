@@ -462,6 +462,7 @@ struct hknpCompositeCompositeTimers
     uint8_t pad89[0xff];
     Object3 m188;
     int m1a0;
+    void exportTimers(hkMonitorStream* apArg2);
 };
 
 struct hkMonitorStream
@@ -475,9 +476,9 @@ struct hkMonitorStream
 extern const char str_Wt[];
 void hknpCvxCompositeKeysTimers_exportTimers(void*, void*);
 
-void hknpCompositeCompositeTimers_exportTimers(hknpCompositeCompositeTimers* apArg1, hkMonitorStream* apArg2)
+void hknpCompositeCompositeTimers::exportTimers(hkMonitorStream* apArg2)
 {
-    if (apArg1->m10 != 0)
+    if (m10 != 0)
     {
         Object3* value = apArg2->m_end_m_storage;
         Object3* value3 = apArg2->m_capacityMinus16_m_storage;
@@ -498,15 +499,15 @@ void hknpCompositeCompositeTimers_exportTimers(hknpCompositeCompositeTimers* apA
             apArg2->m_end_m_storage->m0 = "YtQueryAabb";
             apArg2->m_end_m_storage = (Object3*)((uint8_t*)value5 + 8);
         }
-        if (apArg1->m60 != 0 && (void*)apArg2->m_end_m_storage < (void*)value3)
+        if (m60 != 0 && (void*)apArg2->m_end_m_storage < (void*)value3)
         {
             Object3* value6 = apArg2->m_end_m_storage;
             apArg2->m_end_m_storage->m0 = "MinumHits";
-            float value7 = (float)((__int64)((unsigned int)apArg1->m60));
+            float value7 = (float)((__int64)((unsigned int)m60));
             apArg2->m_end_m_storage = (Object3*)&value6->m10;
             *(float*)&value6->m8 = value7;
         }
-        if (*(int*)&apArg1->m48.m10 != 0)
+        if (*(int*)&m48.m10 != 0)
         {
             if ((void*)apArg2->m_end_m_storage < (void*)value3)
             {
@@ -517,7 +518,7 @@ void hknpCompositeCompositeTimers_exportTimers(hknpCompositeCompositeTimers* apA
             if ((void*)apArg2->m_end_m_storage < (void*)value3)
             {
                 Object3* value9 = apArg2->m_end_m_storage;
-                *value9 = apArg1->m48;
+                *value9 = m48;
                 value9->m0 = str_Wt;
                 apArg2->m_end_m_storage = value9 + 1;
             }
@@ -525,19 +526,19 @@ void hknpCompositeCompositeTimers_exportTimers(hknpCompositeCompositeTimers* apA
         if ((void*)apArg2->m_end_m_storage < (void*)value3)
         {
             Object3* value10 = apArg2->m_end_m_storage;
-            *value10 = apArg1->m30;
+            *value10 = m30;
             value10->m0 = str_Wt;
             apArg2->m_end_m_storage = value10 + 1;
         }
         if ((void*)apArg2->m_end_m_storage < (void*)value3)
         {
             Object3* value11 = apArg2->m_end_m_storage;
-            (*(void**)&value11->m8) = apArg1->m20;
-            value11->m10 = (uint64_t)apArg1->m28;
+            (*(void**)&value11->m8) = m20;
+            value11->m10 = (uint64_t)m28;
             (&value11->m0)[0] = str_Wt;
             apArg2->m_end_m_storage = (Object3*)((uint8_t*)value11 + 0x18);
         }
-        if (*(int*)&apArg1->m188.m10 != 0)
+        if (*(int*)&m188.m10 != 0)
         {
             if ((void*)apArg2->m_end_m_storage < (void*)value3)
             {
@@ -545,18 +546,18 @@ void hknpCompositeCompositeTimers_exportTimers(hknpCompositeCompositeTimers* apA
                 apArg2->m_end_m_storage->m0 = "YtreuseContactCache";
                 apArg2->m_end_m_storage = (Object3*)((uint8_t*)value12 + 8);
             }
-            if (apArg1->m1a0 != 0 && (void*)apArg2->m_end_m_storage < (void*)value3)
+            if (m1a0 != 0 && (void*)apArg2->m_end_m_storage < (void*)value3)
             {
                 Object3* value13 = apArg2->m_end_m_storage;
                 apArg2->m_end_m_storage->m0 = "MicompositeNumCachesReused";
-                float value14 = (float)((__int64)((unsigned int)apArg1->m1a0));
+                float value14 = (float)((__int64)((unsigned int)m1a0));
                 apArg2->m_end_m_storage = (Object3*)&value13->m10;
                 *(float*)&value13->m8 = value14;
             }
             if ((void*)apArg2->m_end_m_storage < (void*)value3)
             {
                 Object3* value15 = apArg2->m_end_m_storage;
-                *value15 = apArg1->m188;
+                *value15 = m188;
                 value15->m0 = str_Wt;
                 apArg2->m_end_m_storage = value15 + 1;
             }
@@ -567,35 +568,35 @@ void hknpCompositeCompositeTimers_exportTimers(hknpCompositeCompositeTimers* apA
             apArg2->m_end_m_storage->m0 = "YtcheckContactCache";
             apArg2->m_end_m_storage = (Object3*)((uint8_t*)value16 + 8);
         }
-        if (apArg1->m80 != 0 && (void*)apArg2->m_end_m_storage < (void*)value3)
+        if (m80 != 0 && (void*)apArg2->m_end_m_storage < (void*)value3)
         {
             Object3* value17 = apArg2->m_end_m_storage;
             apArg2->m_end_m_storage->m0 = "MimaxRotationExceeded";
-            float value18 = (float)((__int64)((unsigned int)apArg1->m80));
+            float value18 = (float)((__int64)((unsigned int)m80));
             apArg2->m_end_m_storage = (Object3*)&value17->m10;
             *(float*)&value17->m8 = value18;
         }
-        if (apArg1->m84 != 0 && (void*)apArg2->m_end_m_storage < (void*)value3)
+        if (m84 != 0 && (void*)apArg2->m_end_m_storage < (void*)value3)
         {
             Object3* value19 = apArg2->m_end_m_storage;
             apArg2->m_end_m_storage->m0 = "MimaxPositionExceeded";
-            float value20 = (float)((__int64)((unsigned int)apArg1->m84));
+            float value20 = (float)((__int64)((unsigned int)m84));
             apArg2->m_end_m_storage = (Object3*)&value19->m10;
             *(float*)&value19->m8 = value20;
         }
         if ((void*)apArg2->m_end_m_storage < (void*)value3)
         {
             Object3* value21 = apArg2->m_end_m_storage;
-            *value21 = apArg1->m68;
+            *value21 = m68;
             value21->m0 = str_Wt;
             apArg2->m_end_m_storage = value21 + 1;
         }
-        hknpCvxCompositeKeysTimers_exportTimers(&apArg1->m88, apArg2);
+        hknpCvxCompositeKeysTimers_exportTimers(&m88, apArg2);
         if ((void*)apArg2->m_end_m_storage < (void*)apArg2->m_capacityMinus16_m_storage)
         {
             Object3* value23 = apArg2->m_end_m_storage;
-            (*(void**)&value23->m8) = apArg1->m8;
-            value23->m10 = (uint64_t)(*(void**)&apArg1->m10);
+            (*(void**)&value23->m8) = m8;
+            value23->m10 = (uint64_t)(*(void**)&m10);
             (&value23->m0)[0] = str_Wt;
             apArg2->m_end_m_storage = (Object3*)((uint8_t*)value23 + 0x18);
         }
@@ -607,9 +608,6 @@ void hknpCompositeCompositeTimers_exportTimers(hknpCompositeCompositeTimers* apA
 #pragma push_macro("g_vectorfConstants")
 #define g_vectorfConstants g_vectorfConstants_2
 #undef g_vectorfConstants
-
-
-
 
 
 struct hknpCompositeCompositeTimers {

@@ -10799,11 +10799,12 @@ struct Vector_String
 {
     unsigned char unknown[0x48];
     unsigned char value;
+    void fixedGet(unsigned char* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedGet(const Vector_String* self, unsigned char* result)
+void Vector_String::fixedGet(unsigned char* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_String_fixedGet
 
@@ -10813,11 +10814,12 @@ struct Vector_double
 {
     unsigned char unknown[0x48];
     unsigned char value;
+    void fixedGet(unsigned char* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedGet(const Vector_double* self, unsigned char* result)
+void Vector_double::fixedGet(unsigned char* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_double_fixedGet
 
@@ -10827,11 +10829,12 @@ struct Vector_int
 {
     unsigned char unknown[0x48];
     unsigned char value;
+    void fixedGet(unsigned char* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedGet(const Vector_int* self, unsigned char* result)
+void Vector_int::fixedGet(unsigned char* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_int_fixedGet
 
@@ -10841,11 +10844,12 @@ struct Vector_object
 {
     unsigned char unknown[0x48];
     unsigned char value;
+    void fixedGet(unsigned char* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedGet(const Vector_object* self, unsigned char* result)
+void Vector_object::fixedGet(unsigned char* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_object_fixedGet
 
@@ -10855,11 +10859,12 @@ struct Vector_uint
 {
     unsigned char unknown[0x48];
     unsigned char value;
+    void fixedGet(unsigned char* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedGet(const Vector_uint* self, unsigned char* result)
+void Vector_uint::fixedGet(unsigned char* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_vec_Vector_uint_fixedGet
 

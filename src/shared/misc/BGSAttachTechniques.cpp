@@ -1229,7 +1229,6 @@ protected:
 };
 
 
-
 template <class T>
 class NiPointer {
 public:
@@ -2796,7 +2795,6 @@ uint32_t BSTArray_BSPSysArrayEmitter_BSTArrayHeapAllocator_Add(PointerArray* arr
 namespace ns_BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add {
 
 
-
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
 struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     uint32_t Add(const NiPointer<NiAVObject>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
@@ -4257,25 +4255,26 @@ struct AttachTechniqueKeywordFinder
     char text[256];
     char* pResult;
     uint32_t uiLen;
+    void SetName(const char* name);
 };
 
 extern FixedString AttachPrefix;
 const char* BSFixedString_QString(const FixedString& text);
 void BGSAttachTechniquesUtil_ConvertSpecialCharacters(const char* name, char* escapedName);
 
-void BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName(AttachTechniqueKeywordFinder* buffer, const char* name)
+void AttachTechniqueKeywordFinder::SetName(const char* name)
 {
-    strcpy_s(buffer->text, sizeof(buffer->text), BSFixedString_QString(AttachPrefix));
-    buffer->uiLen = static_cast<uint32_t>(strlen(buffer->text));
-    buffer->text[buffer->uiLen] = '_';
-    ++buffer->uiLen;
-    buffer->text[buffer->uiLen] = '\0';
+    strcpy_s(text, sizeof(text), BSFixedString_QString(AttachPrefix));
+    uiLen = static_cast<uint32_t>(strlen(text));
+    text[uiLen] = '_';
+    ++uiLen;
+    text[uiLen] = '\0';
 
     char escapedName[256];
     BGSAttachTechniquesUtil_ConvertSpecialCharacters(name, escapedName);
-    strcat_s(buffer->text, sizeof(buffer->text), escapedName);
-    buffer->uiLen = static_cast<uint32_t>(strlen(buffer->text));
-    buffer->pResult = 0;
+    strcat_s(text, sizeof(text), escapedName);
+    uiLen = static_cast<uint32_t>(strlen(text));
+    pResult = 0;
 }
 }   // namespace ns_BGSAttachTechniquesUtil_AttachTechniqueKeywordFinder_SetName
 
@@ -4312,8 +4311,6 @@ public:
 protected:
     static void UpdateInitState(char* pBuffer, unsigned int* pFence);
 };
-
-
 
 
 template <class Key, class Value>

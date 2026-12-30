@@ -456,22 +456,23 @@ struct TESRegionObject {
     uint64_t unk38;
     void* unk40;
     TESRegionObject* unk48;
+    void ConstrainData();
 };
 
-void TESRegionObject_ConstrainData(TESRegionObject* self)
+void TESRegionObject::ConstrainData()
 {
-    Unk295140Node* node = (Unk295140Node*)self->unk40;
+    Unk295140Node* node = (Unk295140Node*)unk40;
     if (node) {
         node = (Unk295140Node*)((char*)node + 8);
     }
 
-    TESRegionObject* source = self->unk48;
+    TESRegionObject* source = unk48;
     if (source) {
-        if (self->unk15 < source->unk15) {
-            self->unk15 = source->unk15;
+        if (unk15 < source->unk15) {
+            unk15 = source->unk15;
         }
-        if (self->unk16 > source->unk16) {
-            self->unk16 = source->unk16;
+        if (unk16 > source->unk16) {
+            unk16 = source->unk16;
         }
     }
 
@@ -481,7 +482,7 @@ void TESRegionObject_ConstrainData(TESRegionObject* self)
             if (!child) {
                 break;
             }
-            TESRegionObject_ConstrainData(child);
+            child->ConstrainData();
             node = node->next;
         } while (node);
     }

@@ -293,30 +293,31 @@ struct ImageSpaceManager
     uint8_t unknown020[2];
     uint16_t pEffectList_m_usSize;
     uint16_t pEffectList_m_usESize;
+    void AddEffect(uint32_t index, ImageSpaceEffect* value);
 };
 
-void ImageSpaceManager_AddEffect(ImageSpaceManager* table, uint32_t index, ImageSpaceEffect* value)
+void ImageSpaceManager::AddEffect(uint32_t index, ImageSpaceEffect* value)
 {
-    if (index >= table->pEffectList_m_usSize)
+    if (index >= pEffectList_m_usSize)
     {
-        table->pEffectList_m_usSize = (uint16_t)(index + 1);
+        pEffectList_m_usSize = (uint16_t)(index + 1);
         if (value)
-            ++table->pEffectList_m_usESize;
+            ++pEffectList_m_usESize;
     }
     else
     {
         if (value)
         {
-            if (table->pEffectList_m_pBase[index] == NULL)
-                ++table->pEffectList_m_usESize;
+            if (pEffectList_m_pBase[index] == NULL)
+                ++pEffectList_m_usESize;
         }
         else
         {
-            if (table->pEffectList_m_pBase[index] != NULL)
-                table->pEffectList_m_usESize = (uint16_t)(table->pEffectList_m_usESize + 0xFFFF);
+            if (pEffectList_m_pBase[index] != NULL)
+                pEffectList_m_usESize = (uint16_t)(pEffectList_m_usESize + 0xFFFF);
         }
     }
-    table->pEffectList_m_pBase[index] = value;
+    pEffectList_m_pBase[index] = value;
 }
 }   // namespace ns_ImageSpaceManager_AddEffect
 
@@ -466,7 +467,6 @@ void ImageSpaceManager::RenderEffect(uint32_t index, void* a, void* b, void* c)
 // @f4 0x1427da130
 namespace ns_ImageSpaceManager_RenderEffect_ImageSpaceEffectEnum_2 {
 // src: PC_PDB_2019 0x1427da130
-
 
 
 namespace BSGraphics { enum TextureFilterMode : int { FILTER_POINT = 0 }; }
@@ -1983,31 +1983,32 @@ struct ImageSpaceManager {
     uint8_t unknown30[8];
     uint64_t spDynamicScreenTriShape;
     uint64_t spPartialScreenTriShape;
+    void ShutdownGeometry();
 };
 
-void ImageSpaceManager_ShutdownGeometry(ImageSpaceManager* typed1)
+void ImageSpaceManager::ShutdownGeometry()
 {
-    const uint64_t value131 = typed1->spScreenTriShape;
+    const uint64_t value131 = spScreenTriShape;
     if (!(value131 == 0)) {
-        typed1->spScreenTriShape = 0;
+        spScreenTriShape = 0;
         const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (!(atomicValue301 != 0)) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_27*>(value131)->Invoke();
         }
     }
-    const uint64_t value421 = typed1->spPartialScreenTriShape;
+    const uint64_t value421 = spPartialScreenTriShape;
     if (!(value421 == 0)) {
-        typed1->spPartialScreenTriShape = 0;
+        spPartialScreenTriShape = 0;
         const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
         if (!(atomicValue591 != 0)) {
             const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value421);
             reinterpret_cast<DispatchInterface_44*>(value421)->Invoke();
         }
     }
-    const uint64_t value711 = typed1->spDynamicScreenTriShape;
+    const uint64_t value711 = spDynamicScreenTriShape;
     if (!(value711 == 0)) {
-        typed1->spDynamicScreenTriShape = 0;
+        spDynamicScreenTriShape = 0;
         const uint32_t atomicValue881 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
         if (!(atomicValue881 != 0)) {
             const uint64_t value941 = *reinterpret_cast<const uint64_t*>(value711);

@@ -395,13 +395,14 @@ struct BaseExtraList
     BSExtraData* pHead;
     BSExtraData** ppTail;
     uint8_t* pFlags;
+    BSExtraData* AddExtra(BSExtraData* record);
 };
 
 void BaseExtraList_SetHasExtra(BaseExtraList* records, uint8_t type);
 
-BSExtraData* BaseExtraList_AddExtra(BaseExtraList* records, BSExtraData* record)
+BSExtraData*BaseExtraList::AddExtra(BSExtraData* record)
 {
-    BSExtraData* first = records->pHead;
+    BSExtraData* first = pHead;
     if (first)
     {
         const uint32_t type = record->cEtype;
@@ -411,16 +412,16 @@ BSExtraData* BaseExtraList_AddExtra(BaseExtraList* records, BSExtraData* record)
         case 0x0d:
         case 0x2b:
             record->pNext = first;
-            records->pHead = record;
-            BaseExtraList_SetHasExtra(records, record->cEtype);
+            pHead = record;
+            BaseExtraList_SetHasExtra(this, record->cEtype);
             return record;
         }
     }
 
-    *records->ppTail = record;
-    records->ppTail = &record->pNext;
+    *ppTail = record;
+    ppTail = &record->pNext;
     record->pNext = 0;
-    BaseExtraList_SetHasExtra(records, record->cEtype);
+    BaseExtraList_SetHasExtra(this, record->cEtype);
     return record;
 }
 }   // namespace ns_BaseExtraList_AddExtra
@@ -2573,7 +2574,6 @@ public:
 };
 
 
-
 // Takes the read lock and keeps its address for the matching unlock.  src: reasoned
 struct ReadLockScope
 {
@@ -2687,10 +2687,6 @@ namespace ns_ExtraDataList_RemoveFollower {
 // src: PC_PDB_2019 0x1400891d0
 
 extern __declspec(thread) uint32_t etMemContextS;
-
-
-
-
 
 
 template <unsigned BITS, unsigned SHIFT>
@@ -3094,7 +3090,6 @@ void ExtraDataList::SetActivateText(BGSMessage* apText)
 // @f4 0x1400897f0
 namespace ns_ExtraDataList_AddLargeRefOwnerCell {
 class ExtraDataList;
-
 
 
 struct ExtraLargeRefOwnerCells
@@ -5828,7 +5823,6 @@ struct BSUntypedPointerHandle {
 };
 
 
-
 // Extra data record 0x39: the list of items this reference has dropped.  // src: PDB 1.10.155
 struct ExtraDroppedItemList : BSExtraData {
     BSSimpleList<BSUntypedPointerHandle> DroppedItemList;
@@ -6048,8 +6042,6 @@ class BSUntypedPointerHandle {
 public:
     uint32_t handle;
 };
-
-
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -8669,7 +8661,6 @@ extern int MemoryManager_Instance_uiinitFence;
 void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 
-
 // src: RTTI
 struct ExtraMultiBoundRef : BSExtraData
 {
@@ -9675,7 +9666,6 @@ class MemoryManager
 public:
     void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
 };
-
 
 
 class ExtraSayToTopicInfo : public BSExtraData
@@ -11072,8 +11062,6 @@ namespace ns_ExtraDataList_RestoreSavedAnimation {
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
 
 
-
-
 // Extra data holding a saved animation graph state.
 class ExtraAnimGraphPreload : public BSExtraData
 {
@@ -12033,9 +12021,6 @@ inline void* AllocateExtra(size_t size)
 }
 
 
-
-
-
 class ExtraDataList;
 BSExtraData* ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
 ExtraFactionChanges* ExtraFactionChanges_ctor_ExtraDataObjects_2(void* memory, const ExtraFactionChanges& other);
@@ -12788,6 +12773,7 @@ struct ExtraDataList
     void* vtbl;
     char list[0x18];
     BSReadWriteLock ExtraRWLock;
+    void AddAttachedArrow3D(void** key, BGSProjectile* value);
 };
 
 struct ContextSave_ExtraDataList_AddAttachedArrow3D
@@ -12809,11 +12795,11 @@ void* ExtraAttachedArrows3D_ctor(void* memory, uint32_t id);
 void BaseExtraList_AddExtra(void* list, void* entry);
 void ExtraAttachedArrows3D_Add(void* entry, void* key, void* value);
 
-void ExtraDataList_AddAttachedArrow3D(ExtraDataList* owner, void** key, BGSProjectile* value)
+void ExtraDataList::AddAttachedArrow3D(void** key, BGSProjectile* value)
 {
     ContextSave_ExtraDataList_AddAttachedArrow3D save(0x5e);
-    LockGuard_ExtraDataList_AddAttachedArrow3D guard(&owner->ExtraRWLock);
-    void* entry = ExtraDataList_GetExtraData(owner, 0x98);
+    LockGuard_ExtraDataList_AddAttachedArrow3D guard(&ExtraRWLock);
+    void* entry = ExtraDataList_GetExtraData(this, 0x98);
     if (!entry)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -12823,7 +12809,7 @@ void ExtraDataList_AddAttachedArrow3D(ExtraDataList* owner, void** key, BGSProje
             entry = ExtraAttachedArrows3D_ctor(memory, iMaxAttachedArrows_uValue_str);
         else
             entry = 0;
-        BaseExtraList_AddExtra(owner->list, entry);
+        BaseExtraList_AddExtra(list, entry);
     }
     ExtraAttachedArrows3D_Add(entry, *key, value);
     guard.Release();
@@ -12961,7 +12947,6 @@ struct BaseExtraList {
         return (ucBits & (1 << (aType & 7))) != 0;
     }
 };
-
 
 
 struct BSAutoLockRead {

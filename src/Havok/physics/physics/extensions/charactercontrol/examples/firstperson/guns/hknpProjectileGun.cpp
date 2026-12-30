@@ -200,16 +200,17 @@ struct hknpGunProjectile {
     virtual void Unused4();
     virtual void Unused5();
     virtual void Step(void* first, float delta);
+    void update(hknpWorld* first, float delta);
 };
 
 // Unless the operator is disabled (bit 0 of +0x10), advances its time (+0x18) by the step and runs its seventh
 // virtual function with the same arguments.
-void hknpGunProjectile_update(hknpGunProjectile* object, hknpWorld* first, float delta)
+void hknpGunProjectile::update(hknpWorld* first, float delta)
 {
-    char* bytes = reinterpret_cast<char*>(object);
+    char* bytes = reinterpret_cast<char*>(this);
     if (!(bytes[0x10] & 1)) {
         *reinterpret_cast<float*>(bytes + 0x18) = delta + *reinterpret_cast<float*>(bytes + 0x18);
-        object->Step(first, delta);
+        Step(first, delta);
     }
 }
 }   // namespace ns_hknpGunProjectile_update
@@ -534,7 +535,6 @@ namespace ns_hknpProjectileGun_onUpdate {
 class hknpWorld {
     unsigned __int64 m_unk00;
 };
-
 
 
 class hknpProjectileGun {
@@ -931,7 +931,6 @@ namespace ns_hkSignal2_subscribe_hknpProjectileGun {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 
-
 // src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
 class hkMemoryRouter
 {
@@ -1074,11 +1073,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1102,11 +1097,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1133,11 +1124,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -1161,11 +1148,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line

@@ -1687,16 +1687,17 @@ struct hknpPhysicsSceneData {
     uint8_t unk00[0x10];
     Segment** m_systemDatas_m_data;
     int32_t m_systemDatas_m_size;
+    Segment* getBodySystem(int32_t* offset) const;
 };
 
-Segment* hknpPhysicsSceneData_getBodySystem(const hknpPhysicsSceneData* list, int32_t* offset)
+Segment*hknpPhysicsSceneData::getBodySystem(int32_t* offset) const
 {
-    int64_t count = list->m_systemDatas_m_size;
+    int64_t count = m_systemDatas_m_size;
     int32_t target = *offset;
     int32_t base = 0;
     int64_t i = 0;
     if (count > 0) {
-        Segment** entry = list->m_systemDatas_m_data;
+        Segment** entry = m_systemDatas_m_data;
         do {
             Segment* segment = *entry;
             int32_t relative = target - base;
@@ -1724,7 +1725,6 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hknpPhysicsSystemData {
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
-
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
@@ -1787,8 +1787,6 @@ struct hkContainerHeapAllocator
 {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-
-
 
 
 namespace hkArrayUtil
@@ -2101,8 +2099,6 @@ struct hkContainerHeapAllocator
 {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-
-
 
 
 namespace hkArrayUtil

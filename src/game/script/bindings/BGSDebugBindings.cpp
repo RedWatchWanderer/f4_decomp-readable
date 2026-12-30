@@ -3763,6 +3763,7 @@ struct GameVM
 {
     uint8_t executionState[0x130];
     ErrorLogger kLogger;
+    void LogMessage(const char* text, uint32_t severity);
 };
 
 extern const void* BSScript_Internal_CachedErrorMessageImpl_char_vftable[];
@@ -3773,14 +3774,14 @@ void BSFixedString_ctor(StringReference* string);
 void BSFixedString_dtor(StringReference* string);
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ErrorLogger* logger, CachedMessage* message, uint32_t severity);
 
-void GameVM_LogMessage(GameVM* context, const char* text, uint32_t severity)
+void GameVM::LogMessage(const char* text, uint32_t severity)
 {
     CachedMessage message;
     BSScript_ICachedErrorMessage_ctor(&message);
     message.text = text;
     message.dispatch = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     BSFixedString_ctor(&message.cachedText);
-    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&context->kLogger, &message, severity);
+    BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(&kLogger, &message, severity);
     BSFixedString_dtor(&message.cachedText);
     BSScript_ICachedErrorMessage_dtor(&message);
 }

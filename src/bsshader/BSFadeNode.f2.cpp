@@ -461,6 +461,7 @@ struct BSFadeNode : NiNode {
     float boundRadius;
     float timeSinceUpdate;
     int frameCounter;
+    void DetermineMeshLODLevel(float distance);
 };
 
 extern bool BSFadeNode_bFadeEnabled;
@@ -470,57 +471,57 @@ extern float BSShaderManager_St_fTimerValues_1;
 extern float BSFadeNode_fMeshLODFadeTime;
 extern void BSFadeNode_GetMeshLODFadeDistances(BSFadeNode*, float&, float&);
 
-void BSFadeNode_DetermineMeshLODLevel(BSFadeNode* object, float distance)
+void BSFadeNode::DetermineMeshLODLevel(float distance)
 {
-    const bool animate = object->frameCounter >= BSFadeNode_iFadeCounter - 20 && BSFadeNode_bFadeEnabled && BSFadeNode_bMeshLODEnabled;
-    object->previousMeshLODLevel = object->currentMeshLODLevel;
-    object->flags.clear(0x80000000ULL);
+    const bool animate = frameCounter >= BSFadeNode_iFadeCounter - 20 && BSFadeNode_bFadeEnabled && BSFadeNode_bMeshLODEnabled;
+    previousMeshLODLevel = currentMeshLODLevel;
+    flags.clear(0x80000000ULL);
 
-    unsigned char desired = object->currentMeshLODLevel;
+    unsigned char desired = currentMeshLODLevel;
     if (!BSFadeNode_bMeshLODEnabled) {
         desired = 3;
-    } else if ((object->meshLODFadingLevel == 2 && (object->currentFade == 1.0f || !animate)) || !BSFadeNode_bFadeEnabled) {
+    } else if ((meshLODFadingLevel == 2 && (currentFade == 1.0f || !animate)) || !BSFadeNode_bFadeEnabled) {
         float nearLimit = 0.0f;
         float farLimit = 0.0f;
-        BSFadeNode_GetMeshLODFadeDistances(object, nearLimit, farLimit);
+        BSFadeNode_GetMeshLODFadeDistances(this, nearLimit, farLimit);
         desired = distance > nearLimit ? 1 : distance > farLimit ? 2 : 3;
     }
 
     if (animate) {
-        if (object->meshLODFadingLevel > 2) {
-            object->meshLODFadingLevel = 3;
-            float meshLODFadeAmount = object->meshLODFadeAmount + BSShaderManager_St_fTimerValues_1 / BSFadeNode_fMeshLODFadeTime;
+        if (meshLODFadingLevel > 2) {
+            meshLODFadingLevel = 3;
+            float meshLODFadeAmount = this->meshLODFadeAmount + BSShaderManager_St_fTimerValues_1 / BSFadeNode_fMeshLODFadeTime;
             if (meshLODFadeAmount > 1.0f)
                 meshLODFadeAmount = 1.0f;
-            object->meshLODFadeAmount = meshLODFadeAmount;
-            if (object->meshLODFadeAmount == 1.0f) {
-                object->flags.set(0x80000000ULL);
-                ++object->currentMeshLODLevel;
-                object->meshLODFadingLevel = 2;
+            this->meshLODFadeAmount = meshLODFadeAmount;
+            if (this->meshLODFadeAmount == 1.0f) {
+                flags.set(0x80000000ULL);
+                ++currentMeshLODLevel;
+                meshLODFadingLevel = 2;
             }
-        } else if (object->meshLODFadingLevel < 2) {
-            object->meshLODFadingLevel = 1;
-            float meshLODFadeAmount = object->meshLODFadeAmount - BSShaderManager_St_fTimerValues_1 / BSFadeNode_fMeshLODFadeTime;
+        } else if (meshLODFadingLevel < 2) {
+            meshLODFadingLevel = 1;
+            float meshLODFadeAmount = this->meshLODFadeAmount - BSShaderManager_St_fTimerValues_1 / BSFadeNode_fMeshLODFadeTime;
             if (meshLODFadeAmount < 0.0f)
                 meshLODFadeAmount = 0.0f;
-            object->meshLODFadeAmount = meshLODFadeAmount;
-            if (object->meshLODFadeAmount == 0.0f) {
-                object->flags.set(0x80000000ULL);
-                object->meshLODFadingLevel = 2;
+            this->meshLODFadeAmount = meshLODFadeAmount;
+            if (this->meshLODFadeAmount == 0.0f) {
+                flags.set(0x80000000ULL);
+                meshLODFadingLevel = 2;
             }
-        } else if (object->previousMeshLODLevel < desired) {
-            object->flags.set(0x80000000ULL);
-            object->meshLODFadingLevel = 4;
-            object->meshLODFadeAmount = 0.0f;
-        } else if (object->previousMeshLODLevel > desired) {
-            object->flags.set(0x80000000ULL);
-            object->meshLODFadingLevel = 0;
-            object->meshLODFadeAmount = 1.0f;
-            object->currentMeshLODLevel = desired;
+        } else if (previousMeshLODLevel < desired) {
+            flags.set(0x80000000ULL);
+            meshLODFadingLevel = 4;
+            this->meshLODFadeAmount = 0.0f;
+        } else if (previousMeshLODLevel > desired) {
+            flags.set(0x80000000ULL);
+            meshLODFadingLevel = 0;
+            this->meshLODFadeAmount = 1.0f;
+            currentMeshLODLevel = desired;
         }
     } else {
-        object->currentMeshLODLevel = desired;
-        object->meshLODFadingLevel = 2;
+        currentMeshLODLevel = desired;
+        meshLODFadingLevel = 2;
     }
 }
 }   // namespace ns_BSFadeNode_DetermineMeshLODLevel

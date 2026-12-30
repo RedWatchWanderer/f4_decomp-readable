@@ -7034,32 +7034,34 @@ public:
     Node* m240;                // 0x240
     Node* m248;                // 0x248
     Node* m250;                // 0x250
+public:
+    int IsVMCachedType(const void* a_node) const;
 };
 
 // 0x1420b5bb0: true when the node is the C8 field of any of the fifteen member objects
-int Scaleform_GFx_AS3_VM_IsVMCachedType_InstanceTraits(const VM* a_self, const void* a_node)
+int VM::IsVMCachedType(const void* a_node) const
 {
     bool r = false;
-    if (a_node == a_self->m1f0->m_fieldC8
-        || a_node == a_self->m210->m_fieldC8
-        || a_node == a_self->m200->m_fieldC8
-        || a_node == a_self->m208->m_fieldC8
-        || a_node == a_self->m1f8->m_fieldC8
-        || a_node == a_self->m1d0->m_fieldC8
-        || a_node == a_self->m1d8->m_fieldC8
-        || a_node == a_self->m1e0->m_fieldC8
-        || a_node == a_self->m1e8->m_fieldC8
-        || a_node == a_self->m218->m_fieldC8
-        || a_node == a_self->m238->m_fieldC8
-        || a_node == a_self->m240->m_fieldC8
-        || a_node == a_self->m248->m_fieldC8
-        || a_node == a_self->m250->m_fieldC8)
+    if (a_node == m1f0->m_fieldC8
+        || a_node == m210->m_fieldC8
+        || a_node == m200->m_fieldC8
+        || a_node == m208->m_fieldC8
+        || a_node == m1f8->m_fieldC8
+        || a_node == m1d0->m_fieldC8
+        || a_node == m1d8->m_fieldC8
+        || a_node == m1e0->m_fieldC8
+        || a_node == m1e8->m_fieldC8
+        || a_node == m218->m_fieldC8
+        || a_node == m238->m_fieldC8
+        || a_node == m240->m_fieldC8
+        || a_node == m248->m_fieldC8
+        || a_node == m250->m_fieldC8)
     {
         r = true;
     }
     if (!r)
     {
-        if (a_node == a_self->m220->m_fieldC8)
+        if (a_node == m220->m_fieldC8)
         {
             r = true;
         }

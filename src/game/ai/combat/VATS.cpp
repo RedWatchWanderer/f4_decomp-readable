@@ -1208,7 +1208,6 @@ struct SmartPointerCommand
 };
 
 
-
 template <class T>
 class BGSObjectInstanceT
 {
@@ -1274,7 +1273,6 @@ public:
 	BSPointerHandle(const BSPointerHandle& arOther) : H(arOther) {}
 	BSPointerHandle& operator=(const BSPointerHandle& arOther) { H::operator=(arOther); return *this; }
 };
-
 
 
 class TBO_InstanceData
@@ -1607,19 +1605,20 @@ struct VATS {
     uint32_t CommandsA_iSize;
     uint8_t unk3c[0x94];
     BSSpinLock lock;
+    bool GetCurrentAction(Ref** out);
 };
 
 extern "C" void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(Ref* p);
 
-bool VATS_GetCurrentAction(VATS* self, Ref** out) {
-    LockGuard guard(&self->lock);
+bool VATS::GetCurrentAction(Ref** out) {
+    LockGuard guard(&lock);
     if (*out) {
         Ref* old = *out;
         *out = 0;
         BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(old);
     }
-    if (self->CommandsA_iSize) {
-        Ref* p = self->CommandsA_pBuffer->ptr0;
+    if (CommandsA_iSize) {
+        Ref* p = CommandsA_pBuffer->ptr0;
         Ref* cur = *out;
         if (p != cur) {
             if (p) {
@@ -1938,19 +1937,20 @@ struct Projectile {
 struct VATS {
     char unk000[0x60];
     Projectile* spLastProjectile;  // 60
+    void SetLastProjectile(Projectile* const* source);
 };
 
 // src: reasoned name (an NiPointer<TESObjectREFR> assignment, written out). Takes a reference to the new object,
 // stores it and drops the old one's reference.
-void VATS_SetLastProjectile(VATS* holder, Projectile* const* source)
+void VATS::SetLastProjectile(Projectile* const* source)
 {
     Projectile* object = *source;
-    Projectile* old = holder->spLastProjectile;
+    Projectile* old = spLastProjectile;
     if (old != object) {
         if (object) {
             _InterlockedIncrement(&object->handleRef.handleRefCount);
         }
-        holder->spLastProjectile = object;
+        spLastProjectile = object;
         if (old) {
             HandleRefObject* ref = &old->handleRef;
             if ((_InterlockedDecrement(&ref->handleRefCount) & 0x3FF) == 0) {
@@ -3483,8 +3483,6 @@ bool VATS::CalculateProbableKillShot(Actor* apTarget)
 namespace ns_VATS_ClearCurrentCamera {
 
 
-
-
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -3846,9 +3844,6 @@ public:
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { struct Event; }
-
-
-
 
 
 // src: modding community reference position and reference interfaces.
@@ -8639,7 +8634,6 @@ void BSTEventSource_VATSCommand_UnregisterSink(ObjectLists* lists, ListedObject*
 // src: PC_PDB_2019 0x140feeb00
 // bool VATSCameraContext::UseNextCamera() (Game/AI/Combat/VATS.cpp): moves on to the camera shot after the current one
 // in the camera list; marks the camera path finished when there is none.
-
 
 
 // src: PC_PDB_2019 (VATSCameraContext, fields this function uses)

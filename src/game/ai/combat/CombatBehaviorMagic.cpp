@@ -410,7 +410,6 @@ public:
 };
 
 
-
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -1272,6 +1271,7 @@ struct CombatBehaviorCastConcentrationSpell {
     float CheckCastTimer_fStartTime;                 // 0x00
     float CheckCastTimer_fTargetTime;                 // 0x04
     uint8_t bDualCast;            // 0x08
+    void Enter();
 };
 
 // Threshold and result constants.  src: reasoned name
@@ -1291,7 +1291,7 @@ extern "C" void CombatBehaviorThread_Ascend(TlsHolder* holder);
 
 // Resolves the current entry and writes its position when it is displayable.
 // src: reasoned name
-void CombatBehaviorCastConcentrationSpell_Enter(CombatBehaviorCastConcentrationSpell* result)
+void CombatBehaviorCastConcentrationSpell::Enter()
 {
     TlsHolder* holder = CombatBehaviorController_pCurrentThread;
     EntryContainer* container = holder->m_pContainer;
@@ -1302,10 +1302,10 @@ void CombatBehaviorCastConcentrationSpell_Enter(CombatBehaviorCastConcentrationS
         && CombatBehaviorContextMagic_CheckStartCast(object)
         && CombatBehaviorContextMagic_CheckDetection(object)
         && CombatBehaviorContextMagic_CheckAim(object, fCombatMagicProjectileFiringArc_uValue_str)
-        && CombatBehaviorContextMagic_CastSpell(object, result->bDualCast))
+        && CombatBehaviorContextMagic_CastSpell(object, bDualCast))
     {
-        result->CheckCastTimer_fStartTime = AITimer_fTimer;
-        result->CheckCastTimer_fTargetTime = 1.0f;
+        CheckCastTimer_fStartTime = AITimer_fTimer;
+        CheckCastTimer_fTargetTime = 1.0f;
     }
     else
     {

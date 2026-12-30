@@ -300,12 +300,13 @@ struct BSTaskJobber {
     uint64_t unk38;
     uint64_t unk40;
     BSSpinLock lock;
+    void YieldTask(ListNode* node, void* data);
 };
 
-void BSTaskJobber_YieldTask(BSTaskJobber* owner, ListNode* node, void* data)
+void BSTaskJobber::YieldTask(ListNode* node, void* data)
 {
     uint32_t spinCount = 0;
-    while (_InterlockedCompareExchange((long*)&owner->lock.owningThread, 1, 0) != 0) {
+    while (_InterlockedCompareExchange((long*)&lock.owningThread, 1, 0) != 0) {
         if (spinCount < 10000) {
             ++spinCount;
             Sleep(0);
@@ -316,13 +317,13 @@ void BSTaskJobber_YieldTask(BSTaskJobber* owner, ListNode* node, void* data)
     _mm_mfence();
 
     node->next = 0;
-    ListNode** tailSlot = owner->tail;
+    ListNode** tailSlot = tail;
     *tailSlot = node;
-    owner->tail = &node->next;
+    tail = &node->next;
 
-    if (&owner->lock != 0) {
+    if (&lock != 0) {
         _mm_mfence();
-        _InterlockedExchange((long*)&owner->lock.owningThread, 0);
+        _InterlockedExchange((long*)&lock.owningThread, 0);
     }
 }
 }   // namespace ns_BSTaskJobber_YieldTask
@@ -479,6 +480,7 @@ struct BSTaskJobber
     uint32_t unk44;
     uint32_t lock2;
     uint32_t lock1;
+    void Reset();
 };
 
 static inline void Lock(uint32_t* lock, uint32_t one, uint32_t zero)
@@ -503,26 +505,26 @@ static inline void Unlock(uint32_t* lock, uint32_t zero)
     }
 }
 
-void BSTaskJobber_Reset(BSTaskJobber* self)
+void BSTaskJobber::Reset()
 {
-    uint32_t* firstLock = &self->lock1;
+    uint32_t* firstLock = &lock1;
     Lock(firstLock, 1, 0);
 
-    if (BSJobs_JobList_IsSubmitted(self->unk08))
-        BSJobs_JobList_Wait(self->unk08);
+    if (BSJobs_JobList_IsSubmitted(unk08))
+        BSJobs_JobList_Wait(unk08);
 
-    if (BSJobs_JobList_IsSubmitted(self->unk10))
-        BSJobs_JobList_Wait(self->unk10);
+    if (BSJobs_JobList_IsSubmitted(unk10))
+        BSJobs_JobList_Wait(unk10);
 
-    self->unk3c = 0;
-    self->unk40 = 0;
-    self->unk44 = 0;
+    unk3c = 0;
+    unk40 = 0;
+    unk44 = 0;
 
-    uint32_t* secondLock = &self->lock2;
+    uint32_t* secondLock = &lock2;
     Lock(secondLock, 1, 0);
 
-    self->unk30 = &self->unk28;
-    self->unk28 = 0;
+    unk30 = &unk28;
+    unk28 = 0;
 
     Unlock(secondLock, 0);
     Unlock(firstLock, 0);

@@ -2342,27 +2342,28 @@ struct AvoidActorInfo
 	float fTimeSinceLastCheck;
 	float fMovementSpeed;
 	unsigned char bTriggerRepath;
+    void Write(BSPathingStreamWrite* apArg1);
 };
 
 void MovementAvoidancePriority_Write(void*, BSPathingStreamWrite*);
 
-void AvoidActorInfo_Write(AvoidActorInfo* apThis, BSPathingStreamWrite* apArg1)
+void AvoidActorInfo::Write(BSPathingStreamWrite* apArg1)
 {
-	apArg1->DoWriteNumericID(apThis->iActorID);
-	apArg1->V1(apThis->CurrentLocation_x);
-	apArg1->V1(apThis->CurrentLocation_y);
-	apArg1->V1(apThis->CurrentLocation_z);
-	apArg1->V1(apThis->AvoidNodeLocation_x);
-	apArg1->V1(apThis->AvoidNodeLocation_y);
-	apArg1->V1(apThis->AvoidNodeLocation_z);
-	apArg1->V1(apThis->fActorRadius);
-	apArg1->V1(apThis->fTimeSinceLastCheck);
-	apArg1->V1(apThis->MovementDirection_x);
-	apArg1->V1(apThis->MovementDirection_y);
-	apArg1->V1(apThis->MovementDirection_z);
-	apArg1->V1(apThis->fMovementSpeed);
-	MovementAvoidancePriority_Write(&apThis->Priority, apArg1);
-	apArg1->V10(apThis->bTriggerRepath);
+	apArg1->DoWriteNumericID(iActorID);
+	apArg1->V1(CurrentLocation_x);
+	apArg1->V1(CurrentLocation_y);
+	apArg1->V1(CurrentLocation_z);
+	apArg1->V1(AvoidNodeLocation_x);
+	apArg1->V1(AvoidNodeLocation_y);
+	apArg1->V1(AvoidNodeLocation_z);
+	apArg1->V1(fActorRadius);
+	apArg1->V1(fTimeSinceLastCheck);
+	apArg1->V1(MovementDirection_x);
+	apArg1->V1(MovementDirection_y);
+	apArg1->V1(MovementDirection_z);
+	apArg1->V1(fMovementSpeed);
+	MovementAvoidancePriority_Write(&Priority, apArg1);
+	apArg1->V10(bTriggerRepath);
 }
 }   // namespace ns_AvoidActorInfo_Write
 

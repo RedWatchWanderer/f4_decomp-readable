@@ -104,9 +104,6 @@ namespace ns_BGSAttackDataForm_ClearDataComponent {
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
 
 
-
-
-
 // src: RTTI (BGSAttackDataForm); attackDataMap after CommonLibF4 FormComponents.h.
 class BGSAttackDataForm
 {
@@ -194,6 +191,7 @@ struct BGSAttackDataMap {
 struct BGSAttackDataForm {
     char pad00[8];
     BGSAttackDataMap* spAttackDataMap;       // +0x08
+    void AllocateData();
 };
 
 extern "C" char MemoryManager_Instance_cbuffer[];
@@ -204,9 +202,9 @@ extern "C" BGSAttackDataMap* BGSAttackDataMap_ctor(void* memory);
 
 // Creates the owner's object once and stores it with an added reference.
 // src: reasoned name
-void BGSAttackDataForm_AllocateData(BGSAttackDataForm* self)
+void BGSAttackDataForm::AllocateData()
 {
-    if (self->spAttackDataMap != NULL)
+    if (spAttackDataMap != NULL)
         return;
 
     if (MemoryManager_Instance_uiinitFence != 2)
@@ -216,12 +214,12 @@ void BGSAttackDataForm_AllocateData(BGSAttackDataForm* self)
     if (object != NULL)
         object = BGSAttackDataMap_ctor(object);
 
-    BGSAttackDataMap* previous = self->spAttackDataMap;
+    BGSAttackDataMap* previous = spAttackDataMap;
     if (previous != object) {
         if (object != NULL)
             _InterlockedIncrement((long*)&object->m_uiRefCount);
 
-        self->spAttackDataMap = object;
+        spAttackDataMap = object;
 
         if (previous != NULL && _InterlockedDecrement((long*)&previous->m_uiRefCount) == 0)
             previous->Release();

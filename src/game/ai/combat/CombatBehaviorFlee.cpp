@@ -268,19 +268,20 @@ struct RefCountedObject {
 struct CombatBehaviorFleeBase {
     RefCountedObject* spPath;               // 0x0
     RefCountedObject* spAimController;              // 0x8
+    void LoadGame(BGSLoadFormBuffer* source);
 };
 
 RefCountedObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* source);
 
-void CombatBehaviorFleeBase_LoadGame(CombatBehaviorFleeBase* holder, BGSLoadFormBuffer* source)
+void CombatBehaviorFleeBase::LoadGame(BGSLoadFormBuffer* source)
 {
     RefCountedObject* object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
-    RefCountedObject* previous = holder->spPath;
+    RefCountedObject* previous = spPath;
     if (previous != object) {
         if (object != nullptr) {
             _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
         }
-        holder->spPath = object;
+        spPath = object;
         if (previous != nullptr) {
             unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
             if (newRefCount == 0) {
@@ -289,12 +290,12 @@ void CombatBehaviorFleeBase_LoadGame(CombatBehaviorFleeBase* holder, BGSLoadForm
         }
     }
     object = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(source);
-    previous = holder->spAimController;
+    previous = spAimController;
     if (previous != object) {
         if (object != nullptr) {
             _InterlockedIncrement(reinterpret_cast<long*>(&object->refCount));
         }
-        holder->spAimController = object;
+        spAimController = object;
         if (previous != nullptr) {
             unsigned int newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&previous->refCount));
             if (newRefCount == 0) {
@@ -1487,8 +1488,6 @@ struct SingletonArray
 };
 
 SingletonArray* GetSingletonArray() throw();
-
-
 
 
 template <class T>
@@ -7500,7 +7499,6 @@ public:
 };
 
 
-
 // src: RTTI (CombatPathRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathRequestGeneric {
@@ -7707,8 +7705,6 @@ public:
     NiPoint3 Location;              // 0x00
     TESWorldSpace* pWorldSpace;     // 0x10
 };
-
-
 
 
 class CombatBehaviorContextFlee : public CombatStaticBlackboard<CombatBehaviorStaticBlackboardBase<CombatBehaviorContextFlee, CombatBehaviorContextBase> >
@@ -12461,14 +12457,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 
-
-
-
-
-
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlee_2(void* memory);  // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>'s constructor; returns the new object
 
@@ -12499,12 +12487,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class CombatPath;
 
 
-
-
-
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorFlee_4(void* memory);  // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFlee, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>'s constructor; returns the new object
 
@@ -12530,13 +12512,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
-
-
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -12586,8 +12561,6 @@ extern NiPoint3 NiPoint3_ZERO;
 class CombatObjectBase
 {
 };
-
-
 
 
 class CombatPath : public NiRefObject
@@ -12668,9 +12641,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
-
 
 
 template <class T0, class T1> class CombatPathingRequestGeneric;
@@ -13172,8 +13142,6 @@ struct SingletonArray
 };
 
 SingletonArray* GetSingletonArray() throw();
-
-
 
 
 template <class T>

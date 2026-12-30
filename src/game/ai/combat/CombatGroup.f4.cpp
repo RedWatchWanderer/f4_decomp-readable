@@ -984,7 +984,6 @@ namespace ns_CombatGroup_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 
-
 template <class T>
 class NiPointer {
 public:
@@ -1168,8 +1167,6 @@ public:
     BSReadWriteLock Lock;
     uint32_t uiFlags;
 };
-
-
 
 
 class CombatSearchLocation {
@@ -1370,6 +1367,7 @@ class Actor;
 struct CombatGroup {
     uint8_t unk000[0x120];
     uint8_t lock[8];
+    bool IsTarget(void* object);
 };
 
 void BSReadWriteLock_LockForRead(void* lock);
@@ -1383,14 +1381,14 @@ struct ReadGuard {
     ~ReadGuard() { if (lock) BSReadWriteLock_UnlockRead(lock); }
 };
 
-bool CombatGroup_IsTarget(CombatGroup* owner, void* object)
+bool CombatGroup::IsTarget(void* object)
 {
-    ReadGuard guard(owner->lock);
+    ReadGuard guard(lock);
     void* result = 0;
     if (object != 0) {
         uint32_t key;
         void* value = Actor_GetActorHandle(object, &key);
-        result = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(owner, value);
+        result = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(this, value);
     } else {
         result = 0;
     }
@@ -1531,7 +1529,6 @@ public:
 };
 
 
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -1570,7 +1567,6 @@ public:
 };
 
 extern "C" void BSReadWriteLock_StartWriteLock(BSReadWriteLock* apLock) throw();
-
 
 
 template <class A, class B>
@@ -1706,7 +1702,6 @@ bool CombatGroup::CheckSplitGroupForTarget(Actor& arTarget)
 namespace ns_CombatGroup_AddMember {
 extern "C" unsigned BSUntypedPointerHandle_21_5_hNull;           // hNull.iBits // src: PDB 1.10.155
 extern "C" unsigned __int64 BSTSingletonSDMBase_pinstanceS_CombatManager;    // CombatManager instance // src: PDB 1.10.155
-
 
 
 extern "C" void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);  // LockForRead
@@ -2014,7 +2009,6 @@ namespace ns_CombatGroup_IsTargetLocationSuspected {
 extern "C" NiPoint3 NiPoint3_ZERO;
 extern "C" float fCombatDetectionSuspectedAttackTimeLimit_uValue_str;
 extern "C" float fCombatDetectionSuspectedDistanceLimit_uValue_str;
-
 
 
 class BGSWorldLocation
@@ -2554,13 +2548,11 @@ class CombatGroupDetectionListener;
 struct BSTSmartPointerIntrusiveRefCount;
 
 
-
 template <class T, class RefCountPolicy> class BSTSmartPointer
 {
 public:
 	T* pObject;
 };
-
 
 
 template <class T> class BSPointerHandle
@@ -2575,7 +2567,6 @@ public:
 	NiPoint3 Location;  // +0x00
 	TESForm* pSpace;    // +0x10
 };
-
 
 
 template <class T, class Alloc, unsigned int PAGE_SIZE> class BSTObjectArena : public Alloc
@@ -3142,10 +3133,6 @@ public:
 };
 
 
-
-
-
-
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
@@ -3174,8 +3161,6 @@ public:
     uint64_t uiUnknown100;  // meaning unknown
     uint64_t uiUnknown108;  // meaning unknown
 };
-
-
 
 
 class bhkCharacterMoveFinishEvent;
@@ -3585,10 +3570,6 @@ public:
 };
 
 extern BSPointerHandle<TESObjectREFR> BSUntypedPointerHandle_21_5_hNull;   // the invalid handle
-
-
-
-
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface)
@@ -4137,7 +4118,6 @@ public:
     uint64_t unk10;
     uint64_t unk18;
 };
-
 
 
 // A BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >.  src: PC_PDB_2019 (class name)

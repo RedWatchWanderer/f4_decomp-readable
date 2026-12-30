@@ -1594,6 +1594,7 @@ struct bhkCharacterController
     uint8_t pad398[0x8];
     bhkNPCollisionObject* spBumpedBody; // +0x3a0
     Object3* spBumpedCharCollisionObject; // +0x3a8
+    void ClearPreviousStepCachedData();
 };
 
 struct bhkNPCollisionObject
@@ -1617,37 +1618,37 @@ struct Object4
     int m8; // +0x8
 };
 
-void bhkCharacterController_ClearPreviousStepCachedData(bhkCharacterController* apArg1)
+void bhkCharacterController::ClearPreviousStepCachedData()
 {
-    if (apArg1->spBumpedBody != 0)
+    if (spBumpedBody != 0)
     {
-        bhkNPCollisionObject* value = apArg1->spBumpedBody;
-        apArg1->spBumpedBody = 0;
+        bhkNPCollisionObject* value = spBumpedBody;
+        spBumpedBody = 0;
         long count0 = _InterlockedDecrement((long*)&value->m_uiRefCount);
         if (count0 == 0)
         {
             value->vf1();
         }
     }
-    if (apArg1->spBumpedCharCollisionObject != 0)
+    if (spBumpedCharCollisionObject != 0)
     {
-        Object3* value2 = apArg1->spBumpedCharCollisionObject;
-        apArg1->spBumpedCharCollisionObject = 0;
+        Object3* value2 = spBumpedCharCollisionObject;
+        spBumpedCharCollisionObject = 0;
         if (_InterlockedDecrement((long*)&value2->m8) == 0)
         {
             value2->vf1();
         }
     }
-    if (apArg1->spSupportBody != 0)
+    if (spSupportBody != 0)
     {
-        Object4* value3 = apArg1->spSupportBody;
-        apArg1->spSupportBody = 0;
+        Object4* value3 = spSupportBody;
+        spSupportBody = 0;
         if (_InterlockedDecrement((long*)&value3->m8) == 0)
         {
             value3->vf1();
         }
     }
-    apArg1->vf54();
+    vf54();
 }
 }   // namespace ns_bhkCharacterController_ClearPreviousStepCachedData
 
@@ -7996,7 +7997,6 @@ private:
 //   counts, and stores again (0x141da2df0).
 // - Near miss: Clear of NiPointer elements (0x14005f380, 0x141da3020): only the register-save slots differ (the game
 //   leaves `this`'s home slot unused); not solved by six spellings of Clear and four of DestructItems.
-
 
 
 template <class T>

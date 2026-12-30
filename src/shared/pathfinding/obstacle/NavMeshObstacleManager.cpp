@@ -2707,6 +2707,7 @@ struct NavMeshObstacleManager  // src: PDB 1.10.155
 {
     unsigned char pad00[0xe8];
     ScatterSet RemoveSignalSet;                                // +0xe8
+    void RemoveActivationListener(bhkNPCollisionObject* apCollisionObject);
 };
 
 // A member-function pointer of the listener: the entry point and its this-adjustor.  // src: PDB 1.10.155
@@ -2722,7 +2723,7 @@ extern "C" void hkSignal2_unsubscribe_NavMeshObstacleManager(void* apSignal, uns
 
 // NavMeshObstacleManager::RemoveActivationListener: stops listening for the body's activation signal and
 // drops the collision object from the pending-removal set.  // src: PDB 1.10.155
-void NavMeshObstacleManager_RemoveActivationListener(NavMeshObstacleManager* apManager, bhkNPCollisionObject* apCollisionObject)
+void NavMeshObstacleManager::RemoveActivationListener(bhkNPCollisionObject* apCollisionObject)
 {
     hknpBSWorld* pWorld = (hknpBSWorld*)bhkNPCollisionObject_GetWorld(apCollisionObject);
     int unlockMode = 1;
@@ -2748,10 +2749,10 @@ void NavMeshObstacleManager_RemoveActivationListener(NavMeshObstacleManager* apM
         EventHandler method;
         method.adjustor = 0;
         method.pfn = NavMeshObstacleManager_onBodyDeactivatedEvent;
-        hkSignal2_unsubscribe_NavMeshObstacleManager(pSignal, (unsigned char*)&uiRemoved, apManager, method);
+        hkSignal2_unsubscribe_NavMeshObstacleManager(pSignal, (unsigned char*)&uiRemoved, this, method);
         BSCRC32_GenerateCRC_uint64(&uiRemoved, apCollisionObject, 0);
 
-        ScatterSet* pSet = &apManager->RemoveSignalSet;
+        ScatterSet* pSet = &RemoveSignalSet;
         ScatterEntry* pTable = pSet->m_pTable;
         if (pTable != nullptr)
         {
@@ -3459,7 +3460,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019 0x14075d310
 class NiAVObject : public NiObjectNET {
 public:
@@ -3688,7 +3688,6 @@ class NiPoint3A : public NiPoint3 {
 public:
     float w;
 };
-
 
 
 class bhkNPCollisionObject;
@@ -4043,8 +4042,6 @@ public:
     Unknown_ScrapAllocator allocator;
     BSTArrayBase base;
 };
-
-
 
 
 class bhkNPCollisionObject;
@@ -5280,7 +5277,6 @@ struct ArrayElementDeleter {
 }
 
 
-
 // The collision object of a scene-graph object.  src: RTTI
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
@@ -5408,7 +5404,6 @@ struct ArrayElementDeleter {
 }
 
 
-
 // The collision object of a scene-graph object.  src: RTTI
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
@@ -5534,7 +5529,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
 
 
 // The navmesh obstacles of a reference.  src: RTTI
@@ -5713,9 +5707,6 @@ struct ArrayElementDeleter {
 }
 
 
-
-
-
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
 template <class T>
 class NiPointer {
@@ -5867,7 +5858,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
 
 
 // A collision object.  src: RTTI
@@ -7690,7 +7680,6 @@ namespace ns_hkSignal2_subscribe_hknpEventHandlerInput_NavMeshObstacleManager {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 
-
 // src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
 class hkMemoryRouter
 {
@@ -8459,11 +8448,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -8487,11 +8472,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -8534,11 +8515,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -8565,11 +8542,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -8947,11 +8920,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // a Havok base class with an inline virtual destructor (only its vtable matters here)

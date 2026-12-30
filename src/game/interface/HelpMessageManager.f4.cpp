@@ -375,26 +375,27 @@ struct HelpMessageManager
     uint32_t uiCurrentMessageIndex;
     uint32_t iCurrentMessageGroup;
     BSSpinLock lock;
+    void ShowHelpMessage(uint32_t index);
 };
 
 bool HelpMessageManager_Data_IsInContext(Data* entry);
 
-void HelpMessageManager_ShowHelpMessage(HelpMessageManager* manager, uint32_t index)
+void HelpMessageManager::ShowHelpMessage(uint32_t index)
 {
-    BSAutoLock<BSSpinLock> guard(manager->lock);
+    BSAutoLock<BSSpinLock> guard(lock);
 
-    uint32_t count = manager->ActiveArray_iSize;
-    if (manager->uiCurrentMessageIndex >= count && index < count)
+    uint32_t count = ActiveArray_iSize;
+    if (uiCurrentMessageIndex >= count && index < count)
     {
-        Data* entry = &manager->ActiveArray_pBuffer[index];
+        Data* entry = &ActiveArray_pBuffer[index];
         if (HelpMessageManager_Data_IsInContext(entry))
         {
-            uint32_t iCurrentMessageGroup = manager->iCurrentMessageGroup;
+            uint32_t iCurrentMessageGroup = this->iCurrentMessageGroup;
             if (iCurrentMessageGroup == 0 || iCurrentMessageGroup == entry->generation)
             {
                 --entry->refCount;
                 entry->nextFree = 0;
-                manager->uiCurrentMessageIndex = index;
+                uiCurrentMessageIndex = index;
             }
         }
     }

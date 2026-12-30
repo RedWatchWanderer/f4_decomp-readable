@@ -103,6 +103,7 @@ struct NiControllerManager
     unsigned char m_bCumulative; // +0xa8
     uint8_t pada9[0x17];
     NiAVObjectPalette* m_spObjectPalette_m_pObject; // +0xc0
+    void CopyMembers(Object2* apArg2, void* apArg3);
 };
 
 struct Object2
@@ -198,19 +199,19 @@ void* NiControllerManager_AddSequence(void*, void*, void*, int);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void NiControllerManager_CopyMembers(NiControllerManager* apArg1, Object2* apArg2, void* apArg3)
+void NiControllerManager::CopyMembers(Object2* apArg2, void* apArg3)
 {
-    NiTimeController_CopyMembers(apArg1, apArg2, apArg3);
-    apArg2->ma8 = apArg1->m_bCumulative;
+    NiTimeController_CopyMembers(this, apArg2, apArg3);
+    apArg2->ma8 = m_bCumulative;
     int value9 = 0;
-    if (0 < apArg1->m_kSequenceArray_m_usSize)
+    if (0 < m_kSequenceArray_m_usSize)
     {
         int cur = 0;
         do
         {
-            if ((((void**)apArg1->m_kSequenceArray_m_pBase)[(unsigned int)cur]) != 0)
+            if ((((void**)m_kSequenceArray_m_pBase)[(unsigned int)cur]) != 0)
             {
-                Object3* sub = (Object3*)(((void**)apArg1->m_kSequenceArray_m_pBase)[(unsigned int)cur]);
+                Object3* sub = (Object3*)(((void**)m_kSequenceArray_m_pBase)[(unsigned int)cur]);
                 void* result2 = sub->vf26(apArg3);
                 if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
                 {
@@ -221,12 +222,12 @@ void NiControllerManager_CopyMembers(NiControllerManager* apArg1, Object2* apArg
                 NiControllerManager_AddSequence(apArg2, result2, BSFixedString_QEmptyString_empty, 0);
             }
             cur = cur + 1;
-        } while (((unsigned int)(cur)) < (unsigned int)apArg1->m_kSequenceArray_m_usSize);
+        } while (((unsigned int)(cur)) < (unsigned int)m_kSequenceArray_m_usSize);
         value9 = cur;
     }
-    if (apArg1->m_spObjectPalette_m_pObject != 0)
+    if (m_spObjectPalette_m_pObject != 0)
     {
-        Object5* result6 = apArg1->m_spObjectPalette_m_pObject->CreateClone(apArg3);
+        Object5* result6 = m_spObjectPalette_m_pObject->CreateClone(apArg3);
         if ((void*)apArg2->mc0 != (void*)result6)
         {
             Object6* value12 = apArg2->mc0;
@@ -728,7 +729,6 @@ public:
 };
 
 
-
 template <class T>
 class NiTObjectArray {
 public:
@@ -997,7 +997,6 @@ public:
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& aruiCRC, unsigned __int64 auiData, uint32_t auiSeed);
 }
-
 
 
 // Q14: layout stand-in for NiTObjectArray<NiPointer<NiControllerSequence> > (not used by this function)
@@ -2751,7 +2750,6 @@ class NiTimeController : public NiObject
 };
 
 
-
 template <class T>
 class NiTPrimitiveSet
 {
@@ -4211,7 +4209,6 @@ NiTArray_NiPointer_NiControllerSequence* ConstructNiTArray_NiPointer_NiControlle
 namespace ns_NiTObjectArray_NiPointer_NiControllerSequence_ctor {
 // NiTObjectArray<NiPointer<NiControllerSequence>>::NiTObjectArray(maxSize, growBy)
 // src: RTTI (vtables of NiTArray / NiTObjectArray for NiPointer<NiControllerSequence>)
-
 
 
 template <class T> class NiTNewInterface

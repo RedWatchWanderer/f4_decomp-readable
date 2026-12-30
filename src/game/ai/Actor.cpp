@@ -4442,12 +4442,13 @@ struct Actor
     uint8_t cFormType;
     uint8_t unk1b[0x1c0 - 0x1b];
     void* unk1c0;
+    void* GetPickUpSound(Actor* actor, bool abPickUp, bool abUse);
 };
 
 void* BGSPickupPutdownSounds_GetPutdownSound(void* actor, uint8_t flag);
 void* BGSPickupPutdownSounds_GetPickupSound(void* actor, uint8_t flag);
 
-void* Actor_GetPickUpSound(Actor* unused, Actor* actor, bool abPickUp, bool abUse)
+void*Actor::GetPickUpSound(Actor* actor, bool abPickUp, bool abUse)
 {
     if (actor != 0)
     {
@@ -6701,9 +6702,6 @@ public:
 };
 
 
-
-
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -6712,10 +6710,6 @@ class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
 class ExtraDataList;
-
-
-
-
 
 
 class BSMovementDataChangedEvent;
@@ -10409,34 +10403,35 @@ struct Actor {
     uint32_t EditorLocRot_z;
     Target* pEditorLocForm;    // 2f0
     Result* pEditorLocation;    // 2f8
+    void SetEditorLocation();
 };
 
 Fallback* TESObjectREFR_GetWorldSpace();
 Result* TESObjectCELL_GetLocation(Target* target);
 Result* TESWorldSpace_GetLocationForWorldCoord(Fallback* fallback, uint32_t* position);
 
-void Actor_SetEditorLocation(Actor* tracker)
+void Actor::SetEditorLocation()
 {
-    Target* target = tracker->pParentCell;
-    tracker->EditorLocCoord_x = tracker->data_Location_x;
-    tracker->EditorLocCoord_y = tracker->data_Location_y;
-    tracker->EditorLocCoord_z = tracker->data_Location_z;
-    tracker->EditorLocRot_x = tracker->data_Angle_x;
-    tracker->EditorLocRot_y = tracker->data_Angle_y;
-    tracker->EditorLocRot_z = tracker->data_Angle_z;
+    Target* target = pParentCell;
+    EditorLocCoord_x = data_Location_x;
+    EditorLocCoord_y = data_Location_y;
+    EditorLocCoord_z = data_Location_z;
+    EditorLocRot_x = data_Angle_x;
+    EditorLocRot_y = data_Angle_y;
+    EditorLocRot_z = data_Angle_z;
 
     Fallback* fallback = 0;
     if (target && (target->flags & 1)) {
-        tracker->pEditorLocForm = target;
+        pEditorLocForm = target;
     } else {
         fallback = TESObjectREFR_GetWorldSpace();
-        tracker->pEditorLocForm = (Target*)fallback;
+        pEditorLocForm = (Target*)fallback;
     }
 
     if (target)
-        tracker->pEditorLocation = TESObjectCELL_GetLocation(target);
+        pEditorLocation = TESObjectCELL_GetLocation(target);
     else if (fallback)
-        tracker->pEditorLocation = TESWorldSpace_GetLocationForWorldCoord(fallback, &tracker->EditorLocCoord_x);
+        pEditorLocation = TESWorldSpace_GetLocationForWorldCoord(fallback, &EditorLocCoord_x);
 }
 }   // namespace ns_Actor_SetEditorLocation
 
@@ -13342,6 +13337,7 @@ struct Actor {
     LOADED_REF_DATA* pLoadedData;
     uint8_t unkf8[0x320];
     TESRace* pRace;
+    void HandleSkyCellLoadedAreaChange();
 };
 
 extern void* TaskQueueInterface_pInstance;
@@ -13353,38 +13349,38 @@ extern "C" bool TES_IsCoordInLoadedArea(void* manager, NiPoint3* point);
 extern "C" void TaskQueueInterface_QueueHavokInit(void* manager, Actor* entity);
 extern "C" void TaskQueueInterface_QueueHavokDetach(void* manager, Actor* entity);
 
-void Actor_HandleSkyCellLoadedAreaChange(Actor* entity)
+void Actor::HandleSkyCellLoadedAreaChange()
 {
-    NiPoint3 point(entity->data_Location.x, entity->data_Location.y, entity->data_Location.z);
+    NiPoint3 point(data_Location.x, data_Location.y, data_Location.z);
     void* manager = tes_2;
     bool inside = TES_IsCoordInLoadedArea(manager, &point);
 
     if (inside)
     {
-        LOADED_REF_DATA* holder = entity->pLoadedData;
+        LOADED_REF_DATA* holder = pLoadedData;
         bool flag = false;
         if (holder)
             flag = (uint8_t)holder->flags & 1;
         if (!flag)
         {
-            if (!entity->vtable->unk460(entity))
+            if (!vtable->unk460(this))
                 return;
             void* target = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueHavokInit(target, entity);
+            TaskQueueInterface_QueueHavokInit(target, this);
         }
     }
     else
     {
-        LOADED_REF_DATA* holder = entity->pLoadedData;
+        LOADED_REF_DATA* holder = pLoadedData;
         bool flag = false;
         if (holder)
             flag = (uint8_t)holder->flags & 1;
         if (flag)
         {
-            if (((uint8_t)(entity->pRace->Data_iFlags >> 7) & 1) && entity->vtable->unk460(entity))
+            if (((uint8_t)(pRace->Data_iFlags >> 7) & 1) && vtable->unk460(this))
                 return;
             void* target = TaskQueueInterface_pInstance;
-            TaskQueueInterface_QueueHavokDetach(target, entity);
+            TaskQueueInterface_QueueHavokDetach(target, this);
         }
     }
 }
@@ -17299,7 +17295,6 @@ struct TypeData
 };
 
 
-
 struct Actor;
 
 struct ActorVTable
@@ -19663,8 +19658,6 @@ protected:
 };
 
 
-
-
 class ActorMagicCaster;
 class CastPowerItem;
 class BGSDialogueBranch;
@@ -19923,7 +19916,6 @@ namespace ns_Actor_IsDead {
 
 
 // Private stand-ins until include/ has the types.
-
 
 
 // src: RTTI (ActorState), members after CommonLibF4 Actor.h
@@ -23854,9 +23846,6 @@ class Actor;
 class TESIdleForm;
 
 
-
-
-
 template <unsigned IndexBits, unsigned AgeBits>
 class BSUntypedPointerHandle {
 public:
@@ -27532,7 +27521,6 @@ void Actor::Actor_SetFaceGenGeomHandle()
 namespace ns_Actor_ProcessInWater {
 
 
-
 class hknpWorld {
 public:
   char pad000[0x20];
@@ -28839,9 +28827,6 @@ namespace ns_Actor_SetupDismembermentGoreTransform {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 
-
-
-
 // src: PC_PDB_2019 NiPoint4::NiPoint4Struct
 
 struct NiPoint4Struct {
@@ -30105,6 +30090,7 @@ struct Actor
 {
     char pad000[0x58];
     Inner m_inner;  // 0x58
+    int GetActorAssistance();
 };
 
 // The object returned by the lookup.  src: reasoned name
@@ -30116,10 +30102,10 @@ struct Object
 
 // Computes the inner object's value for the looked-up argument.
 // src: reasoned name
-int Actor_GetActorAssistance(Actor* self)
+int Actor::GetActorAssistance()
 {
-    Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(self);
-    float value = self->m_inner.m_pVtbl->m_pfn8(&self->m_inner, obj->m_p40);
+    Object* obj = (Object*)BSTSingletonImplicit_ActorValue_QInstance(this);
+    float value = m_inner.m_pVtbl->m_pfn8(&m_inner, obj->m_p40);
     return (int)value;
 }
 }   // namespace ns_Actor_GetActorAssistance

@@ -967,6 +967,7 @@ struct Inner {
 struct TESObjectCELL {
     uint64_t pad[0x1a];
     uint8_t* pLoadedData;
+    void AddAnimatedRef(TESObjectREFR* apRef);
 };
 
 struct Key {
@@ -977,10 +978,10 @@ struct Key {
 Key* TESObjectREFR_GetHandle(TESObjectREFR* obj, void* out);
 void AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(void* table, const Key* key);
 
-void TESObjectCELL_AddAnimatedRef(TESObjectCELL* self, TESObjectREFR* apRef)
+void TESObjectCELL::AddAnimatedRef(TESObjectREFR* apRef)
 {
     ContextSlot context(0x67);
-    if (self->pLoadedData && apRef) {
+    if (pLoadedData && apRef) {
         Inner* first = (Inner*)apRef->v140();
         if (first) {
             Key key;
@@ -990,7 +991,7 @@ void TESObjectCELL_AddAnimatedRef(TESObjectCELL* self, TESObjectREFR* apRef)
             Inner* other = (Inner*)apRef->v140();
             void* obj = other->v4();
             if (obj) {
-                AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(self->pLoadedData + 0xf0, &key);
+                AddUnique_LOADED_CELL_DATA_AnimatedRefObject_BSTArrayHeapAllocator(pLoadedData + 0xf0, &key);
             }
         }
     }
@@ -2497,6 +2498,7 @@ struct TESObjectCELL
 {
     uint8_t unk00[0xd0];
     LOADED_CELL_DATA* pLoadedData;
+    void RemoveMovingRef(const ReferenceHandle& handle);
 };
 
 extern __declspec(thread) int32_t etMemContextS;
@@ -2515,13 +2517,13 @@ struct AllocationContext
     void Leave() { etMemContextS = previous; }
 };
 
-void TESObjectCELL_RemoveMovingRef(TESObjectCELL* tracker, const ReferenceHandle& handle)
+void TESObjectCELL::RemoveMovingRef(const ReferenceHandle& handle)
 {
     AllocationContext scope;
     scope.Enter(0x67);
-    uint32_t index = tracker->pLoadedData->FindPending(handle);
+    uint32_t index = pLoadedData->FindPending(handle);
     if (index != UINT32_MAX)
-        tracker->pLoadedData->RemovePendingAt(index);
+        pLoadedData->RemovePendingAt(index);
     scope.Leave();
 }
 }   // namespace ns_TESObjectCELL_RemoveMovingRef
@@ -3029,12 +3031,13 @@ struct QueuedCellAttachManager {
     void* unk40;
     void* unk48;
     uint32_t lock;
+    void Clear();
 };
 void QueuedCellAttachManager_ClearImpl(ClearableTable*);
 
-void QueuedCellAttachManager_Clear(QueuedCellAttachManager* object)
+void QueuedCellAttachManager::Clear()
 {
-    uint32_t* spinLock = &object->lock;
+    uint32_t* spinLock = &lock;
     uint32_t spinCount = 0;
     while (_InterlockedCompareExchange(spinLock, 1, 0) != 0)
     {
@@ -3049,7 +3052,7 @@ void QueuedCellAttachManager_Clear(QueuedCellAttachManager* object)
         }
     }
     _mm_mfence();
-    QueuedCellAttachManager_ClearImpl(reinterpret_cast<ClearableTable*>(object));
+    QueuedCellAttachManager_ClearImpl(reinterpret_cast<ClearableTable*>(this));
     if (spinLock != 0)
     {
         _mm_mfence();
@@ -3113,19 +3116,20 @@ struct QueuedCellAttachManager {
     uint32_t unk34;
     uint8_t unk38[0x10];
     ClearEntry* buckets;
+    void ClearImpl();
 };
 
 void BSTArray_Clear_QueuedNodeAttaches(void* obj, bool flag);
 void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_uint(uint32_t* key, uint32_t* value);
 
-void QueuedCellAttachManager_ClearImpl(QueuedCellAttachManager* table)
+void QueuedCellAttachManager::ClearImpl()
 {
-    BSTArray_Clear_QueuedNodeAttaches(&table->unk08, true);
+    BSTArray_Clear_QueuedNodeAttaches(&unk08, true);
 
-    ClearEntry* entry = table->buckets;
+    ClearEntry* entry = buckets;
     uint32_t remaining;
     if (entry != 0) {
-        remaining = table->count;
+        remaining = count;
         if (remaining != 0) {
             do {
                 --remaining;
@@ -3139,10 +3143,10 @@ void QueuedCellAttachManager_ClearImpl(QueuedCellAttachManager* table)
         }
     } else {
         remaining = 0;
-        table->count = 0;
+        count = 0;
     }
-    table->unk30 = table->count;
-    table->unk34 = table->count;
+    unk30 = count;
+    unk34 = count;
 }
 }   // namespace ns_QueuedCellAttachManager_ClearImpl
 
@@ -4412,9 +4416,6 @@ public:
         return (capacityAndFlags & inlineStorageFlag ? &inlineGraph : heapGraphs)[index];
     }
 };
-
-
-
 
 
 struct BSAnimationGraphEventQueueEntry {

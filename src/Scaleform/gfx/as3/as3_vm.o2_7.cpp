@@ -11254,6 +11254,7 @@ struct VM
     void* m2b8;
     void* m2c0;
     unsigned __int64 m2c8;
+    void UnregisterAllAbcFiles();
 };
 
 struct Object2
@@ -11266,35 +11267,35 @@ struct Object2
 extern Object2* Scaleform_Memory_pGlobalHeap;
 void Scaleform_GFx_AS3_VMAbcFile_UnRegister(void*);
 
-void Scaleform_GFx_AS3_VM_UnregisterAllAbcFiles(VM* apArg1)
+void VM::UnregisterAllAbcFiles()
 {
-    void* value = apArg1->m2c0;
-    unsigned char value2 = apArg1->m9;
+    void* value = m2c0;
+    unsigned char value2 = m9;
     unsigned __int64 value4 = 0;
-    apArg1->m9 = 1;
+    m9 = 1;
     unsigned __int64 cur = 0;
     if (value != 0)
     {
         do
         {
-            Scaleform_GFx_AS3_VMAbcFile_UnRegister(((void**)apArg1->m2b8)[cur]);
+            Scaleform_GFx_AS3_VMAbcFile_UnRegister(((void**)m2b8)[cur]);
             cur = cur + 1;
         } while (cur < (unsigned __int64)value);
     }
-    if ((unsigned __int64)apArg1->m2c0 > value4 && (unsigned __int64)(apArg1->m2c8 & -2) > value4)
+    if ((unsigned __int64)m2c0 > value4 && (unsigned __int64)(m2c8 & -2) > value4)
     {
-        void* ptr = apArg1->m2b8;
+        void* ptr = m2b8;
         if (ptr != 0)
         {
             Object2* obj = Scaleform_Memory_pGlobalHeap;
             void** vt = (void**)obj->m0;
             ((void(*)(void*, void*))vt[0x0c])(obj, ptr);
-            apArg1->m2b8 = 0;
+            m2b8 = 0;
         }
-        apArg1->m2c8 = 0;
+        m2c8 = 0;
     }
-    (&apArg1->m2c0)[0] = 0;
-    apArg1->m9 = value2;
+    (&m2c0)[0] = 0;
+    m9 = value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_VM_UnregisterAllAbcFiles
 
@@ -12975,21 +12976,22 @@ struct LinearHeap
     uint64_t unknown008;
     uint8_t unknown010[8];
     PageType* unknown018;
+    void allocPage(uint64_t size);
 };
 
-void Scaleform_Render_LinearHeap_allocPage(LinearHeap* object, uint64_t size)
+void LinearHeap::allocPage(uint64_t size)
 {
-    uint64_t oldPointer = object->unknown018->unknown000;
+    uint64_t oldPointer = unknown018->unknown000;
     if (oldPointer != 0)
-        object->unknown000->unknown060(oldPointer);
+        unknown000->unknown060(oldPointer);
 
-    uint64_t granularity = object->unknown008;
+    uint64_t granularity = unknown008;
     uint64_t aligned = ((size + granularity - 1) / granularity) * granularity;
-    uint64_t result = object->unknown000->unknown050(aligned, 0);
+    uint64_t result = unknown000->unknown050(aligned, 0);
 
-    object->unknown018->pFree = result;
-    object->unknown018->unknown000 = result;
-    object->unknown018->unknown008 = object->unknown018->unknown000 + aligned;
+    unknown018->pFree = result;
+    unknown018->unknown000 = result;
+    unknown018->unknown008 = unknown018->unknown000 + aligned;
 }
 }   // namespace ns_Scaleform_Render_LinearHeap_allocPage
 

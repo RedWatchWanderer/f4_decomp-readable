@@ -142,28 +142,29 @@ struct InputEventsQueue
     uint8_t unk00[0x1f40];
     uint64_t head;
     uint64_t tail;
+    uint8_t* AddEmptyQueueEntry();
 };
 
-uint8_t* Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry(InputEventsQueue* buffer)
+uint8_t*InputEventsQueue::AddEmptyQueueEntry()
 {
-    if (buffer->tail == 0x64)
+    if (this->tail == 0x64)
     {
-        ++buffer->head;
-        uint64_t next = buffer->head;
-        buffer->tail = 0x63;
+        ++head;
+        uint64_t next = head;
+        this->tail = 0x63;
         if (next == 0x64)
             next = 0;
-        buffer->head = next;
+        head = next;
     }
 
-    uint64_t tail = buffer->tail;
-    uint64_t index = buffer->head + tail;
+    uint64_t tail = this->tail;
+    uint64_t index = head + tail;
     if (index >= 0x64)
         index -= 0x64;
 
-    buffer->tail = tail + 1;
+    this->tail = tail + 1;
 
-    return (uint8_t*)buffer + index * 0x50;
+    return (uint8_t*)this + index * 0x50;
 }
 }   // namespace ns_Scaleform_GFx_InputEventsQueue_AddEmptyQueueEntry
 

@@ -595,7 +595,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-
 struct InterpArrayItem {
     RefCounted* ptr;
     char pad08[0x18];
@@ -1798,7 +1797,6 @@ protected:
 class BSAnimNote;
 
 
-
 // src: PC_PDB_2019 (class layout)
 class NiControllerSequence : public NiObject {
 public:
@@ -2328,7 +2326,6 @@ struct IDTag;
 struct InterpArrayItem;
 
 
-
 struct BlendItem
 {
     char data[0x48];
@@ -2813,10 +2810,6 @@ namespace ns_NiControllerSequence_InterpArrayItem_IsEqual {
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
 
-
-
-
-
 // src: PDB 1.10.155 (the nested InterpArrayItem: members, IsEqual and its parameter)
 class NiControllerSequence
 {
@@ -2892,6 +2885,7 @@ struct NiControllerSequence {
     InterpArrayItem*           m_pkInterpArray;   // 0x20: entry array
     unsigned __int64 m_pkIDTagArray;   // 0x28
     float            m_fSeqWeight;     // 0x30: float passed to the virtual call
+    void AttachInterpolators(char flag);
 };
 
 // Stand-in for the object reached through Entry::field10; only slot 0x1e0 is known.
@@ -2964,20 +2958,20 @@ extern float real_3f800000;
 // Walks the entry array. For every live entry the selector byte picks the index passed to
 // the entry's virtual slot 0x1e0; a selector of 0xff falls back to the incoming flag. The
 // call result is kept in the entry's own byte.
-void NiControllerSequence_AttachInterpolators(NiControllerSequence* self, char flag)
+void NiControllerSequence::AttachInterpolators(char flag)
 {
     unsigned i = 0;
-    if (i < self->m_uiArraySize) {
+    if (i < m_uiArraySize) {
         float scale = real_3f800000;
         do {
-            InterpArrayItem* e = &self->m_pkInterpArray[i];
+            InterpArrayItem* e = &m_pkInterpArray[i];
             if (e->m_spInterpolator && e->m_pkBlendInterp) {
                 int idx = e->m_ucPriority == 0xff ? flag : e->m_ucPriority;
-                e->m_ucBlendIdx = ((SlotHolder*)e->m_pkBlendInterp)->vm60(e->m_spInterpolator, self->m_fSeqWeight,
+                e->m_ucBlendIdx = ((SlotHolder*)e->m_pkBlendInterp)->vm60(e->m_spInterpolator, m_fSeqWeight,
                                                           (unsigned char)idx, scale);
             }
             ++i;
-        } while (i < self->m_uiArraySize);
+        } while (i < m_uiArraySize);
     }
 }
 }   // namespace ns_NiControllerSequence_AttachInterpolators
@@ -3154,14 +3148,16 @@ class NiControllerSequence
 public:
     uint8_t unknown000[0x80];
     NiControllerSequence* m_pkPartnerSequence;
+public:
+    bool VerifyDependencies(NiControllerSequence* node);
 };
 
-bool NiControllerSequence_VerifyDependencies(NiControllerSequence* object, NiControllerSequence* node)
+bool NiControllerSequence::VerifyDependencies(NiControllerSequence* node)
 {
     NiControllerSequence* current = node->m_pkPartnerSequence;
     while (current != NULL)
     {
-        if (current == object)
+        if (current == this)
             return false;
         current = current->m_pkPartnerSequence;
     }
@@ -4394,28 +4390,29 @@ struct IDTag {
     BSFixedString field10;
     BSFixedString field18;
     BSFixedString field20;
+    void ClearValues();
 };
 
 BSFixedString* BSFixedString_ctor_char(BSFixedString* self, const char* text);
 void BSFixedString_dtor(BSFixedString* self);
 void BSFixedString_operator_assign_2(void* target, const BSFixedString* value);
 
-void NiControllerSequence_IDTag_ClearValues(IDTag* target)
+void IDTag::ClearValues()
 {
     BSFixedString temp;
-    BSFixedString_operator_assign_2(target, BSFixedString_ctor_char(&temp, 0));
+    BSFixedString_operator_assign_2(this, BSFixedString_ctor_char(&temp, 0));
     BSFixedString_dtor(&temp);
 
-    BSFixedString_operator_assign_2(&target->field8, BSFixedString_ctor_char(&temp, 0));
+    BSFixedString_operator_assign_2(&field8, BSFixedString_ctor_char(&temp, 0));
     BSFixedString_dtor(&temp);
 
-    BSFixedString_operator_assign_2(&target->field10, BSFixedString_ctor_char(&temp, 0));
+    BSFixedString_operator_assign_2(&field10, BSFixedString_ctor_char(&temp, 0));
     BSFixedString_dtor(&temp);
 
-    BSFixedString_operator_assign_2(&target->field18, BSFixedString_ctor_char(&temp, 0));
+    BSFixedString_operator_assign_2(&field18, BSFixedString_ctor_char(&temp, 0));
     BSFixedString_dtor(&temp);
 
-    BSFixedString_operator_assign_2(&target->field20, BSFixedString_ctor_char(&temp, 0));
+    BSFixedString_operator_assign_2(&field20, BSFixedString_ctor_char(&temp, 0));
     BSFixedString_dtor(&temp);
 }
 }   // namespace ns_NiControllerSequence_IDTag_ClearValues
@@ -4637,6 +4634,7 @@ struct IDTag {
     void* m_kAVObjectName;                        // 0x00
     uint64_t m_kPropertyType;                // 0x08
     BSFixedString m_kCtlrType;       // 0x10
+    bool IsTreadController();
 };
 
 extern uint32_t NiControllerSequence_IDTag_IsTreadController_local_static_guard;          // one-time initialization flag
@@ -4646,7 +4644,7 @@ extern char atexit_NiControllerSequence_IDTag_IsTreadController_pc[];           
 void atexit_atonexit(void* manager);
 
 // Returns whether this controller's name is the "BSTreadTransfController" singleton.
-bool NiControllerSequence_IDTag_IsTreadController(IDTag* self)
+bool IDTag::IsTreadController()
 {
     uint32_t flags = NiControllerSequence_IDTag_IsTreadController_local_static_guard;
     if (!(flags & 1)) {
@@ -4654,7 +4652,7 @@ bool NiControllerSequence_IDTag_IsTreadController(IDTag* self)
         NiControllerSequence_IDTag_IsTreadController_pc.BSFixedString_ctor_char("BSTreadTransfController");
         atexit_atonexit(atexit_NiControllerSequence_IDTag_IsTreadController_pc);
     }
-    return NiControllerSequence_IDTag_IsTreadController_pc.data == self->m_kCtlrType.data;
+    return NiControllerSequence_IDTag_IsTreadController_pc.data == m_kCtlrType.data;
 }
 }   // namespace ns_NiControllerSequence_IDTag_IsTreadController
 
@@ -4680,13 +4678,14 @@ struct PointerList {
 struct NiControllerManager {
     char pad[0x60];
     PointerList m_kActiveSequences;
+    void NotifySequenceActivate(NiControllerSequence* item);
 };
 
 void NiTSet_Realloc_NiTMallocInterface(PointerList* list, uint32_t newCapacity);
 
-void NiControllerManager_NotifySequenceActivate(NiControllerManager* self, NiControllerSequence* item)
+void NiControllerManager::NotifySequenceActivate(NiControllerSequence* item)
 {
-    PointerList* list = &self->m_kActiveSequences;
+    PointerList* list = &m_kActiveSequences;
     if (list->Find(item) != 0xFFFFFFFF) {
         return;
     }

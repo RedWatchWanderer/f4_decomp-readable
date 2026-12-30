@@ -51012,7 +51012,7 @@
 },
 {
 "address":"0x141739a80",
-"symbol":"?hknpManifoldStatusEvent_getStatusAsString@ns_hknpManifoldStatusEvent_getStatusAsString@@YAPEAXPEBUhknpManifoldStatusEvent@1@@Z",
+"symbol":"?getStatusAsString@hknpManifoldStatusEvent@ns_hknpManifoldStatusEvent_getStatusAsString@@QEBAPEAXXZ",
 "size":16
 },
 {
@@ -53910,7 +53910,7 @@
 },
 {
 "address":"0x1419d2140",
-"symbol":"?hknpCompositeCompositeTimers_exportTimers@ns_hknpCompositeCompositeTimers_exportTimers@@YAXPEAUhknpCompositeCompositeTimers@1@PEAUhkMonitorStream@1@@Z",
+"symbol":"?exportTimers@hknpCompositeCompositeTimers@ns_hknpCompositeCompositeTimers_exportTimers@@QEAAXPEAUhkMonitorStream@2@@Z",
 "size":728
 },
 {
@@ -61375,7 +61375,7 @@
 },
 {
 "address":"0x141f93390",
-"symbol":"?hknpBridgeConstraintAtom_init@ns_hknpBridgeConstraintAtom_init@@YAXPEAUhknpBridgeConstraintAtom@1@PEAUhkpConstraintData@1@_N@Z",
+"symbol":"?init@hknpBridgeConstraintAtom@ns_hknpBridgeConstraintAtom_init@@QEAAXPEAUhkpConstraintData@2@_N@Z",
 "size":54
 },
 {
@@ -61390,7 +61390,7 @@
 },
 {
 "address":"0x141f93510",
-"symbol":"?hknpMalleableConstraintData_setStrength@ns_hknpMalleableConstraintData_setStrength@@YAXPEAUhknpMalleableConstraintData@1@M@Z",
+"symbol":"?setStrength@hknpMalleableConstraintData@ns_hknpMalleableConstraintData_setStrength@@QEAAXM@Z",
 "size":6
 },
 {
@@ -66263,7 +66263,7 @@
 },
 {
 "address":"0x1418fbc80",
-"symbol":"?hknpNarrowPhaseWriters_init@ns_hknpNarrowPhaseWriters_init@@YAXPEAUhknpNarrowPhaseWriters@1@AEBUhknpSimulationThreadContext@1@PEAUThreadData@1@PEAUThreadOutput@1@H@Z",
+"symbol":"?init@hknpNarrowPhaseWriters@ns_hknpNarrowPhaseWriters_init@@QEAAXAEBUhknpSimulationThreadContext@2@PEAUThreadData@2@PEAUThreadOutput@2@H@Z",
 "size":296
 },
 {
@@ -68529,7 +68529,7 @@
 },
 {
 "address":"0x141764b90",
-"symbol":"?hknpSolverInfo_setMaxTimDistance@ns_hknpSolverInfo_setMaxTimDistance@@YAXPEAUhknpSolverInfo@1@M@Z",
+"symbol":"?setMaxTimDistance@hknpSolverInfo@ns_hknpSolverInfo_setMaxTimDistance@@QEAAXM@Z",
 "size":56
 }
 ],
@@ -75718,7 +75718,7 @@
 },
 {
 "address":"0x141750290",
-"symbol":"?hknpShapeManager_MutableShapeInfo_deinit@ns_hknpShapeManager_MutableShapeInfo_deinit@@YAXPEAUMutableShapeInfo@1@@Z",
+"symbol":"?deinit@MutableShapeInfo@ns_hknpShapeManager_MutableShapeInfo_deinit@@QEAAXXZ",
 "size":92
 },
 {
@@ -75728,7 +75728,7 @@
 },
 {
 "address":"0x141750320",
-"symbol":"?hknpShapeManager_MutableShapeInfo_onShapeDestroyed@ns_hknpShapeManager_MutableShapeInfo_onShapeDestroyed@@YAPEAXPEAUMutableShapeInfo@1@@Z",
+"symbol":"?onShapeDestroyed@MutableShapeInfo@ns_hknpShapeManager_MutableShapeInfo_onShapeDestroyed@@QEAAPEAXXZ",
 "size":27
 },
 {
@@ -76001,7 +76001,7 @@
 "functions":[
 {
 "address":"0x141884710",
-"symbol":"?hknpEaseConstraintsAction_loosenConstraints@ns_hknpEaseConstraintsAction_loosenConstraints@@YAPEAXPEAUhknpEaseConstraintsAction@1@PEAX@Z",
+"symbol":"?loosenConstraints@hknpEaseConstraintsAction@ns_hknpEaseConstraintsAction_loosenConstraints@@QEAAPEAXPEAX@Z",
 "size":29
 },
 {
@@ -76289,7 +76289,7 @@
 },
 {
 "address":"0x1414d5960",
-"symbol":"?hknpActionManagerEx_onWorldShifted@ns_hknpActionManagerEx_onWorldShifted@@YAXPEAUhknpActionManagerEx@1@_KPEAX@Z",
+"symbol":"?onWorldShifted@hknpActionManagerEx@ns_hknpActionManagerEx_onWorldShifted@@QEAAX_KPEAX@Z",
 "size":97
 },
 {
@@ -77205,7 +77205,7 @@
 },
 {
 "address":"0x141f8c7b0",
-"symbol":"?hknpGunProjectile_update@ns_hknpGunProjectile_update@@YAXPEAUhknpGunProjectile@1@PEAVhknpWorld@1@M@Z",
+"symbol":"?update@hknpGunProjectile@ns_hknpGunProjectile_update@@QEAAXPEAVhknpWorld@2@M@Z",
 "size":28
 },
 {
@@ -79592,7 +79592,7 @@
 },
 {
 "address":"0x141f93e60",
-"symbol":"?hknpPhysicsSceneData_getBodySystem@ns_hknpPhysicsSceneData_getBodySystem@@YAPEAUSegment@1@PEBUhknpPhysicsSceneData@1@PEAH@Z",
+"symbol":"?getBodySystem@hknpPhysicsSceneData@ns_hknpPhysicsSceneData_getBodySystem@@QEBAPEAUSegment@2@PEAH@Z",
 "size":96
 },
 {
@@ -87810,7 +87810,7 @@
 },
 {
 "address":"0x1414987e0",
-"symbol":"?Json_Value_isUInt64@ns_Json_Value_isUInt64@@YA_NPEBUValue@1@@Z",
+"symbol":"?isUInt64@Value@ns_Json_Value_isUInt64@@QEBA_NXZ",
 "size":125
 },
 {
@@ -88401,7 +88401,7 @@
 },
 {
 "address":"0x1414a2910",
-"symbol":"?Json_StyledStreamWriter_write@ns_Json_StyledStreamWriter_write@@YAXPEAUStyledStreamWriter@1@_K1@Z",
+"symbol":"?write@StyledStreamWriter@ns_Json_StyledStreamWriter_write@@QEAAX_K0@Z",
 "size":158
 },
 {

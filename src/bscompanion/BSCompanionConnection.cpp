@@ -215,7 +215,6 @@ extern "C" __declspec(dllimport) int __stdcall ReleaseSemaphore(void* hSemaphore
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* hObject);
 
 
-
 struct BSByteBuffer  // src: PDB 1.10.155
 {
     unsigned char opaque[0x30];
@@ -958,6 +957,7 @@ struct BSCompanionConnection
     std::aligned_storage<0x28, 8>::type settingsState;
     BSSpinLock ReceptionQueueLock;
     SettingsTree ReceptionQueue;
+    void QueueReceivedMessage(const char* begin, const char* end);
 };
 
 void Json_Value_ctor_ValueType(Value* value, uint32_t type);
@@ -969,7 +969,7 @@ void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 void BSTList_Json_Value_BSTListHeapAllocator_AddBack(SettingsTree* tree, const Value* root);
 void Json_Value_dtor(Value* value);
 
-void BSCompanionConnection_QueueReceivedMessage(BSCompanionConnection* settings, const char* begin, const char* end)
+void BSCompanionConnection::QueueReceivedMessage(const char* begin, const char* end)
 {
     struct ParseState
     {
@@ -982,9 +982,9 @@ void BSCompanionConnection_QueueReceivedMessage(BSCompanionConnection* settings,
     Json_Reader_dtor(&parse.reader);
     if (parsed)
     {
-        BSSpinLock* lock = &settings->ReceptionQueueLock;
+        BSSpinLock* lock = &ReceptionQueueLock;
         BSSpinLock_Lock(lock, 0);
-        BSTList_Json_Value_BSTListHeapAllocator_AddBack(&settings->ReceptionQueue, &parse.root);
+        BSTList_Json_Value_BSTListHeapAllocator_AddBack(&ReceptionQueue, &parse.root);
         if (lock)
         {
             lock->Release();

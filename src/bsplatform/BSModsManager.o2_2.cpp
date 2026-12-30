@@ -2357,13 +2357,14 @@ extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsig
 struct BSModsManager
 {
     void* pParent;
+    void OnDeleteUGC(unsigned long long a_id, void* a_unused, void* a_response, void* a_extra);
 };
 
-void BSPlatform_BSModsManager_OnDeleteUGC(BSModsManager* a_self, unsigned long long a_id, void* a_unused,
+void BSModsManager::OnDeleteUGC(unsigned long long a_id, void* a_unused,
                    void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
+    BSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -2373,7 +2374,7 @@ void BSPlatform_BSModsManager_OnDeleteUGC(BSModsManager* a_self, unsigned long l
                 request->callback(result, a_id);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, a_id);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnDeleteUGC
@@ -3136,15 +3137,16 @@ extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsig
 struct BSModsManager
 {
     void* pParent;
+    void OnRateContent(unsigned long long a_id, void* a_unused, void* a_response, void* a_extra);
 };
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSPlatform_BSModsManager_OnRateContent(BSModsManager* a_self, unsigned long long a_id, void* a_unused,
+void BSModsManager::OnRateContent(unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->pParent, a_id);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(pParent, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3154,7 +3156,7 @@ void BSPlatform_BSModsManager_OnRateContent(BSModsManager* a_self, unsigned long
                 request->callback(result, a_id);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->pParent, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(pParent, a_id);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnRateContent
@@ -3197,15 +3199,16 @@ extern "C" void BSPlatform_BSBethesdaPlatform_DeleteRequest(void* manager, unsig
 struct BSModsManager
 {
     void* manager;
+    void OnFlagContent(unsigned long long a_id, void* a_unused, void* a_response, void* a_extra);
 };
 
 // Finishes the request a_id: runs the callback if one is registered, then drops
 // the request from the manager.  src: RTTI (the cast in the original).
-void BSPlatform_BSModsManager_OnFlagContent(BSModsManager* a_self, unsigned long long a_id, void* a_unused,
+void BSModsManager::OnFlagContent(unsigned long long a_id, void* a_unused,
                  void* a_response, void* a_extra)
 {
     BSPlatform_BSBNetLogger_SubmitResponseForLogging_HttpResponseInfo(a_id, a_response, a_extra);
-    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(a_self->manager, a_id);
+    LocalBSAsyncRequestBase* base = BSPlatform_BSBethesdaPlatform_GetRequest(manager, a_id);
     if (base) {
         ResultRequest* request = (ResultRequest*)RTDynamicCast(base, 0, (const void*)BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor,
                                                               (const void*)BSPlatform_BSAsyncRequest, 0);
@@ -3215,7 +3218,7 @@ void BSPlatform_BSModsManager_OnFlagContent(BSModsManager* a_self, unsigned long
                 request->callback(result, a_id);
             }
         }
-        BSPlatform_BSBethesdaPlatform_DeleteRequest(a_self->manager, a_id);
+        BSPlatform_BSBethesdaPlatform_DeleteRequest(manager, a_id);
     }
 }
 }   // namespace ns_BSPlatform_BSModsManager_OnFlagContent

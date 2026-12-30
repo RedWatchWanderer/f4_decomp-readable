@@ -123,15 +123,16 @@ struct ImageSpaceShaderParam
 	char pad3c[0x4];
 	unsigned __int64 pfPixelConstantGroup;
 	unsigned int iPSize;
+    void ClearConstantGroup();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void ImageSpaceShaderParam_ClearConstantGroup(ImageSpaceShaderParam* apThis)
+void ImageSpaceShaderParam::ClearConstantGroup()
 {
-	unsigned __int64 u302 = apThis->pfVertexConstantGroup;
+	unsigned __int64 u302 = pfVertexConstantGroup;
 	if (u302)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -139,10 +140,10 @@ void ImageSpaceShaderParam_ClearConstantGroup(ImageSpaceShaderParam* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
-	apThis->pfVertexConstantGroup = 0;
-	apThis->iVSize = 0;
+	pfVertexConstantGroup = 0;
+	iVSize = 0;
 	}
-	unsigned __int64 u402 = apThis->pfPixelConstantGroup;
+	unsigned __int64 u402 = pfPixelConstantGroup;
 	if (u402)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
@@ -150,8 +151,8 @@ void ImageSpaceShaderParam_ClearConstantGroup(ImageSpaceShaderParam* apThis)
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u402, false);
-	apThis->pfPixelConstantGroup = 0;
-	apThis->iPSize = 0;
+	pfPixelConstantGroup = 0;
+	iPSize = 0;
 	}
 }
 }   // namespace ns_ImageSpaceShaderParam_ClearConstantGroup

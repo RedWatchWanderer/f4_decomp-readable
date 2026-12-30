@@ -963,6 +963,7 @@ struct BSShader
     int ComputeShaderMap_uiLastFree;
     uint8_t padf8[0x10];
     Object6* ComputeShaderMap_pTable;
+    void DeleteShaders();
 };
 
 struct Object2
@@ -1002,13 +1003,13 @@ extern "C" void BSGraphics_Renderer_DestroyShader_DomainShader(void*, void*);
 extern "C" void BSGraphics_Renderer_DestroyShader_PixelShader(void*, void*);
 extern "C" void BSGraphics_Renderer_DestroyShader_ComputeShader(void*, void*);
 
-void BSShader_DeleteShaders(BSShader* apArg1)
+void BSShader::DeleteShaders()
 {
-    Object2* value2 = apArg1->VertexShaderMap_pTable;
+    Object2* value2 = VertexShaderMap_pTable;
     int value3 = 0;
     if (value2 != 0)
     {
-        int value4 = apArg1->VertexShaderMap_uiSize;
+        int value4 = VertexShaderMap_uiSize;
         if (value4 != 0)
         {
             do
@@ -1025,17 +1026,17 @@ void BSShader_DeleteShaders(BSShader* apArg1)
     }
     else
     {
-        (&apArg1->VertexShaderMap_uiSize)[0] = value3;
+        (&VertexShaderMap_uiSize)[0] = value3;
     }
-    int value5 = apArg1->VertexShaderMap_uiSize;
-    (&apArg1->VertexShaderMap_uiFree)[0] = value5;
-    (&apArg1->VertexShaderMap_uiLastFree)[0] = value5;
-    if (apArg1->HullShaderMap_pTable != 0)
+    int value5 = VertexShaderMap_uiSize;
+    (&VertexShaderMap_uiFree)[0] = value5;
+    (&VertexShaderMap_uiLastFree)[0] = value5;
+    if (HullShaderMap_pTable != 0)
     {
-        int value7 = apArg1->HullShaderMap_uiSize;
+        int value7 = HullShaderMap_uiSize;
         if (value7 != 0)
         {
-            Object3* value6 = (Object3*)((uint8_t*)apArg1->HullShaderMap_pTable + 0x10);
+            Object3* value6 = (Object3*)((uint8_t*)HullShaderMap_pTable + 0x10);
             do
             {
                 value7--;
@@ -1050,17 +1051,17 @@ void BSShader_DeleteShaders(BSShader* apArg1)
     }
     else
     {
-        (&apArg1->HullShaderMap_uiSize)[0] = value3;
+        (&HullShaderMap_uiSize)[0] = value3;
     }
-    int value8 = apArg1->HullShaderMap_uiSize;
-    (&apArg1->HullShaderMap_uiFree)[0] = value8;
-    (&apArg1->HullShaderMap_uiLastFree)[0] = value8;
-    if (apArg1->DomainShaderMap_pTable != 0)
+    int value8 = HullShaderMap_uiSize;
+    (&HullShaderMap_uiFree)[0] = value8;
+    (&HullShaderMap_uiLastFree)[0] = value8;
+    if (DomainShaderMap_pTable != 0)
     {
-        int value10 = apArg1->DomainShaderMap_uiSize;
+        int value10 = DomainShaderMap_uiSize;
         if (value10 != 0)
         {
-            Object4* value9 = (Object4*)((uint8_t*)apArg1->DomainShaderMap_pTable + 0x10);
+            Object4* value9 = (Object4*)((uint8_t*)DomainShaderMap_pTable + 0x10);
             do
             {
                 value10--;
@@ -1075,17 +1076,17 @@ void BSShader_DeleteShaders(BSShader* apArg1)
     }
     else
     {
-        (&apArg1->DomainShaderMap_uiSize)[0] = value3;
+        (&DomainShaderMap_uiSize)[0] = value3;
     }
-    int value11 = apArg1->DomainShaderMap_uiSize;
-    (&apArg1->DomainShaderMap_uiFree)[0] = value11;
-    (&apArg1->DomainShaderMap_uiLastFree)[0] = value11;
-    if (apArg1->PixelShaderMap_pTable != 0)
+    int value11 = DomainShaderMap_uiSize;
+    (&DomainShaderMap_uiFree)[0] = value11;
+    (&DomainShaderMap_uiLastFree)[0] = value11;
+    if (PixelShaderMap_pTable != 0)
     {
-        int value13 = apArg1->PixelShaderMap_uiSize;
+        int value13 = PixelShaderMap_uiSize;
         if (value13 != 0)
         {
-            Object5* value12 = apArg1->PixelShaderMap_pTable;
+            Object5* value12 = PixelShaderMap_pTable;
             do
             {
                 value13--;
@@ -1100,17 +1101,17 @@ void BSShader_DeleteShaders(BSShader* apArg1)
     }
     else
     {
-        (&apArg1->PixelShaderMap_uiSize)[0] = value3;
+        (&PixelShaderMap_uiSize)[0] = value3;
     }
-    int value14 = apArg1->PixelShaderMap_uiSize;
-    (&apArg1->PixelShaderMap_uiFree)[0] = value14;
-    (&apArg1->PixelShaderMap_uiLastFree)[0] = value14;
-    if (apArg1->ComputeShaderMap_pTable != 0)
+    int value14 = PixelShaderMap_uiSize;
+    (&PixelShaderMap_uiFree)[0] = value14;
+    (&PixelShaderMap_uiLastFree)[0] = value14;
+    if (ComputeShaderMap_pTable != 0)
     {
-        int value16 = apArg1->ComputeShaderMap_uiSize;
+        int value16 = ComputeShaderMap_uiSize;
         if (value16 != 0)
         {
-            Object6* value15 = apArg1->ComputeShaderMap_pTable;
+            Object6* value15 = ComputeShaderMap_pTable;
             do
             {
                 value16--;
@@ -1125,11 +1126,11 @@ void BSShader_DeleteShaders(BSShader* apArg1)
     }
     else
     {
-        (&apArg1->ComputeShaderMap_uiSize)[0] = value3;
+        (&ComputeShaderMap_uiSize)[0] = value3;
     }
-    int value17 = apArg1->ComputeShaderMap_uiSize;
-    (&apArg1->ComputeShaderMap_uiFree)[0] = value17;
-    (&apArg1->ComputeShaderMap_uiLastFree)[0] = value17;
+    int value17 = ComputeShaderMap_uiSize;
+    (&ComputeShaderMap_uiFree)[0] = value17;
+    (&ComputeShaderMap_uiLastFree)[0] = value17;
 }
 }   // namespace ns_BSShader_DeleteShaders
 

@@ -298,7 +298,9 @@ struct PipObject {
 struct PipCollection { void* methods; uint64_t id, owner; PipObject** objects; };
 struct PipDataManager { unsigned char otherGroups[0x170]; PipCollection* activeEffects; };
 extern PipDataManager* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-struct PipboyStatsMenu { void* methods; MovieValue* display; };
+    struct PipboyStatsMenu { void* methods; MovieValue* display;
+    void UpdateActiveEffects();
+};
 struct BSString {
     char* text;
     uint16_t length, capacity;
@@ -339,11 +341,11 @@ struct AllocationContext {
     void Enter(int32_t context) { previous = etMemContextS; etMemContextS = context; }
     void Leave() { etMemContextS = previous; }
 };
-void PipboyStatsMenu_UpdateActiveEffects(PipboyStatsMenu* menu) {
+void PipboyStatsMenu::UpdateActiveEffects() {
     AllocationContext allocation;
     allocation.Enter(0x44);
     MovieValue active;
-    MovieValue* display = menu->display;
+    MovieValue* display = this->display;
     Scaleform_GFx_Value_ObjectInterface_GetMember(display->objectInterface, display->data.object, "ActiveEffects", &active, (display->type & MovieValue::Mask) == MovieValue::Display);
     if ((active.type & MovieValue::Mask) == MovieValue::Array) {
         Scaleform_GFx_Value_ObjectInterface_RemoveElements(active.objectInterface, active.data.object, 0, -1);

@@ -813,6 +813,7 @@ struct BGSLocation
     volatile int iLoadedCount; // 0x108
     char pad10C[0x1C];
     BSSpinLock LocLoadedLock;  // 0x128
+    void LoadLocation();
 };
 
 // Holds the location's spin lock.
@@ -830,19 +831,19 @@ struct GuardHolder
 };
 
 // BGSLocation::LoadLocation  // src: PDB 1.10.155
-void BGSLocation_LoadLocation(BGSLocation* apLocation)
+void BGSLocation::LoadLocation()
 {
     GuardHolder guard;
-    LockHolder holder(apLocation);
+    LockHolder holder(this);
 
     BSSpinLock_Lock(holder.lock, nullptr);
 
-    if (++apLocation->iLoadedCount == 1)
-        BGSLocation_HandleLocationLoad(apLocation);
+    if (++iLoadedCount == 1)
+        BGSLocation_HandleLocationLoad(this);
 
-    BGSLocation* pParentLoc = apLocation->pParentLoc;
+    BGSLocation* pParentLoc = this->pParentLoc;
     if (pParentLoc != nullptr)
-        BGSLocation_LoadLocation(pParentLoc);
+        pParentLoc->LoadLocation();
 
     if (holder.lock != nullptr)
     {
@@ -2452,7 +2453,6 @@ void BGSLocation::RemoveLocationLink(const BGSLocation &arLoc1,
 namespace ns_BGSLocation_AreLocationsLinked {
 
 
-
 // BSTTuple<unsigned int, unsigned int>  // src: PDB 1.10.155
 struct LocPair {
     uint32_t first;                 // +0x00
@@ -2772,7 +2772,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 
-
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 void BSTScatterTableKernel_NoOpFunctor_SpecialRefMetaData(uint32_t& formID, SpecialRefMetaData& metadata);
@@ -3081,7 +3080,6 @@ public:
 
     uint8_t pad08[0x20 - 0x08];
 };
-
 
 
 class BGSLocation : public TESForm
@@ -5713,7 +5711,6 @@ public:
 };
 
 
-
 // A location.  src: RTTI
 
 // An encounter zone.  src: RTTI; layout src: modding community (CommonLibF4 ENCOUNTER_ZONE_DATA, location at +0x28)
@@ -5941,8 +5938,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
-
 
 
 // A hash table: form ids to special reference data.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,

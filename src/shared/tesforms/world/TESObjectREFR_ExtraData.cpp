@@ -1235,7 +1235,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019 (BaseExtraList)
 class BaseExtraList
 {
@@ -2182,7 +2181,6 @@ public:
 };
 
 
-
 class TESObjectREFR;
 
 // src: PC_PDB_2019 (ExtraDataList)
@@ -2525,6 +2523,7 @@ struct TESObjectREFR
     uintptr_t referenceDataF0;
     uintptr_t referenceDataF8;
     ExtraDataList* spExtraList;
+    InstanceData* GetEncounterZone();
 };
 
 InstanceData* ExtraDataList_GetEncounterZone(ExtraDataList* list);
@@ -2535,23 +2534,23 @@ ObjectInstance* TESWorldSpace_GetLocationForWorldCoord(ObjectTemplate* objectTem
 InstanceData* BGSLocation_GetEncounterZone(ObjectInstance* instance, bool resolve);
 InstanceData* TESWorldSpace_GetEncounterZone(ObjectTemplate* objectTemplate);
 
-InstanceData* TESObjectREFR_GetEncounterZone(TESObjectREFR* reference)
+InstanceData*TESObjectREFR::GetEncounterZone()
 {
-    InstanceData* data = ExtraDataList_GetEncounterZone(reference->spExtraList);
+    InstanceData* data = ExtraDataList_GetEncounterZone(spExtraList);
     if (data)
         return data;
 
-    if (reference->pParentCell)
+    if (pParentCell)
     {
-        data = TESObjectCELL_GetEncounterZone(reference->pParentCell);
+        data = TESObjectCELL_GetEncounterZone(pParentCell);
         if (data)
             return data;
     }
 
-    ObjectTemplate* objectTemplate = TESObjectREFR_GetWorldSpace(reference);
+    ObjectTemplate* objectTemplate = TESObjectREFR_GetWorldSpace(this);
     if (objectTemplate)
     {
-        ObjectInstance* instance = TESWorldSpace_GetLocationForWorldCoord(objectTemplate, &reference->instanceKey);
+        ObjectInstance* instance = TESWorldSpace_GetLocationForWorldCoord(objectTemplate, &instanceKey);
         if (instance)
         {
             InstanceData* resolved = BGSLocation_GetEncounterZone(instance, true);
@@ -2561,7 +2560,7 @@ InstanceData* TESObjectREFR_GetEncounterZone(TESObjectREFR* reference)
         return TESWorldSpace_GetEncounterZone(objectTemplate);
     }
 
-    ObjectInstance* instance = ExtraDataList_GetLocation(reference->spExtraList);
+    ObjectInstance* instance = ExtraDataList_GetLocation(spExtraList);
     if (instance)
         return BGSLocation_GetEncounterZone(instance, true);
     return data;
@@ -3297,6 +3296,7 @@ struct TESObjectREFR
     LocalBSHandleRefObject handleRefObject;   // 0x20
     char pad30[0xd0];
     ExtraDataList* extraList;                               // 0x100
+    REFR_LOCK* GetLock() const;
 };
 
 template <class T>
@@ -3322,12 +3322,12 @@ DoorTeleportData* ExtraDataList_GetTeleport(void* extraList) throw();
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** out) throw();
 void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(DoorTeleportData* teleport, TESObjectREFR** out) throw();
 
-REFR_LOCK* TESObjectREFR_GetLock(const TESObjectREFR* refr)
+REFR_LOCK*TESObjectREFR::GetLock() const
 {
-    REFR_LOCK* lock = ExtraDataList_GetLock(refr->extraList);
+    REFR_LOCK* lock = ExtraDataList_GetLock(extraList);
     if (!lock)
     {
-        DoorTeleportData* teleport = ExtraDataList_GetTeleport(refr->extraList);
+        DoorTeleportData* teleport = ExtraDataList_GetTeleport(extraList);
         uint32_t handle = BSUntypedPointerHandle_21_5_hNull;
         TESObjectREFR* linked = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &linked);

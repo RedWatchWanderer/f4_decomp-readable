@@ -132,24 +132,25 @@ struct CallTree {
     int32_t count;
     hkMemoryAllocator* allocator;
     uint64_t field18;
+    void quit();
 };
 
-void hkStackTracer_CallTree_quit(CallTree* buffer)
+void CallTree::quit()
 {
-    hkMemoryAllocator* allocator = buffer->allocator;
+    hkMemoryAllocator* allocator = this->allocator;
     if (allocator != 0)
     {
-        int32_t count = buffer->count;
-        buffer->field08 = 0;
+        int32_t count = this->count;
+        field08 = 0;
         if (count >= 0)
         {
             uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 24;
-            allocator->bufFree(buffer->data, bytes);
+            allocator->bufFree(data, bytes);
         }
-        buffer->data = 0;
-        buffer->count = static_cast<int32_t>(0x80000000u);
-        buffer->allocator = 0;
-        buffer->field18 = 0xffffffffffffffffull;
+        data = 0;
+        this->count = static_cast<int32_t>(0x80000000u);
+        this->allocator = 0;
+        field18 = 0xffffffffffffffffull;
     }
 }
 }   // namespace ns_hkStackTracer_CallTree_quit
@@ -174,7 +175,6 @@ int hkStackTracer_CallTree_insertCallStack(void* destination, void* source)
 // @f4 0x1418e45d0
 namespace ns_hkStackTracer_CallTree_insertCallStack_uint64 {
 typedef uint64_t hkUlong;
-
 
 
 class hkStackTracer
@@ -435,8 +435,6 @@ Object2* hkStackTracer_CallTree_isEmpty(Object* apArg1, Object2* apArg2)
 // @f4 0x1418e49a0
 namespace ns_hkStackTracer_CallTree_getFreeNode {
 typedef uint64_t hkUlong;
-
-
 
 
 class hkStackTracer

@@ -2790,7 +2790,6 @@ struct StringDataDesc
 };
 
 
-
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 void operator_delete_BGSAIWorldLocation(void*);
 void Scaleform_RefCountNTSImpl_Release(void*, int);
@@ -5125,19 +5124,20 @@ struct BlurFilterParams {
     float Strength;
     uint32_t unk1c;
     uint32_t unk20;
+    bool EqualsAll(BlurFilterParams* b);
 };
 
-bool Scaleform_Render_BlurFilterParams_EqualsAll(BlurFilterParams* a, BlurFilterParams* b)
+bool BlurFilterParams::EqualsAll(BlurFilterParams* b)
 {
-    return a->Mode == b->Mode
-        && a->BlurX == b->BlurX
-        && a->BlurY == b->BlurY
-        && a->Passes == b->Passes
-        && a->Offset_x == b->Offset_x
-        && a->Offset_y == b->Offset_y
-        && a->Strength == b->Strength
-        && a->unk1c == b->unk1c
-        && a->unk20 == b->unk20;
+    return Mode == b->Mode
+        && BlurX == b->BlurX
+        && BlurY == b->BlurY
+        && Passes == b->Passes
+        && Offset_x == b->Offset_x
+        && Offset_y == b->Offset_y
+        && Strength == b->Strength
+        && unk1c == b->unk1c
+        && unk20 == b->unk20;
 }
 }   // namespace ns_Scaleform_Render_BlurFilterParams_EqualsAll
 
@@ -11484,6 +11484,7 @@ struct DocView
 {
     uint8_t pad0[0xe0];
     unsigned char me0; // +0xe0
+    bool SetFilters(TextFilter* apArg2);
 };
 
 struct TextFilter
@@ -11530,13 +11531,13 @@ struct Object3
 
 unsigned char Scaleform_Render_Text_TextFilter_operator_eq(void*, void*);
 
-bool Scaleform_Render_Text_DocView_SetFilters(DocView* apArg1, TextFilter* apArg2)
+bool DocView::SetFilters(TextFilter* apArg2)
 {
-    if ((Scaleform_Render_Text_TextFilter_operator_eq(&apArg1->me0, apArg2)) != 0)
+    if ((Scaleform_Render_Text_TextFilter_operator_eq(&me0, apArg2)) != 0)
     {
         return false;
     }
-    Object3* sub = (Object3*)&apArg1->me0;
+    Object3* sub = (Object3*)&me0;
     sub->m10 = apArg2->m10;
     sub->m14 = apArg2->m14;
     sub->m18 = apArg2->m18;

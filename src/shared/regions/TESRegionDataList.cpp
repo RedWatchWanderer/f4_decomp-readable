@@ -73,24 +73,25 @@ struct TESRegionDataList
 {
     TESRegionData* m_item;
     Node* m_pkNext;
+    bool Add(TESRegionData* item);
 };
 
 void* TESRegionDataList_Find(TESRegionDataList* self, uint32_t key);
 
-bool TESRegionDataList_Add(TESRegionDataList* self, TESRegionData* item)
+bool TESRegionDataList::Add(TESRegionData* item)
 {
     if (item)
     {
         uint32_t key = item->GetKey();
-        if (!TESRegionDataList_Find(self, key))
+        if (!TESRegionDataList_Find(this, key))
         {
-            if (self->m_item)
+            if (m_item)
             {
-                Node* node = new Node(self->m_item);
-                node->next = self->m_pkNext;
-                self->m_pkNext = node;
+                Node* node = new Node(m_item);
+                node->next = m_pkNext;
+                m_pkNext = node;
             }
-            self->m_item = item;
+            m_item = item;
             return true;
         }
     }
@@ -459,11 +460,12 @@ struct TESRegionDataList
 {
     TESRegionData* m_item;
     TESRegionDataList* m_pkNext;
+    TESRegionData* Find(uint32_t count);
 };
 
-TESRegionData* TESRegionDataList_Find(TESRegionDataList* object, uint32_t count)
+TESRegionData*TESRegionDataList::Find(uint32_t count)
 {
-    TESRegionDataList* current = object;
+    TESRegionDataList* current = this;
     while (current != nullptr)
     {
         TESRegionData* node = current->m_item;

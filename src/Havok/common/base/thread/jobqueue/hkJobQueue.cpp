@@ -497,25 +497,26 @@ struct hkJobQueue {
     uint8_t unk50[0x08];
     uint8_t entries[0x0c];
     int32_t m_numCustomJobs;
+    int32_t getQueueIndexForJob(const uint8_t* key);
 };
 
-int32_t hkJobQueue_getQueueIndexForJob(hkJobQueue* table, const uint8_t* key)
+int32_t hkJobQueue::getQueueIndexForJob(const uint8_t* key)
 {
-    int64_t count = table->m_numCustomJobs;
+    int64_t count = m_numCustomJobs;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
-        uint8_t* entry = table->entries;
+        uint8_t* entry = entries;
         uint8_t key1 = key[1];
         do {
             if (key1 == entry[-4] && key[0] == entry[0])
-                return table->entries[index * 8 + 1];
+                return entries[index * 8 + 1];
             ++i;
             ++index;
             entry += 8;
         } while (i < count);
     }
-    return key[1] + table->m_cpuTypesQueuesBegin;
+    return key[1] + m_cpuTypesQueuesBegin;
 }
 }   // namespace ns_hkJobQueue_getQueueIndexForJob
 
@@ -765,8 +766,6 @@ namespace hkTrait
     {
     };
 }
-
-
 
 
 class hkVector4f
@@ -1212,7 +1211,6 @@ struct hkHardwareInfo
 };
 
 extern hkHardwareInfo* hkSingleton_hkHardwareInfo_s_instance;
-
 
 
 struct hkJobQueueHwSetup
@@ -1952,7 +1950,6 @@ static inline void MonitorTimer(hkMonitorStream* apStream, const char* apName)
         apStream->m_end = (char*)(pCommand + 1);
     }
 }
-
 
 
 struct hkJobArray {

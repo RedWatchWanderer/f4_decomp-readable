@@ -3763,6 +3763,7 @@ struct System
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
+    void* exit();
 };
 
 struct Traits
@@ -3790,10 +3791,10 @@ struct Object5
 };
 
 
-void* Scaleform_GFx_AS3_Classes_fl_system_System_exit(System* apArg1)
+void*System::exit()
 {
-    void* value = apArg1->pTraits->m80->m2d0;
-    apArg1->pTraits->m80->m2d0->m10->m2f80 |= 0x200000;
+    void* value = pTraits->m80->m2d0;
+    pTraits->m80->m2d0->m10->m2f80 |= 0x200000;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_exit
@@ -3811,6 +3812,7 @@ struct System
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
+    void* gc();
 };
 
 struct Traits
@@ -3832,10 +3834,10 @@ struct ASRefCountCollector
 };
 
 
-void* Scaleform_GFx_AS3_Classes_fl_system_System_gc(System* apArg1)
+void*System::gc()
 {
-    void* value = apArg1->pTraits->m80->m18;
-    apArg1->pTraits->m80->m18->CollectionScheduledFlags = 0x28;
+    void* value = pTraits->m80->m18;
+    pTraits->m80->m18->CollectionScheduledFlags = 0x28;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_gc
@@ -4019,6 +4021,7 @@ struct ApplicationDomain {
     uint64_t DynAttrs;
     uint64_t pUserDataHolder;
     void* VMDomain;
+    void hasDefinition(bool* result, ASString* stringHolder);
 };
 
 struct RefObject {
@@ -4048,7 +4051,7 @@ void Scaleform_GFx_AS3_Value_ReleaseWeakRef(Value* variant);
 void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* variant);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(RefObject* object);
 
-void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_hasDefinition(ApplicationDomain* context, bool* result, ASString* stringHolder)
+void ApplicationDomain::hasDefinition(bool* result, ASString* stringHolder)
 {
     const char* text = stringHolder->entry->text;
     StringDataPtr view;
@@ -4059,8 +4062,8 @@ void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_hasDefinition(Appli
         view.length = 0;
 
     Multiname value;
-    Traits* helper = context->pTraits;
-    void* lookup = context->VMDomain;
+    Traits* helper = pTraits;
+    void* lookup = VMDomain;
     void* helperArgument = helper->arg;
     void* intermediate = Scaleform_GFx_AS3_Multiname_ctor_StringDataPtr(&value, helperArgument, &view);
     void* found = Scaleform_GFx_AS3_VMAppDomain_GetClassTrait_Multiname(lookup, intermediate);
@@ -4307,12 +4310,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
+    void hasStreamingVideoGet() const;
+};
 extern const char str_The_method_class_Capabilities_hasStreami[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasStreamingVideoGet(const Capabilities* binding)
+void Capabilities::hasStreamingVideoGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_Capabilities_hasStreami);
+    runtime->services->log->Write(2, str_The_method_class_Capabilities_hasStreami);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasStreamingVideoGet
 
@@ -4325,12 +4330,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
+    void hasTLSGet() const;
+};
 extern const char str_The_method_class_Capabilities_hasTLSGet[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasTLSGet(const Capabilities* binding)
+void Capabilities::hasTLSGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_Capabilities_hasTLSGet);
+    runtime->services->log->Write(2, str_The_method_class_Capabilities_hasTLSGet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasTLSGet
 
@@ -4343,12 +4350,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
+    void hasVideoEncoderGet() const;
+};
 extern const char str_The_method_class_Capabilities_hasVideoEn[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasVideoEncoderGet(const Capabilities* binding)
+void Capabilities::hasVideoEncoderGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_Capabilities_hasVideoEn);
+    runtime->services->log->Write(2, str_The_method_class_Capabilities_hasVideoEn);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_hasVideoEncoderGet
 
@@ -4361,12 +4370,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct System { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct System { unsigned char unknown[0x28]; Runtime* runtime;
+    void imeGet() const;
+};
 extern const char str_The_method_class_System_imeGet_is_not_im[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_System_imeGet(const System* binding)
+void System::imeGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_System_imeGet_is_not_im);
+    runtime->services->log->Write(2, str_The_method_class_System_imeGet_is_not_im);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_imeGet
 
@@ -4385,12 +4396,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
+    void languageGet() const;
+};
 extern const char str_The_method_class_Capabilities_languageGe[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_languageGet(const Capabilities* binding)
+void Capabilities::languageGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_Capabilities_languageGe);
+    runtime->services->log->Write(2, str_The_method_class_Capabilities_languageGe);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_languageGet
 
@@ -4520,12 +4533,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct System { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct System { unsigned char unknown[0x28]; Runtime* runtime;
+    void pause() const;
+};
 extern const char str_The_method_class_System_pause_is_not_imp[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_System_pause(const System* binding)
+void System::pause() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_System_pause_is_not_imp);
+    runtime->services->log->Write(2, str_The_method_class_System_pause_is_not_imp);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_pause
 
@@ -4538,12 +4553,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
+    void pixelAspectRatioGet() const;
+};
 extern const char str_The_method_class_Capabilities_pixelAspec[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_pixelAspectRatioGet(const Capabilities* binding)
+void Capabilities::pixelAspectRatioGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_Capabilities_pixelAspec);
+    runtime->services->log->Write(2, str_The_method_class_Capabilities_pixelAspec);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_pixelAspectRatioGet
 
@@ -4568,14 +4585,15 @@ struct Traits {
 struct Capabilities {
     uint8_t unk00[0x28];
     Traits* pTraits;
+    void playerTypeGet(ASStringNode** slot);
 };
 
 ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(void* manager, const char* name, int a3, int a4);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefObject*);
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_playerTypeGet(Capabilities* outer, ASStringNode** slot)
+void Capabilities::playerTypeGet(ASStringNode** slot)
 {
-    Traits* middle = outer->pTraits;
+    Traits* middle = pTraits;
     VM* inner = middle->pVM;
     void* manager = *(void**)(inner->StringManagerRef + 0x208);
 
@@ -4602,12 +4620,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct System { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct System { unsigned char unknown[0x28]; Runtime* runtime;
+    void resume() const;
+};
 extern const char str_The_method_class_System_resume_is_not_im[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_System_resume(const System* binding)
+void System::resume() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_System_resume_is_not_im);
+    runtime->services->log->Write(2, str_The_method_class_System_resume_is_not_im);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_resume
 
@@ -4620,12 +4640,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
+    void screenColorGet() const;
+};
 extern const char str_The_method_class_Capabilities_screenColo[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenColorGet(const Capabilities* binding)
+void Capabilities::screenColorGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_Capabilities_screenColo);
+    runtime->services->log->Write(2, str_The_method_class_Capabilities_screenColo);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenColorGet
 
@@ -4638,12 +4660,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
+    void screenDPIGet() const;
+};
 extern const char str_The_method_class_Capabilities_screenDPIG[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenDPIGet(const Capabilities* binding)
+void Capabilities::screenDPIGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_Capabilities_screenDPIG);
+    runtime->services->log->Write(2, str_The_method_class_Capabilities_screenDPIG);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenDPIGet
 
@@ -4656,12 +4680,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
+    void screenResolutionXGet() const;
+};
 extern const char str_The_method_class_Capabilities_screenReso[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionXGet(const Capabilities* binding)
+void Capabilities::screenResolutionXGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_Capabilities_screenReso);
+    runtime->services->log->Write(2, str_The_method_class_Capabilities_screenReso);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionXGet
 
@@ -4674,12 +4700,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
+    void screenResolutionYGet() const;
+};
 extern const char str_The_method_class_Capabilities_screenReso_2[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionYGet(const Capabilities* binding)
+void Capabilities::screenResolutionYGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_Capabilities_screenReso_2);
+    runtime->services->log->Write(2, str_The_method_class_Capabilities_screenReso_2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_screenResolutionYGet
 
@@ -4692,12 +4720,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Capabilities { unsigned char unknown[0x28]; Runtime* runtime;
+    void serverStringGet() const;
+};
 extern const char str_The_method_class_Capabilities_serverStri[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_serverStringGet(const Capabilities* binding)
+void Capabilities::serverStringGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_Capabilities_serverStri);
+    runtime->services->log->Write(2, str_The_method_class_Capabilities_serverStri);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_Capabilities_serverStringGet
 
@@ -4710,12 +4740,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct System { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct System { unsigned char unknown[0x28]; Runtime* runtime;
+    void setClipboard() const;
+};
 extern const char str_The_method_class_System_setClipboard_is[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_System_setClipboard(const System* binding)
+void System::setClipboard() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_System_setClipboard_is);
+    runtime->services->log->Write(2, str_The_method_class_System_setClipboard_is);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_System_setClipboard
 
@@ -4728,12 +4760,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct IME { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct IME { unsigned char unknown[0x28]; Runtime* runtime;
+    void setCompositionString() const;
+};
 extern const char str_The_method_class_IME_setCompositionStrin[];
 
-void Scaleform_GFx_AS3_Classes_fl_system_IME_setCompositionString(const IME* binding)
+void IME::setCompositionString() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_class_IME_setCompositionStrin);
+    runtime->services->log->Write(2, str_The_method_class_IME_setCompositionStrin);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_system_IME_setCompositionString
 

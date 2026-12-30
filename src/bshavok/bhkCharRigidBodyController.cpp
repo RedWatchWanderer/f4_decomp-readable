@@ -3424,7 +3424,6 @@ namespace ns_hkSignal2_subscribe_bhkCharRigidBodyController {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 
-
 // src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
 class hkMemoryRouter
 {
@@ -3823,11 +3822,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -3851,11 +3846,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -3901,11 +3892,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -4202,7 +4189,6 @@ class hknpReadAccessScope
 };
 
 
-
 class hknpWorld
 {
 	public:
@@ -4270,6 +4256,7 @@ struct bhkCharacterRigidBody
 {
     uint8_t pad0[0x10];
     Object2* __restrict m10; // +0x10
+    void* GethkLinearVelocity() const;
 };
 
 struct Object2
@@ -4306,14 +4293,14 @@ extern uint8_t g_vectorfConstants_2_m128_f32_0[];
 void hknpThreadSafetyCheck_acquireReadAccess(void*);
 void hknpThreadSafetyCheck_releaseReadAccess(void*);
 
-void* bhkCharacterRigidBody_GethkLinearVelocity(const bhkCharacterRigidBody* apArg1)
+void*bhkCharacterRigidBody::GethkLinearVelocity() const
 {
-    if ((&apArg1->m10)[0])
+    if ((&m10)[0])
     {
-        Object2* value = (&apArg1->m10)[0];
-        Object3* value3 = (&apArg1->m10->m20)[0];
-        auto t3 = (&apArg1->m10->m10)[0];
-        hknpThreadSafetyCheck_acquireReadAccess(&apArg1->m10->m20->m690);
+        Object2* value = (&m10)[0];
+        Object3* value3 = (&m10->m20)[0];
+        auto t3 = (&m10->m10)[0];
+        hknpThreadSafetyCheck_acquireReadAccess(&m10->m20->m690);
         Object4* value4 = (Object4*)((uint8_t*)value3->m20 + (((__int64)(t3)) * 144));
         hknpThreadSafetyCheck_releaseReadAccess(&value3->m690);
         Object5* value7;

@@ -244,13 +244,6 @@ public:
 };
 
 
-
-
-
-
-
-
-
 class BGSInventoryItem {
 public:
     class Stack : public NiRefObject {
@@ -1637,12 +1630,13 @@ struct MoveToBaseFunctor {
     uint64_t spVM;
     uint32_t RefOrContainer;
     uint16_t UniqueID;
+    bool SaveBaseData(BSStorage& storage);
 };
 
-bool GameScript_MoveToBaseFunctor_SaveBaseData(MoveToBaseFunctor* object, BSStorage& storage)
+bool MoveToBaseFunctor::SaveBaseData(BSStorage& storage)
 {
-    if (GameScript::WriteFormIDToSave(storage, object->RefOrContainer)) {
-        uint16_t value = object->UniqueID;
+    if (GameScript::WriteFormIDToSave(storage, RefOrContainer)) {
+        uint16_t value = UniqueID;
         if (storage.Write(value) == BSStorageDefs::kSuccess) {
             return true;
         }
@@ -1680,19 +1674,20 @@ struct MoveToBaseFunctor {
     uint32_t RefOrContainer;
     uint16_t UniqueID;
     uint8_t DoneRunning;
+    bool LoadBaseData(BSStorage* reader);
 };
 
 extern Global* BSTSingletonSDMBase_pinstanceS_GameVM;
 
 bool GameScript_ReadFormIDFromSave(BSStorage* reader, void* data);
 
-bool GameScript_MoveToBaseFunctor_LoadBaseData(MoveToBaseFunctor* target, BSStorage* reader)
+bool MoveToBaseFunctor::LoadBaseData(BSStorage* reader)
 {
     bool result;
-    if (GameScript_ReadFormIDFromSave(reader, &target->RefOrContainer)) {
+    if (GameScript_ReadFormIDFromSave(reader, &RefOrContainer)) {
         uint16_t value;
         if (reader->Read(2, &value) == 0) {
-            target->UniqueID = value;
+            UniqueID = value;
             result = true;
         } else {
             result = false;
@@ -1702,16 +1697,16 @@ bool GameScript_MoveToBaseFunctor_LoadBaseData(MoveToBaseFunctor* target, BSStor
     }
 
     IVirtualMachine* incoming = BSTSingletonSDMBase_pinstanceS_GameVM->object;
-    IVirtualMachine* previous = target->spVM;
+    IVirtualMachine* previous = spVM;
     if (incoming != previous) {
         if (incoming != 0)
             _InterlockedIncrement(&incoming->uiRefCount);
-        target->spVM = incoming;
+        spVM = incoming;
         if (previous != 0 && _InterlockedDecrement(&previous->uiRefCount) == 0)
             previous->unk00(1);
     }
 
-    target->DoneRunning = 0;
+    DoneRunning = 0;
     return result;
 }
 }   // namespace ns_GameScript_MoveToBaseFunctor_LoadBaseData
@@ -4635,7 +4630,6 @@ namespace ns_GameScript_mem_ObjectReference_AddToMap {
 // announces newly added markers on the HUD.
 
 
-
 // src: PC_PDB_2019 (BSUntypedPointerHandle / BSPointerHandle, reduced)
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
@@ -4786,7 +4780,6 @@ class IVirtualMachine
 public:
     char pad000[0x10];
 };
-
 
 
 // The conveyor-belt add.  src: PC_PDB_2019
@@ -6146,7 +6139,6 @@ namespace ns_BGSTESObjectREFRBindings_lambda_f0f57a00_operator_call {
 // the pass visits to the caller's array, and always continues the walk.
 
 
-
 // BSTArray<TESBoundObject*, BSScrapArrayAllocator>; its layout is the callee's business.
 class BSTArrayScrapBoundObjects;
 
@@ -6754,7 +6746,6 @@ bool Owner::GameScript_mem_ObjectReference_GetAnimationVariableBool(int arg, Con
 // @f4 0x141406620
 namespace ns_GameScript_mem_ObjectReference_GetAnimationVariableInt {
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
-
 
 
 class BSActiveGraphIfInactiveEvent;
@@ -8241,7 +8232,6 @@ public:
     TESBoundObject* pObject;
     BSTSmartPointer<Stack> spStackData;
 };
-
 
 
 // src: PC_PDB_2019 (BSTObjectArena<const BGSKeyword*,BSTObjectArenaScrapAlloc,32>)
@@ -12839,7 +12829,6 @@ namespace BSScript { class IVirtualMachine; }
 enum { IN_GAME_FORM_NO_FAVOR_ALLOWED = 0x10 };
 
 
-
 namespace GameScript {
 
 // src: STRING "SetNoFavorAllowed" (native function of the script class ObjectReference)
@@ -15132,7 +15121,6 @@ enum ForEachResult
 class TESActorBase;
 
 
-
 // src: PC_PDB_2019 (BGSInventoryItem::Stack)
 class InventoryStack
 {
@@ -15690,7 +15678,6 @@ enum ForEachResult
     Continue = 1
 };
 } // namespace BSContainer
-
 
 
 // src: PC_PDB_2019 (BGSInventoryItem::Stack)
@@ -18620,7 +18607,6 @@ struct Unknown_Functor {
     const void* const* vtable;
     BSScrapArrayAllocator* allocator;
 };
-
 
 
 // A position in a BSTArray.

@@ -69,8 +69,6 @@ namespace ns_BSConnectPoint_Children_LoadBinary {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
 
-
-
 // src: PC_PDB_2019 BSTSmallArray<NiObjectGroup *,4>
 struct NiObjectGroupSmallArray
 {
@@ -1607,8 +1605,6 @@ void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed) throw();
 }
 
 
-
-
 // src: modding community, intrusive smart pointer used for the bone map keys
 template <class T>
 class NiPointer {
@@ -1765,11 +1761,6 @@ class NiTimeController : public NiObject
 class NiCollisionObject : public NiObject
 {
 };
-
-
-
-
-
 
 
 // src: PDB 1.10.155
@@ -5964,15 +5955,16 @@ struct ConnectPointName
 {
     char category[128];
     char name[128];
+    void Init(const FixedString* input);
 };
 
-void BSConnectPoint_ConnectPointName_Init(ConnectPointName* output, const FixedString* input)
+void ConnectPointName::Init(const FixedString* input)
 {
     const char* cursor = BSFixedString_QString(input) + 2;
-    char* category = output->category;
-    char* name = output->name;
-    const char* categoryEnd = category + sizeof(output->category) - 1;
-    const char* nameEnd = name + sizeof(output->name) - 1;
+    char* category = this->category;
+    char* name = this->name;
+    const char* categoryEnd = category + sizeof(this->category) - 1;
+    const char* nameEnd = name + sizeof(this->name) - 1;
     unsigned field = 0;
     bool keepReading = true;
     do

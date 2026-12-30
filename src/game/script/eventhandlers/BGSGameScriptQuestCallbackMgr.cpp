@@ -771,6 +771,7 @@ struct WaitingOnQuestStageScripts {
     uint64_t unk00;
     uint64_t unk08;
     WriteRecord record; // +0x10
+    bool Save(BSStorage* stream);
 };
 
 struct NotifyArgs {
@@ -784,8 +785,8 @@ struct NotifyArgs {
 uint32_t BSStorage_PrepareStreamBuffer(BSStorage* stream, uint32_t size);
 uint32_t BSTScatterTableBase_ForEachImpl_WaitingOnQuestStageItemScripts(WriteRecord* record, NotifyArgs* args);
 
-bool GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_Save(WaitingOnQuestStageScripts* ctx, BSStorage* stream) {
-    WriteRecord* rec = &ctx->record;
+bool WaitingOnQuestStageScripts::Save(BSStorage* stream) {
+    WriteRecord* rec = &record;
     uint32_t value = rec->field04 - rec->field08;
     uint32_t r;
 

@@ -1479,6 +1479,7 @@ struct ReceiverData {
 	void* end;          // 18
 	uint64_t unk20;
 	HashEntry* buckets; // 28
+    void ClearRangeMap();
 };
 
 extern uint64_t MemoryManager_Instance_cbuffer;
@@ -1490,11 +1491,11 @@ void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* block, int mode);
 
 // Releases every node of the table and frees its bucket array.
-void ReceiverData_ClearRangeMap(ReceiverData* table)
+void ReceiverData::ClearRangeMap()
 {
-	HashEntry* entry = table->buckets;
+	HashEntry* entry = buckets;
 	if (entry != 0) {
-		uint32_t remaining = table->count;
+		uint32_t remaining = count;
 		while (remaining != 0) {
 			--remaining;
 			if (entry->next != 0) {
@@ -1503,18 +1504,18 @@ void ReceiverData_ClearRangeMap(ReceiverData* table)
 			}
 			++entry;
 		}
-		entry = table->buckets;
+		entry = buckets;
 		if (MemoryManager_Instance_uiinitFence != 2)
 			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(entry), 0);
-		table->count = 0;
-		table->limit = 0;
-		table->buckets = 0;
-		table->unk14 = 0;
+		count = 0;
+		limit = 0;
+		buckets = 0;
+		unk14 = 0;
 	} else {
-		table->count = 0;
-		table->limit = 0;
-		table->unk14 = 0;
+		count = 0;
+		limit = 0;
+		unk14 = 0;
 	}
 }
 }   // namespace ns_ReceiverData_ClearRangeMap
@@ -2748,7 +2749,6 @@ struct SoundBase
 struct ManagerBase
 {
 };
-
 
 
 BSAudioManager* BSAudioManager_QInstance();
@@ -15300,7 +15300,6 @@ struct BGSActorCellEvent
     unsigned int uiCellID;     // 04
     CELL_EVENT_TYPE eType;     // 08
 };
-
 
 
 namespace

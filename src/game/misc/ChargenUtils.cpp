@@ -1336,14 +1336,15 @@ class TESNPC;
 struct BGSChargenUtils {
     uint8_t unk00[0x60];
     TESNPC* pTargetNPC;
+    uint32_t GetHeadPartIndex(int index) const;
 };
 
 void* TESNPC_GetHeadPart_2(void* owner, int index);
 
-uint32_t BGSChargenUtils_GetHeadPartIndex(const BGSChargenUtils* owner, int index)
+uint32_t BGSChargenUtils::GetHeadPartIndex(int index) const
 {
-    void* target = TESNPC_GetHeadPart_2(owner->pTargetNPC, index);
-    ContainerEntry* entry = (ContainerEntry*)((char*)owner + (int64_t)index * 24);
+    void* target = TESNPC_GetHeadPart_2(pTargetNPC, index);
+    ContainerEntry* entry = (ContainerEntry*)((char*)this + (int64_t)index * 24);
     uint32_t found = UINT32_MAX;
     for (uint32_t i = 0; i < entry->count && found == UINT32_MAX; ++i) {
         if (((void**)entry->items)[i] == target)
@@ -1706,6 +1707,7 @@ struct BGSChargenUtils
     unsigned char bNeedsFaceUpdate; // +0x515
     uint8_t pad516[0x2];
     unsigned char bNeedsFullUpdate; // +0x518
+    void RandomizeHead();
 };
 
 struct TESNPC
@@ -1744,42 +1746,42 @@ void* TESNPC_SetFaceDetails(void*, void*);
 void* BGSChargenUtils_SetHeadPart(BGSChargenUtils*, int, int);
 int BSRandom_UnsignedInt_uint_2(int, int);
 
-void BGSChargenUtils_RandomizeHead(BGSChargenUtils* apArg1)
+void BGSChargenUtils::RandomizeHead()
 {
     int value2;
-    if (apArg1->HairColorsA_iSize != 0)
+    if (HairColorsA_iSize != 0)
     {
-        int result = BSRandom_UnsignedInt_uint_2(0, apArg1->HairColorsA_iSize);
+        int result = BSRandom_UnsignedInt_uint_2(0, HairColorsA_iSize);
         value2 = result;
     }
     else
     {
         value2 = -1;
     }
-    if ((unsigned int)value2 < apArg1->HairColorsA_iSize && (((void**)apArg1->HairColorsA_pBuffer)[(unsigned int)value2]) != 0)
+    if ((unsigned int)value2 < HairColorsA_iSize && (((void**)HairColorsA_pBuffer)[(unsigned int)value2]) != 0)
     {
-        TESNPC_SetHairColor(apArg1->pTargetNPC, ((void**)apArg1->HairColorsA_pBuffer)[(unsigned int)value2]);
-        apArg1->pTargetNPC->AddChange(0x800);
-        apArg1->bNeedsFullUpdate = 1;
+        TESNPC_SetHairColor(pTargetNPC, ((void**)HairColorsA_pBuffer)[(unsigned int)value2]);
+        pTargetNPC->AddChange(0x800);
+        bNeedsFullUpdate = 1;
     }
     int value6;
-    if (apArg1->pComplexionsA->m10 != 0)
+    if (pComplexionsA->m10 != 0)
     {
-        int result4 = BSRandom_UnsignedInt_uint_2(0, apArg1->pComplexionsA->m10);
+        int result4 = BSRandom_UnsignedInt_uint_2(0, pComplexionsA->m10);
         value6 = result4;
     }
     else
     {
         value6 = -1;
     }
-    if ((unsigned int)value6 < apArg1->pComplexionsA->m10 && (((void**)apArg1->pComplexionsA->m0)[(unsigned int)value6]) != 0)
+    if ((unsigned int)value6 < pComplexionsA->m10 && (((void**)pComplexionsA->m0)[(unsigned int)value6]) != 0)
     {
-        TESNPC_SetFaceDetails(apArg1->pTargetNPC, ((void**)apArg1->pComplexionsA->m0)[(unsigned int)value6]);
-        apArg1->pTargetNPC->AddChange(0x800);
-        apArg1->bNeedsFaceUpdate = 1;
+        TESNPC_SetFaceDetails(pTargetNPC, ((void**)pComplexionsA->m0)[(unsigned int)value6]);
+        pTargetNPC->AddChange(0x800);
+        bNeedsFaceUpdate = 1;
     }
     int cur = 0;
-    Object4* cur2 = (Object4*)&apArg1->ma8;
+    Object4* cur2 = (Object4*)&ma8;
     do
     {
         unsigned char result7 = BGSHeadPart_GetMustHeadPartBeUnique(cur);
@@ -1795,12 +1797,12 @@ void BGSChargenUtils_RandomizeHead(BGSChargenUtils* apArg1)
             {
                 value13 = -1;
             }
-            BGSChargenUtils_SetHeadPart(apArg1, cur, value13);
+            BGSChargenUtils_SetHeadPart(this, cur, value13);
         }
         cur = cur + 1;
         cur2 = (Object4*)((uint8_t*)cur2 + 0x18);
     } while (((unsigned int)(cur)) < 0xa);
-    apArg1->pTargetNPC->AddChange(0x800);
+    pTargetNPC->AddChange(0x800);
 }
 }   // namespace ns_BGSChargenUtils_RandomizeHead
 
@@ -4621,7 +4623,6 @@ public:
     T* QBuffer() const { return (T*)this->data; }
     T& operator[](unsigned int uiIndex) const { return QBuffer()[uiIndex]; }
 };
-
 
 
 class TESNPC;
@@ -12835,12 +12836,13 @@ struct TESNPC {
     void* unk2E8;
     void* pRelationshipA;
     void* pMorphSliderValues;
+    void CopyMorphSlidersTo(SlotArray* array) const;
 };
 
 void BSTScatterTableKernel_NoOpFunctor_uint_float(SlotEntry* entry, uint32_t* key);
 void BSTHashMapBase_CopyTo_float(void* tracker, SlotArray* array);
 
-void TESNPC_CopyMorphSlidersTo(const TESNPC* self, SlotArray* array)
+void TESNPC::CopyMorphSlidersTo(SlotArray* array) const
 {
     SlotEntry* e = array->entries;
     if (e) {
@@ -12860,8 +12862,8 @@ void TESNPC_CopyMorphSlidersTo(const TESNPC* self, SlotArray* array)
     }
     array->used = array->count;
     array->peak = array->count;
-    if (self->pMorphSliderValues) {
-        BSTHashMapBase_CopyTo_float(self->pMorphSliderValues, array);
+    if (pMorphSliderValues) {
+        BSTHashMapBase_CopyTo_float(pMorphSliderValues, array);
     }
 }
 }   // namespace ns_TESNPC_CopyMorphSlidersTo

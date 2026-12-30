@@ -2031,6 +2031,7 @@ struct Primitive
 	unsigned int u48;
 	char pad4c[0xc];
 	unsigned int ModifyIndex;
+    void emitToHAL(unsigned __int64 auiArg1, PrimitivePrepareBuffer* apArg2, PrimitiveEmitBuffer* apArg3, HAL* apArg4);
 };
 
 struct PrimitivePrepareBuffer
@@ -2089,12 +2090,12 @@ public:
 
 void Scaleform_Render_Primitive_updateMeshIndicies_Impl();
 
-void Scaleform_Render_Primitive_emitToHAL(Primitive* apThis, unsigned __int64 auiArg1, PrimitivePrepareBuffer* apArg2, PrimitiveEmitBuffer* apArg3, HAL* apArg4)
+void Primitive::emitToHAL(unsigned __int64 auiArg1, PrimitivePrepareBuffer* apArg2, PrimitiveEmitBuffer* apArg3, HAL* apArg4)
 {
 	unsigned __int64 v1;
 	if (auiArg1 != apArg3->pItem)
 	{
-	unsigned __int64 u302 = apThis->Batches_Root_pNext;
+	unsigned __int64 u302 = Batches_Root_pNext;
 	apArg3->pItem = auiArg1;
 	apArg3->pDraw = u302;
 	v1 = u302;
@@ -2106,7 +2107,7 @@ void Scaleform_Render_Primitive_emitToHAL(Primitive* apThis, unsigned __int64 au
 	unsigned __int64 v3;
 	if (auiArg1 != apArg2->pItem)
 	{
-	v3 = apThis->Batches_Root_pPrev->pNext;
+	v3 = Batches_Root_pPrev->pNext;
 	}
 	else
 	{
@@ -2114,11 +2115,11 @@ void Scaleform_Render_Primitive_emitToHAL(Primitive* apThis, unsigned __int64 au
 	apArg3->pDraw = u582;
 	v3 = u582;
 	}
-	if (apThis->ModifyIndex < apThis->u48)
+	if (ModifyIndex < u48)
 	{
 	Scaleform_Render_Primitive_updateMeshIndicies_Impl();
 	}
-	apArg4->V34(apThis, v1, v3);
+	apArg4->V34(this, v1, v3);
 }
 }   // namespace ns_Scaleform_Render_Primitive_emitToHAL
 

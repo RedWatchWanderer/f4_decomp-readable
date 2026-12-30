@@ -224,8 +224,6 @@ namespace CompactingStore
 }
 
 
-
-
 struct FffTriFileDataS
 {
     // Q14: Reading a morph does not unwind the accessor.
@@ -475,18 +473,19 @@ struct BSFaceGenMorphDataHead {
     };
     uint32_t DynamicMorphA_iSize;
 
+    BSFixedString* GetDynamicMorph(ModelOwner* owner, const BSFixedString* key) const;
 };
 
 // Finds the listed model whose key equals key; indices below 0xb0 are primary, 0xb0 to 0xfe secondary.
-BSFixedString* BSFaceGenMorphDataHead_GetDynamicMorph(const BSFaceGenMorphDataHead* list, ModelOwner* owner, const BSFixedString* key) {
-    for (uint32_t i = 0; i < list->DynamicMorphA_iSize; ++i) {
-        const uint8_t* bytes = (list->flags & 0x80000000) ? list->localBytes : list->DynamicMorphA_ExtendedBuffer_Core_Buffer;
+BSFixedString*BSFaceGenMorphDataHead::GetDynamicMorph(ModelOwner* owner, const BSFixedString* key) const {
+    for (uint32_t i = 0; i < DynamicMorphA_iSize; ++i) {
+        const uint8_t* bytes = (flags & 0x80000000) ? localBytes : DynamicMorphA_ExtendedBuffer_Core_Buffer;
         uint32_t index = bytes[i];
         BSFixedString* model;
         if (index < 0xb0) {
-            model = FffTriFileDataS_GetDiffMorph(list->rTri, owner, index);
+            model = FffTriFileDataS_GetDiffMorph(rTri, owner, index);
         } else if (index < 0xff) {
-            model = FffTriFileDataS_GetStatMorph(list->rTri, owner, index - 0xb0);
+            model = FffTriFileDataS_GetStatMorph(rTri, owner, index - 0xb0);
         } else {
             continue;
         }

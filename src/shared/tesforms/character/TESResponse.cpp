@@ -854,6 +854,7 @@ struct R24F0Form {
 struct TESResponse {
     char unk00[0x12];         // 00
     uint8_t Data_ucResponseID;           // 12
+    void GetAudioFilename(char* name, R24F0Form* topic, R24F0Form* info, bool withTopic) const;
 };
 
 const char* TESTopicInfo_GetOverrideFilename(R24F0Form* info);                    // the info's editor id, or NULL
@@ -865,7 +866,7 @@ void BSsprintf_char_uint64(char* buffer, uint32_t size, const char* format, ...)
 // src: reasoned name (a response's file name; the real name is not known yet).
 // Builds the response's file name: "New Response" for response 0, else the info's editor id or its file-local id
 // (with the topic's name in front when asked) followed by the response number.
-void TESResponse_GetAudioFilename(const TESResponse* response, char* name, R24F0Form* topic, R24F0Form* info, bool withTopic)
+void TESResponse::GetAudioFilename(char* name, R24F0Form* topic, R24F0Form* info, bool withTopic) const
 {
     if (!topic || !info) {
         return;
@@ -874,7 +875,7 @@ void TESResponse_GetAudioFilename(const TESResponse* response, char* name, R24F0
         topic = info->shared->topic;
         info = info->shared;
     }
-    const uint32_t number = response->Data_ucResponseID;
+    const uint32_t number = Data_ucResponseID;
     if (number) {
         const char* editorID = TESTopicInfo_GetOverrideFilename(info);
         if (editorID) {
@@ -1366,7 +1367,6 @@ namespace BSCRC32
 }
 
 
-
 // src: symbol map
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy
@@ -1571,7 +1571,6 @@ namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
 }
-
 
 
 // src: symbol map

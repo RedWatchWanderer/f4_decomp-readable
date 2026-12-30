@@ -201,6 +201,7 @@ struct Item
 	unsigned __int64 u28;
 	char pad30[0x4];
 	unsigned char u34;
+    void SetName(Data* apArg1);
 };
 
 struct Data
@@ -215,22 +216,22 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BGSMod_Template_Item_SetName(Item* apThis, Data* apArg1)
+void Item::SetName(Data* apArg1)
 {
-	unsigned __int64 u282 = apThis->u28;
-	apThis->u34 = 0;
+	unsigned __int64 u282 = u28;
+	u34 = 0;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u282, false);
-	apThis->u28 = 0;
+	u28 = 0;
 	unsigned char u283 = apArg1->u28;
 	if ((unsigned char)u283)
 	{
-	apThis->u34 = (unsigned char)u283;
+	u34 = (unsigned char)u283;
 	unsigned __int64 u182 = apArg1->u18;
-	apThis->u28 = u182;
+	u28 = u182;
 	apArg1->u18 = 0;
 	apArg1->u28 = 0;
 	}
@@ -857,7 +858,6 @@ namespace ns_BGSMod_Template_Item_Init {
 class TESFile;
 
 
-
 class TESForm : public BaseFormComponent
 {
 public:
@@ -882,7 +882,6 @@ class TESFullName : public BaseFormComponent
 public:
     BGSLocalizedString cFullName;
 };
-
 
 
 namespace BGSMod

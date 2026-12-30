@@ -351,10 +351,11 @@ struct BSPortalGraphEntry
     RoomPointer spMultiBoundRoomRoot;
     char gap38[0x04];
     VisibilityMap kVisibilityMap;
+    void ClearVisibility();
 };
 
 // BSPortalGraphEntry::ClearVisibility  // src: PDB 1.10.155
-void BSPortalGraphEntry_ClearVisibility(BSPortalGraphEntry* entry)
+void BSPortalGraphEntry::ClearVisibility()
 {
     int count;
     BSMultiBoundRoom* room;
@@ -364,10 +365,10 @@ void BSPortalGraphEntry_ClearVisibility(BSPortalGraphEntry* entry)
 
     BSReadWriteLock_LockForWrite(VisMapLock);
 
-    pTable = entry->kVisibilityMap.pTable;
+    pTable = kVisibilityMap.pTable;
     if (pTable != nullptr)
     {
-        uiSize = entry->kVisibilityMap.uiSize;
+        uiSize = kVisibilityMap.uiSize;
         if (uiSize != 0)
         {
             p_pNext = &pTable->pNext;
@@ -385,18 +386,18 @@ void BSPortalGraphEntry_ClearVisibility(BSPortalGraphEntry* entry)
     }
     else
     {
-        entry->kVisibilityMap.uiSize = 0;
+        kVisibilityMap.uiSize = 0;
     }
 
-    count = entry->kVisibilityMap.uiSize;
-    entry->kVisibilityMap.uiFree = count;
-    entry->kVisibilityMap.uiLastFree = count;
+    count = kVisibilityMap.uiSize;
+    kVisibilityMap.uiFree = count;
+    kVisibilityMap.uiLastFree = count;
     BSReadWriteLock_UnlockWrite(VisMapLock);
 
-    room = entry->spMultiBoundRoomRoot.m_pObject;
+    room = spMultiBoundRoomRoot.m_pObject;
     if (room != nullptr)
     {
-        entry->spMultiBoundRoomRoot.m_pObject = nullptr;
+        spMultiBoundRoomRoot.m_pObject = nullptr;
         long remaining = _InterlockedDecrement(&room->m_uiRefCount);
         if (remaining == 0)
         {
@@ -1035,7 +1036,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds
 extern "C" volatile long kAlwaysQueueCrit;
 
 
-
 template <class T, class Allocator> class BSTArray : public Allocator, public BSTArrayBase {
 public:
     template <class U> unsigned int Add(U value);
@@ -1096,7 +1096,6 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMillisecon
 
 // kAlwaysQueueCrit: spin lock serializing the always-render queues.  src: reasoned
 extern "C" unsigned kAlwaysQueueCrit;
-
 
 
 // BSTArray<T,Allocator>: the heap block, its size in bytes and the element count.
@@ -1420,10 +1419,6 @@ extern "C" void BSPortalGraph_DetachQAlwaysRenderChild(BSPortalGraph* a, NiAVObj
 // @f4 0x141cbd080
 namespace ns_BSPortalGraph_ProcessQueuedRemovals {
 // src: PC_PDB_2019 0x141cbd080
-
-
-
-
 
 
 template <class T>

@@ -449,11 +449,12 @@ struct NamedNode {
 struct TESRegionList {
     uint64_t unk00;
     NamedNode head;
+    TESRegion* Find(const char* name);
 };
 
 // Returns the list's form named name (case-insensitive), or null.
-TESRegion* TESRegionList_Find_char(TESRegionList* list, const char* name) {
-    NamedNode* node = list ? &list->head : 0;
+TESRegion*TESRegionList::Find(const char* name) {
+    NamedNode* node = this ? &head : 0;
     if (name && node) {
         do {
             TESRegion* item = node->item;

@@ -220,17 +220,18 @@ struct CombatCoverData {
     uint8_t ucMinCoverHeight;
     uint8_t ucMaxCoverHeight;
     uint16_t Flags;
+    void SaveGame(BGSSaveGameBuffer* stream) const;
 };
 
 void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer*, const void*, uint32_t, uint32_t, uint32_t);
 void CombatFlagsT_short_SaveGame(const uint16_t*, BGSSaveGameBuffer*);
 
-void CombatCoverData_SaveGame(const CombatCoverData* record, BGSSaveGameBuffer* stream)
+void CombatCoverData::SaveGame(BGSSaveGameBuffer* stream) const
 {
-    BGSSaveGameBuffer_SaveDataEndian(stream, &record->eCoverType, sizeof(record->eCoverType), sizeof(record->eCoverType), 0);
-    stream->WriteByte(record->ucMinCoverHeight);
-    stream->WriteByte(record->ucMaxCoverHeight);
-    return CombatFlagsT_short_SaveGame(&record->Flags, stream);
+    BGSSaveGameBuffer_SaveDataEndian(stream, &eCoverType, sizeof(eCoverType), sizeof(eCoverType), 0);
+    stream->WriteByte(ucMinCoverHeight);
+    stream->WriteByte(ucMaxCoverHeight);
+    return CombatFlagsT_short_SaveGame(&Flags, stream);
 }
 }   // namespace ns_CombatCoverData_SaveGame
 
@@ -712,7 +713,6 @@ bool CombatCoverEdge::CheckLocationBlocked(const NiPoint3& arLocation) const
 
 // @f4 0x141008c50
 namespace ns_CombatCoverEdge_SaveGame {
-
 
 
 struct BGSSaveGameBuffer  // src: PDB 1.10.155
@@ -1492,6 +1492,7 @@ struct CombatCoverSearchData
     void* SecondaryThreatArray_pBuffer; // +0x58
     uint8_t pad60[0x10];
     CombatAimController* spAimController; // +0x70
+    Object2* LoadGame(BGSLoadGameBuffer* apArg2);
 };
 
 struct Object2
@@ -1516,29 +1517,29 @@ int BGSLoadGameBuffer_LoadVariableSizedValue(void*);
 void* BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
 Object2* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void*);
 
-Object2* CombatCoverSearchData_LoadGame(CombatCoverSearchData* apArg1, BGSLoadGameBuffer* apArg2)
+Object2*CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* apArg2)
 {
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apArg2, apArg1);
-    CombatFlagsT_int_LoadGame(&apArg1->m4, apArg2);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m18, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m24, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m1c, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m20, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->ucActorMinCoverHeight, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->ucActorVeryLowCoverHeight, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->ucActorStandCoverHeight, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->ucActorCrouchCoverHeight, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->ucActorLowCoverHeight, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->ucActorLowNarrowCoverHeight, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->ucActorMidCoverHeight, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->ucActorHighCoverHeight, 1, 1);
-    CombatRange_LoadGame(&apArg1->m8, apArg2);
-    CombatRange_LoadGame(&apArg1->m10, apArg2);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m30, 4 + 8, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m3c, 4 + 8, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apArg2, &apArg1->m48, 4 + 8, 4);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apArg2, this);
+    CombatFlagsT_int_LoadGame(&m4, apArg2);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m18, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m24, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m1c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m20, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &ucActorMinCoverHeight, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &ucActorVeryLowCoverHeight, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &ucActorStandCoverHeight, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &ucActorCrouchCoverHeight, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &ucActorLowCoverHeight, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &ucActorLowNarrowCoverHeight, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &ucActorMidCoverHeight, 1, 1);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &ucActorHighCoverHeight, 1, 1);
+    CombatRange_LoadGame(&m8, apArg2);
+    CombatRange_LoadGame(&m10, apArg2);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m30, 4 + 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m3c, 4 + 8, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apArg2, &m48, 4 + 8, 4);
     int result20 = BGSLoadGameBuffer_LoadVariableSizedValue(apArg2);
-    BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(&apArg1->SecondaryThreatArray_pBuffer, result20);
+    BSTArray_NiPoint3_BSTArrayHeapAllocator_SetSize(&SecondaryThreatArray_pBuffer, result20);
     unsigned __int64 value25 = result20;
     if (result20 != 0)
     {
@@ -1546,23 +1547,23 @@ Object2* CombatCoverSearchData_LoadGame(CombatCoverSearchData* apArg1, BGSLoadGa
         unsigned __int64 cur2 = (unsigned int)result20;
         do
         {
-            BGSLoadGameBuffer_LoadDataEndian(apArg2, (uint8_t*)apArg1->SecondaryThreatArray_pBuffer + cur, 4 + 8, 4);
+            BGSLoadGameBuffer_LoadDataEndian(apArg2, (uint8_t*)SecondaryThreatArray_pBuffer + cur, 4 + 8, 4);
             cur = cur + 0xc;
             cur2 = cur2 - 1;
         } while ((cur2) != 0);
         value25 = cur2;
     }
     Object2* result23 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apArg2);
-    if ((void*)apArg1->spAimController != (void*)result23)
+    if ((void*)spAimController != (void*)result23)
     {
-        CombatAimController* value28 = apArg1->spAimController;
+        CombatAimController* value28 = spAimController;
         if (result23 != 0)
         {
-            void* value27 = apArg1->spAimController;
+            void* value27 = spAimController;
             _InterlockedIncrement((long*)&result23->m8);
             value28 = (CombatAimController*)value27;
         }
-        apArg1->spAimController = (CombatAimController*)result23;
+        spAimController = (CombatAimController*)result23;
         if (value28 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value28->m_uiRefCount);
@@ -1655,8 +1656,6 @@ struct BSSpinLock
     uint32_t OwningThread;
     volatile uint32_t lockCount;
 };
-
-
 
 
 // The search's working data: three pointers, the edge list it walks, and a zeroed key.
@@ -2508,8 +2507,6 @@ void CombatCoverSearchResult_SaveGame(const CombatCoverSearchResult* apThis, uns
 namespace ns_CombatCoverSearchResult_LoadGame {
 
 
-
-
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
 template <class Object, class Manager, class SaveBuffer, class LoadBuffer>
 class CombatObjectT : public NiRefObject {
@@ -3074,7 +3071,6 @@ struct CombatCoverEdgeLocation
 };
 
 
-
 struct CombatCoverSearch
 {
     uint8_t pad0[0x88];
@@ -3127,7 +3123,6 @@ extern const float fCombatCoverAimHeadingAngle_uValue_str; // 65.0f
 
 
 float GetAngleDelta(float afFrom, float afTo); // 0x1406c7d90
-
 
 
 bool CombatCoverUtilities::CheckCoverAngle(CombatCoverEdge const& arCoverEdge, NiPoint3 const& arAttackLocation,
@@ -4969,7 +4964,6 @@ namespace ns_CombatEnterCoverPathController_LoadGame {
 // src: reasoned from PC_PDB_2019 0x141012b10 (CombatEnterCoverPathController::LoadGame)
 
 
-
 class BGSLoadGameBuffer {
 public:
     // LoadDataEndian
@@ -5164,8 +5158,6 @@ uint32_t CombatMantlePathController::GetTypeId() const
 
 // @f4 0x141013620
 namespace ns_CombatCoverSearchDebugData_SaveGame {
-
-
 
 
 // src: symbol map (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -11916,8 +11908,6 @@ class CombatPath
 };
 
 
-
-
 class CombatPathBase_CombatSharedPathT_CombatPath_ctor_CombatBehaviorChargingMovement
 {
 public:
@@ -18648,7 +18638,6 @@ class CombatPath
 };
 
 
-
 // Path request: two 16-bit settings and a flag (0x10000 = {0, 1}).
 template <class GoalPolicy, class SearchPolicy>
 class CombatPathRequestGeneric
@@ -18791,8 +18780,6 @@ class CombatObjectBase
 class CombatPath
 {
 };
-
-
 
 
 class CombatPathData : public NiRefObject
@@ -18993,7 +18980,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class CombatCoverSearch;
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -20286,7 +20272,6 @@ namespace ns_CombatNavmeshSearchT_GetGoalPolicy_CombatPathingGoalPolicyFindCover
 // Navmesh A* search that carries a goal policy and a search policy as base
 // classes; GetGoalPolicy hands out the goal-policy base of a typed search.
 // src: PDB 1.10.155
-
 
 
 template <class GoalPolicy, class SearchPolicy>

@@ -294,14 +294,15 @@ struct IMovementState
     virtual void unresolved_vfunc_2();
     virtual void unresolved_vfunc_3();
     virtual void DoGetEulerAngles(NiPoint3& arEulerAngles) const;
+    void GetCCRotation(NiMatrix3& arRetRotation) const;
 };
 
 
 // src: PC_PDB_2019 0x1424cb650
-void IMovementState_GetCCRotation(const IMovementState* thisPtr, NiMatrix3& arRetRotation)
+void IMovementState::GetCCRotation(NiMatrix3& arRetRotation) const
 {
     NiPoint3 euler;
-    thisPtr->DoGetEulerAngles(euler);
+    DoGetEulerAngles(euler);
 
     float fSinZ;
     float fCosZ;
@@ -568,7 +569,6 @@ namespace Movement {
         float speed[7][4];
     };
 }
-
 
 
 // The Actor and MovementStateTweener interface tables establish the order.

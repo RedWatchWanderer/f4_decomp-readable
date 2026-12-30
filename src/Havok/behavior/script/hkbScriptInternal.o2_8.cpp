@@ -769,19 +769,21 @@ namespace ns_hkbInternal_hks_BytecodeWriter_dumpString {
 // src: PC_PDB_2019 0x141a1d710
 struct InternString { char hdr[8]; unsigned long long m_lengthbits; unsigned int m_hash; char m_data[30];
   unsigned long long GetLength() const { return m_lengthbits & 0x3fffffffffffffffULL; } };
-struct BytecodeWriter { char pad[72]; };
+    struct BytecodeWriter { char pad[72];
+    void dumpString(InternString* s);
+};
 void hkbInternal_hks_BytecodeWriter_dumpSize(BytecodeWriter* w, unsigned long long size);
 void hkbInternal_hks_BytecodeWriter_dumpBlock(BytecodeWriter* w, const void* data, unsigned long long size);
-void hkbInternal_hks_BytecodeWriter_dumpString(BytecodeWriter* self, InternString* s)
+void BytecodeWriter::dumpString(InternString* s)
 {
   const char* data = s ? s->m_data : 0;
   if (!data) {
-    hkbInternal_hks_BytecodeWriter_dumpSize(self, 0);
+    hkbInternal_hks_BytecodeWriter_dumpSize(this, 0);
     return;
   }
   unsigned long long size = s->GetLength() + 1;
-  hkbInternal_hks_BytecodeWriter_dumpSize(self, size);
-  hkbInternal_hks_BytecodeWriter_dumpBlock(self, data, size);
+  hkbInternal_hks_BytecodeWriter_dumpSize(this, size);
+  hkbInternal_hks_BytecodeWriter_dumpBlock(this, data, size);
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpString
 
@@ -1033,15 +1035,16 @@ struct BytecodeWriter {
     uint32_t status;
     uint8_t pad24[0x1C];
     uint64_t total;
+    void dumpBlock(void* block, unsigned __int64 size);
 };
 
-void hkbInternal_hks_BytecodeWriter_dumpBlock(BytecodeWriter* state, void* block, unsigned __int64 size)
+void BytecodeWriter::dumpBlock(void* block, unsigned __int64 size)
 {
-    if (state->status == 0)
+    if (status == 0)
     {
-        int64_t result = ((int64_t (*)(void*, void*, int64_t, void*))state->callback)(state->unk00, block, size, state->unk10);
-        state->total += size;
-        state->status = (uint32_t)result;
+        int64_t result = ((int64_t (*)(void*, void*, int64_t, void*))callback)(unk00, block, size, unk10);
+        total += size;
+        status = (uint32_t)result;
     }
 }
 }   // namespace ns_hkbInternal_hks_BytecodeWriter_dumpBlock

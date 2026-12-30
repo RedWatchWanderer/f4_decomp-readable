@@ -26,6 +26,7 @@ struct TESFaction {
     uint32_t otherBits : 28;
     char pad1[0xa0];
     float fPCEnemyFlagTimeStamp;             // +0xfc
+    bool GetPCAnEnemy();
 };
 
 extern "C" const float real_7f7fffff;
@@ -39,14 +40,14 @@ extern "C" float Calendar_GetDaysPassedExact(void* obj);
 extern "C" void ProcessLists_RemoveCrimeFactionCrime(void* a, void* b);
 extern "C" void Actor_ClearCachedFactionFightReaction_bool(void* a, bool flag);
 
-bool TESFaction_GetPCAnEnemy(TESFaction* self)
+bool TESFaction::GetPCAnEnemy()
 {
-    const bool pending = self->pending != 0;
+    const bool pending = this->pending != 0;
     do {
         if (!pending)
             break;
 
-        const float v = self->fPCEnemyFlagTimeStamp;
+        const float v = fPCEnemyFlagTimeStamp;
         if (v != real_7f7fffff) {
             const float adjusted = static_cast<float>(iCrimeEnemyCoolDownTimer_uValue_str) + v;
             const float scaled = Calendar_GetDaysPassedExact(BSTSingletonSDMBase_pinstanceS_Calendar) * real_41c00000;
@@ -54,9 +55,9 @@ bool TESFaction_GetPCAnEnemy(TESFaction* self)
                 break;
         }
 
-        self->pending = 0;
-        self->AddChange(2);
-        ProcessLists_RemoveCrimeFactionCrime(BSTSingletonSDMBase_pinstanceS_ProcessLists, self);
+        this->pending = 0;
+        AddChange(2);
+        ProcessLists_RemoveCrimeFactionCrime(BSTSingletonSDMBase_pinstanceS_ProcessLists, this);
         Actor_ClearCachedFactionFightReaction_bool(pPlayer_2, true);
         return false;
     } while (false);

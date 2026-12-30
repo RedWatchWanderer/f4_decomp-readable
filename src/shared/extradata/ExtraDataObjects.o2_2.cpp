@@ -946,19 +946,20 @@ struct ExtraAnimGraphPreload
     char* SubGraphHandleA_pBuffer;                 // 0x30
     char pad38[0x164 - 0x38];
     bool bTaskCompleted;               // 0x164
+    void ReleaseInitialSubgraphs();
 };
 
 void AnimationSystemUtils_ReleaseSubGraph(Ref** ref, void* dest) throw();
 
-void ExtraAnimGraphPreload_ReleaseInitialSubgraphs(ExtraAnimGraphPreload* self)
+void ExtraAnimGraphPreload::ReleaseInitialSubgraphs()
 {
-    if (self->bTaskCompleted)
+    if (bTaskCompleted)
     {
         Ref* ref = 0;
-        if (self->source.Get(&ref))
+        if (source.Get(&ref))
         {
-            AnimationSystemUtils_ReleaseSubGraph(&ref, self->SubGraphHandleA_pBuffer);
-            AnimationSystemUtils_ReleaseSubGraph(&ref, self->SubGraphHandleA_pBuffer + 0x40);
+            AnimationSystemUtils_ReleaseSubGraph(&ref, SubGraphHandleA_pBuffer);
+            AnimationSystemUtils_ReleaseSubGraph(&ref, SubGraphHandleA_pBuffer + 0x40);
         }
         Ref* r = ref;
         if (r && _InterlockedDecrement(&r->refCount) == 0)
@@ -1424,7 +1425,6 @@ namespace BSContainer
 }
 
 
-
 namespace BSStringPool
 {
     class Entry;
@@ -1459,9 +1459,6 @@ namespace ExtraAnimSounds
         unsigned int DescriptorID;
     };
 }
-
-
-
 
 
 // src: PDB 1.10.155 (base, the virtual destructor, SaveString and its parameters, the SaveSimpleData template,
@@ -2609,7 +2606,6 @@ private:
 };
 
 
-
 // src: PC_PDB_2019 0x1400cb420
 template <>
 template <>
@@ -2842,7 +2838,6 @@ struct AllocatorFunctorStorage
     const void* vftable;
     KeywordFormArray* allocator;
 };
-
 
 
 // TESObjectREFR  // src: PDB 1.10.155

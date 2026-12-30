@@ -759,7 +759,6 @@ public:
 };
 
 
-
 template <class T>
 class NiPointer {
 public:
@@ -792,7 +791,6 @@ public:
     BSUntypedPointerHandle() : uiHandle(0) {}
     uint32_t uiHandle;
 };
-
 
 
 template <class T, class M>
@@ -1324,23 +1322,24 @@ struct AIProcess
     HighProcessData* pHigh;           // 0x10  // src: PDB 1.10.155
     char padding[0xA4];    // 0x18
     TargetHandle hTarget;  // 0xbc  // src: PDB 1.10.155
+    void SetTarget(Actor* apActor, unsigned int* ahRef);
 };
 
 // AIProcess::SetTarget_MiddleHigh  // src: PDB 1.10.155
 extern "C" void AIProcess_SetTarget_MiddleHigh(AIProcess* self, void* apActor, TargetHandle* handle);
 
 // AIProcess::SetTarget  // src: PDB 1.10.155
-void AIProcess_SetTarget(AIProcess* self, Actor* apActor, unsigned int* ahRef)
+void AIProcess::SetTarget(Actor* apActor, unsigned int* ahRef)
 {
-    if (self->pMiddleHigh != nullptr)
+    if (pMiddleHigh != nullptr)
     {
         TargetHandle handle;
         handle.iBits = *ahRef;
-        AIProcess_SetTarget_MiddleHigh(self, apActor, &handle);
+        AIProcess_SetTarget_MiddleHigh(this, apActor, &handle);
     }
     else
     {
-        self->hTarget.iBits = *ahRef;
+        hTarget.iBits = *ahRef;
     }
 }
 }   // namespace ns_AIProcess_SetTarget
@@ -2137,6 +2136,7 @@ struct AIProcess
 	unsigned __int64 pHigh;
 	char pad18[0x8];
 	TESPackage* CurrentPackage_pPackage;
+    void ProcessFlee(unsigned __int64 auiArg1);
 };
 
 class TESPackage
@@ -2224,19 +2224,19 @@ void AIProcess_ProcessFlee_High();
 void AIProcess_ProcessFlee_MiddleHigh();
 void Actor_EndInterruptPackage(unsigned __int64, unsigned int);
 
-void AIProcess_ProcessFlee(AIProcess* apThis, unsigned __int64 auiArg1)
+void AIProcess::ProcessFlee(unsigned __int64 auiArg1)
 {
-	if (apThis->pHigh)
+	if (pHigh)
 	{
 	AIProcess_ProcessFlee_High();
 	return;
 	}
-	if (apThis->pMiddleHigh)
+	if (pMiddleHigh)
 	{
 	AIProcess_ProcessFlee_MiddleHigh();
 	return;
 	}
-	unsigned char r2 = apThis->CurrentPackage_pPackage->IsActorAtLocation(auiArg1, 0, -1.0f, 0);
+	unsigned char r2 = CurrentPackage_pPackage->IsActorAtLocation(auiArg1, 0, -1.0f, 0);
 	if ((unsigned char)r2)
 	{
 	Actor_EndInterruptPackage(auiArg1, 0);
@@ -4537,6 +4537,7 @@ struct AIProcess
     HighProcessData* pHigh; // +0x10
     uint8_t pad18[0xa4];
     unsigned char mbc; // +0xbc
+    void ProcessPursue_Low(Actor* apArg2, int apArg3);
 };
 
 struct Object2
@@ -4583,7 +4584,7 @@ void* AIProcess_ProcessFollow_High(void*, void*, int, int, unsigned char);
 void* AIProcess_SetTargetForPackage(void*, void*);
 void* AIProcess_ProcessFollow_MiddleHigh(void*, void*, int, int);
 
-void AIProcess_ProcessPursue_Low(AIProcess* apArg1, Actor* apArg2, int apArg3)
+void AIProcess::ProcessPursue_Low(Actor* apArg2, int apArg3)
 {
     Object2* tmp;
     Object5* value22;
@@ -4609,17 +4610,17 @@ void AIProcess_ProcessPursue_Low(AIProcess* apArg1, Actor* apArg2, int apArg3)
     long result15;
     void* result16;
     tmp = 0;
-    result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&apArg1->mbc, &tmp);
+    result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &tmp);
     if (tmp == 0)
     {
         value2 = tmp;
-        result2 = AIProcess_SetTargetForPackage(apArg1, apArg2);
-        result3 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&apArg1->mbc, &tmp);
+        result2 = AIProcess_SetTargetForPackage(this, apArg2);
+        result3 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &tmp);
         if (tmp != 0)
         {
             goto L_7d;
         }
-        result4 = AIProcess_AddToProcedureIndexRunning(apArg1, apArg2, 0 + 1);
+        result4 = AIProcess_AddToProcedureIndexRunning(this, apArg2, 0 + 1);
     }
     else
     {
@@ -4641,7 +4642,7 @@ void AIProcess_ProcessPursue_Low(AIProcess* apArg1, Actor* apArg2, int apArg3)
                 result7 = Actor_IsAlarmed(apArg2);
                 if (result7 == 0)
                 {
-                    result8 = AIProcess_AddToProcedureIndexRunning(apArg1, apArg2, 2);
+                    result8 = AIProcess_AddToProcedureIndexRunning(this, apArg2, 2);
                     result9 = Actor_RemoveFleeTarget(sub, apArg2);
                 }
             }
@@ -4649,24 +4650,24 @@ void AIProcess_ProcessPursue_Low(AIProcess* apArg1, Actor* apArg2, int apArg3)
             void* value19;
             if (result10 > 4e+04f)
             {
-                if (apArg1->pHigh != 0)
+                if (pHigh != 0)
                 {
-                    result11 = AIProcess_ProcessFollow_High(apArg1, apArg2, 0, apArg3, 1);
+                    result11 = AIProcess_ProcessFollow_High(this, apArg2, 0, apArg3, 1);
                     value22 = (Object5*)value9;
                     goto L_140;
                 }
-                if (apArg1->pMiddleHigh != 0)
+                if (pMiddleHigh != 0)
                 {
-                    result12 = AIProcess_ProcessFollow_MiddleHigh(apArg1, apArg2, 0, apArg3);
+                    result12 = AIProcess_ProcessFollow_MiddleHigh(this, apArg2, 0, apArg3);
                     value22 = (Object5*)value9;
                     goto L_140;
                 }
-                result13 = AIProcess_ProcessFollow_Low(apArg1, apArg2);
+                result13 = AIProcess_ProcessFollow_Low(this, apArg2);
                 value19 = result13;
             }
             else
             {
-                result14 = AIProcess_AddToProcedureIndexRunning(apArg1, apArg2, 1);
+                result14 = AIProcess_AddToProcedureIndexRunning(this, apArg2, 1);
                 value19 = result14;
             }
             value21 = value9;

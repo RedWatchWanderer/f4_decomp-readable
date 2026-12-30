@@ -463,7 +463,6 @@ public:
 };
 
 
-
 // src: PDB 1.10.155 (member, GetWorldTranslate, GetWorldRotate)
 class NiAVObject
 {
@@ -587,7 +586,6 @@ public:
 
     bool GetGraphVariable(const BSFixedString& name, bool& value) const { return GetGraphVariableImpl(name, value); }
 };
-
 
 
 class BSActiveGraphIfInactiveEvent;
@@ -8833,35 +8831,36 @@ struct MaxSpeeds {
     float unk30;
     float unk34;
     float unk38;
+    void ModifyRunTranslationSpeeds(float scale);
 };
 
-void Movement_MaxSpeeds_ModifyRunTranslationSpeeds(MaxSpeeds* range, float scale)
+void MaxSpeeds::ModifyRunTranslationSpeeds(float scale)
 {
     if (scale < 0.0f)
         return;
 
-    float value = scale * range->unk08;
-    if (value > range->unk04)
-        range->unk08 = value;
+    float value = scale * unk08;
+    if (value > unk04)
+        unk08 = value;
     else
-        range->unk08 = range->unk04;
+        unk08 = unk04;
 
-    value = scale * range->unk18;
-    if (value > range->unk14)
-        range->unk18 = value;
+    value = scale * unk18;
+    if (value > unk14)
+        unk18 = value;
     else
-        range->unk18 = range->unk14;
+        unk18 = unk14;
 
-    value = scale * range->unk28;
-    if (value > range->unk24)
-        range->unk28 = value;
+    value = scale * unk28;
+    if (value > unk24)
+        unk28 = value;
     else
-        range->unk28 = range->unk24;
+        unk28 = unk24;
 
-    value = scale * range->unk38;
-    if (value > range->unk34)
-        range->unk38 = value;
+    value = scale * unk38;
+    if (value > unk34)
+        unk38 = value;
     else
-        range->unk38 = range->unk34;
+        unk38 = unk34;
 }
 }   // namespace ns_Movement_MaxSpeeds_ModifyRunTranslationSpeeds

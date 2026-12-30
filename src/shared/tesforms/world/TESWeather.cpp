@@ -131,23 +131,24 @@ struct SpellData
 {
     uint64_t pSpell;
     uint8_t properties[4];
+    void LoadFrom(ScrapStreamer* reader);
 };
 
-void TESWeather_SpellData_LoadFrom(SpellData* record, ScrapStreamer* reader)
+void SpellData::LoadFrom(ScrapStreamer* reader)
 {
     uint32_t id = 0;
     if (reader->usVersion >= 130)
     {
         reader->ReadId(id);
-        reader->ReadProperties(record->properties);
+        reader->ReadProperties(properties);
     }
     else
     {
         reader->ReadId(id);
         reader->pLoc += 4;
-        reader->ReadProperties(record->properties);
+        reader->ReadProperties(properties);
     }
-    record->pSpell = id;
+    pSpell = id;
 }
 }   // namespace ns_TESWeather_SpellData_LoadFrom
 
@@ -576,7 +577,6 @@ struct WeatherFog {
     float dayDensityScale, nightDensityScale;
     float dayFarHeightMid, dayFarHeightRange, nightFarHeightMid, nightFarHeightRange;
 };
-
 
 
 enum WeatherColor { waterMultiplier = 14, sunGlare, moonGlare };

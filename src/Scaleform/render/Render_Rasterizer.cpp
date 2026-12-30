@@ -1272,10 +1272,11 @@ struct Rasterizer
             CurrCell.Area = 0;
         }
     }
+    void horLine(int ey, int x1, int y1, int x2, int y2);
 };
 
 // Scaleform::Render::Rasterizer::horLine  // src: PDB 1.10.155
-void Scaleform_Render_Rasterizer_horLine(Rasterizer* self, int ey, int x1, int y1, int x2, int y2)
+void Rasterizer::horLine(int ey, int x1, int y1, int x2, int y2)
 {
     int ex1 = x1 >> 8;
     int ex2 = x2 >> 8;
@@ -1288,7 +1289,7 @@ void Scaleform_Render_Rasterizer_horLine(Rasterizer* self, int ey, int x1, int y
     // Trivial case. Happens often.
     if (y1 == y2)
     {
-        self->setCurrCell(ex2, ey);
+        setCurrCell(ex2, ey);
         return;
     }
 
@@ -1296,8 +1297,8 @@ void Scaleform_Render_Rasterizer_horLine(Rasterizer* self, int ey, int x1, int y
     if (ex1 == ex2)
     {
         delta = y2 - y1;
-        self->CurrCell.Cover += delta;
-        self->CurrCell.Area += (fx1 + fx2) * delta;
+        CurrCell.Cover += delta;
+        CurrCell.Area += (fx1 + fx2) * delta;
         return;
     }
 
@@ -1322,11 +1323,11 @@ void Scaleform_Render_Rasterizer_horLine(Rasterizer* self, int ey, int x1, int y
         mod += dx;
     }
 
-    self->CurrCell.Cover += delta;
-    self->CurrCell.Area += (fx1 + first) * delta;
+    CurrCell.Cover += delta;
+    CurrCell.Area += (fx1 + first) * delta;
 
     ex1 += incr;
-    self->setCurrCell(ex1, ey);
+    setCurrCell(ex1, ey);
     y1 += delta;
 
     if (ex1 != ex2)
@@ -1350,17 +1351,17 @@ void Scaleform_Render_Rasterizer_horLine(Rasterizer* self, int ey, int x1, int y
                 mod -= dx;
                 delta++;
             }
-            self->CurrCell.Cover += delta;
-            self->CurrCell.Area += 256 * delta;
+            CurrCell.Cover += delta;
+            CurrCell.Area += 256 * delta;
             y1 += delta;
             ex1 += incr;
-            self->setCurrCell(ex1, ey);
+            setCurrCell(ex1, ey);
         }
     }
 
     delta = y2 - y1;
-    self->CurrCell.Cover += delta;
-    self->CurrCell.Area += (fx2 - first + 256) * delta;
+    CurrCell.Cover += delta;
+    CurrCell.Area += (fx2 - first + 256) * delta;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_horLine
 

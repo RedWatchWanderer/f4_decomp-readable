@@ -546,6 +546,7 @@ struct Store {
     uint32_t unk290;
     uint32_t unk294;
     uint32_t tlsIndex;
+    void Deallocate(void* arg, bool flag, Task** outPtr);
 };
 
 extern uint8_t CompactingStore_NoopMoveCallback_instance;
@@ -578,9 +579,9 @@ static inline unsigned long callGetCurrentThreadId()
 }
 
 // src: PC_PDB_2019 0x141b175f0
-void CompactingStore_Store_Deallocate(Store* self, void* arg, bool flag, Task** outPtr)
+void Store::Deallocate(void* arg, bool flag, Task** outPtr)
 {
-    void* tlsValue = callTlsGetValue(self->tlsIndex);
+    void* tlsValue = callTlsGetValue(tlsIndex);
     if (tlsValue != 0) {
         Task* task = *outPtr;
         if (task != 0) {
@@ -600,7 +601,7 @@ void CompactingStore_Store_Deallocate(Store* self, void* arg, bool flag, Task** 
     } else {
         void* task = *outPtr;
         _InterlockedIncrement(&CompactingStore_uiWantFree);
-        long* lockPtr = (long*)&self->lockWord;
+        long* lockPtr = (long*)&lockWord;
         uint32_t spinCount = 0;
         while (_InterlockedCompareExchange(lockPtr, 1, 0) != 0) {
             if (spinCount < 10000) {
@@ -611,10 +612,10 @@ void CompactingStore_Store_Deallocate(Store* self, void* arg, bool flag, Task** 
             }
         }
         _mm_mfence();
-        self->threadId = callGetCurrentThreadId();
+        threadId = callGetCurrentThreadId();
         *outPtr = 0;
-        CompactingStore_Store_DeallocateBlock(self, arg, flag, task);
-        self->threadId = 0;
+        CompactingStore_Store_DeallocateBlock(this, arg, flag, task);
+        threadId = 0;
         _InterlockedDecrement(&CompactingStore_uiWantFree);
         if (lockPtr != 0) {
             _mm_mfence();
@@ -1483,12 +1484,13 @@ struct Store
     uint64_t allocatedBytes;
     uint32_t freeCount;
     uint32_t lastCounter;
+    void DeallocateBlock(void* unused1, void* unused2, StoreBlock* handle);
 };
 
 void CompactingStore_Store_MergeFrom(Store* manager, FreeBlock* header);
 void CompactingStore_Store_TryDecommit(Store* manager);
 
-void CompactingStore_Store_DeallocateBlock(Store* manager, void* unused1, void* unused2, StoreBlock* handle)
+void Store::DeallocateBlock(void* unused1, void* unused2, StoreBlock* handle)
 {
     if (!handle)
         return;
@@ -1498,14 +1500,14 @@ void CompactingStore_Store_DeallocateBlock(Store* manager, void* unused1, void* 
     uint32_t size = header->size & 0xfffffffc;
     uint32_t units = (uint32_t)(((uint64_t)size + 7) / 8);
     header->aligned = size;
-    manager->allocatedBytes += size;
+    allocatedBytes += size;
     uint32_t index = units - 1;
 
     FreeBlock** bucket;
     if (index < 66)
-        bucket = &manager->freeLists[index];
+        bucket = &freeLists[index];
     else
-        bucket = &manager->overflowList;
+        bucket = &overflowList;
 
     if (*bucket) {
         header->next = *bucket;
@@ -1518,16 +1520,16 @@ void CompactingStore_Store_DeallocateBlock(Store* manager, void* unused1, void* 
     }
     *bucket = header;
 
-    ++manager->freeCount;
-    manager->availableBytes -= size;
-    --manager->activeCount;
-    CompactingStore_Store_MergeFrom(manager, header);
-    CompactingStore_Store_TryDecommit(manager);
+    ++freeCount;
+    availableBytes -= size;
+    --activeCount;
+    CompactingStore_Store_MergeFrom(this, header);
+    CompactingStore_Store_TryDecommit(this);
 
     handle->marker = 0xffffffff;
-    handle->userData = (uint8_t*)manager->pendingHead;
-    manager->pendingHead = handle;
-    manager->lastCounter = 0;
+    handle->userData = (uint8_t*)pendingHead;
+    pendingHead = handle;
+    lastCounter = 0;
 }
 }   // namespace ns_CompactingStore_Store_DeallocateBlock
 

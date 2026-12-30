@@ -1742,6 +1742,7 @@ struct HitFilter
     uint32_t thirdMode;
     uint32_t fourthMode;
     uint8_t invertResult;
+    bool PassesFilter(void* context, void* firstTarget, void* secondTarget, bool firstFlag, bool secondFlag, bool thirdFlag, bool fourthFlag, void* extra);
 };
 
 struct TESForm
@@ -1796,17 +1797,17 @@ static __forceinline bool TargetMatches(uint32_t formId, void* target)
     return GameScript_SimpleFormPassesFilter(target, form);
 }
 
-bool GameScript_HitFilter_PassesFilter(HitFilter* filter, void* context, void* firstTarget, void* secondTarget,
+bool HitFilter::PassesFilter(void* context, void* firstTarget, void* secondTarget,
                    bool firstFlag, bool secondFlag, bool thirdFlag, bool fourthFlag, void* extra)
 {
-    bool matched = ModeMatches(filter->firstMode, firstFlag)
-        && ModeMatches(filter->secondMode, secondFlag)
-        && ModeMatches(filter->thirdMode, thirdFlag)
-        && ModeMatches(filter->fourthMode, fourthFlag)
-        && GameScript_FormPassesFilter_uint64(context, filter->source, extra)
-        && TargetMatches(filter->primaryId, firstTarget)
-        && TargetMatches(filter->secondaryId, secondTarget);
-    return filter->invertResult ? matched : !matched;
+    bool matched = ModeMatches(firstMode, firstFlag)
+        && ModeMatches(secondMode, secondFlag)
+        && ModeMatches(thirdMode, thirdFlag)
+        && ModeMatches(fourthMode, fourthFlag)
+        && GameScript_FormPassesFilter_uint64(context, source, extra)
+        && TargetMatches(primaryId, firstTarget)
+        && TargetMatches(secondaryId, secondTarget);
+    return invertResult ? matched : !matched;
 }
 }   // namespace ns_GameScript_HitFilter_PassesFilter
 
@@ -1852,21 +1853,22 @@ struct HitFilter {
     unsigned firstID, secondID;
     unsigned mode, direction, kind, state;
     bool enabled;
+    bool Save(SaveContext** context, BSStorage& stream) const;
 };
 extern bool GameScript_WriteFormIDToSave(BSStorage*, unsigned);
-bool GameScript_HitFilter_Save(const HitFilter* action, SaveContext** context, BSStorage& stream) {
-    if (!(*context)->writeReference(context, &stream, action->reference) ||
-        !GameScript_WriteFormIDToSave(&stream, action->firstID) || !GameScript_WriteFormIDToSave(&stream, action->secondID))
+bool HitFilter::Save(SaveContext** context, BSStorage& stream) const {
+    if (!(*context)->writeReference(context, &stream, reference) ||
+        !GameScript_WriteFormIDToSave(&stream, firstID) || !GameScript_WriteFormIDToSave(&stream, secondID))
         return false;
-    unsigned char value = static_cast<unsigned char>(action->mode);
+    unsigned char value = static_cast<unsigned char>(mode);
     if (stream.put(value)) return false;
-    value = static_cast<unsigned char>(action->direction);
+    value = static_cast<unsigned char>(direction);
     if (stream.put(value)) return false;
-    value = static_cast<unsigned char>(action->kind);
+    value = static_cast<unsigned char>(kind);
     if (stream.put(value)) return false;
-    value = static_cast<unsigned char>(action->state);
+    value = static_cast<unsigned char>(state);
     if (stream.put(value)) return false;
-    value = action->enabled != 0;
+    value = enabled != 0;
     if (stream.put(value)) return false;
     return true;
 }
@@ -3005,50 +3007,51 @@ struct MagicEffectApplyFilterSet {
     Entry* data;                // +0x08
     char pad10[8];
     unsigned int count;         // +0x18
+    int ForceReleaseObject(unsigned __int64 key);
 };
 struct Kept_int { volatile int v; };
 
-int GameScript_MagicEffectApplyFilterSet_ForceReleaseObject(MagicEffectApplyFilterSet* self, unsigned __int64 key)
+int MagicEffectApplyFilterSet::ForceReleaseObject(unsigned __int64 key)
 {
-    unsigned int count = self->count;
+    unsigned int count = this->count;
     unsigned int flags = 0;
     Kept_int keep;
     keep.v = 0;
     Entry* it = 0;
     if (count)
-        it = self->data;
+        it = this->data;
     for (;;) {
         flags |= 1;
         Entry* end;
         if (count == 0)
             end = 0;
         else
-            end = self->data + count;
+            end = this->data + count;
         bool more = it != end;
         if (flags & 1)
             flags &= ~1u;
         if (!more)
             return count;
         if (it->key == key) {
-            Entry* data = self->data;
+            Entry* data = this->data;
             __int64 index = it - data;
             if (count == 1) {
                 if (data) {
-                    self->count = 0;
+                    this->count = 0;
                     count = 0;
                     it = 0;
                     continue;
                 }
             } else {
-                BSTArrayBase_MoveItems(&self->count, data, (int)index, (int)index + 1, count - (int)index - 1, 16);
-                --self->count;
+                BSTArrayBase_MoveItems(&this->count, data, (int)index, (int)index + 1, count - (int)index - 1, 16);
+                --this->count;
             }
-            count = self->count;
+            count = this->count;
             if (count == 0) {
                 it = 0;
                 continue;
             }
-            it = self->data + (unsigned int)index;
+            it = this->data + (unsigned int)index;
             continue;
         }
         ++it;

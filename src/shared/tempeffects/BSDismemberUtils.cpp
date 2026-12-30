@@ -310,7 +310,6 @@ public:
 };
 
 
-
 class NiTimeController;
 class NiExtraDataContainer;
 class NiCollisionObject;
@@ -1778,7 +1777,6 @@ void BSVisit_TraverseScenegraphNodes_lambda_b23c6cc7(NiNode* apRoot, const BoneS
 
 // A skinned mesh's segment table: how many segments it has and whether the
 // dismemberment code treats it as a single one.  // src: PDB 1.10.155
-
 
 
 // The bone stand-in the visitors of the dismemberment code capture.  // src: PC_PDB_2019
@@ -5985,14 +5983,15 @@ struct MeatCapData {
     uint16_t a[0x1800];
     char pad3a000[0x206];
     RecS b[0x1800];
+    void Init();
 };
-void BSDismember_MeatCapData_Init(MeatCapData* self)
+void MeatCapData::Init()
 {
     for (int i = 0; i < 0x1800; ++i) {
-        self->a[i] = 0xffff;
-        self->b[i].first = 0;
+        a[i] = 0xffff;
+        b[i].first = 0;
     }
-    uint64_t* p = self->q;
+    uint64_t* p = q;
     for (int i = 0; i < 0x80; ++i) {
         p[0] = 0; p[1] = 0; p[2] = 0;
         p += 8;

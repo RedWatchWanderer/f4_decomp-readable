@@ -248,6 +248,7 @@ void MemoryManager_UpdateInitState(MemoryManager* heap, int32_t* state);
 struct PackageList {
     PackageList* listPackages_m_item;
     PackageList* listPackages_m_pkNext;
+    void FreePackageList();
 };
 
 void BSSimpleList_TESPackage_RemoveAll(PackageList* list, void* callback, void* context);
@@ -259,23 +260,23 @@ static inline void HeapFree(void* p)
     MemoryManager_Instance_cbuffer.Deallocate(p, false);
 }
 
-void PackageList_FreePackageList(PackageList* list)
+void PackageList::FreePackageList()
 {
-    if (list->listPackages_m_pkNext) {
+    if (listPackages_m_pkNext) {
         PackageList* rest;
         do {
-            PackageList* first = list->listPackages_m_pkNext;
+            PackageList* first = listPackages_m_pkNext;
             rest = first->listPackages_m_pkNext;
             first->listPackages_m_pkNext = 0;
-            PackageList* dead = list->listPackages_m_pkNext;
+            PackageList* dead = listPackages_m_pkNext;
             if (dead) {
                 BSSimpleList_TESPackage_RemoveAll(dead, 0, 0);
                 HeapFree(dead);
             }
-            list->listPackages_m_pkNext = rest;
+            listPackages_m_pkNext = rest;
         } while (rest);
     }
-    list->listPackages_m_item = 0;
+    listPackages_m_item = 0;
 }
 }   // namespace ns_PackageList_FreePackageList
 

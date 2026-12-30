@@ -946,6 +946,7 @@ struct Highlighter
 {
     HighlightDesc* records; // +0x00
     size_t Highlighters_Data_Size;         // +0x08
+    HighlightDesc* GetHighlighterPtr(int32_t key);
 };
 
 // The record carrying `key`, or nothing when the table holds no such key. The records are
@@ -953,17 +954,17 @@ struct Highlighter
 // compares the record in the middle of what is left and keeps the half that can still hold
 // the key, and the first index whose key is not less than the one wanted is the only
 // candidate left.
-HighlightDesc* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Highlighter* table, int32_t key)
+HighlightDesc*Highlighter::GetHighlighterPtr(int32_t key)
 {
     size_t first = 0;
-    ptrdiff_t remaining = table->Highlighters_Data_Size;
+    ptrdiff_t remaining = Highlighters_Data_Size;
 
     while (remaining > 0) {
         ptrdiff_t half = remaining >> 1;
         size_t middle = first + half;
 
         // Ordering is by the difference of the keys, which is what decides the half to keep.
-        if (table->records[middle].key - key < 0) {
+        if (records[middle].key - key < 0) {
             first = middle + 1;
             remaining -= half + 1;
         } else {
@@ -972,8 +973,8 @@ HighlightDesc* Scaleform_Render_Text_Highlighter_GetHighlighterPtr(Highlighter* 
     }
 
     // Only the record at that index can carry the key, and it does only if its key equals it.
-    if (first < table->Highlighters_Data_Size && table->records[first].key == key) {
-        return &table->records[first];
+    if (first < Highlighters_Data_Size && records[first].key == key) {
+        return &records[first];
     }
     return 0;
 }

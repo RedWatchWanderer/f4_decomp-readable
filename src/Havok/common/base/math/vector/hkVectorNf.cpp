@@ -164,7 +164,6 @@ namespace hkMath
 }
 
 
-
 class hkVectorNf
 {
 public:
@@ -392,17 +391,18 @@ class hkVector4f;
 struct hkVectorNf
 {
     hkVector4f* m_elements; // +0x0
+    void set(void* apArg2, int apArg3);
 };
 
 void hkVectorNf_setValues(void*, void*, int);
 void hkVectorNf_setSize(void*, int, int);
 
-void hkVectorNf_set(hkVectorNf* apArg1, void* apArg2, int apArg3)
+void hkVectorNf::set(void* apArg2, int apArg3)
 {
-    hkVectorNf_setSize(apArg1, apArg3, apArg3);
+    hkVectorNf_setSize(this, apArg3, apArg3);
     if (apArg3 > 0)
     {
-        hkVectorNf_setValues(apArg1->m_elements, apArg2, apArg3);
+        hkVectorNf_setValues(m_elements, apArg2, apArg3);
     }
 }
 }   // namespace ns_hkVectorNf_set
@@ -425,12 +425,13 @@ struct hkVectorNf
 {
     uint8_t* m_elements;
     uint32_t m_size;
+    void setZero();
 };
 
-void hkVectorNf_setZero(hkVectorNf* buffer)
+void hkVectorNf::setZero()
 {
-    uint8_t* begin = buffer->m_elements;
-    int count = buffer->m_size + 3;
+    uint8_t* begin = m_elements;
+    int count = m_size + 3;
     uint8_t* end = begin + ((int64_t)count >> 2) * 16;
     if (begin != end)
     {
@@ -683,9 +684,6 @@ namespace ns_hkVectorNf_calcPlaneDistanceSquared {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
-
-
-
 
 
 // src: PC_PDB_2019 (hkVectorNf)

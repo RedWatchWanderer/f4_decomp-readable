@@ -129,6 +129,7 @@ struct hclConvexGeometryShape {
     uint64_t unk100;
     uint64_t unk108;
     uint16_t m_gridRes;
+    void getClosestPoint(const float* origin, const float* extent, int32_t unkR9, int64_t unkStack1, int64_t unkStack2, float* out);
 };
 
 void hclConvexGeometryShape_getClosestPoint_ConvexGridSizeN(hclConvexGeometryShape* volume, const float* origin, const float* extent,
@@ -138,12 +139,12 @@ void hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne(hclConvexGeometryS
 
 // Clips the ray against the volume, choosing the grid walk for volumes wider
 // than one cell and the flat cell list otherwise.
-void hclConvexGeometryShape_getClosestPoint(hclConvexGeometryShape* volume, const float* origin, const float* extent,
+void hclConvexGeometryShape::getClosestPoint(const float* origin, const float* extent,
                    int32_t unkR9, int64_t unkStack1, int64_t unkStack2, float* out) {
-    if (volume->m_gridRes > 1) {
-        hclConvexGeometryShape_getClosestPoint_ConvexGridSizeN(volume, origin, extent, unkR9, unkStack1, unkStack2, out);
+    if (m_gridRes > 1) {
+        hclConvexGeometryShape_getClosestPoint_ConvexGridSizeN(this, origin, extent, unkR9, unkStack1, unkStack2, out);
     } else {
-        hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne(volume, origin, extent, unkR9, unkStack1, unkStack2, out);
+        hclConvexGeometryShape_getClosestPoint_ConvexGridSizeOne(this, origin, extent, unkR9, unkStack1, unkStack2, out);
     }
 }
 }   // namespace ns_hclConvexGeometryShape_getClosestPoint
@@ -267,8 +268,6 @@ public:
 
     char m_bool;
 };
-
-
 
 
 // src: PC_PDB_2019 (hkgpConvexHull, only what this function uses)

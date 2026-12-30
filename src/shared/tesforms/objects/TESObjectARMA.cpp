@@ -1031,7 +1031,6 @@ struct BGSModelMaterialSwap
 };
 
 
-
 struct BGSBipedObjectForm
 {
     char pad00[0x10];
@@ -1197,11 +1196,13 @@ public:
     uint8_t unk_00[0x50];
     TESModel models[2];       // +0x50
     BGSModelMaterialSwap swaps[2];    // +0xd0
+public:
+    void UpdateBipedFacebonesModel(int index, bool useChargen);
 };
 
-void TESObjectARMA_UpdateBipedFacebonesModel(TESObjectARMA* self, int index, bool useChargen)
+void TESObjectARMA::UpdateBipedFacebonesModel(int index, bool useChargen)
 {
-    TESModel* model = &self->models[index];
+    TESModel* model = &models[index];
     const char* source = model->GetModelName();
     if (!source || !*source)
         return;
@@ -1224,12 +1225,12 @@ void TESObjectARMA_UpdateBipedFacebonesModel(TESObjectARMA* self, int index, boo
     {
         if (!name[0])
             TESNPC::GetChargenModelName(name, 260, source, false);
-        self->swaps[index].SetModelName(name);
+        swaps[index].SetModelName(name);
         model->flags |= 1;
     }
     else
     {
-        self->swaps[index].SetModelName("");
+        swaps[index].SetModelName("");
         model->flags &= ~1;
     }
 }

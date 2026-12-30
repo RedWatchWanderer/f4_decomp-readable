@@ -130,8 +130,6 @@ namespace ns_hkMassProperties_scaleToDensity {
 // src: PC_PDB_2019 0x141765240
 
 
-
-
 class hkMassProperties
 {
 public:
@@ -176,16 +174,18 @@ public:
     float mass;
     uint8_t unknown008[0x18];
     hkMatrix3f inertia;
+public:
+    void scaleToMass(const hkSimdFloat32& scale);
 };
 
-void hkMassProperties_scaleToMass(hkMassProperties* object, const hkSimdFloat32& scale)
+void hkMassProperties::scaleToMass(const hkSimdFloat32& scale)
 {
-    __m128 mass = _mm_load_ss(&object->mass);
+    __m128 mass = _mm_load_ss(&this->mass);
     __m128 normalized = _mm_div_ps(scale.value, _mm_shuffle_ps(mass, mass, 0));
-    object->mass = _mm_cvtss_f32(scale.value);
+    this->mass = _mm_cvtss_f32(scale.value);
     hkSimdFloat32 factor;
     factor.value = normalized;
-    object->inertia.mul(factor);
+    inertia.mul(factor);
 }
 }   // namespace ns_hkMassProperties_scaleToMass
 
@@ -275,7 +275,6 @@ struct hkMassProperties
     hkVector4f m_centerOfMass;      // 10
     hkMatrix3f m_inertiaTensor;     // 20
 };
-
 
 
 // src: PC_PDB_2019 (hkInertiaTensorComputer)
@@ -533,7 +532,6 @@ struct hkMassProperties
     hkVector4f m_centerOfMass;
     hkMatrix3f m_inertiaTensor;
 };
-
 
 
 extern "C" {
@@ -840,7 +838,6 @@ void hkInertiaTensorComputer::convertInertiaTensorToPrincipleAxis(hkMatrix3f& in
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417680d0
-
 
 
 void hkInertiaTensorComputer_shiftInertiaToCom(const hkVector4f& arShift, const hkSimdFloat32& arMass, hkMatrix3f& arInertia);
@@ -1553,8 +1550,6 @@ extern const __m128 g_vectorfConstants_31_m128_f32_0;
 }
 
 
-
-
 class hkTransformf
 {
 public:
@@ -1586,7 +1581,6 @@ struct hkMassElement
     hkTransformf m_transform;
     __forceinline hkMassElement() : m_properties(), m_transform() {}
 };
-
 
 
 template <typename T, unsigned int N, typename Allocator = hkContainerHeapAllocator>

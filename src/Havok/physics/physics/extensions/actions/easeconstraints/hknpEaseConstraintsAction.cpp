@@ -21,16 +21,17 @@ struct hknpEaseConstraintsAction {
     float m_duration;      // 28
     float m_timePassed;     // 2c
     char data[8];     // 30
+    void* loosenConstraints(void* source);
 };
 
 void* hknpEaseConstraintsAction_loosenConstraints_hkArray(void* source, void* data);
 
 // src: reasoned; resets scale to -1 and offset to 0, then fills the +0x30 data from the source. Name unknown.
-void* hknpEaseConstraintsAction_loosenConstraints(hknpEaseConstraintsAction* object, void* source)
+void*hknpEaseConstraintsAction::loosenConstraints(void* source)
 {
-    object->m_duration = -1.0f;
-    object->m_timePassed = 0.0f;
-    return hknpEaseConstraintsAction_loosenConstraints_hkArray(source, object->data);
+    m_duration = -1.0f;
+    m_timePassed = 0.0f;
+    return hknpEaseConstraintsAction_loosenConstraints_hkArray(source, data);
 }
 }   // namespace ns_hknpEaseConstraintsAction_loosenConstraints
 
@@ -450,8 +451,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 
 // @f4 0x141885180
 namespace ns_hkArrayBase_float_expandBy {
-
-
 
 
 template<typename T>

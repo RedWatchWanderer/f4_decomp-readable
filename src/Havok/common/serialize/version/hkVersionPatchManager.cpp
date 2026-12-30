@@ -152,9 +152,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 
 
-
-
-
 // src: PC_PDB_2019 (hkVersionPatchManager, reduced to the members used here)
 class hkVersionPatchManager
 {
@@ -211,13 +208,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
+    void getUid();
 };
 
 void hkVersionPatchManager_UidFromClassVersion_get(void*);
 
-void hkVersionPatchManager_getUid(hkVersionPatchManager* apArg1)
+void hkVersionPatchManager::getUid()
 {
-    hkVersionPatchManager_UidFromClassVersion_get(apArg1->m_uidFromClassVersion);
+    hkVersionPatchManager_UidFromClassVersion_get(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getUid
 
@@ -357,9 +355,6 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
-
-
-
 // src: Havok (hkCachedHashMap<Operations, Allocator>)
 template <class Operations, class Allocator>
 class hkCachedHashMap
@@ -422,11 +417,12 @@ struct UidFromClassVersion
     uint64_t unk08;
     uint64_t unk10;
     void** items;
+    void* getName(int index);
 };
 
-void* hkVersionPatchManager_UidFromClassVersion_getName(UidFromClassVersion* holder, int index)
+void*UidFromClassVersion::getName(int index)
 {
-    return holder->items[index];
+    return items[index];
 }
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_getName
 
@@ -753,7 +749,6 @@ extern "C" unsigned __int64 hkVersionPatchManager_getUid(const void* manager, co
 struct _hkDataObject_MemberHandle;
 
 
-
 struct UidItem
 {
     hkUint64 uid;
@@ -848,8 +843,6 @@ namespace ns_hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x1417f80a0
 // hkStringMap<hkDataClassImpl*, hkContainerHeapAllocator>::hkStringMap
 // Starts the map empty.
-
-
 
 
 template <typename KEY, typename ALLOC>
@@ -1939,7 +1932,6 @@ namespace ns_hkArrayBase_UidItem_insertAt_hkVersionPatchManager {
 // Inserts one element at the given index by forwarding to the counted overload.
 
 
-
 template <class T>
 class hkArrayBase
 {
@@ -2971,7 +2963,6 @@ class hkArrayUtil
 public:
 	static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
-
 
 
 template <class T>

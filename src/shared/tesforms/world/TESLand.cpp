@@ -1759,20 +1759,21 @@ struct TESObjectLAND
 	unsigned int u28;
 	char pad2c[0x14];
 	unsigned __int64 u40;
+    unsigned char UnLoadVertices();
 };
 
 extern __declspec(thread) unsigned int etMemContextS;
 void TESObjectLAND_Detach3D(TESObjectLAND*);
 void TESObjectLAND_LoadedLandData_Release(unsigned __int64);
 
-unsigned char TESObjectLAND_UnLoadVertices(TESObjectLAND* apThis)
+unsigned char TESObjectLAND::UnLoadVertices()
 {
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x69;
-	apThis->u28 = apThis->u28 & 0xfffffff7;
-	TESObjectLAND_Detach3D(apThis);
-	TESObjectLAND_LoadedLandData_Release(apThis->u40);
-	apThis->u40 = 0;
+	u28 = u28 & 0xfffffff7;
+	TESObjectLAND_Detach3D(this);
+	TESObjectLAND_LoadedLandData_Release(u40);
+	u40 = 0;
 	etMemContextS = v0;
 	return 1;
 }
@@ -2712,17 +2713,18 @@ struct LoadedLandData {
 struct TESObjectLAND {
     uint8_t pad00[0x40];
     LoadedLandData* grid;
+    void GetColorA(int32_t y, int32_t x, NiColorA* out) const;
 };
 
-void TESObjectLAND_GetColorA(const TESObjectLAND* self, int32_t y, int32_t x, NiColorA* out) {
-    if (!self->grid) {
+void TESObjectLAND::GetColorA(int32_t y, int32_t x, NiColorA* out) const {
+    if (!grid) {
         *out = NiColorA_WHITE;
         return;
     }
     const float inv255 = 1.0f / 255.0f;
-    out->r = static_cast<float>(self->grid->colors[y][x].r) * inv255;
-    out->g = static_cast<float>(self->grid->colors[y][x].g) * inv255;
-    out->b = static_cast<float>(self->grid->colors[y][x].b) * inv255;
+    out->r = static_cast<float>(grid->colors[y][x].r) * inv255;
+    out->g = static_cast<float>(grid->colors[y][x].g) * inv255;
+    out->b = static_cast<float>(grid->colors[y][x].b) * inv255;
     out->a = 1.0f;
 }
 }   // namespace ns_TESObjectLAND_GetColorA
@@ -2846,7 +2848,6 @@ namespace ns_TESObjectLAND_VertexInRect {
 // addr: 0x1403a5e10
 // src: reasoned, PC_PDB_2019 0x1403a5e10
 // TESObjectLAND VertexInRect, tests a cell relative vertex against a world rectangle
-
 
 
 class NiPoint3 {
@@ -3836,7 +3837,6 @@ void TESObjectLAND_DebugOutputLandShaderData()
 namespace ns_TESObjectLAND_RemoveTextureFromArrays {
 
 
-
 struct LandShapeArray
 {
 	BSTArrayHeapAllocator allocator;
@@ -4638,11 +4638,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -4835,11 +4831,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 extern void hknpBSMaterialProperties_dtor(hkReferencedObject* self);
@@ -5518,9 +5510,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-
-
-
 namespace hkArrayUtil
 {
     // (Havok declares this HK_FORCE_INLINE.)
@@ -5571,11 +5560,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
-
-
-
-
 
 
 template void hkArrayBase<hknpBSMaterial>::clear();

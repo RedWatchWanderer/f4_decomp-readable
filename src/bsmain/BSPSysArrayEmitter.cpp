@@ -100,9 +100,6 @@ extern int MemoryManager_Instance_uiinitFence;       // its initialization state
 void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 
-
-
-
 template <class T> class NiTArray
 {
 public:
@@ -194,9 +191,6 @@ NiObject* BSPSysArrayEmitter::CreateClone(NiCloningProcess& arCloneData)
 
 // @f4 0x141cc17b0
 namespace ns_BSPSysArrayEmitter_CopyMembers {
-
-
-
 
 
 class BSPSysArrayEmitter : public NiPSysVolumeEmitter {
@@ -391,6 +385,7 @@ struct BSPSysArrayEmitter
     char unk90[2];
     uint16_t aObjects_m_usSize;
     uint16_t aObjects_m_usESize;
+    void SetupArray();
 };
 
 extern "C" void NiAVObject_Update(Node* node, NiUpdateData* context);
@@ -398,23 +393,23 @@ extern "C" Node* BSPSysArrayEmitter_Add(BSPSysArrayEmitter* owner, NiAVObject* i
 extern "C" void BSPSysArrayEmitter_SetObjectPointers(BSPSysArrayEmitter* owner, NiAVObject* item);
 
 // src: PC_PDB_2019 0x141cc1c20
-void BSPSysArrayEmitter_SetupArray(BSPSysArrayEmitter* owner)
+void BSPSysArrayEmitter::SetupArray()
 {
     uint16_t i = 0;
-    while (i < owner->aObjects_m_usSize) {
-        Ref* ref = owner->refs[i];
+    while (i < aObjects_m_usSize) {
+        Ref* ref = refs[i];
         if (ref != 0) {
-            owner->refs[i] = 0;
+            refs[i] = 0;
             long count0 = _InterlockedDecrement(&ref->refCount);
             if (count0 == 0)
                 ref->Release();
         }
         ++i;
     }
-    (&owner->aObjects_m_usSize)[0] = 0;
-    owner->aObjects_m_usESize = 0;
+    (&aObjects_m_usSize)[0] = 0;
+    aObjects_m_usESize = 0;
 
-    Source* source = owner->m_pkEmitterObj;
+    Source* source = m_pkEmitterObj;
     if (source == 0)
         return;
 
@@ -433,12 +428,12 @@ void BSPSysArrayEmitter_SetupArray(BSPSysArrayEmitter* owner)
     while (outer != 0) {
         --outer;
         NiAVObject* item = node->items[outer];
-        Node* child = BSPSysArrayEmitter_Add(owner, item);
+        Node* child = BSPSysArrayEmitter_Add(this, item);
         if (child != 0) {
             unsigned int inner = child->count;
             while (inner != 0) {
                 --inner;
-                BSPSysArrayEmitter_SetObjectPointers(owner, child->items[inner]);
+                BSPSysArrayEmitter_SetObjectPointers(this, child->items[inner]);
             }
         }
     }
@@ -696,24 +691,25 @@ struct BSPSysArrayEmitter {
     void** aObjects_m_pBase;
     uint16_t aObjects_m_usMaxSize;
     uint16_t aObjects_m_usSize;
+    void GetAPoint(float* out, void* arVel);
 };
 
-void BSPSysArrayEmitter_GetAPoint(BSPSysArrayEmitter* self, float* out, void* arVel)
+void BSPSysArrayEmitter::GetAPoint(float* out, void* arVel)
 {
-    uint32_t count = self->aObjects_m_usSize;
+    uint32_t count = aObjects_m_usSize;
     void* item;
     if (count != 0) {
         float fraction = BSRandom_Float0To1();
         uint32_t index = (uint32_t)(fraction * (float)count);
         if (index == count)
             --index;
-        item = self->aObjects_m_pBase[index];
+        item = aObjects_m_pBase[index];
     } else {
         item = nullptr;
     }
 
-    if (self->eType != 0) {
-        BSPSysArrayEmitter_GetPointFromObject(self, item, out, arVel);
+    if (eType != 0) {
+        BSPSysArrayEmitter_GetPointFromObject(this, item, out, arVel);
     } else {
         out[0] = NiPoint3_ZERO;
         out[1] = NiPoint3_ZERO_y;
@@ -1006,8 +1002,6 @@ unsigned int StringArray::NiTArray_Add_NiAVObject(char*& element)
 namespace ns_NiTArray_Compact_NiPointer_NiAVObject {
 void* NiMalloc(size_t size);
 void NiFree(void* pMemory);
-
-
 
 
 template <class T>

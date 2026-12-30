@@ -130,7 +130,6 @@ namespace ns_BSShaderProperty_SaveBinary {
 // Private stand-ins until include/ has the types.
 
 
-
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 class NiStream
@@ -890,6 +889,8 @@ public:
 	unsigned __int64 ulFlags;       // 0x30
 	char pad_0038[0x20];            // 0x38: render pass arrays, fade node, effect data
 	BSShaderMaterial* pMaterial;    // 0x58
+public:
+    void SetMaterial(BSShaderMaterial* apMaterial, bool abUnique);
 };
 
 // src: PDB 1.10.155 (BSShaderMaterial virtual table)
@@ -914,27 +915,27 @@ extern BSShaderMaterial* BSMaterialManager_RegisterMaterial(BSMaterialManager* a
 extern void BSMaterialManager_UnregisterMaterial(BSMaterialManager* apManager, BSShaderMaterial* apMaterial);
 
 // BSShaderProperty::SetMaterial  // src: PDB 1.10.155
-void BSShaderProperty_SetMaterial(BSShaderProperty* apThis, BSShaderMaterial* apMaterial, bool abUnique)
+void BSShaderProperty::SetMaterial(BSShaderMaterial* apMaterial, bool abUnique)
 {
-	BSShaderMaterial* pOldMaterial = apThis->pMaterial;
+	BSShaderMaterial* pOldMaterial = pMaterial;
 	BSShaderMaterial* pNewMaterial;
 
 	if (apMaterial != nullptr)
 	{
-		BSFixedString* pRootName = apThis->vtable->GetRootName(apThis);
+		BSFixedString* pRootName = vtable->GetRootName(this);
 		if (BSFixedString_QLength(pRootName) != 0)
-			apMaterial->vtable->ReceiveValuesFromRootMaterial(apMaterial, apThis);
+			apMaterial->vtable->ReceiveValuesFromRootMaterial(apMaterial, this);
 
 		pNewMaterial = BSMaterialManager_RegisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, apMaterial,
-			abUnique || apThis->m_spControllers != nullptr,
-			(apThis->ulFlags & 0x4000000000ULL) > 0);
+			abUnique || m_spControllers != nullptr,
+			(ulFlags & 0x4000000000ULL) > 0);
 	}
 	else
 	{
 		pNewMaterial = nullptr;
 	}
 
-	apThis->pMaterial = pNewMaterial;
+	pMaterial = pNewMaterial;
 
 	if (pOldMaterial != nullptr)
 		BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, pOldMaterial);

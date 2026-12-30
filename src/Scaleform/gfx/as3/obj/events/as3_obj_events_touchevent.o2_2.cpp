@@ -26,11 +26,12 @@ struct TouchEvent
 {
     unsigned char unknown[0xa8];
     unsigned value;
+    void touchPointIDGet(unsigned* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet(const TouchEvent* self, unsigned* result)
+void TouchEvent::touchPointIDGet(unsigned* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_touchPointIDGet
 
@@ -69,13 +70,14 @@ struct Event
     uint64_t DynAttrs;
     uint64_t pUserDataHolder;
     ASStringNode* Type;
+    void typeGet(ASStringNode** slot);
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-void Scaleform_GFx_AS3_Instances_fl_events_Event_typeGet(Event* owner, ASStringNode** slot)
+void Event::typeGet(ASStringNode** slot)
 {
-    ASStringNode* incoming = owner->Type;
+    ASStringNode* incoming = Type;
     ++incoming->RefCount;
 
     ASStringNode* previous = *slot;
@@ -392,22 +394,25 @@ struct GeolocationEvent
 {
     unsigned char unknown[0x80];
     unsigned __int64 vAccuracy;
+    void verticalAccuracyGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracyGet(const GeolocationEvent* self, unsigned __int64* result)
+void GeolocationEvent::verticalAccuracyGet(unsigned __int64* result) const
 {
-    *result = self->vAccuracy;
+    *result = vAccuracy;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracyGet
 
 // @f4 0x14222d1f0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet {
 struct Value { unsigned char unknown[0x10]; uint64_t value; };
-struct GeolocationEvent { unsigned char unknown[0x80]; uint64_t value; };
+    struct GeolocationEvent { unsigned char unknown[0x80]; uint64_t value;
+    void verticalAccuracySet(const Value* source);
+};
 
-void Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet(GeolocationEvent* target, const Value* source)
+void GeolocationEvent::verticalAccuracySet(const Value* source)
 {
-    target->value = source->value;
+    value = source->value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_GeolocationEvent_verticalAccuracySet
 

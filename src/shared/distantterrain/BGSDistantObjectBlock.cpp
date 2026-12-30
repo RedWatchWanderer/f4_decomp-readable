@@ -1318,6 +1318,7 @@ struct BGSDistantObjectBlock {
     uint32_t* pInstanceGroups_pBuffer;
     uint8_t gap1[0x8];
     uint32_t pInstanceGroups_iSize;
+    void RemoveInstanceGroups();
 };
 
 static __forceinline void Help_1(BlockIter it)
@@ -1326,19 +1327,19 @@ static __forceinline void Help_1(BlockIter it)
     ++uiTotalRemoves;
 }
 
-void BGSDistantObjectBlock_RemoveInstanceGroups(BGSDistantObjectBlock* arr)
+void BGSDistantObjectBlock::RemoveInstanceGroups()
 {
     BlockIter it;
     BlockIter last;
-    it.cur = arr->pInstanceGroups_iSize == 0 ? 0 : arr->pInstanceGroups_pBuffer;
+    it.cur = pInstanceGroups_iSize == 0 ? 0 : pInstanceGroups_pBuffer;
 
-    last.cur = arr->pInstanceGroups_iSize == 0 ? 0 : arr->pInstanceGroups_pBuffer + arr->pInstanceGroups_iSize;
+    last.cur = pInstanceGroups_iSize == 0 ? 0 : pInstanceGroups_pBuffer + pInstanceGroups_iSize;
     while (it.cur != last.cur) {
         Help_1(it);
         ++it.cur;
     }
-    if (arr->pInstanceGroups_pBuffer) {
-        arr->pInstanceGroups_iSize = 0;
+    if (pInstanceGroups_pBuffer) {
+        pInstanceGroups_iSize = 0;
     }
 }
 }   // namespace ns_BGSDistantObjectBlock_RemoveInstanceGroups

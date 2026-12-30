@@ -3004,7 +3004,6 @@ struct BSTSingletonSDMBase : public Traits, public BSTSingletonSDMOpStaticBuffer
 };
 
 
-
 namespace BSPlatform
 {
 enum BNetResult
@@ -3050,7 +3049,6 @@ unsigned __int64 BSBethesdaPlatform::GetAuthoredCreationsListAsync(std::function
 // @f4 0x1425762d0
 namespace ns_BSPlatform_BSBethesdaPlatform_UploadBinaryData {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
-
 
 
 namespace BSPlatform
@@ -3602,15 +3600,16 @@ struct BSBethesdaPlatform {
     uint64_t unk70;
     uint64_t unk78;
     FixedString name;
+    void SetCountryCode(const char* suppliedName);
 };
 
 extern const char str_empty[];
 
 char* bnet_CountryEnumToString(uint32_t id);
 
-void BSPlatform_BSBethesdaPlatform_SetCountryCode(BSBethesdaPlatform* object, const char* suppliedName)
+void BSBethesdaPlatform::SetCountryCode(const char* suppliedName)
 {
-    FixedString* name = &object->name;
+    FixedString* name = &this->name;
     BSStringT_char_1_DynamicMemoryManagementPol_Set(name, str_empty, 0);
 
     if (suppliedName != 0 && *suppliedName != 0) {
@@ -3626,7 +3625,7 @@ void BSPlatform_BSBethesdaPlatform_SetCountryCode(BSBethesdaPlatform* object, co
         }
     }
 
-    if (object->name.length == 0) {
+    if (this->name.length == 0) {
         const char* fallback = bnet_CountryEnumToString(0xe2);
         name->SetUppercase(fallback);
     }
@@ -3704,7 +3703,6 @@ struct BSCriticalSectionLock {
         }
     }
 };
-
 
 
 namespace BSPlatform {

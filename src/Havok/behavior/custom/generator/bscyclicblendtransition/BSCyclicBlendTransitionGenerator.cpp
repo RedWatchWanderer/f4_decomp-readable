@@ -626,9 +626,10 @@ class hkbGenerator;
 struct BSCyclicBlendTransitionGenerator {
     char m_pad_0x0[0x90];
     hkbGenerator* m_pBlenderGenerator;
+    bool GetCurrentNumberOfChildren() const;
 };
 
-bool BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren(const BSCyclicBlendTransitionGenerator* self) { return self->m_pBlenderGenerator != 0; }
+bool BSCyclicBlendTransitionGenerator::GetCurrentNumberOfChildren() const { return m_pBlenderGenerator != 0; }
 }   // namespace ns_BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren
 
 // @f4 0x141f64b60
@@ -682,11 +683,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -710,11 +707,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line

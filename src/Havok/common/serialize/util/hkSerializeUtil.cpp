@@ -37,12 +37,13 @@ extern DefaultProvider* hkSingleton_hkBuiltinTypeRegistry_s_instance;
 struct LoadOptions {
     void* unk00;  // 00
     void* m_classNameReg;  // 08
+    void* getClassNameRegistry() const;
 };
 
 // src: reasoned; the +8 pointer, or the global provider's slot 5 default when it is null. Name unknown.
-void* hkSerializeUtil_LoadOptions_getClassNameRegistry(const LoadOptions* holder)
+void*LoadOptions::getClassNameRegistry() const
 {
-    void* value = holder->m_classNameReg;
+    void* value = m_classNameReg;
     if (!value) {
         return hkSingleton_hkBuiltinTypeRegistry_s_instance->Slot05();
     }
@@ -70,12 +71,13 @@ struct LoadOptions {
     void* unk00;  // 00
     void* m_classNameReg;  // 08
     void* m_typeInfoReg;  // 10
+    void* getTypeInfoRegistry() const;
 };
 
 // src: reasoned; the +0x10 pointer, or the global provider's slot 4 default when it is null. Name unknown.
-void* hkSerializeUtil_LoadOptions_getTypeInfoRegistry(const LoadOptions* holder)
+void*LoadOptions::getTypeInfoRegistry() const
 {
-    void* value = holder->m_typeInfoReg;
+    void* value = m_typeInfoReg;
     if (!value) {
         return hkSingleton_hkBuiltinTypeRegistry_s_instance->Slot04();
     }
@@ -889,7 +891,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIn
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
 
 
-
 void LocalHkDeallocateStack(void* p, int numBytes)
 {
     int alignedBytes = (numBytes + 127) & ~127;
@@ -1481,7 +1482,6 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
-
 struct FormatDetails;
 void hkStringPtr_dtor(void* a_member);
 
@@ -1743,11 +1743,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -1771,11 +1767,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -1799,11 +1791,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -1827,11 +1815,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -1855,11 +1839,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -1883,11 +1863,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -1911,11 +1887,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -1939,11 +1911,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -1987,9 +1955,6 @@ namespace ns_ForwardingPackfileListerer_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // memory router TLS slot
-
-
-
 
 
 // src: RTTI (`anonymous namespace'::ForwardingPackfileListerer, virtual slot 0: deleting destructor)
@@ -2307,7 +2272,6 @@ void hkPointerArray::clearAndDeallocate(hkMemoryAllocator& alloc)
 namespace ns_hkArrayBase_char_expandBy {
 // src: Havok (hkArrayBase<T>::_expandBy for a 1-byte element): grows the array by n elements (reserving
 // max(new size, twice the capacity) through hkArrayUtil::_reserve when needed) and returns the first new element.
-
 
 
 struct Element

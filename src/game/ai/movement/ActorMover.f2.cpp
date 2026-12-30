@@ -144,6 +144,7 @@ struct Actor {
 struct ActorMover {
     void* vtbl;
     Actor* pActor;
+    void SetLookAtTarget(void* target, float radius, float minValue, float maxValue);
 };
 
 extern const float real_00800000;
@@ -154,16 +155,16 @@ void ActorMover_SetLookAtTarget_NiPoint3_2(ActorMover* query, void* target, floa
 
 // Replaces the default radius with the owner's scaled one, then runs the query
 // src: reasoned name
-void ActorMover_SetLookAtTarget_NiPoint3(ActorMover* query, void* target, float radius, float minValue, float maxValue)
+void ActorMover::SetLookAtTarget(void* target, float radius, float minValue, float maxValue)
 {
     if (radius == real_00800000) {
-        if (query->pActor->vtbl->GetRadiusSource(query->pActor)) {
-            radius = DEG_TO_RAD_ActorMover * query->pActor->vtbl->GetRadiusSource(query->pActor)->baseRadius;
+        if (pActor->vtbl->GetRadiusSource(pActor)) {
+            radius = DEG_TO_RAD_ActorMover * pActor->vtbl->GetRadiusSource(pActor)->baseRadius;
         } else {
             radius = fDefaultAngleTolerance_uValue_str;
         }
     }
-    ActorMover_SetLookAtTarget_NiPoint3_2(query, target, radius, radius, minValue, maxValue);
+    ActorMover_SetLookAtTarget_NiPoint3_2(this, target, radius, radius, minValue, maxValue);
 }
 }   // namespace ns_ActorMover_SetLookAtTarget_NiPoint3
 

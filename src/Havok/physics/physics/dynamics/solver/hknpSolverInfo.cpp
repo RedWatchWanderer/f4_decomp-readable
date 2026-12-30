@@ -100,6 +100,7 @@ struct hknpSolverInfo
     char pad[0x60];
     float invValue[4];
     float refinedValue[4];
+    void setMaxTimDistance(float x);
 };
 
 struct SimdFloat4
@@ -110,15 +111,15 @@ struct SimdFloat4
     operator __m128() const { return value; }
 };
 
-void hknpSolverInfo_setMaxTimDistance(hknpSolverInfo* self, float x)
+void hknpSolverInfo::setMaxTimDistance(float x)
 {
     float inv = real_46fffe00 / x;
     SimdFloat4 v(inv);
     __m128 r = _mm_rcp_ps(v);
-    _mm_store_ps(self->invValue, v);
+    _mm_store_ps(invValue, v);
     __m128 product = _mm_mul_ps(v, r);
     __m128 refined = _mm_sub_ps(hkMath_hkSse_floatTwo, product);
     __m128 result = _mm_mul_ps(refined, r);
-    _mm_store_ps(self->refinedValue, result);
+    _mm_store_ps(refinedValue, result);
 }
 }   // namespace ns_hknpSolverInfo_setMaxTimDistance

@@ -9216,17 +9216,18 @@ struct Index
 {
     BPTree Tr;
     BSReadWriteLock Lock;
+    void OnClearRegistry();
 };
 
 void BSBTreeFile_BPTree_CursorClearEach_BSStaticTriShapeDB(BPTree* apTree, Cursor* apCursor, NOOPFunctor* apFunctor) throw();
 
-void BSStaticTriShapeDB_Index_OnClearRegistry(Index* self)
+void Index::OnClearRegistry()
 {
-    BSAutoWriteLock lock(self->Lock);
+    BSAutoWriteLock lock(Lock);
     {
         Cursor cursor;
         NOOPFunctor functor;
-        BSBTreeFile_BPTree_CursorClearEach_BSStaticTriShapeDB(&self->Tr, &cursor, &functor);
+        BSBTreeFile_BPTree_CursorClearEach_BSStaticTriShapeDB(&Tr, &cursor, &functor);
     }
 }
 }   // namespace ns_BSStaticTriShapeDB_Index_OnClearRegistry

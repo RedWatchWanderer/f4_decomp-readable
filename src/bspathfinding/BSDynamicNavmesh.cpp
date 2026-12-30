@@ -373,26 +373,27 @@ struct BuildThread
 	unsigned __int64 ua0;
 	unsigned __int64 ua8;
 	unsigned char ub0;
+    void Shutdown(unsigned int auiArg1);
 };
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObjectEx(void*, unsigned long, int);
 void BSTArray_DestructItems_BuildThread(void*, unsigned int, unsigned int);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void*);
 
-void DynamicNavmesh_BuildThread_Shutdown(BuildThread* apThis, unsigned int auiArg1)
+void BuildThread::Shutdown(unsigned int auiArg1)
 {
-	apThis->ub0 = 1;
-	if (apThis->ua8)
+	ub0 = 1;
+	if (ua8)
 	{
-	WaitForSingleObjectEx((void*)apThis->ua0, (unsigned int)auiArg1 | 0xffffffff, 0);
+	WaitForSingleObjectEx((void*)ua0, (unsigned int)auiArg1 | 0xffffffff, 0);
 	}
-	if (apThis->k50.data)
+	if (k50.data)
 	{
-	BSTArray_DestructItems_BuildThread(&apThis->k50, 0, apThis->u60);
-	apThis->k50.Deallocate();
-	apThis->u60 = 0;
+	BSTArray_DestructItems_BuildThread(&k50, 0, u60);
+	k50.Deallocate();
+	u60 = 0;
 	}
-	SetEvent((void*)apThis->u98);
+	SetEvent((void*)u98);
 }
 }   // namespace ns_DynamicNavmesh_BuildThread_Shutdown
 
@@ -480,7 +481,6 @@ public:
 private:
     unsigned int navmeshID;
 };
-
 
 
 struct BSTSmartPointerIntrusiveRefCount;
@@ -4400,8 +4400,6 @@ namespace ns_BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_SetS
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-
 
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)

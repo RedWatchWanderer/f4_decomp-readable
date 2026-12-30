@@ -401,21 +401,22 @@ struct BufferedFile
     int32_t cursor;
     int32_t readLimit;
     int64_t streamPosition;
+    void FlushBuffer();
 };
 
-void Scaleform_BufferedFile_FlushBuffer(BufferedFile* buffered)
+void BufferedFile::FlushBuffer()
 {
-    switch (buffered->BufferMode)
+    switch (BufferMode)
     {
     case 2:
-        buffered->streamPosition += buffered->stream->Write(buffered->buffer, buffered->cursor);
-        buffered->cursor = 0;
+        streamPosition += stream->Write(buffer, cursor);
+        cursor = 0;
         break;
     case 1:
-        if (buffered->readLimit != buffered->cursor)
-            buffered->streamPosition = buffered->stream->Seek(buffered->cursor - buffered->readLimit, 1);
-        buffered->cursor = 0;
-        buffered->readLimit = 0;
+        if (readLimit != cursor)
+            streamPosition = stream->Seek(cursor - readLimit, 1);
+        cursor = 0;
+        readLimit = 0;
         break;
     }
 }

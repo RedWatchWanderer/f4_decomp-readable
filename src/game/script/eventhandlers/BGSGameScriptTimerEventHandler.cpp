@@ -224,29 +224,30 @@ struct TimerEventHandler
     List20_GameScript_TimerEventHandler_Update listC;
     List18_GameScript_TimerEventHandler_Update listD;
     List18_GameScript_TimerEventHandler_Update listE;
+    void Update(uint32_t* out);
 };
 
-void GameScript_TimerEventHandler_Update(TimerEventHandler* self, uint32_t* out)
+void TimerEventHandler::Update(uint32_t* out)
 {
     ContextSave_GameScript_TimerEventHandler_Update save(0x12);
-    int a = GameVM_GetCurrentVMTime(self->source);
-    int b = GameVM_GetCurrentVMMenuModeTime(self->source);
-    int c = GameVM_GetCurrentVMGameTime(self->source);
+    int a = GameVM_GetCurrentVMTime(source);
+    int b = GameVM_GetCurrentVMMenuModeTime(source);
+    int c = GameVM_GetCurrentVMGameTime(source);
     {
-        TimerEventHandler* r = self;
-        BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &self->listA, a);
-        BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &self->listB, b);
-        BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &self->listC, c);
+        TimerEventHandler* r = this;
+        BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &listA, a);
+        BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &listB, b);
+        BGSGameScriptTimerEventHandler_lambda_f46d4e0c_operator_call(&r, &listC, c);
     }
     {
-        TimerEventHandler* r2 = self;
+        TimerEventHandler* r2 = this;
         int first = 0;
-        BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&r2, &self->listD, a, &first, &sOnTimerEventC);
+        BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&r2, &listD, a, &first, &sOnTimerEventC);
         int second = 0;
         int count = 0;
         if (!PlayerCharacter_IsSleepingorResting(pPlayer_2))
         {
-            BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&r2, &self->listE, c, &count, &sOnTimerGameTimeEventC);
+            BGSGameScriptTimerEventHandler_lambda_e6f77bd0_operator_call(&r2, &listE, c, &count, &sOnTimerGameTimeEventC);
             second = count;
         }
         *out = first + second;

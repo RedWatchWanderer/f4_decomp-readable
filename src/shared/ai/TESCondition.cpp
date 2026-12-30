@@ -320,9 +320,10 @@ struct ConditionCheckParams
     uint64_t pScopeEvent;
     uint64_t pScopeActor;
     uint64_t* pRunningPackageData;
+    void InitFromForm(TESForm* form);
 };
 
-void ConditionCheckParams_InitFromForm(ConditionCheckParams* self, TESForm* form)
+void ConditionCheckParams::InitFromForm(TESForm* form)
 {
     if (!form)
         return;
@@ -330,26 +331,26 @@ void ConditionCheckParams_InitFromForm(ConditionCheckParams* self, TESForm* form
     switch (form->formType)
     {
     case 0x4F:
-        self->pScopeQuest = static_cast<TESTopicInfo*>(form)->parentTopic->ownerQuest;
+        pScopeQuest = static_cast<TESTopicInfo*>(form)->parentTopic->ownerQuest;
         break;
     case 0x50:
-        self->pScopeQuest = static_cast<TESQuest*>(form);
+        pScopeQuest = static_cast<TESQuest*>(form);
         break;
     case 0x52:
         {
             TESPackage* package = static_cast<TESPackage*>(form);
             TESCustomPackageData* data = package->GetCustomPackageData();
-            self->pScopeQuest = package->ownerQuest;
+            pScopeQuest = package->ownerQuest;
             if (data)
-                self->pRunningPackageData = &data->Data_pDataA;
+                pRunningPackageData = &data->Data_pDataA;
         }
         break;
     case 0x7E:
-        self->pScopeQuest = static_cast<BGSScene*>(form)->parentQuest;
+        pScopeQuest = static_cast<BGSScene*>(form)->parentQuest;
         break;
     }
 
-    self->pScopeEvent = self->pScopeQuest ? self->pScopeQuest->pStartEventData : 0;
+    pScopeEvent = pScopeQuest ? pScopeQuest->pStartEventData : 0;
 }
 }   // namespace ns_ConditionCheckParams_InitFromForm
 

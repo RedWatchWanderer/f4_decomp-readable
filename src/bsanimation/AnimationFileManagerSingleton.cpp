@@ -2075,7 +2075,6 @@ struct RefCounted
 };
 
 
-
 struct DeferredQueue
 {
     uint32_t lock;
@@ -2148,11 +2147,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class: a heap block of nbytes (hkMemoryRouter.h), out of line
@@ -2834,34 +2829,35 @@ struct LoadingHandleQueue
     uint32_t LoadingHandleAndBindingQueue_iAllocSize;          // 0x08
     uint32_t pad0C;
     BSTArrayBase base;          // 0x10
+    void PopAllForManager(const uint64_t* key);
 };
 
-void LoadingHandleQueue_PopAllForManager(LoadingHandleQueue* array, const uint64_t* key)
+void LoadingHandleQueue::PopAllForManager(const uint64_t* key)
 {
     uint32_t i = 0;
-    while (i < array->base.size)
+    while (i < base.size)
     {
-        Elem* e = &array->LoadingHandleAndBindingQueue_pBuffer[i];
+        Elem* e = &LoadingHandleAndBindingQueue_pBuffer[i];
         if (e->key == *key)
         {
-            if (array->base.size == 1)
+            if (base.size == 1)
             {
-                if (array->LoadingHandleAndBindingQueue_pBuffer)
+                if (LoadingHandleAndBindingQueue_pBuffer)
                 {
-                    Elem* p = array->LoadingHandleAndBindingQueue_pBuffer;
-                    for (uint32_t n = array->base.size; n >= 1; --n)
+                    Elem* p = LoadingHandleAndBindingQueue_pBuffer;
+                    for (uint32_t n = base.size; n >= 1; --n)
                     {
                         LoadingIdleAnimData_dtor(p);
                         ++p;
                     }
-                    array->base.size = 0;
+                    base.size = 0;
                 }
             }
             else
             {
                 LoadingIdleAnimData_dtor(e);
-                BSTArrayBase* b = &array->base;
-                b->MoveItems(array->LoadingHandleAndBindingQueue_pBuffer, i, i + 1, b->size - i - 1, sizeof(Elem));
+                BSTArrayBase* b = &base;
+                b->MoveItems(LoadingHandleAndBindingQueue_pBuffer, i, i + 1, b->size - i - 1, sizeof(Elem));
                 --b->size;
             }
         }

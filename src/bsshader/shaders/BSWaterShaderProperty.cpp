@@ -704,7 +704,6 @@ namespace ns_BSWaterShaderProperty_GetDebugRenderPasses {
 // src: PC_PDB_2019 0x1428321d0
 
 
-
 struct TextureHeader {
     unsigned int uiBits0;
     unsigned int uiBits1;
@@ -736,8 +735,6 @@ public:
 
 
 class BSShaderProperty;
-
-
 
 
 class BSInstanceGroupPass;
@@ -898,6 +895,7 @@ struct BSWaterShaderProperty
     uint32_t uiWaterFlags;               // 70
     uint8_t pad74[0x14];
     RenderPassArray kSimpleRenderPassArray;      // 88
+    RenderPassArray* GetSimpleRenderPassArray(BSGeometry* geometry, int renderMode, void* accumulator);
 };
 
 extern void* BSWaterShader_pInstance;
@@ -906,23 +904,23 @@ void BSShaderProperty_RenderPassArray_Clear(RenderPassArray* list);
 BSRenderPass* BSShaderProperty_RenderPassArray_Add(RenderPassArray* list, void* shader, BSWaterShaderProperty* property, BSGeometry* geometry,
     uint32_t technique, uint8_t a5, void* a6, void* a7, void* a8, void* a9);
 
-RenderPassArray* BSWaterShaderProperty_GetSimpleRenderPassArray(BSWaterShaderProperty* self, BSGeometry* geometry, int renderMode, void* accumulator)
+RenderPassArray*BSWaterShaderProperty::GetSimpleRenderPassArray(BSGeometry* geometry, int renderMode, void* accumulator)
 {
     uint32_t technique = 0;
     if ((uint8_t)(geometry->uiVertexDesc >> 22) & 0x3c)
         technique = 1;
     technique |= 0x10002;
-    uint32_t f = self->uiWaterFlags;
+    uint32_t f = uiWaterFlags;
     if ((f & 0x40) > 0)
         technique |= 4;
     if ((f & 0x2000) > 0)
         technique |= 0x100;
-    RenderPassArray* list = &self->kSimpleRenderPassArray;
+    RenderPassArray* list = &kSimpleRenderPassArray;
     BSRenderPass* head = list->pPassList;
     if (head && head->technique != technique)
         BSShaderProperty_RenderPassArray_Clear(list);
     if (!list->pPassList)
-        BSShaderProperty_RenderPassArray_Add(list, BSWaterShader_pInstance, self, geometry, technique, 0, 0, 0, 0, 0);
+        BSShaderProperty_RenderPassArray_Add(list, BSWaterShader_pInstance, this, geometry, technique, 0, 0, 0, 0, 0);
     return list;
 }
 }   // namespace ns_BSWaterShaderProperty_GetSimpleRenderPassArray

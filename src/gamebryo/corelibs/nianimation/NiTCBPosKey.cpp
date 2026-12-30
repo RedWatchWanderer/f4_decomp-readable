@@ -323,7 +323,6 @@ void NiTCBPosKey::Interpolate(float fraction, const NiAnimationKey* startKey, co
 // @f4 0x141c53800
 
 
-
 // src: PC_PDB_2019 0x141c53800
 void NiTCBPosKey::InterpolateD1(float fTime, const NiAnimationKey* pKey0, const NiAnimationKey* pKey1, void* pResult)
 {
@@ -343,7 +342,6 @@ public:
     NiPoint3& operator=(const NiPoint3& pt) { x = pt.x; y = pt.y; z = pt.z; return *this; }
     float x, y, z;
 };
-
 
 
 class NiTCBPosKey : public NiPosKey {
@@ -477,26 +475,27 @@ struct NiTCBPosKey {
     NiPoint3 m_Pos;
     float tension, continuity, bias;
     NiPoint3 incoming, outgoing;
+    void CalculateDVals(const NiPoint3& previous, const NiPoint3& next, float previousInterval, float nextInterval);
 };
 
-void NiTCBPosKey_CalculateDVals(NiTCBPosKey* key, const NiPoint3& previous, const NiPoint3& next,
+void NiTCBPosKey::CalculateDVals(const NiPoint3& previous, const NiPoint3& next,
                    float previousInterval, float nextInterval)
 {
-    NiPoint3 before = key->m_Pos - previous;
-    NiPoint3 after = next - key->m_Pos;
+    NiPoint3 before = m_Pos - previous;
+    NiPoint3 after = next - m_Pos;
 
-    float plusBias = 1.0f + key->bias;
-    float minusBias = 1.0f - key->bias;
-    float tension = (1.0f - key->tension) * 0.5f;
-    float plusContinuity = (1.0f + key->continuity) * tension;
-    float minusContinuity = (1.0f - key->continuity) * tension;
+    float plusBias = 1.0f + bias;
+    float minusBias = 1.0f - bias;
+    float tension = (1.0f - this->tension) * 0.5f;
+    float plusContinuity = (1.0f + continuity) * tension;
+    float minusContinuity = (1.0f - continuity) * tension;
 
-    key->incoming = before * (minusContinuity * plusBias) + after * (plusContinuity * minusBias);
-    key->outgoing = before * (plusContinuity * plusBias) + after * (minusContinuity * minusBias);
+    incoming = before * (minusContinuity * plusBias) + after * (plusContinuity * minusBias);
+    outgoing = before * (plusContinuity * plusBias) + after * (minusContinuity * minusBias);
 
     float invTime = 2.0f / (previousInterval + nextInterval);
-    key->incoming *= previousInterval * invTime;
-    key->outgoing *= nextInterval * invTime;
+    incoming *= previousInterval * invTime;
+    outgoing *= nextInterval * invTime;
 }
 }   // namespace ns_NiTCBPosKey_CalculateDVals
 

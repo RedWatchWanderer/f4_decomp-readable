@@ -887,6 +887,7 @@ struct BGSSaveLoadFileEntry
 	unsigned char bLoaded;
 	unsigned char bCorrupt;
 	unsigned char NeedsSync;
+    void LoadData();
 };
 
 struct Result1
@@ -901,30 +902,30 @@ Result1* BSSaveDataSystemUtility_QInstance();
 void BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(BGSSaveLoadFileEntry*, unsigned __int64);
 void BGSSaveLoadManager_CloseSaveFile(unsigned __int64, unsigned __int64, unsigned int);
 
-void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* apThis)
+void BGSSaveLoadFileEntry::LoadData()
 {
-	if (!apThis->bLoaded)
+	if (!bLoaded)
 	{
-	if (!apThis->bCorrupt)
+	if (!bCorrupt)
 	{
-	unsigned __int64 u602 = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, apThis->pFileName, 0, 1, apThis->iDeviceID);
+	unsigned __int64 u602 = BGSSaveLoadManager_OpenSaveFile(pSaveLoadManager, pFileName, 0, 1, iDeviceID);
 	if (!u602)
 	{
-	apThis->bCorrupt = 1;
+	bCorrupt = 1;
 	return;
 	}
 	Result1* instance = BSSaveDataSystemUtility_QInstance();
 	if (!instance->u258)
 	{
-	BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(apThis, u602);
-	apThis->NeedsSync = 0;
+	BGSSaveLoadFileEntry_LoadData_BGSSaveLoadFile(this, u602);
+	NeedsSync = 0;
 	}
 	else
 	{
 	unsigned int u2582 = instance->u258;
 	if (u2582 == 1)
 	{
-	apThis->NeedsSync = (unsigned char)u2582;
+	NeedsSync = (unsigned char)u2582;
 	}
 	}
 	BGSSaveLoadManager_CloseSaveFile(pSaveLoadManager, u602, 0);

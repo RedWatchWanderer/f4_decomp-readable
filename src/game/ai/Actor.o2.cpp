@@ -461,7 +461,6 @@ extern const float fBS2HkScaleSC_Actor; // Scalar world-to-Havok scale.
 extern const float real_41a00000; // Search radius in world units.
 
 
-
 struct BSActiveGraphIfInactiveEvent;
 struct BSAnimationGraphEvent;
 namespace BGSInventoryListEvent {
@@ -5394,6 +5393,7 @@ struct Actor // src: PDB 1.10.155
   volatile long m_uiRefCount;
   char pad[0x10];
   BSHandleRefObjectBase BSHandleRefObject; // offset 0x18
+    void BuildRequest(BSTSmartPointerReq *aspRequest, BSPathingLocation& aGoalLocation, float afTargetRadius, BSPathingAvoidNodeArray *apAvoidNodes, bool abWalkingExitsOnly);
 };
 
 struct NiPointerActorType // src: PDB 1.10.155
@@ -5412,9 +5412,9 @@ struct TlsMarker
 };
 
 // Actor::BuildRequest  // src: PDB 1.10.155
-void Actor_BuildRequest_BSPathingLocation(
-    Actor *thisActor,
-    BSTSmartPointerReq *aspRequest,
+void Actor::BuildRequest(
+
+BSTSmartPointerReq *aspRequest,
     BSPathingLocation& aGoalLocation,
     float afTargetRadius,
     BSPathingAvoidNodeArray *apAvoidNodes,
@@ -5423,7 +5423,7 @@ void Actor_BuildRequest_BSPathingLocation(
   TlsMarker marker;
   NiPointerActorType spActor;
   spActor.m_pObject = nullptr;
-  Actor_GetControllingActor_NiPointer(thisActor, &spActor);
+  Actor_GetControllingActor_NiPointer(this, &spActor);
 
   ActorMover_BuildRequest_BSPathingLocation(
       spActor.m_pObject,
@@ -7147,28 +7147,29 @@ struct Vec3 {
 
 struct Actor {
     void** vtable;
+    float CalculateCachedWidth();
 };
 
 float TESObjectREFR_GetScale(Actor* self);
 
-float Actor_CalculateCachedWidth(Actor* self)
+float Actor::CalculateCachedWidth()
 {
     Vec3 v1;
     Vec3 v2;
-    ((void (*)(Actor*, Vec3*))self->vtable[148])(self, &v1);
-    ((void (*)(Actor*, Vec3*))self->vtable[147])(self, &v2);
+    ((void (*)(Actor*, Vec3*))vtable[148])(this, &v1);
+    ((void (*)(Actor*, Vec3*))vtable[147])(this, &v2);
 
     float negX = -v2.x;
     float w = (v1.x > negX) ? v1.x : negX;
     w = w * 2.0f;
     float r = 32.0f;
     if (w > 0.0f) {
-        r = TESObjectREFR_GetScale(self) * w;
+        r = TESObjectREFR_GetScale(this) * w;
         if (r > 32.0f) {
         } else {
             r = 32.0f;
         }
-        void* mid = *(void* *)&((fields::Actor *)self)->pCurrentProcess;
+        void* mid = *(void* *)&((fields::Actor *)this)->pCurrentProcess;
         void* inner = mid ? f4b_ld<void*>((const void*)(mid), 0x58) : nullptr;
         if (inner) {
             *(float*)((uint8_t*)inner + 4) = r;
@@ -11497,7 +11498,6 @@ extern BSFixedString FixedStrings_strAimLookingMaxDown;        // graph variable
 extern BSFixedString FixedStrings_strAimLookingMaxUp;        // graph variable: maximum looking angle up
 
 
-
 struct BSActiveGraphIfInactiveEvent;
 struct BGSInventoryListEvent;
 
@@ -12798,7 +12798,6 @@ class TESObjectREFR : public TESObjectREFRLeadingBases, public IAnimationGraphMa
 public:
     unsigned char DoFailedToLoadGraph[0xC0];
 };
-
 
 
 // src: PDB 1.10.155 (the bit fields of the second word, GetStance, GetStanceModifier and QGunSighted); the bodies are
@@ -14410,14 +14409,12 @@ public:
 };
 
 
-
 // src: PC_PDB_2019 (class name)
 class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
     virtual bool SetupAnimEventSinks(const BSTSmartPointer<BShkbAnimationGraph>& animGraph) = 0;
 };
-
 
 
 // src: PC_PDB_2019 (class name)
@@ -14453,7 +14450,6 @@ public:
     uint64_t spExtraList_pPtr;
     uint64_t unk108;
 };
-
 
 
 // The sink that receives animation graph events for all actors.  src: reasoned name
@@ -14723,8 +14719,6 @@ public:
 };
 
 
-
-
 // Stand-in for BSTEventSource<ActorValueEvents::ActorValueChangedEvent> (0x58 bytes).
 struct ActorValueChangedEventSource
 {
@@ -14935,8 +14929,6 @@ public:
 };
 
 
-
-
 class IAnimationGraphManagerHolder {
 public:
   virtual ~IAnimationGraphManagerHolder();
@@ -14958,8 +14950,6 @@ public:
   virtual void PostUpdateAnimationGraphManager(const void *aspManager) const;
   virtual bool GetGraphVariableImpl(unsigned int aGraphVarId, bool &arOut) const;
 };
-
-
 
 
 class ActorState {
@@ -17187,7 +17177,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019
 class ActorState
 {
@@ -17197,8 +17186,6 @@ protected:
 private:
     uint64_t : 64;
 };
-
-
 
 
 // src: PC_PDB_2019
@@ -17902,12 +17889,6 @@ bool Actor::Actor_DoUpdatePathingRequest(Request** request)
 
 // @f4 0x140dc3a30
 namespace ns_Actor_DoGetFaceTargetSource {
-
-
-
-
-
-
 
 
 // src: PC_PDB_2019 (ActorState, reduced): the movement-state interface of an actor

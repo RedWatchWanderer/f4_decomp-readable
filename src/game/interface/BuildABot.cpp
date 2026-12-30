@@ -535,34 +535,35 @@ struct ModTreeNode {
     uint64_t unk38;
     uint64_t unk40;
     uint32_t selectedIndex;
+    void SetSelectedMod(void* target);
 };
 
 void ClearArray_BuildABot_ModTreeNode_BSTArrayHeapAllocator(void* selectionSlot, uint8_t notify);
 void BuildABot_ModTreeNode_RebuildChildArray(ModTreeNode* entry);
 
-void BuildABot_ModTreeNode_SetSelectedMod(ModTreeNode* entry, void* target)
+void ModTreeNode::SetSelectedMod(void* target)
 {
     uint32_t found = 0xffffffff;
-    uint32_t count = entry->count;
+    uint32_t count = this->count;
     uint32_t i = 0;
     while (i < count) {
         if (found != 0xffffffff)
             break;
-        if (entry->items[i] == target) {
+        if (items[i] == target) {
             found = i;
         }
         ++i;
     }
     if (found == 0xffffffff)
         return;
-    if (found == entry->selectedIndex)
+    if (found == selectedIndex)
         return;
 
-    entry->selectedIndex = found;
-    ClearArray_BuildABot_ModTreeNode_BSTArrayHeapAllocator(&entry->unk08, 1);
+    selectedIndex = found;
+    ClearArray_BuildABot_ModTreeNode_BSTArrayHeapAllocator(&unk08, 1);
 
-    if (entry->items[entry->selectedIndex] != 0)
-        return BuildABot_ModTreeNode_RebuildChildArray(entry);
+    if (items[selectedIndex] != 0)
+        return BuildABot_ModTreeNode_RebuildChildArray(this);
 }
 }   // namespace ns_BuildABot_ModTreeNode_SetSelectedMod
 
@@ -861,7 +862,6 @@ uint32_t BuildABot_lambda_2b190df0_operator_call(VisitedItem* const& item)
 
 // @f4 0x1409e8a80
 namespace ns_BuildABot_VATSHighlightUtils_ClearHighlightedMod {
-
 
 
 class VatsEffectControl
@@ -1634,7 +1634,6 @@ public:
     char pad_00[0x20];
     void* pData;   // +0x20
 };
-
 
 
 enum BSVisitControl
@@ -2895,7 +2894,6 @@ namespace ns_BuildABot_lambda_f3564348_operator_call {
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint32_t data, uint32_t seed);
 }
-
 
 
 template <class Key> struct BSTScatterTableDefaultHashPolicy {};
@@ -8031,9 +8029,6 @@ struct ArrayElementDeleter {
 }
 
 
-
-
-
 namespace BSShaderUtil {
 // BSShaderUtil::SetMaterialAlpha  // src: modding community (Buffout 4 PDB)
 void SetMaterialAlpha(NiAVObject* object, float alpha, bool recurse);
@@ -8109,7 +8104,6 @@ struct Unknown_Functor {
 };
 
 class TESFile;
-
 
 
 // Two form ids.
@@ -8381,7 +8375,6 @@ struct Unknown_Functor {
 };
 
 class TESFile;
-
 
 
 // Two form ids.

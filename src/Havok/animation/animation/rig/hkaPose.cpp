@@ -16,7 +16,6 @@ public:
 };
 
 
-
 template <class T>
 class hkArray : public hkArrayBase<T>
 {
@@ -712,16 +711,17 @@ struct hkaPose
     char unk30[0x08];
     uint8_t flag38;
     uint8_t flag39;
+    hkaPose* accessUnsyncedPoseLocalSpace();
 };
 
-hkaPose* hkaPose_accessUnsyncedPoseLocalSpace(hkaPose* owner)
+hkaPose*hkaPose::accessUnsyncedPoseLocalSpace()
 {
-    int count = owner->inner->count;
+    int count = inner->count;
     for (int i = 0; i < count; ++i)
-        owner->items[i] = 2;
-    owner->flag38 = 0;
-    owner->flag39 = 1;
-    return (hkaPose*)((char*)owner + 8);
+        items[i] = 2;
+    flag38 = 0;
+    flag39 = 1;
+    return (hkaPose*)((char*)this + 8);
 }
 }   // namespace ns_hkaPose_accessUnsyncedPoseLocalSpace
 
@@ -934,8 +934,6 @@ namespace ns_hkaPose_getModelSpaceAabb {
 // up to date, then grows over the translation of every bone's model-space transform.
 
 extern __m128 g_vectorfConstants_33_m128_f32_0;    // FLT_MAX in every lane
-
-
 
 
 template <typename T>
@@ -1239,8 +1237,6 @@ namespace ns_hkaPose_checkPoseTransformsValidity {
 // every clean transform (model or local) is finite and normalized.
 
 
-
-
 // src: PC_PDB_2019 (hkaBone)
 struct hkaBone;
 
@@ -1391,7 +1387,6 @@ namespace ns_hkArray_float_hkContainerHeapAllocator_reserveExactly {
 // src: PC_PDB_2019 0x1418be260 (struct hkResult hkArray<float,struct hkContainerHeapAllocator>::reserveExactly(int)); 0x1414d7140 (hkArrayUtil::_reserve)
 
 class hkMemoryAllocator;
-
 
 
 struct hkArrayUtil

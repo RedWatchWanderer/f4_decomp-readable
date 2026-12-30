@@ -929,29 +929,30 @@ struct SysAllocMapper {
     uint64_t skipIndex;
     uint8_t unk348[0x8];
     uint64_t unk350;
+    void* allocMem(void* size, void* alignment);
 };
 
 void* Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(SysAllocMapper* container, uint64_t index, void* arg1, void* arg2);
 
-void* Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper_2(SysAllocMapper* container, void* size, void* alignment)
+void*SysAllocMapper::allocMem(void* size, void* alignment)
 {
-    uint64_t skip = container->skipIndex;
+    uint64_t skip = skipIndex;
     if (skip != (uint64_t)-1)
     {
-        void* result = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(container, skip, size, alignment);
+        void* result = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(this, skip, size, alignment);
         if (result != 0)
             return result;
-        container->unk350 = 0;
+        unk350 = 0;
     }
 
-    for (uint64_t i = 0; i < container->count; ++i)
+    for (uint64_t i = 0; i < count; ++i)
     {
-        if (i == container->skipIndex)
+        if (i == skipIndex)
             continue;
-        void* result = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(container, i, size, alignment);
+        void* result = Scaleform_SysAllocMapper_allocMem_HeapPT_SysAllocMapper(this, i, size, alignment);
         if (result != 0)
             return result;
-        container->unk350 = 0;
+        unk350 = 0;
     }
 
     return 0;

@@ -161,6 +161,7 @@ struct CombatProblematicTargets {
     TableElement* Targets_pBuffer;      // 0x00
     uint8_t m_Pad08[8];         // 0x08
     uint32_t Targets_iSize;         // 0x10
+    void Add(const int32_t* key, float delta);
 };
 
 // A held search result; -1 means "no entry".  src: reasoned name
@@ -175,15 +176,15 @@ extern "C" float AITimer_fTimer;
 extern "C" int32_t BSTArray_Add_CombatProblematicTargets(CombatProblematicTargets* self, const int32_t* key);
 
 // Accumulates delta into the value of the entry for key.  src: reasoned name
-void CombatProblematicTargets_Add(CombatProblematicTargets* self, const int32_t* key, float delta)
+void CombatProblematicTargets::Add(const int32_t* key, float delta)
 {
-    uint32_t count = self->Targets_iSize;
+    uint32_t count = Targets_iSize;
     SearchResult found;
     found.m_uiIndex = (uint32_t)-1;
 
     uint32_t i = 0;
     while (i < count && found.m_uiIndex == (uint32_t)-1) {
-        if (self->Targets_pBuffer[i].m_iKey == *key)
+        if (Targets_pBuffer[i].m_iKey == *key)
             found.m_uiIndex = i;
         ++i;
     }
@@ -191,12 +192,12 @@ void CombatProblematicTargets_Add(CombatProblematicTargets* self, const int32_t*
     uint32_t index = found.m_uiIndex;
     if (index == (uint32_t)-1) {
         int32_t lookupKey = *key;
-        index = (uint32_t)BSTArray_Add_CombatProblematicTargets(self, &lookupKey);
+        index = (uint32_t)BSTArray_Add_CombatProblematicTargets(this, &lookupKey);
     }
 
     float value = AITimer_fTimer;
     value += delta;
-    self->Targets_pBuffer[index].m_fValue = value;
+    Targets_pBuffer[index].m_fValue = value;
 }
 }   // namespace ns_CombatProblematicTargets_Add
 
@@ -1003,8 +1004,6 @@ class BSPointerHandle
 public:
     Handle kHandle;
 };
-
-
 
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -2976,7 +2975,6 @@ public:
 };
 
 
-
 class TESFile;
 struct TESFileContainer { TESFile** pFiles; };
 class TESForm
@@ -3025,7 +3023,6 @@ public:
     unsigned char eModelState;                   // +10A
     bool bPredestroyed;                          // +10B
 };
-
 
 
 class BSMovementDataChangedEvent;
@@ -9228,7 +9225,6 @@ class CombatBehaviorContextChargingMovement;
 
 template <class T, class MemberFunc>
 class CombatBehaviorMemberFunc { };
-
 
 
 // The 24 bytes the node copies out of its first parameter.
@@ -19215,7 +19211,6 @@ public:
 };
 
 
-
 template <class Base, class Request, class Destination>
 class CombatPathT : public Base, public Request, public Destination {
 public:
@@ -19591,7 +19586,6 @@ public:
 };
 
 
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
@@ -19832,9 +19826,6 @@ public:
 
     char data[0x30];
 };
-
-
-
 
 
 template <class Path, class Request, class Destination>

@@ -527,6 +527,7 @@ struct hkbRadialSelectorGenerator {
     uint32_t unk9c;
     int32_t bestA;
     int32_t bestB;
+    void chooseBestPair();
 };
 
 static inline float Abs(float value)
@@ -541,23 +542,23 @@ static inline __m128 MinVec(float left, float right)
     return _mm_min_ss(_mm_load_ss(&left), _mm_load_ss(&right));
 }
 
-void hkbRadialSelectorGenerator_chooseBestPair(hkbRadialSelectorGenerator* generator)
+void hkbRadialSelectorGenerator::chooseBestPair()
 {
-    int64_t count = generator->count;
+    int64_t count = this->count;
     int32_t chosen = 0;
     int64_t i = 0;
-    generator->bestA = -1;
-    generator->bestB = -1;
+    bestA = -1;
+    bestB = -1;
 
     if (count > 0) {
-        Object* entry = generator->entries;
+        Object* entry = entries;
         const float one = real_3f800000;
         const float zero = 0.0f;
         for (; i < count; ++i) {
             if (entry->children[1].unk00 != 0) {
-                float fraction = hkbRadialSelectorGenerator_computeFractionOfInterval(generator->value, entry->lower, entry->upper);
+                float fraction = hkbRadialSelectorGenerator_computeFractionOfInterval(value, entry->lower, entry->upper);
                 if (fraction >= zero && !(fraction > one)) {
-                    generator->bestA = chosen;
+                    bestA = chosen;
                     return;
                 }
             }
@@ -569,7 +570,7 @@ void hkbRadialSelectorGenerator_chooseBestPair(hkbRadialSelectorGenerator* gener
     float best = real_40800000;
     uint32_t outer = 0;
     if (count > 0) {
-        Object* entry = generator->entries;
+        Object* entry = entries;
         const float twoPi = real_40c90fdb;
         int64_t remaining = count;
         do {
@@ -578,7 +579,7 @@ void hkbRadialSelectorGenerator_chooseBestPair(hkbRadialSelectorGenerator* gener
             for (; inner < 2; ++inner, ++child) {
                 if (child->unk00 == 0)
                     continue;
-                float diff = generator->value - child->angle;
+                float diff = value - child->angle;
                 float absDiff = Abs(diff);
                 float wrapped = twoPi - absDiff;
                 __m128 distanceVec = MinVec(absDiff, wrapped);
@@ -586,8 +587,8 @@ void hkbRadialSelectorGenerator_chooseBestPair(hkbRadialSelectorGenerator* gener
                 if (distance >= best)
                     continue;
                 best = distance;
-                generator->bestA = outer;
-                generator->bestB = inner;
+                bestA = outer;
+                bestB = inner;
             }
             ++outer;
             ++entry;

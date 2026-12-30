@@ -349,22 +349,23 @@ struct MultiCellVisibilityData
 {
 	char pad00[0x88];
 	Member88_Object DynamicObjectsA;
+    void DoDynamicObjectQuery_OcclusionBuffer(unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5);
 };
 
 unsigned char BSDynamicObjectQueryManager_QEnabled();
 void BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer(MultiCellVisibilityData* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+void MultiCellVisibilityData::DoDynamicObjectQuery_OcclusionBuffer(unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
 	unsigned char enabled = BSDynamicObjectQueryManager_QEnabled();
 	if ((unsigned char)enabled)
 	{
-	BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(&apThis->DynamicObjectsA, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
+	BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(&DynamicObjectsA, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
 	}
 	else
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(apThis, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
+	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer_2(this, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
 	}
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_OcclusionBuffer
@@ -382,22 +383,23 @@ struct MultiCellVisibilityData
 {
 	char pad00[0x88];
 	Member88_Object k88;
+    void DoDynamicObjectQuery_ShadowCullerExt(unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5);
 };
 
 unsigned char BSDynamicObjectQueryManager_QEnabled();
 void BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(void*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(MultiCellVisibilityData*, unsigned __int64, unsigned __int64, unsigned int, unsigned __int64, unsigned __int64);
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt(MultiCellVisibilityData* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+void MultiCellVisibilityData::DoDynamicObjectQuery_ShadowCullerExt(unsigned __int64 auiArg1, unsigned __int64 auiArg2, bool auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
 	unsigned char enabled = BSDynamicObjectQueryManager_QEnabled();
 	if ((unsigned char)enabled)
 	{
-	BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(&apThis->k88, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
+	BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(&k88, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
 	}
 	else
 	{
-	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(apThis, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
+	BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt_2(this, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3), auiArg4, auiArg5);
 	}
 }
 }   // namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_DoDynamicObjectQuery_ShadowCullerExt
@@ -797,10 +799,6 @@ bool IsAABBVisible_Umbra_OcclusionBuffer(void* a, void* b, void* c)
 
 // @f4 0x1427b0630
 namespace ns_BSPrecomputedVisibility_SetupUmbraCameraTransform {
-
-
-
-
 
 
 class NiFrustum

@@ -183,7 +183,6 @@ struct MemoryContextScope {
 };
 
 
-
 class TESModel : public BaseFormComponent {
 public:
     virtual void ClearDataComponent();
@@ -310,12 +309,13 @@ struct TESModel
         const size_t modelPathIndex = 7;
         return virtualMethods[modelPathIndex](this);
     }
+    void GetDistantModelName(char* path);
 };
 
-void TESModel_GetDistantModelName(TESModel* model, char* path)
+void TESModel::GetDistantModelName(char* path)
 {
     const size_t pathCapacity = 260;
-    strcpy_s(path, pathCapacity, model->ModelPath());
+    strcpy_s(path, pathCapacity, ModelPath());
     if (char* extension = strrchr(path, '.'))
         strcpy_s(extension, pathCapacity - (extension - path), "_far.NIF");
 }

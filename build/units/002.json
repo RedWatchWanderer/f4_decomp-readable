@@ -161,7 +161,7 @@
 },
 {
 "address":"0x14251ccf0",
-"symbol":"?BSPathingLOSGridCell_IsLocationSeen@ns_BSPathingLOSGridCell_IsLocationSeen@@YA_NPEAUBSPathingLOSGridCell@1@PEAUBSPathingLocation@1@@Z",
+"symbol":"?IsLocationSeen@BSPathingLOSGridCell@ns_BSPathingLOSGridCell_IsLocationSeen@@QEAA_NPEAUBSPathingLocation@2@@Z",
 "size":175
 },
 {
@@ -6213,7 +6213,7 @@
 },
 {
 "address":"0x14249df60",
-"symbol":"?BSPathingSolution_FindPointOnPath@ns_BSPathingSolution_FindPointOnPath@@YA_NPEAUBSPathingSolution@1@MM_NPEAX2M@Z",
+"symbol":"?FindPointOnPath@BSPathingSolution@ns_BSPathingSolution_FindPointOnPath@@QEAA_NMM_NPEAX1M@Z",
 "size":162
 },
 {
@@ -7307,7 +7307,7 @@
 },
 {
 "address":"0x14249d0b0",
-"symbol":"?BSPathingSolution_ComputeDetailedPathLength@ns_BSPathingSolution_ComputeDetailedPathLength@@YAMPEBUBSPathingSolution@1@@Z",
+"symbol":"?ComputeDetailedPathLength@BSPathingSolution@ns_BSPathingSolution_ComputeDetailedPathLength@@QEBAMXZ",
 "size":550
 },
 {
@@ -10446,7 +10446,7 @@
 },
 {
 "address":"0x1424cd0e0",
-"symbol":"?BSPathSmootherPOVSearch_AddStartPOV@ns_BSPathSmootherPOVSearch_AddStartPOV@@YAXPEAUBSPathSmootherPOVSearch@1@@Z",
+"symbol":"?AddStartPOV@BSPathSmootherPOVSearch@ns_BSPathSmootherPOVSearch_AddStartPOV@@QEAAXXZ",
 "size":235
 },
 {
@@ -14075,7 +14075,7 @@
 },
 {
 "address":"0x1424cb650",
-"symbol":"?IMovementState_GetCCRotation@ns_IMovementState_GetCCRotation@@YAXPEBUIMovementState@1@AEAUNiMatrix3@1@@Z",
+"symbol":"?GetCCRotation@IMovementState@ns_IMovementState_GetCCRotation@@QEBAXAEAUNiMatrix3@2@@Z",
 "size":121
 },
 {
@@ -16650,7 +16650,7 @@
 },
 {
 "address":"0x142546e40",
-"symbol":"?AvoidActorInfo_Write@ns_AvoidActorInfo_Write@@YAXPEAUAvoidActorInfo@1@PEAVBSPathingStreamWrite@1@@Z",
+"symbol":"?Write@AvoidActorInfo@ns_AvoidActorInfo_Write@@QEAAXPEAVBSPathingStreamWrite@2@@Z",
 "size":231
 },
 {
@@ -59647,7 +59647,7 @@
 },
 {
 "address":"0x142550370",
-"symbol":"?MovementTweenerAgentTargetPosAndVel_SetCorrection@ns_MovementTweenerAgentTargetPosAndVel_SetCorrection@@YAXPEAUMovementTweenerAgentTargetPosAndVel@1@AEBUNiPoint3@1@PEAUObject3@1@PEAUObject4@1@PEAUObject5@1@MMMMM@Z",
+"symbol":"?SetCorrection@MovementTweenerAgentTargetPosAndVel@ns_MovementTweenerAgentTargetPosAndVel_SetCorrection@@QEAAXAEBUNiPoint3@2@PEAUObject3@2@PEAUObject4@2@PEAUObject5@2@MMMMM@Z",
 "size":192
 },
 {
@@ -77165,7 +77165,7 @@
 },
 {
 "address":"0x142576d90",
-"symbol":"?BSPlatform_BSBethesdaPlatform_SetCountryCode@ns_BSPlatform_BSBethesdaPlatform_SetCountryCode@@YAXPEAUBSBethesdaPlatform@1@PEBD@Z",
+"symbol":"?SetCountryCode@BSBethesdaPlatform@ns_BSPlatform_BSBethesdaPlatform_SetCountryCode@@QEAAXPEBD@Z",
 "size":333
 },
 {
@@ -83332,7 +83332,7 @@
 },
 {
 "address":"0x1425b6a70",
-"symbol":"?BSPlatform_BSBNetAccountManager_OnLinkAccount@ns_BSPlatform_BSBNetAccountManager_OnLinkAccount@@YAXPEAUBSBNetAccountManager@1@_KPEAX12@Z",
+"symbol":"?OnLinkAccount@BSBNetAccountManager@ns_BSPlatform_BSBNetAccountManager_OnLinkAccount@@QEAAX_KPEAX01@Z",
 "size":229
 },
 {
@@ -83347,7 +83347,7 @@
 },
 {
 "address":"0x1425b6d20",
-"symbol":"?BSPlatform_BSBNetAccountManager_OnAddFingerprint@ns_BSPlatform_BSBNetAccountManager_OnAddFingerprint@@YAXPEAUBSBNetAccountManager@1@_KPEAX22@Z",
+"symbol":"?OnAddFingerprint@BSBNetAccountManager@ns_BSPlatform_BSBNetAccountManager_OnAddFingerprint@@QEAAX_KPEAX11@Z",
 "size":189
 }
 ],
@@ -111068,7 +111068,7 @@
 },
 {
 "address":"0x142582d50",
-"symbol":"?BSPlatform_BSModsManager_OnDeleteUGC@ns_BSPlatform_BSModsManager_OnDeleteUGC@@YAXPEAUBSModsManager@1@_KPEAX22@Z",
+"symbol":"?OnDeleteUGC@BSModsManager@ns_BSPlatform_BSModsManager_OnDeleteUGC@@QEAAX_KPEAX11@Z",
 "size":189
 },
 {
@@ -111108,12 +111108,12 @@
 },
 {
 "address":"0x1425836d0",
-"symbol":"?BSPlatform_BSModsManager_OnRateContent@ns_BSPlatform_BSModsManager_OnRateContent@@YAXPEAUBSModsManager@1@_KPEAX22@Z",
+"symbol":"?OnRateContent@BSModsManager@ns_BSPlatform_BSModsManager_OnRateContent@@QEAAX_KPEAX11@Z",
 "size":189
 },
 {
 "address":"0x1425837a0",
-"symbol":"?BSPlatform_BSModsManager_OnFlagContent@ns_BSPlatform_BSModsManager_OnFlagContent@@YAXPEAUBSModsManager@1@_KPEAX22@Z",
+"symbol":"?OnFlagContent@BSModsManager@ns_BSPlatform_BSModsManager_OnFlagContent@@QEAAX_KPEAX11@Z",
 "size":189
 },
 {
@@ -113118,7 +113118,7 @@
 "functions":[
 {
 "address":"0x14256cc50",
-"symbol":"?BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote@ns_BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote@@YAXPEAUReleaseNote@1@PEBUUgcReleaseNote@1@@Z",
+"symbol":"?SetReleaseNote@ReleaseNote@ns_BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote@@QEAAXPEBUUgcReleaseNote@2@@Z",
 "size":190
 },
 {
@@ -113338,7 +113338,7 @@
 },
 {
 "address":"0x14256f780",
-"symbol":"?BSPlatform_BSSearchParams_ClearCategories@ns_BSPlatform_BSSearchParams_ClearCategories@@YAXPEAUBSSearchParams@1@@Z",
+"symbol":"?ClearCategories@BSSearchParams@ns_BSPlatform_BSSearchParams_ClearCategories@@QEAAXXZ",
 "size":105
 },
 {
@@ -116657,7 +116657,7 @@
 },
 {
 "address":"0x141b826c0",
-"symbol":"?BSResource_GlobalLocations_Insert@ns_BSResource_GlobalLocations_Insert@@YAXPEAUGlobalLocations@1@PEAULocation@1@I@Z",
+"symbol":"?Insert@GlobalLocations@ns_BSResource_GlobalLocations_Insert@@QEAAXPEAULocation@2@I@Z",
 "size":361
 },
 {
@@ -133468,7 +133468,7 @@
 },
 {
 "address":"0x142778d10",
-"symbol":"?BSScript_Internal_CodeTasklet_ConvertArgument@ns_BSScript_Internal_CodeTasklet_ConvertArgument@@YA_NPEAUCodeTasklet@1@PEAUArgument@1@PEAUVariable@1@@Z",
+"symbol":"?ConvertArgument@CodeTasklet@ns_BSScript_Internal_CodeTasklet_ConvertArgument@@QEAA_NPEAUArgument@2@PEAUVariable@2@@Z",
 "size":1308
 },
 {
@@ -153705,7 +153705,7 @@
 },
 {
 "address":"0x142730670",
-"symbol":"?BSScript_Internal_FunctionMessage_WriteMessage@ns_BSScript_Internal_FunctionMessage_WriteMessage@@YA_NPEBUFunctionMessage@1@AEAUBSStorage@1@AEBUInterface@@@Z",
+"symbol":"?WriteMessage@FunctionMessage@ns_BSScript_Internal_FunctionMessage_WriteMessage@@QEBA_NAEAUBSStorage@2@AEBUInterface@@@Z",
 "size":358
 },
 {
@@ -166530,7 +166530,7 @@
 },
 {
 "address":"0x14270de00",
-"symbol":"?BSScript_Internal_VDescTable_GetParam@ns_BSScript_Internal_VDescTable_GetParam@@YA_KPEAUVDescTable@1@IPEAXPEA_K@Z",
+"symbol":"?GetParam@VDescTable@ns_BSScript_Internal_VDescTable_GetParam@@QEAA_KIPEAXPEA_K@Z",
 "size":135
 },
 {
@@ -183741,7 +183741,7 @@
 },
 {
 "address":"0x1426f3240",
-"symbol":"?BSScript_ObjectTypeInfo_GetUserFlagValue@ns_BSScript_ObjectTypeInfo_GetUserFlagValue@@YAIPEAUObjectTypeInfo@1@PEAX_N@Z",
+"symbol":"?GetUserFlagValue@ObjectTypeInfo@ns_BSScript_ObjectTypeInfo_GetUserFlagValue@@QEAAIPEAX_N@Z",
 "size":104
 },
 {
@@ -190653,7 +190653,7 @@
 },
 {
 "address":"0x142719de0",
-"symbol":"?BSScript_StructTypeInfo_GetVariableUserFlags@ns_BSScript_StructTypeInfo_GetVariableUserFlags@@YAIPEAUStructTypeInfo@1@PEB_K_N@Z",
+"symbol":"?GetVariableUserFlags@StructTypeInfo@ns_BSScript_StructTypeInfo_GetVariableUserFlags@@QEAAIPEB_K_N@Z",
 "size":167
 },
 {
@@ -192917,7 +192917,7 @@
 },
 {
 "address":"0x14278c9c0",
-"symbol":"?BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments@ns_BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments@@YAXPEAUInstructionBuilder@1@@Z",
+"symbol":"?RevertAllArguments@InstructionBuilder@ns_BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments@@QEAAXXZ",
 "size":231
 },
 {
@@ -199290,7 +199290,7 @@
 },
 {
 "address":"0x1426f08c0",
-"symbol":"?BSScript_Variable_ClearRefVariables@ns_BSScript_Variable_ClearRefVariables@@YAXPEAUVariable@1@@Z",
+"symbol":"?ClearRefVariables@Variable@ns_BSScript_Variable_ClearRefVariables@@QEAAXXZ",
 "size":144
 },
 {
@@ -203046,7 +203046,7 @@
 },
 {
 "address":"0x1428dd8a0",
-"symbol":"?BSDecalStructuredBufferManager_InvalidateBuffers@ns_BSDecalStructuredBufferManager_InvalidateBuffers@@YAXPEAUBSDecalStructuredBufferManager@1@@Z",
+"symbol":"?InvalidateBuffers@BSDecalStructuredBufferManager@ns_BSDecalStructuredBufferManager_InvalidateBuffers@@QEAAXXZ",
 "size":111
 },
 {
@@ -206925,7 +206925,7 @@
 },
 {
 "address":"0x1427d2840",
-"symbol":"?BSFadeNode_ComputeGeomArray@ns_BSFadeNode_ComputeGeomArray@@YAXPEAUBSFadeNode@1@@Z",
+"symbol":"?ComputeGeomArray@BSFadeNode@ns_BSFadeNode_ComputeGeomArray@@QEAAXXZ",
 "size":131
 },
 {
@@ -207587,7 +207587,7 @@
 },
 {
 "address":"0x1427d1660",
-"symbol":"?BSFadeNode_DetermineMeshLODLevel@ns_BSFadeNode_DetermineMeshLODLevel@@YAXPEAUBSFadeNode@1@M@Z",
+"symbol":"?DetermineMeshLODLevel@BSFadeNode@ns_BSFadeNode_DetermineMeshLODLevel@@QEAAXM@Z",
 "size":519
 },
 {
@@ -208593,7 +208593,7 @@
 },
 {
 "address":"0x1428a1d50",
-"symbol":"?BSInstanceGroup_RemoveAll@ns_BSInstanceGroup_RemoveAll@@YAXPEAVBSInstanceGroup@1@@Z",
+"symbol":"?RemoveAll@BSInstanceGroup@ns_BSInstanceGroup_RemoveAll@@QEAAXXZ",
 "size":100
 },
 {
@@ -209431,7 +209431,7 @@
 },
 {
 "address":"0x14285d690",
-"symbol":"?BSLight_ParseObjectAddRadius@ns_BSLight_ParseObjectAddRadius@@YAXPEAUBSLight@1@PEAUSceneObject@1@PEAVBSCullingProcess@1@_N@Z",
+"symbol":"?ParseObjectAddRadius@BSLight@ns_BSLight_ParseObjectAddRadius@@QEAAXPEAUSceneObject@2@PEAVBSCullingProcess@2@_N@Z",
 "size":596
 },
 {
@@ -221059,7 +221059,7 @@
 },
 {
 "address":"0x14287d430",
-"symbol":"?BSRenderPass_Set@ns_BSRenderPass_Set@@YAXPEAUBSRenderPass@1@_K11IEPEAPEAVBSLight@@@Z",
+"symbol":"?Set@BSRenderPass@ns_BSRenderPass_Set@@QEAAX_K00IEPEAPEAVBSLight@@@Z",
 "size":63
 },
 {
@@ -222364,7 +222364,7 @@
 },
 {
 "address":"0x142891bf0",
-"symbol":"?BSShader_DeleteShaders@ns_BSShader_DeleteShaders@@YAXPEAUBSShader@1@@Z",
+"symbol":"?DeleteShaders@BSShader@ns_BSShader_DeleteShaders@@QEAAXXZ",
 "size":439
 },
 {
@@ -223666,7 +223666,7 @@
 },
 {
 "address":"0x14282f110",
-"symbol":"?BSShaderAccumulator_RenderGeometryGroup@ns_BSShaderAccumulator_RenderGeometryGroup@@YAXPEAVBSShaderAccumulator@1@I_N@Z",
+"symbol":"?RenderGeometryGroup@BSShaderAccumulator@ns_BSShaderAccumulator_RenderGeometryGroup@@QEAAXI_N@Z",
 "size":125
 },
 {
@@ -224469,7 +224469,7 @@
 },
 {
 "address":"0x1427c2080",
-"symbol":"?BSShaderData_LoadFromJSON@ns_BSShaderData_LoadFromJSON@@YA_NPEAUBSShaderData@1@PEAUValue@1@H@Z",
+"symbol":"?LoadFromJSON@BSShaderData@ns_BSShaderData_LoadFromJSON@@QEAA_NPEAUValue@2@H@Z",
 "size":9007
 },
 {
@@ -229792,7 +229792,7 @@
 },
 {
 "address":"0x1427bc560",
-"symbol":"?BSShaderProperty_SetMaterial@ns_BSShaderProperty_SetMaterial@@YAXPEAVBSShaderProperty@1@PEAVBSShaderMaterial@1@_N@Z",
+"symbol":"?SetMaterial@BSShaderProperty@ns_BSShaderProperty_SetMaterial@@QEAAXPEAVBSShaderMaterial@2@_N@Z",
 "size":174
 },
 {

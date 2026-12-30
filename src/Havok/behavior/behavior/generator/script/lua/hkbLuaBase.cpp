@@ -320,6 +320,7 @@ struct LuaOptions
     void* unk00;
     void* unk08;
     void* node;
+    bool isValid();
 };
 
 struct ChainNode
@@ -329,11 +330,11 @@ struct ChainNode
 
 void* hkbCharacter_getLuaState(void* value);
 
-bool hkbLuaBase_LuaOptions_isValid(LuaOptions* chain)
+bool LuaOptions::isValid()
 {
-    if (chain->unk00 != 0)
+    if (unk00 != 0)
     {
-        ChainNode* node = (ChainNode*)chain->node;
+        ChainNode* node = (ChainNode*)this->node;
         if (node != 0)
         {
             void* value = node->value;
@@ -357,6 +358,7 @@ struct LuaOptions
 {
     uint8_t pad0[0x10];
     hkbContext* m10; // +0x10
+    void getLuaState();
 };
 
 class hkbCharacter;
@@ -367,9 +369,9 @@ struct hkbContext
 
 void hkbCharacter_getLuaState(void*);
 
-void hkbLuaBase_LuaOptions_getLuaState(LuaOptions* apArg1)
+void LuaOptions::getLuaState()
 {
-    hkbCharacter_getLuaState(apArg1->m10->m_character);
+    hkbCharacter_getLuaState(m10->m_character);
 }
 }   // namespace ns_hkbLuaBase_LuaOptions_getLuaState
 
@@ -1132,8 +1134,6 @@ namespace hkbInternal
 class hkaSkeleton;
 
 
-
-
 // src: Havok (hkbGeneratorOutput)
 class hkbGeneratorOutput
 {
@@ -1702,7 +1702,6 @@ namespace hkbInternal
 
     void lua_pushstring(lua_State* L, const char* s);
 }
-
 
 
 // src: Havok (hkbEvent)
@@ -5615,7 +5614,6 @@ struct lua_State;
 } // namespace hkbInternal
 
 
-
 // Reads argument idx of the Lua stack as a number.
 float hkbLuaBase_hkReal_check(hkbInternal::lua_State* L, int idx);
 
@@ -6773,8 +6771,6 @@ namespace ns_hkbLuaBase_hkQuaternion_decomposeRestAxis {
 namespace hkbInternal { struct lua_State; }
 
 
-
-
 void hkbLuaBase_hkReal_push(hkbInternal::lua_State* L, float value);     // hkbLuaBase::hkReal_push
 
 class hkbLuaBase
@@ -6890,7 +6886,6 @@ namespace ns_hkbLuaBase_hkQsTransform_setTranslation {
 namespace hkbInternal {
 struct lua_State;
 }
-
 
 
 void* hkbLuaBase_checkNumArgs(hkbInternal::lua_State*, int, const char*);
@@ -7587,7 +7582,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
 
 
-
 namespace hkbInternal
 {
     struct lua_State;
@@ -7595,7 +7589,6 @@ namespace hkbInternal
     void luaL_getmetatable(lua_State* L, const char* name);
     int lua_setmetatable(lua_State* L, int objindex);
 }
-
 
 
 class hkbLuaBase
@@ -7670,8 +7663,6 @@ namespace hkbInternal
     struct lua_State;
     const char* lua_pushfstring(lua_State* L, const char* fmt, ...);
 }
-
-
 
 
 class hkbLuaBase
@@ -7978,7 +7969,6 @@ public:
     virtual void getExternal();
     virtual int internalIdFromExternalId(int externalId) const;   // 0x28
 };
-
 
 
 struct hkbVariableValueSet
@@ -8377,10 +8367,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -8415,10 +8402,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -8540,9 +8524,7 @@ namespace ns_hkQuaternionf_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -8570,9 +8552,7 @@ namespace ns_hkVector4f_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject

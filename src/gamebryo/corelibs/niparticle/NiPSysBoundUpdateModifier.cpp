@@ -620,15 +620,16 @@ struct NiPSysBoundUpdateModifier {
     char modifierData[0x30];
     short updateSkip;
     NiBound* bounds;
+    void SetUpdateSkip(short updateSkip);
 };
 
-void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* modifier, short updateSkip) {
-    modifier->updateSkip = updateSkip;
-    delete[] modifier->bounds;
+void NiPSysBoundUpdateModifier::SetUpdateSkip(short updateSkip) {
+    this->updateSkip = updateSkip;
+    delete[] bounds;
     short count = updateSkip > 1 ? updateSkip : short(1);
-    modifier->bounds = new NiBound[count];
+    bounds = new NiBound[count];
     for (int i = 0; i < count; ++i)
-        modifier->bounds[i].clear();
+        bounds[i].clear();
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_SetUpdateSkip
 

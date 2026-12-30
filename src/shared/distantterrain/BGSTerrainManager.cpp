@@ -354,6 +354,7 @@ struct BGSTerrainManager {
     BGSTerrainNode* pRootNode;
     uint8_t unk18[0x14];
     uint32_t iTreeLevel;
+    void UpdateTreeLOD(TESObjectCELL* source);
 };
 
 struct Object2 {
@@ -379,7 +380,7 @@ void* BGSTerrainNode_GetNodeForPoint(void* manager, Object2* point, uint32_t fla
 void TESObjectCELL_GetDataXandY(void* source, Local* local, uint32_t* b);
 void BGSTerrainManager_SetNeedsImmediateUpdate(void* obj, Local* local, uint32_t* b);
 
-void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(BGSTerrainManager* obj, TESObjectCELL* source)
+void BGSTerrainManager::UpdateTreeLOD(TESObjectCELL* source)
 {
     if (!source)
         return;
@@ -391,7 +392,7 @@ void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(BGSTerrainManager* obj, TESOb
 
     TESObjectCELL_GetWorldXandY(source, &x, &y);
 
-    void* manager = obj->pRootNode;
+    void* manager = pRootNode;
 
     x += HALF_CELL_WIDTH_FLOAT;
     y += HALF_CELL_WIDTH_FLOAT;
@@ -403,14 +404,14 @@ void BGSTerrainManager_UpdateTreeLOD_TESObjectCELL(BGSTerrainManager* obj, TESOb
     if (!manager)
         return;
 
-    Result* result = (Result*)BGSTerrainNode_GetNodeForPoint(manager, &local.point, obj->iTreeLevel);
+    Result* result = (Result*)BGSTerrainNode_GetNodeForPoint(manager, &local.point, iTreeLevel);
     if (!result)
         return;
 
     result->flags |= 0x2000;
 
     TESObjectCELL_GetDataXandY(source, &local, &b);
-    BGSTerrainManager_SetNeedsImmediateUpdate(obj, &local, &b);
+    BGSTerrainManager_SetNeedsImmediateUpdate(this, &local, &b);
 }
 }   // namespace ns_BGSTerrainManager_UpdateTreeLOD_TESObjectCELL
 
@@ -1358,6 +1359,7 @@ struct BGSTerrainManager {
     uint8_t ActiveCullState_bCullTrees;
     uint8_t ActiveCullState_bCullObjects;
     uint8_t ActiveCullState_bCullInstanced;
+    void SetupActiveCullState();
 };
 
 struct Dispatcher {
@@ -1421,12 +1423,12 @@ extern Dispatcher* BGSTerrainManager_spLODObjectRoot;
 
 State* BSDistantObjectInstanceRenderer_QInstance();
 
-void BGSTerrainManager_SetupActiveCullState(BGSTerrainManager* settings)
+void BGSTerrainManager::SetupActiveCullState()
 {
-    BGSTerrainManager_spLODRoot->unk168(settings->ActiveCullState_bCullRoot);
-    BGSTerrainManager_spLODLandRoot->unk168(settings->ActiveCullState_bCullRoot || settings->ActiveCullState_bCullLand);
-    BGSTerrainManager_spLODObjectRoot->unk168(settings->ActiveCullState_bCullRoot || settings->ActiveCullState_bCullObjects);
-    bool flag = settings->ActiveCullState_bCullInstanced == 0;
+    BGSTerrainManager_spLODRoot->unk168(ActiveCullState_bCullRoot);
+    BGSTerrainManager_spLODLandRoot->unk168(ActiveCullState_bCullRoot || ActiveCullState_bCullLand);
+    BGSTerrainManager_spLODObjectRoot->unk168(ActiveCullState_bCullRoot || ActiveCullState_bCullObjects);
+    bool flag = ActiveCullState_bCullInstanced == 0;
     BSDistantObjectInstanceRenderer_QInstance()->flag70 = flag;
 }
 }   // namespace ns_BGSTerrainManager_SetupActiveCullState

@@ -625,20 +625,21 @@ struct TESWaterDisplacement
     unsigned int uiStencilBit;
     unsigned char ucFlags;
     NiAVObject* spDisplacement;
+    void SetPosition(const NiPoint3& arPos);
 };
 
-void TESWaterDisplacement_SetPosition(TESWaterDisplacement* self, const NiPoint3& arPos)
+void TESWaterDisplacement::SetPosition(const NiPoint3& arPos)
 {
-    self->fHeight = arPos.z;
-    if (self->spDisplacement)
+    fHeight = arPos.z;
+    if (spDisplacement)
     {
-        NiAVObject* obj = self->spDisplacement;
+        NiAVObject* obj = spDisplacement;
         NiPoint3 pos;
         pos.x = obj->kLocalTranslate.x;
         pos.y = obj->kLocalTranslate.y;
         pos.z = arPos.z;
         obj->kLocalTranslate = pos;
-        BSGeometry* geom = self->spDisplacement->IsGeometry();
+        BSGeometry* geom = spDisplacement->IsGeometry();
         if (geom)
         {
             BSShaderProperty* prop = geom->spShaderProperty;
@@ -653,7 +654,7 @@ void TESWaterDisplacement_SetPosition(TESWaterDisplacement* self, const NiPoint3
             ud_FadeNodeDepth = 0;
             ud_TESWater = 0.0f;
         }
-        ProcessForwardableRequest(self->spDisplacement, &ud_TESWater);
+        ProcessForwardableRequest(spDisplacement, &ud_TESWater);
     }
 }
 }   // namespace ns_TESWaterDisplacement_SetPosition
@@ -2453,18 +2454,19 @@ struct TESWaterSystem
     uint8_t bWaterEnabled;
     uint8_t unknown0a9[9];
     uint8_t bWaterVisible;
+    bool EnableWaterSystem();
 };
 
-bool TESWaterSystem_EnableWaterSystem(TESWaterSystem* object)
+bool TESWaterSystem::EnableWaterSystem()
 {
     BSWaterShaderProperty_bEnabled = 1;
-    if (object->bWaterEnabled == 0 && TESWaterSystem_bUseWater_uValue_str != 0)
+    if (bWaterEnabled == 0 && TESWaterSystem_bUseWater_uValue_str != 0)
     {
-        object->bWaterEnabled = 1;
-        object->bWaterVisible = 1;
-        for (uint32_t index = 0; index < object->WaterObjects_iSize; ++index)
+        bWaterEnabled = 1;
+        bWaterVisible = 1;
+        for (uint32_t index = 0; index < WaterObjects_iSize; ++index)
         {
-            ArrayElement* element = object->WaterObjects_pBuffer[index];
+            ArrayElement* element = WaterObjects_pBuffer[index];
             element->unknown020->unknown168(0);
         }
         return true;
@@ -2719,7 +2721,6 @@ extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer,
 extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
                            unsigned auiAlignment,
                            bool abAlignmentRequired) throw();
-
 
 
 class NiCloningProcess;
@@ -5938,8 +5939,6 @@ namespace ns_BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
 
 
-
-
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>
 struct NiAVObjectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     uint32_t BSTArray_NiPointer_BSMultiBoundAABB_BSTArrayHeapAllocator_Add(const NiPointer<NiAVObject>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
@@ -8084,7 +8083,6 @@ public:
 
     BSUntypedPointerHandle(const BSUntypedPointerHandle& other) : iBits(other.iBits) {}
 };
-
 
 
 class WadingWaterData;

@@ -427,6 +427,7 @@ struct hclWorld
     uint8_t pad0[0x40];
     void* m40;
     int m48;
+    void addClothJobs(hkJobQueue* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6);
 };
 
 struct Object4
@@ -449,7 +450,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void hclWorld_allocateBuffers(hclWorld*, void*, int);
 void hclWorld_fullClothInitStep(hclWorld*, void*, float, bool, void*, void*);
 
-void hclWorld_addClothJobs(hclWorld* apArg1, hkJobQueue* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6)
+void hclWorld::addClothJobs(hkJobQueue* apArg2, int apArg3, float apArg4, void* apArg5, void* apArg6)
 {
     Object* result = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     if (result->m8 < result->m18)
@@ -459,7 +460,7 @@ void hclWorld_addClothJobs(hclWorld* apArg1, hkJobQueue* apArg2, int apArg3, flo
         (&value2->m8)[0] = (int)__rdtsc();
         result->m8 = (Object2*)&value2->m10;
     }
-    hclWorld_allocateBuffers(apArg1, apArg5, apArg3);
+    hclWorld_allocateBuffers(this, apArg5, apArg3);
     Object* result3 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     if (result3->m8 < result3->m18)
     {
@@ -469,16 +470,16 @@ void hclWorld_addClothJobs(hclWorld* apArg1, hkJobQueue* apArg2, int apArg3, flo
         result3->m8 = (Object2*)&value5->m10;
     }
     int i = 0;
-    if (apArg1->m48 > i)
+    if (m48 > i)
     {
         uint8_t* offset = 0;
         do
         {
-            Object4* sub = (Object4*)(*(void**)((uint8_t*)apArg1->m40 + (uint64_t)(intptr_t)offset));
-            sub->vf5(apArg1, apArg4);
+            Object4* sub = (Object4*)(*(void**)((uint8_t*)m40 + (uint64_t)(intptr_t)offset));
+            sub->vf5(this, apArg4);
             offset = offset + 8;
             i = i + 1;
-        } while (i < apArg1->m48);
+        } while (i < m48);
     }
     Object* result5 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     const char* et = (const char*)str_Et;
@@ -497,7 +498,7 @@ void hclWorld_addClothJobs(hclWorld* apArg1, hkJobQueue* apArg2, int apArg3, flo
         (&value14->m8)[0] = (int)__rdtsc();
         result6->m8 = (Object2*)&value14->m10;
     }
-    hclWorld_fullClothInitStep(apArg1, apArg2, apArg4, false, apArg5, apArg6);
+    hclWorld_fullClothInitStep(this, apArg2, apArg4, false, apArg5, apArg6);
     Object* result7 = (Object*)TlsGetValue((unsigned long)hkMonitorStream_m_instance);
     if (result7->m8 < result7->m18)
     {
@@ -1104,13 +1105,14 @@ struct hclWorld {
     uint64_t unk38;
     hclWorldListener** listeners;
     int32_t listenerCount;
+    void firePostSimulateCallback(float value);
 };
 
-void hclWorld_firePostSimulateCallback(hclWorld* dispatcher, float value)
+void hclWorld::firePostSimulateCallback(float value)
 {
-    for (int32_t i = 0; i < dispatcher->listenerCount; ++i) {
-        hclWorldListener* listener = dispatcher->listeners[i];
-        listener->postSimulationCallback(dispatcher, value);
+    for (int32_t i = 0; i < listenerCount; ++i) {
+        hclWorldListener* listener = listeners[i];
+        listener->postSimulationCallback(this, value);
     }
 }
 }   // namespace ns_hclWorld_firePostSimulateCallback

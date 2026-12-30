@@ -623,6 +623,7 @@ struct MovementTweenerAgentTargetPosAndVel
     float fStartTimeRotate;
     float fEndTimeRotate;
     float fClipTime;
+    void SetCorrection(const NiPoint3& apArg2, Object3* apArg3, Object4* apArg4, Object5* apArg5, float apArg6, float apArg7, float apArg8, float apArg9, float apArg10);
 };
 
 struct Object3
@@ -655,28 +656,28 @@ struct IMovementState
     virtual void DoGetEulerAngles(void*);
 };
 
-void MovementTweenerAgentTargetPosAndVel_SetCorrection(MovementTweenerAgentTargetPosAndVel* apArg1, const NiPoint3& apArg2, Object3* apArg3, Object4* apArg4, Object5* apArg5, float apArg6, float apArg7, float apArg8, float apArg9, float apArg10)
+void MovementTweenerAgentTargetPosAndVel::SetCorrection(const NiPoint3& apArg2, Object3* apArg3, Object4* apArg4, Object5* apArg5, float apArg6, float apArg7, float apArg8, float apArg9, float apArg10)
 {
-    apArg1->GoalLocation_x = apArg2.x;
-    apArg1->GoalLocation_y = apArg2.y;
-    apArg1->GoalLocation_z = apArg2.z;
-    apArg1->GoalRotation_x = apArg3->m0;
-    apArg1->GoalRotation_y = apArg3->m4;
-    apArg1->GoalRotation_z = apArg3->m8;
-    apArg1->EndVelocity_x = apArg4->m0;
-    apArg1->EndVelocity_y = apArg4->m4;
-    apArg1->EndVelocity_z = apArg4->m8;
-    apArg1->EndRotSpeed_x = apArg5->m0;
-    apArg1->EndRotSpeed_y = apArg5->m4;
-    (&apArg1->EndRotSpeed_z)[0] = apArg5->m8;
-    IMovementState* value2 = apArg1->pMovementState;
-    apArg1->fStartTime = apArg6;
-    apArg1->fEndTime = apArg7;
-    apArg1->fStartTimeRotate = apArg8;
-    apArg1->fEndTimeRotate = apArg9;
-    apArg1->fClipTime = apArg10;
-    value2->DoGetLocation(&apArg1->m30, apArg3, apArg4);
-    apArg1->pMovementState->DoGetEulerAngles(&apArg1->m3c);
+    GoalLocation_x = apArg2.x;
+    GoalLocation_y = apArg2.y;
+    GoalLocation_z = apArg2.z;
+    GoalRotation_x = apArg3->m0;
+    GoalRotation_y = apArg3->m4;
+    GoalRotation_z = apArg3->m8;
+    EndVelocity_x = apArg4->m0;
+    EndVelocity_y = apArg4->m4;
+    EndVelocity_z = apArg4->m8;
+    EndRotSpeed_x = apArg5->m0;
+    EndRotSpeed_y = apArg5->m4;
+    (&EndRotSpeed_z)[0] = apArg5->m8;
+    IMovementState* value2 = pMovementState;
+    fStartTime = apArg6;
+    fEndTime = apArg7;
+    fStartTimeRotate = apArg8;
+    fEndTimeRotate = apArg9;
+    fClipTime = apArg10;
+    value2->DoGetLocation(&m30, apArg3, apArg4);
+    pMovementState->DoGetEulerAngles(&m3c);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrection
 
@@ -733,7 +734,6 @@ public:
     IMovementState* pQuery;
     uint64_t field18;
 };
-
 
 
 struct StateData {

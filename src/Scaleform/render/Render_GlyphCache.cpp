@@ -9358,6 +9358,7 @@ struct GlyphCache
     uint8_t filterState[0x1af8];
     FilterBuffer scratch;
     FilterBuffer coefficients;
+    void recursiveBlur(Surface* surface, unsigned int rowStride, unsigned int pixelStride, unsigned int channelCount, unsigned int width, unsigned int height, float firstRadius, float secondRadius);
 };
 
 struct FilterRegion
@@ -9373,17 +9374,17 @@ struct FilterRegion
 void Scaleform_Render_RecursiveBlur_ImgBlurWrapperX(const FilterRegion& region, float radius, FilterBuffer* coefficients, FilterBuffer* scratch);
 void Scaleform_Render_RecursiveBlur_ImgBlurWrapperY(const FilterRegion& region, float radius, FilterBuffer* coefficients, FilterBuffer* scratch);
 
-void Scaleform_Render_GlyphCache_recursiveBlur(GlyphCache* context, Surface* surface, unsigned int rowStride, unsigned int pixelStride,
+void GlyphCache::recursiveBlur(Surface* surface, unsigned int rowStride, unsigned int pixelStride,
                   unsigned int channelCount, unsigned int width, unsigned int height, float firstRadius, float secondRadius)
 {
     {
         const FilterRegion firstRegion = {surface, rowStride, pixelStride, channelCount, width, height};
-        Scaleform_Render_RecursiveBlur_ImgBlurWrapperX(firstRegion, firstRadius, &context->coefficients, &context->scratch);
+        Scaleform_Render_RecursiveBlur_ImgBlurWrapperX(firstRegion, firstRadius, &coefficients, &scratch);
 
     }
     {
         const FilterRegion secondRegion = {surface, rowStride, pixelStride, channelCount, width, height};
-        Scaleform_Render_RecursiveBlur_ImgBlurWrapperY(secondRegion, secondRadius, &context->coefficients, &context->scratch);
+        Scaleform_Render_RecursiveBlur_ImgBlurWrapperY(secondRegion, secondRadius, &coefficients, &scratch);
     }
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_recursiveBlur

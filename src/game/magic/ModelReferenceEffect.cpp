@@ -383,7 +383,6 @@ class BSUntypedPointerHandle {
 };
 
 
-
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
@@ -536,7 +535,6 @@ struct RefAttachTechniqueInput {
     NiAVObject* attachRoot;
     NiAVObject* attachObject;
 };
-
 
 
 // src: PC_PDB_2019 0x140c74c00
@@ -732,7 +730,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019
 class NiControllerManager;
 class BGSSaveGameBuffer;
@@ -742,8 +739,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 public:
     static void SaveControllerManager(NiControllerManager* apManager, BGSSaveGameBuffer* apSaveGameBuffer, float afTime);
 };
-
-
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -845,7 +840,6 @@ public:
 
     BGSSaveGameBuffer* pSaveGameBuffer;     // 08
 };
-
 
 
 // src: PC_PDB_2019 (BSTEventSink<BSAnimationGraphEvent>)
@@ -1282,7 +1276,6 @@ class BGSAttachTechniques
 public:
     static bool DetachItem(RefAttachTechniqueInput& arInput);
 };
-
 
 
 class BGSLoadGameSubBuffer
@@ -1842,6 +1835,7 @@ struct ModelReferenceEffect {
     void* LoadedDataSubBuffer;
     uint8_t unkb8[0x10];
     NiAVObject* spArtObject3D;
+    void RestoreLoadedAnimationData();
 };
 
 extern "C" {
@@ -1862,9 +1856,9 @@ void TESObjectREFR_LoadControllerManager(void* obj, LoadBuffer* buffer, float va
 void AnimationStreamLoadGame_dtor(StreamObject* stream);
 void BGSLoadGameBuffer_dtor(LoadBuffer* buffer);
 
-void ModelReferenceEffect_RestoreLoadedAnimationData(ModelReferenceEffect* owner)
+void ModelReferenceEffect::RestoreLoadedAnimationData()
 {
-    void** bufferSlot = &owner->LoadedDataSubBuffer;
+    void** bufferSlot = &LoadedDataSubBuffer;
 
     if (*bufferSlot != 0) {
         Locals locals;
@@ -1875,8 +1869,8 @@ void ModelReferenceEffect_RestoreLoadedAnimationData(ModelReferenceEffect* owner
 
         locals.stream.vtbl = AnimationStreamLoadGame_vftable;
         locals.stream.buffer = &locals.buffer;
-        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager(&owner->stream, &locals.stream)) {
-            void* obj = NiControllerManager_GetNiControllerManager(owner->spArtObject3D);
+        if (!IAnimationGraphManagerHolder_LoadAnimationGraphManager(&stream, &locals.stream)) {
+            void* obj = NiControllerManager_GetNiControllerManager(spArtObject3D);
             if (obj != 0)
                 TESObjectREFR_LoadControllerManager(obj, &locals.buffer, real_bf800000);
         }
@@ -2168,7 +2162,6 @@ uint64_t ConcreteTempEffectFactory_ModelReferenceEffect_9_dtor(uint64_t self)
 namespace ns_ModelReferenceEffect_vector_deleting_dtor {
 class TESObjectCELL;
 class TESObjectREFR;
-
 
 
 static_assert(sizeof(ReferenceEffect) == 72, "ReferenceEffect size");

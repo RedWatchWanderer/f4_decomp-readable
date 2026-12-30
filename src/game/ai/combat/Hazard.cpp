@@ -2048,6 +2048,7 @@ struct Hazard {
     BGSHazard* pHazard;
     uint8_t unk138[8];
     BSSoundHandle hSound;
+    void StartSounds();
 };
 void BSSoundHandle_Stop(void**);
 NiAVObject* TESObjectREFR_Get3D(Hazard* context);
@@ -2057,11 +2058,11 @@ void BSAudioManager_GetSoundHandle(void* context, BSSoundHandle* buffer, void* f
 void BSSoundHandle_SetObjectToFollow(BSSoundHandle* buffer, NiAVObject* result);
 void BSSoundHandle_Play(BSSoundHandle* buffer);
 
-void Hazard_StartSounds(Hazard* context)
+void Hazard::StartSounds()
 {
-    BSSoundHandle_Stop((void**)&context->hSound);
+    BSSoundHandle_Stop((void**)&hSound);
 
-    BGSHazard* source = context->pHazard;
+    BGSHazard* source = pHazard;
     if (!source)
         return;
 
@@ -2069,7 +2070,7 @@ void Hazard_StartSounds(Hazard* context)
     if (!sub)
         return;
 
-    NiAVObject* result = TESObjectREFR_Get3D(context);
+    NiAVObject* result = TESObjectREFR_Get3D(this);
 
     float value;
     if (result) {
@@ -2078,12 +2079,12 @@ void Hazard_StartSounds(Hazard* context)
         value = 0.0f;
     }
 
-    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &context->hSound, &sub->unk20, value, 0x10, 0);
+    BSAudioManager_GetSoundHandle(BSAudioManager_QInstance(), &hSound, &sub->unk20, value, 0x10, 0);
 
     if (result)
-        BSSoundHandle_SetObjectToFollow(&context->hSound, result);
+        BSSoundHandle_SetObjectToFollow(&hSound, result);
 
-    BSSoundHandle_Play(&context->hSound);
+    BSSoundHandle_Play(&hSound);
 }
 }   // namespace ns_Hazard_StartSounds
 
@@ -2126,6 +2127,7 @@ struct Hazard
     uint8_t referenceState[0xc];
     float fRadius;
     QueryTemplate* pHazard;
+    void FindTargets();
 };
 
 extern float fBSUnitsPerFoot_uValue_str;
@@ -2172,10 +2174,10 @@ struct SearchQuery
 void ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(QueryManager* manager, SearchQuery& query);
 void FindTargetsHighProcessVisitor_operator_call(SearchQuery& query, QuerySink* sink);
 
-void Hazard_FindTargets(Hazard* origin)
+void Hazard::FindTargets()
 {
-    SearchQuery query(origin);
-    if ((BGSHazard_GetData(origin->pHazard)->flags & 1) == 0)
+    SearchQuery query(this);
+    if ((BGSHazard_GetData(pHazard)->flags & 1) == 0)
         ProcessLists_ForHighProcessArray_FindTargetsHighProcessVisitor(BSTSingletonSDMBase_pinstanceS_ProcessLists, query);
     FindTargetsHighProcessVisitor_operator_call(query, &hPlayer_2);
 }

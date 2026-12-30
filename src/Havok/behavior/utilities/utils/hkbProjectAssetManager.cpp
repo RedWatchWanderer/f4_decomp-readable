@@ -461,13 +461,14 @@ struct hkbProjectAssetManager
 {
     uint8_t pad0[0x28];
     unsigned char m28; // +0x28
+    void findBehavior(void* apArg2);
 };
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkbProjectAssetManager_findBehavior(hkbProjectAssetManager* apArg1, void* apArg2)
+void hkbProjectAssetManager::findBehavior(void* apArg2)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m28, apArg2, 0);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m28, apArg2, 0);
 }
 }   // namespace ns_hkbProjectAssetManager_findBehavior
 
@@ -511,7 +512,6 @@ void hkbProjectAssetManager_getDependentResources(char* self, const char* projec
 namespace ns_hkbProjectAssetManager_setAssetLoader {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
-
 
 
 class hkbAssetLoader : public hkReferencedObject
@@ -566,8 +566,6 @@ void* hkbProjectAssetManager::accessScriptAssetLoader()
 // @f4 0x141991f40
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
-
-
 
 
 class hkbProjectAssetManager : public hkReferencedObject
@@ -686,8 +684,6 @@ void hkbProjectAssetManager::loadAnimations(
 
 // @f4 0x141992160
 namespace ns_hkbProjectAssetManager_loadAnimations_2 {
-
-
 
 
 template <class V, class A>
@@ -923,7 +919,6 @@ void hkbProjectAssetManager::clearAssets() {
 namespace ns_hkbProjectAssetManager_setPhysicsInterface {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
-
 
 
 class hkbPhysicsInterface : public hkReferencedObject
@@ -1851,11 +1846,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 void* hkbProjectAssetManager_ProjectDependencies_operator_new()
@@ -1929,7 +1920,6 @@ namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
@@ -1946,7 +1936,6 @@ void hkbProjectAssetManager_AnimationBindingSetInfo_operator_delete(void* p)
 // @f4 0x141993920
 namespace ns_hkbProjectAssetManager_CharacterInfo_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
 
 
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
@@ -1967,9 +1956,7 @@ namespace ns_hkbProjectAssetManager_ProjectDependencies_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject

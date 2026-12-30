@@ -513,6 +513,7 @@ struct CombinedData {
     hkArray<hkVector4f> m_vertices;
     hkArray<Triangle> m_triangles;
     hkArray<hknpShapeInstance> m_instances;
+    void AddShape(const hknpShape *apShape, const hkTransformf &arTransform, unsigned aRootFilterInfo, MaterialData material);
 };
 
 // The last argument points to the material that the recursive call copies by value.
@@ -527,7 +528,7 @@ extern void hknpShapeInstance_setScale(hknpShapeInstance *self, class hkVector4f
 extern void hknpShapeInstance_setTransform(hknpShapeInstance *self, class hkTransformf const &transform);
 extern void hknpShapeInstance_setShape(hknpShapeInstance *self, class hknpShape const *shape);
 
-void CombinedData_AddShape(CombinedData *data, const hknpShape *apShape, const hkTransformf &arTransform,
+void CombinedData::AddShape(const hknpShape *apShape, const hkTransformf &arTransform,
                    unsigned aRootFilterInfo, MaterialData material) {
     if (!apShape)
         return;
@@ -551,7 +552,7 @@ void CombinedData_AddShape(CombinedData *data, const hknpShape *apShape, const h
             apShape->getLeafShapes(&shapeKey, 1, &collector);
             const hknpShape *child = collector.getShape(0);
             GetMaterial(apShape, child, collector.m_shapeTagOut, aRootFilterInfo, material);
-            CombinedData_AddShape(data, collector.m_shapeOut, collector.m_transformOut, aRootFilterInfo,
+            AddShape(collector.m_shapeOut, collector.m_transformOut, aRootFilterInfo,
                           material);
         }
         break;
@@ -567,19 +568,19 @@ void CombinedData_AddShape(CombinedData *data, const hknpShape *apShape, const h
             hknpShapeInstance_getFullTransform(&instance, local);
             world.setMul(arTransform, local);
             GetMaterial(apShape, instance.m_shape, instance.m_shapeTag, aRootFilterInfo, material);
-            CombinedData_AddShape(data, instance.m_shape, world, aRootFilterInfo, material);
+            AddShape(instance.m_shape, world, aRootFilterInfo, material);
         }
         break;
     }
     case TRIANGLE: {
         const hknpConvexShape *triangle = static_cast<const hknpConvexShape *>(apShape);
-        int base = data->m_vertices.getSize();
+        int base = m_vertices.getSize();
         for (int i = 0; i < 4; ++i) {
-            data->m_vertices.expandOne().setTransformedPos(arTransform,
+            m_vertices.expandOne().setTransformedPos(arTransform,
                                                            triangle->m_vertices.begin()[i]);
         }
-        int materialIndex = CombinedData_GetMaterialIndex(data, material);
-        CombinedData::Triangle &face = data->m_triangles.expandOne();
+        int materialIndex = CombinedData_GetMaterialIndex(this, material);
+        CombinedData::Triangle &face = m_triangles.expandOne();
         face.m_a = base;
         face.m_b = base + 1;
         face.m_c = base + 2;
@@ -591,7 +592,7 @@ void CombinedData_AddShape(CombinedData *data, const hknpShape *apShape, const h
     case 2:
     case 3:
     case SCALED_CONVEX: {
-        hknpShapeInstance &instance = data->m_instances.expandOne();
+        hknpShapeInstance &instance = m_instances.expandOne();
         hkVector4f scale = hkVector4f::getConstant<HK_QUADREAL_1>();
         if (!arTransform.getRotation().isOrthonormal()) {
             hkTransformf rigid;
@@ -614,7 +615,7 @@ void CombinedData_AddShape(CombinedData *data, const hknpShape *apShape, const h
         } else {
             hknpShapeInstance_setTransform(&instance, arTransform);
         }
-        instance.m_shapeTag = CombinedData_GetMaterialIndex(data, material);
+        instance.m_shapeTag = CombinedData_GetMaterialIndex(this, material);
         if (apShape->getType() == SCALED_CONVEX) {
             const hknpScaledConvexShapeBase *scaled =
                 static_cast<const hknpScaledConvexShapeBase *>(apShape);

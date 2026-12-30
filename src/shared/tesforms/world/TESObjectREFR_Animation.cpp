@@ -1394,6 +1394,7 @@ struct TESObjectREFR
 {
     char        unknown_00[0xe0];
     TESBoundObject* data_pObjectReference;               // 0xe0
+    bool GetAnimationGraphPath(void* a, void* b);
 };
 
 void BSFixedString_ctor(BSFixedString* str) throw();
@@ -1402,10 +1403,10 @@ bool AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(void* a, void* b, BSFi
 const char* BSFixedString_QString(BSFixedString* str) throw();
 void BSStringT_char_260_FixedLengthMemoryManagementPol_Set(void* dest, const char* text, uint32_t flags) throw();
 
-bool TESObjectREFR_GetAnimationGraphPath(TESObjectREFR* self, void* a, void* b)
+bool TESObjectREFR::GetAnimationGraphPath(void* a, void* b)
 {
     bool matches;
-    TESBoundObject* base = self->data_pObjectReference;
+    TESBoundObject* base = data_pObjectReference;
     uint32_t t;
     if (base && (t = base->cFormType, t == 27 || t == 31 || t == 32 || t == 38 || t == 51 || t == 52))
         matches = true;
@@ -1415,7 +1416,7 @@ bool TESObjectREFR_GetAnimationGraphPath(TESObjectREFR* self, void* a, void* b)
     BSFixedString* str = (BSFixedString*)storage;
     BSFixedString_ctor(str);
     bool result = false;
-    void* target = matches ? TESObjectREFR_GetModel(self) : 0;
+    void* target = matches ? TESObjectREFR_GetModel(this) : 0;
     if (AnimationSystemUtils_RetrieveBehaviorGraphDataFrom3D(a, target, str))
     {
         result = true;
@@ -1802,14 +1803,6 @@ public:
 };
 
 
-
-
-
-
-
-
-
-
 struct BSTSmartPointerIntrusiveRefCount;
 
 template <class T, class RefCountPolicy>
@@ -1818,7 +1811,6 @@ class BSTSmartPointer
 public:
     T* object;
 };
-
 
 
 // src: reasoned name, form layout and virtual dispatch for the reference's 3D root

@@ -48,8 +48,6 @@ namespace ns_hkbWorld_setUp {
 class hkbCharacter;
 
 
-
-
 // Symbol names and their ids, as the behaviour linker keeps them.
 class hkStringPtr;
 
@@ -370,7 +368,6 @@ class hkbCharacter;
 class hkbBehaviorGraph;
 
 
-
 class hkbBehaviorGraph {
 public:
     void generate(const hkbContext &context, hkbGeneratorOutput &output, bool setCharacterPose, float timeOffset,
@@ -489,6 +486,7 @@ struct hkbWorld
 {
     uint8_t pad0[0x12c];
     float m_previousTimestep;
+    void stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg4);
 };
 
 struct Object2
@@ -532,14 +530,14 @@ void hkbWorld_beginStepMultithreaded(hkbWorld*, float);
 unsigned char hkbWorld_getMoreJobsMultithreaded(hkbWorld*, void*);
 void hkJobQueue_processAllJobs(void*, unsigned char);
 
-void hkbWorld_stepMultithreaded(hkbWorld* apArg1, float apArg2, void* apArg3, hkThreadPool& apArg4)
+void hkbWorld::stepMultithreaded(float apArg2, void* apArg3, hkThreadPool& apArg4)
 {
     Object2* tls;
     Object3* entry;
     uint64_t stamp;
     unsigned char more;
 
-    apArg1->m_previousTimestep = apArg2;
+    m_previousTimestep = apArg2;
 
     tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
     if ((void*)tls->m8 < (void*)tls->m18)
@@ -552,7 +550,7 @@ void hkbWorld_stepMultithreaded(hkbWorld* apArg1, float apArg2, void* apArg3, hk
         tls->m8 = (Object3*)((uint8_t*)entry + 0x18);
     }
 
-    hkbWorld_beginStepMultithreaded(apArg1, apArg2);
+    hkbWorld_beginStepMultithreaded(this, apArg2);
 
     tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
     if ((void*)tls->m8 < (void*)tls->m18)
@@ -565,7 +563,7 @@ void hkbWorld_stepMultithreaded(hkbWorld* apArg1, float apArg2, void* apArg3, hk
     }
 
     int count = 0;
-    more = hkbWorld_getMoreJobsMultithreaded(apArg1, apArg3);
+    more = hkbWorld_getMoreJobsMultithreaded(this, apArg3);
     if (more != 0)
     {
         void* stage2 = (void*)str_Ststage2;
@@ -600,7 +598,7 @@ void hkbWorld_stepMultithreaded(hkbWorld* apArg1, float apArg2, void* apArg3, hk
                     tls->m8 = (Object3*)((uint8_t*)entry + 0x10);
                 }
             }
-            more = hkbWorld_getMoreJobsMultithreaded(apArg1, apArg3);
+            more = hkbWorld_getMoreJobsMultithreaded(this, apArg3);
         } while (more != 0);
     }
 
@@ -625,21 +623,22 @@ struct hkbWorld
     uint8_t pad0[0x118];
     unsigned char m_enableMultithreadedUpdate; // +0x118
     unsigned char m_multithreadingStage; // +0x119
+    void beginStepMultithreaded(float apArg2);
 };
 
 void hkbWorld_allocateWorkingData(void*);
 void hkbWorld_updateAllCharacters(void*, float);
 
-void hkbWorld_beginStepMultithreaded(hkbWorld* apArg1, float apArg2)
+void hkbWorld::beginStepMultithreaded(float apArg2)
 {
-    hkbWorld_allocateWorkingData(apArg1);
-    if (apArg1->m_enableMultithreadedUpdate != 0)
+    hkbWorld_allocateWorkingData(this);
+    if (m_enableMultithreadedUpdate != 0)
     {
-        apArg1->m_multithreadingStage = 1;
+        m_multithreadingStage = 1;
         return;
     }
-    hkbWorld_updateAllCharacters(apArg1, apArg2);
-    apArg1->m_multithreadingStage = 2;
+    hkbWorld_updateAllCharacters(this, apArg2);
+    m_multithreadingStage = 2;
 }
 }   // namespace ns_hkbWorld_beginStepMultithreaded
 
@@ -820,7 +819,6 @@ bool hkbWorld::getMoreJobsMultithreaded(hkJobQueue &jobQueue) {
 
 // @f4 0x1418c2ad0
 namespace ns_hkbWorld_setPhysicsInterface {
-
 
 
 class hkbPhysicsInterface : public hkReferencedObject {};
@@ -1276,7 +1274,6 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbSceneModifier {
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
-
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
@@ -2128,8 +2125,6 @@ struct hkContainerHeapAllocator
 {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-
-
 
 
 namespace hkArrayUtil
@@ -3601,7 +3596,6 @@ template void hkArrayBase<hkbWorldListener*>::_pushBack(hkMemoryAllocator& alloc
 
 // @f4 0x1418c6150
 namespace ns_hkArrayBase_hkRefPtr_hkbSceneModifier_pushBack {
-
 
 
 template <typename T>

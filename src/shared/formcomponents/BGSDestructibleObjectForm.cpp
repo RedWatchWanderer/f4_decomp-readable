@@ -92,23 +92,24 @@ struct DestructibleObjectStage {
     uint32_t pad1c;
     BGSModelMaterialSwap* pReplacementModel;
     BSFixedString cSequenceName;
+    void Copy(DestructibleObjectStage* src);
 };
 
-void DestructibleObjectStage_Copy(DestructibleObjectStage* self, DestructibleObjectStage* src)
+void DestructibleObjectStage::Copy(DestructibleObjectStage* src)
 {
     if (!src) return;
 
-    self->cHealthPercentage = src->cHealthPercentage;
-    self->iSelfDamagePerSecond = src->iSelfDamagePerSecond;
-    self->cModelDamageStage = src->cModelDamageStage;
-    self->cFlags = src->cFlags;
-    self->pExplosion = src->pExplosion;
-    self->pDebris = src->pDebris;
-    self->iDebrisCount = src->iDebrisCount;
+    cHealthPercentage = src->cHealthPercentage;
+    iSelfDamagePerSecond = src->iSelfDamagePerSecond;
+    cModelDamageStage = src->cModelDamageStage;
+    cFlags = src->cFlags;
+    pExplosion = src->pExplosion;
+    pDebris = src->pDebris;
+    iDebrisCount = src->iDebrisCount;
 
-    if (self->pReplacementModel) {
-        self->pReplacementModel->Release(1);
-        self->pReplacementModel = nullptr;
+    if (pReplacementModel) {
+        pReplacementModel->Release(1);
+        pReplacementModel = nullptr;
     }
 
     if (src->pReplacementModel) {
@@ -118,12 +119,12 @@ void DestructibleObjectStage_Copy(DestructibleObjectStage* self, DestructibleObj
         BGSModelMaterialSwap* clone = nullptr;
         if (block)
             clone = static_cast<BGSModelMaterialSwap*>(BGSModelMaterialSwap_ctor(block));
-        self->pReplacementModel = clone;
-        BGSModelMaterialSwap*& target = self->pReplacementModel;
+        pReplacementModel = clone;
+        BGSModelMaterialSwap*& target = pReplacementModel;
         target->CopyFrom(src->pReplacementModel);
     }
 
-    BSFixedString_operator_assign(&self->cSequenceName, &src->cSequenceName);
+    BSFixedString_operator_assign(&cSequenceName, &src->cSequenceName);
 }
 }   // namespace ns_DestructibleObjectStage_Copy
 
@@ -1020,7 +1021,6 @@ namespace ns_BGSDestructibleObjectForm_DamageObject_ActorValueInfo {
 
 class ActorValueInfo;
 class MagicItem;
-
 
 
 // src: PC_PDB_2019 bscore/bstarray.h:255 (BSTArray<T, Allocator> : Allocator, BSTArrayBase; flag-only copy of BSTArray_inst.h)

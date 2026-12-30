@@ -98,7 +98,6 @@ class NiLight;
 class NiTexture;
 
 
-
 // src: PDB 1.10.155 (the light shapes)
 class BSLight
 {
@@ -910,7 +909,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019 (ShadowSceneNode: the lights queued for removal at 0x1b8 under the lock at 0x1d0, the portal graph at
 // 0x238)
 class ShadowSceneNode
@@ -1348,11 +1346,6 @@ namespace ns_ShadowSceneNode_SetCloudSunLight {
 namespace BSDeferredDecal {
 class BSDFDecal;
 }
-
-
-
-
-
 
 
 static_assert(sizeof(NiAVObject) == 0x120, "NiAVObject layout");
@@ -2597,7 +2590,6 @@ void ShadowSceneNode::SetPortalGraph(BSPortalGraph *apBSPortalGraph) {
 namespace ns_ShadowSceneNode_RemoveQueuedObject {
 
 
-
 class NiAVObject
 {
 public:
@@ -2861,6 +2853,7 @@ struct ShadowSceneNode {
   RenderItems lLightList;
   char passFlags[0x224 - 0x158 - sizeof(RenderItems)];
   bool cSceneGraphIndex;
+    unsigned UpdateLightList(RenderItems &items, BSCullingProcess *view);
 };
 struct RenderContext {
   ShadowSceneNode *pass;
@@ -2878,7 +2871,7 @@ extern bool bComputeShaderDeferredTiledLighting_uValue_str;
 
 extern void DrawWorld_SetDoTiledLighting(bool);
 
-unsigned ShadowSceneNode_UpdateLightList(ShadowSceneNode *pass, RenderItems &items, BSCullingProcess *view) {
+unsigned ShadowSceneNode::UpdateLightList(RenderItems &items, BSCullingProcess *view) {
   unsigned result = 0;
   bool enabled;
   Vector4 translation;
@@ -2891,10 +2884,10 @@ unsigned ShadowSceneNode_UpdateLightList(ShadowSceneNode *pass, RenderItems &ite
                     Axis3(source[2].x, source[2].y, source[2].z));
   }
   unsigned threshold = iTiledLightingMinLights_uValue_str;
-  bool primary = &items == &pass->lLightList && !pass->cSceneGraphIndex;
+  bool primary = &items == &lLightList && !cSceneGraphIndex;
   enabled = bComputeShaderDeferredTiledLighting_uValue_str && items.count.size >= threshold && primary;
   unsigned processed = 0, minimum = 625;
-  RenderContext context = {pass,       &view,    &result,      &enabled,
+  RenderContext context = {this,       &view,    &result,      &enabled,
                            &processed, &minimum, &translation, matrix.rows};
   ItemIterator it(!items.count.size ? 0 : items.data());
   int status = 1;
@@ -4399,7 +4392,6 @@ uint32_t BSTEventSinkAnimationDataCleanupEventPtrArray::BSTArray_BSPortal_BSTArr
 namespace ns_BSTArray_NiPointer_BSLight_BSTArrayHeapAllocator_Add {
 
 
-
 // BSTArray<NiPointer<BSLight>, BSTArrayHeapAllocator>
 struct BSLightNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     uint32_t Add(const NiPointer<BSLight>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
@@ -5003,7 +4995,6 @@ void Cls::BSTArray_BSPortal_BSTArrayHeapAllocator_Remove(uint32_t self, uint32_t
 // @f4 0x142817c60
 namespace ns_BSTArray_Remove_BSDeferredDecal {
 extern "C" long _InterlockedDecrement(long volatile* value);
-
 
 
 class BSDeferredDecal {

@@ -32,6 +32,7 @@ struct Geometry
     float m38;
     int m3c;
     unsigned char m40;
+    int Clear();
 };
 
 extern float NiPoint3_ZERO;
@@ -46,34 +47,34 @@ void NiGeometryData_DeallocateNormals(void*);
 void NiGeometryData_DeallocateColors(void*);
 void NiGeometryData_DeallocateTextures(void*);
 
-int BSProceduralGeometry_Geometry_Clear(Geometry* apArg1)
+int Geometry::Clear()
 {
-    if (apArg1->m40 != 0)
+    if (m40 != 0)
     {
-        NiGeometryData_DeallocateVertices(&apArg1->m8);
-        NiGeometryData_DeallocateTextures(&apArg1->m10);
-        void* value5 = apArg1->m18;
+        NiGeometryData_DeallocateVertices(&m8);
+        NiGeometryData_DeallocateTextures(&m10);
+        void* value5 = m18;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value3 = apArg1->m18;
+            void* value3 = m18;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             value5 = value3;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
-        NiGeometryData_DeallocateColors(&apArg1->m20);
-        NiGeometryData_DeallocateNormals(&apArg1->m28);
+        NiGeometryData_DeallocateColors(&m20);
+        NiGeometryData_DeallocateNormals(&m28);
     }
-    apArg1->m8 = 0;
-    apArg1->m10 = 0;
-    apArg1->m18 = 0;
-    apArg1->m20 = 0;
-    apArg1->m28 = 0;
-    apArg1->m0 = 0;
-    apArg1->m30 = NiPoint3_ZERO;
-    apArg1->m34 = NiPoint3_ZERO_y;
-    (&apArg1->m38)[0] = NiPoint3_ZERO_z;
-    apArg1->m3c = 0;
-    apArg1->m40 = 1;
+    m8 = 0;
+    m10 = 0;
+    m18 = 0;
+    m20 = 0;
+    m28 = 0;
+    m0 = 0;
+    m30 = NiPoint3_ZERO;
+    m34 = NiPoint3_ZERO_y;
+    (&m38)[0] = NiPoint3_ZERO_z;
+    m3c = 0;
+    m40 = 1;
     return 0;
 }
 }   // namespace ns_BSProceduralGeometry_Geometry_Clear

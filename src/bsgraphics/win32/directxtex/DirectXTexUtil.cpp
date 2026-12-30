@@ -352,17 +352,18 @@ struct Blob
 {
     void*  buffer;
     size_t size;
+    void Release();
 };
 
-void DirectX_Blob_Release(Blob* self)
+void Blob::Release()
 {
-    if (self->buffer)
+    if (buffer)
     {
-        AlignedFree(self->buffer);
-        self->buffer = 0;
+        AlignedFree(buffer);
+        buffer = 0;
     }
 
-    self->size = 0;
+    size = 0;
 }
 }   // namespace ns_DirectX_Blob_Release
 

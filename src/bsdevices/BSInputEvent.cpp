@@ -87,6 +87,7 @@ struct ButtonEvent
     uint8_t pad35[0x3];
     float fValue; // +0x38
     float fHeldDownSecs; // +0x3c
+    void Init(int apArg2, int apArg3, int apArg4, float apArg5, float apArg6);
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -97,22 +98,22 @@ void* BSFixedString_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void ButtonEvent_Init(ButtonEvent* apArg1, int apArg2, int apArg3, int apArg4, float apArg5, float apArg6)
+void ButtonEvent::Init(int apArg2, int apArg3, int apArg4, float apArg5, float apArg6)
 {
-    apArg1->eDevice = apArg2;
-    apArg1->eHandled = 0;
-    apArg1->_DeviceID = apArg3;
-    apArg1->iIDCode = apArg4;
-    apArg1->fValue = apArg5;
-    apArg1->fHeldDownSecs = apArg6;
+    eDevice = apArg2;
+    eHandled = 0;
+    _DeviceID = apArg3;
+    iIDCode = apArg4;
+    fValue = apArg5;
+    fHeldDownSecs = apArg6;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty, apArg3, apArg4);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->m28, BSFixedString_QEmptyString_empty);
-    apArg1->bDisabled = 0;
+    BSFixedString_operator_assign(&m28, BSFixedString_QEmptyString_empty);
+    bDisabled = 0;
 }
 }   // namespace ns_ButtonEvent_Init
 
@@ -189,19 +190,20 @@ struct CursorMoveEvent {
     char reserved1[3];
     int iCursorPosX;
     int iCursorPosY;
+    void Init(int aDeviceID, int aiPosX, int aiPosY);
 };
 
 // CursorMoveEvent::Init // src: PDB 1.10.155
-void CursorMoveEvent_Init(CursorMoveEvent* event, int aDeviceID, int aiPosX, int aiPosY)
+void CursorMoveEvent::Init(int aDeviceID, int aiPosX, int aiPosY)
 {
-    event->eDevice = 1;
-    event->iDeviceID = aDeviceID;
-    event->eHandled = 0;
-    event->iCursorPosX = aiPosX;
-    event->iCursorPosY = aiPosY;
+    eDevice = 1;
+    iDeviceID = aDeviceID;
+    eHandled = 0;
+    iCursorPosX = aiPosX;
+    iCursorPosY = aiPosY;
 
     unsigned guard = BSFixedString_QEmptyString_local_static_guard;
-    CursorMoveEvent* self = event;
+    CursorMoveEvent* self = this;
     if ((guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard = guard | 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, str_empty);
@@ -630,6 +632,7 @@ struct BSInputEventQueue {
     InputEvent* pQueueHead;
     InputEvent* pQueueTail;
     uint32_t uiEventTimeCounter;
+    void PushOntoInputQueue(InputEvent* node);
 };
 
 extern "C" {
@@ -638,16 +641,16 @@ extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 void ControlMap_MapToUserEvent(void* p, InputEvent* node);
 }
 
-void BSInputEventQueue_PushOntoInputQueue(BSInputEventQueue* self, InputEvent* node) {
-    AutoWriteLock guard(&self->lock);
-    if (!self->pQueueHead) {
-        self->pQueueHead = node;
+void BSInputEventQueue::PushOntoInputQueue(InputEvent* node) {
+    AutoWriteLock guard(&lock);
+    if (!pQueueHead) {
+        pQueueHead = node;
     }
-    if (self->pQueueTail) {
-        self->pQueueTail->pNext = node;
+    if (pQueueTail) {
+        pQueueTail->pNext = node;
     }
-    self->pQueueTail = node;
-    node->uiTimeCode = self->uiEventTimeCounter++;
+    pQueueTail = node;
+    node->uiTimeCode = uiEventTimeCounter++;
     node->pNext = 0;
     if (!bUseDebugGamepad_uValue_str || node->_DeviceID != 1) {
         ControlMap_MapToUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap, node);

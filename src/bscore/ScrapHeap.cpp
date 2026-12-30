@@ -647,11 +647,12 @@ namespace ns_ScrapHeap_GetSuccessor {
 struct ScrapHeap {
     char pad[0x40];
     char* pLastBlock;     // 0x40
+    char* GetSuccessor(char* block) const;
 };
 
 // Returns the block following the one at the given address (header holds the size in its low 62 bits), or null at the end.
-char* ScrapHeap_GetSuccessor(const ScrapHeap* pool, char* block) {
-    if (block == pool->pLastBlock)
+char*ScrapHeap::GetSuccessor(char* block) const {
+    if (block == pLastBlock)
         return 0;
     return block + 0x10 + (*(uint64_t*)block & 0x3fffffffffffffffULL);
 }

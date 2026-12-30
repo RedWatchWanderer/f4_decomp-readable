@@ -354,13 +354,14 @@ struct TESFile
 	char pad00[0x70];
 	Member70_Object k70;
 	Member174_Object k174;
+    void OpenTES(unsigned int auiArg1, bool auiArg2);
 };
 
 void TESFile_OpenTES_char(TESFile*, void*, void*, unsigned int, unsigned char);
 
-void TESFile_OpenTES(TESFile* apThis, unsigned int auiArg1, bool auiArg2)
+void TESFile::OpenTES(unsigned int auiArg1, bool auiArg2)
 {
-	TESFile_OpenTES_char(apThis, &apThis->k174, &apThis->k70, (unsigned int)auiArg1, (unsigned char)((unsigned char)auiArg2));
+	TESFile_OpenTES_char(this, &k174, &k70, (unsigned int)auiArg1, (unsigned char)((unsigned char)auiArg2));
 }
 }   // namespace ns_TESFile_OpenTES
 
@@ -1143,25 +1144,26 @@ struct TESFile
     BSFile* m_pFile;
     uint8_t unk58[0x298];
     FORM_GROUP* m_grouplist_m_item;
+    void EndGroup();
 };
 
 void TESFile_EasyWrite(TESFile* loader, FORM_GROUP* record, uint32_t size);
 void TESFile_CloseGroup(TESFile* loader);
 
-void TESFile_EndGroup(TESFile* loader)
+void TESFile::EndGroup()
 {
-    FORM_GROUP* record = loader->m_grouplist_m_item;
+    FORM_GROUP* record = m_grouplist_m_item;
     if (record)
     {
-        if (loader->m_pFile)
+        if (m_pFile)
         {
-            loader->m_pFile->Seek(0, NiFile_ms_iSeekEnd);
-            int64_t position = loader->m_pFile->iAuxTrueFilePos != -1 ? loader->m_pFile->iAuxTrueFilePos : loader->m_pFile->uiTrueFilePos;
+            m_pFile->Seek(0, NiFile_ms_iSeekEnd);
+            int64_t position = m_pFile->iAuxTrueFilePos != -1 ? m_pFile->iAuxTrueFilePos : m_pFile->uiTrueFilePos;
             record->GroupData_length = (int32_t)position - (int32_t)record->iGroupOffset;
-            loader->m_pFile->Seek(record->iGroupOffset, NiFile_ms_iSeekSet);
-            TESFile_EasyWrite(loader, record, 0x18);
+            m_pFile->Seek(record->iGroupOffset, NiFile_ms_iSeekSet);
+            TESFile_EasyWrite(this, record, 0x18);
         }
-        TESFile_CloseGroup(loader);
+        TESFile_CloseGroup(this);
     }
 }
 }   // namespace ns_TESFile_EndGroup
@@ -1221,9 +1223,10 @@ struct TESFile
     uint8_t pad000[0x2f0];
     FORM_GROUP* m_grouplist_m_item;           // 0x2f0
     EntryLink* m_grouplist_m_pkNext;      // 0x2f8
+    void OpenGroup(FORM* data);
 };
 
-void TESFile_OpenGroup(TESFile* owner, FORM* data)
+void TESFile::OpenGroup(FORM* data)
 {
     ScopedMemoryContext scope(0x61);
     if (data)
@@ -1231,17 +1234,17 @@ void TESFile_OpenGroup(TESFile* owner, FORM* data)
         FORM_GROUP* entry = (FORM_GROUP*)LocalAllocate(sizeof(FORM_GROUP));
         if (entry)
         {
-            if (owner->m_grouplist_m_item)
+            if (m_grouplist_m_item)
             {
                 void* memory = LocalAllocate(sizeof(EntryLink));
-                EntryLink* link = memory ? new (memory) EntryLink(owner->m_grouplist_m_item) : 0;
-                link->next = owner->m_grouplist_m_pkNext;
-                owner->m_grouplist_m_pkNext = link;
-                owner->m_grouplist_m_item = entry;
+                EntryLink* link = memory ? new (memory) EntryLink(m_grouplist_m_item) : 0;
+                link->next = m_grouplist_m_pkNext;
+                m_grouplist_m_pkNext = link;
+                m_grouplist_m_item = entry;
             }
             else
             {
-                owner->m_grouplist_m_item = entry;
+                m_grouplist_m_item = entry;
             }
         }
         entry->GroupData = *data;
@@ -1261,6 +1264,7 @@ struct TESFile
 {
     unsigned char ownerState[0x2f0];
     ListNode m_grouplist;
+    void CloseGroup();
 };
 
 
@@ -1295,26 +1299,26 @@ struct AllocationContext
     }
 };
 
-void TESFile_CloseGroup(TESFile* owner)
+void TESFile::CloseGroup()
 {
     AllocationContext scope;
     scope.Enter(0x61);
 
-    void* removed = owner->m_grouplist.value;
+    void* removed = m_grouplist.value;
     if (removed)
     {
-        ListNode* next = owner->m_grouplist.next;
+        ListNode* next = m_grouplist.next;
         if (next)
         {
-            owner->m_grouplist.next = next->next;
-            owner->m_grouplist.value = next->value;
+            m_grouplist.next = next->next;
+            m_grouplist.value = next->value;
             next->next = 0;
             BSSimpleList_FORM_GROUP_RemoveAll(next, 0, 0);
             ReleaseAllocation(next);
         }
         else
         {
-            owner->m_grouplist.value = 0;
+            m_grouplist.value = 0;
         }
         ReleaseAllocation(removed);
     }
@@ -2772,7 +2776,6 @@ enum TES_RETURN_CODE : int
 };
 
 
-
 // NiFile/BSFile virtual order // src: PDB 1.10.155
 class BSFile
 {
@@ -3797,6 +3800,7 @@ struct TESFile {
     void* pFormIDBitArray;
     char m_Filename[260];
     char m_Path[260];
+    TESFile* GetThreadSafeFile(unsigned int auiBufferSize);
 };
 
 extern ThreadData* appMain;
@@ -3811,12 +3815,12 @@ TESFile* TESFile_GetThreadSafeFileForThread(TESFile* apFile, unsigned int auiThr
 
 // addr: 0x1401322b0
 // src: reasoned from PC_PDB_2019 0x1401322b0, TESFile::GetThreadSafeFile(auiBufferSize)
-TESFile* TESFile_GetThreadSafeFile(TESFile* apThis, unsigned int auiBufferSize)
+TESFile*TESFile::GetThreadSafeFile(unsigned int auiBufferSize)
 {
-    if (!apThis->m_pFile)
-        TESFile_OpenTES_char(apThis, apThis->m_Path, apThis->m_Filename, 0, false);
+    if (!m_pFile)
+        TESFile_OpenTES_char(this, m_Path, m_Filename, 0, false);
 
-    TESFile* pFile = apThis;
+    TESFile* pFile = this;
     for (;;)
     {
         TESFile* pParent = pFile->pThreadSafeParent;

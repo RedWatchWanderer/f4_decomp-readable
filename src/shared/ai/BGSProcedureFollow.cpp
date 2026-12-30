@@ -1300,6 +1300,7 @@ struct BGSProcedureFollowExecState
 {
 	char pad00[0x8];
 	unsigned int hTarget;
+    void Process(BGSProcessContext& apArg1, bool auiArg2);
 };
 
 struct Local10
@@ -1317,14 +1318,14 @@ void BGSProcedureFollowExecState_ProcessHigh(BGSProcedureFollowExecState*, BGSPr
 float Calendar_GetHour(unsigned __int64);
 void AIProcess_SetLastTimeProcessed(unsigned __int64, float, unsigned char);
 
-void BGSProcedureFollowExecState_Process(BGSProcedureFollowExecState* apThis, BGSProcessContext& apArg1, bool auiArg2)
+void BGSProcedureFollowExecState::Process(BGSProcessContext& apArg1, bool auiArg2)
 {
 	Local10 kLocal10;
 	Actor* v0 = apArg1.p0->p0;
 	unsigned __int64 u3002 = apArg1.p0->p0->u300;
 	if (u3002)
 	{
-	kLocal10.u0 = apThis->hTarget;
+	kLocal10.u0 = hTarget;
 	AIProcess_SetFollowTarget(u3002, &kLocal10);
 	unsigned int processLevel = Actor_GetProcessLevel(v0);
 	if ((unsigned int)processLevel)
@@ -1333,12 +1334,12 @@ void BGSProcedureFollowExecState_Process(BGSProcedureFollowExecState* apThis, BG
 	{
 	if (((unsigned int)processLevel + 0xfffffffe) <= 1)
 	{
-	BGSProcedureFollowExecState_ProcessLow(apThis, &apArg1, (unsigned char)((unsigned char)auiArg2));
+	BGSProcedureFollowExecState_ProcessLow(this, &apArg1, (unsigned char)((unsigned char)auiArg2));
 	}
 	return;
 	}
-	BGSProcedureFollowExecState_ProcessHigh(apThis, &apArg1, (unsigned char)((unsigned char)auiArg2));
-	if (apThis->hTarget == hPlayer_2)
+	BGSProcedureFollowExecState_ProcessHigh(this, &apArg1, (unsigned char)((unsigned char)auiArg2));
+	if (hTarget == hPlayer_2)
 	{
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
 	AIProcess_SetLastTimeProcessed(u3002, hour - 1.0f, 1);
@@ -1346,7 +1347,7 @@ void BGSProcedureFollowExecState_Process(BGSProcedureFollowExecState* apThis, BG
 	}
 	else
 	{
-	BGSProcedureFollowExecState_ProcessHigh(apThis, &apArg1, (unsigned char)((unsigned char)auiArg2));
+	BGSProcedureFollowExecState_ProcessHigh(this, &apArg1, (unsigned char)((unsigned char)auiArg2));
 	}
 	}
 }
@@ -1543,7 +1544,6 @@ public:
 };
 
 
-
 // src: symbol map (BGSLoadGameBuffer)
 class BGSLoadGameBuffer
 {
@@ -1571,8 +1571,6 @@ class IPackageDataAIWorldLocationHandleBase
 public:
     virtual ~IPackageDataAIWorldLocationHandleBase();
 };
-
-
 
 
 // src: RTTI (IAIWorldLocation)
@@ -2776,7 +2774,6 @@ namespace ns_BGSProcedureFollow_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureFollow)
 
 
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -2891,7 +2888,6 @@ namespace BSContainer
 }
 
 
-
 // The handle-carrying base subobject sits at 0x20.
 class ActorBaseObject
 {
@@ -2914,7 +2910,6 @@ template <unsigned int Index, unsigned int Age> class BSUntypedPointerHandle
 public:
 	unsigned int iBits;
 };
-
 
 
 template <class T, class Manager> class BSPointerHandleManagerInterface

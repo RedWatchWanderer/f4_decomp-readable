@@ -201,8 +201,6 @@ namespace ns_BSTempEffectParticle_Spawn_NiMatrix3 {
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
 
-
-
 namespace BSModelDB
 {
     struct DBTraits
@@ -370,7 +368,6 @@ public:
     NiAVObject* pClone;
     unsigned int status;
 };
-
 
 
 // src: PC_PDB_2019 0x140734770
@@ -567,6 +564,7 @@ struct BSTempEffectParticle {
     uint8_t unkE8[8];
     uint8_t unkF0[8];
     uint8_t unkF8[8];
+    void StartSounds();
 };
 
 struct ImpactSoundData {
@@ -587,19 +585,19 @@ extern Manager* BSTSingletonSDMBase_pinstanceS_BGSImpactManager;
 void BSTempEffectParticle_StopSounds(BSTempEffectParticle* owner);
 void BGSImpactManager_PlayImpactDataSounds(Manager* manager, ImpactSoundData* request, uint32_t* result);
 
-void BSTempEffectParticle_StartSounds(BSTempEffectParticle* owner)
+void BSTempEffectParticle::StartSounds()
 {
     uint32_t result;
-    BSTempEffectParticle_StopSounds(owner);
-    NiAVObject* inner = owner->inner;
-    if (inner && owner->pDecalImpactData)
+    BSTempEffectParticle_StopSounds(this);
+    NiAVObject* inner = this->inner;
+    if (inner && pDecalImpactData)
     {
         ImpactSoundData request;
-        request.unkE0 = owner->pDecalImpactData;
+        request.unkE0 = pDecalImpactData;
         request.innerData = inner->unkA0;
         request.inner = inner;
-        request.pSoundHandle1 = owner->unkF0;
-        request.pSoundHandle2 = owner->unkF8;
+        request.pSoundHandle1 = unkF0;
+        request.pSoundHandle2 = unkF8;
         request.bPlaySound1 = true;
         request.bPlaySound2 = true;
         request.bLowPriority = false;
@@ -628,32 +626,33 @@ struct BSTempEffectParticle
 	char pad00[0xf0];
 	BSSoundHandle Sound1;
 	Memberf8_Object Sound2;
+    void StopSounds();
 };
 
 unsigned char BSSoundHandle_IsValid(void*);
 void BSSoundHandle_Stop(void*);
 void BSSoundHandle_Release(void*, unsigned char);
 
-void BSTempEffectParticle_StopSounds(BSTempEffectParticle* apThis)
+void BSTempEffectParticle::StopSounds()
 {
-	unsigned char kf02 = BSSoundHandle_IsValid(&apThis->Sound1);
+	unsigned char kf02 = BSSoundHandle_IsValid(&Sound1);
 	if ((unsigned char)kf02)
 	{
-	BSSoundHandle_Stop(&apThis->Sound1);
-	unsigned char kf03 = BSSoundHandle_IsValid(&apThis->Sound1);
+	BSSoundHandle_Stop(&Sound1);
+	unsigned char kf03 = BSSoundHandle_IsValid(&Sound1);
 	if ((unsigned char)kf03)
 	{
-	BSSoundHandle_Release(&apThis->Sound1, 1);
+	BSSoundHandle_Release(&Sound1, 1);
 	}
 	}
-	unsigned char kf82 = BSSoundHandle_IsValid(&apThis->Sound2);
+	unsigned char kf82 = BSSoundHandle_IsValid(&Sound2);
 	if ((unsigned char)kf82)
 	{
-	BSSoundHandle_Stop(&apThis->Sound2);
-	unsigned char kf83 = BSSoundHandle_IsValid(&apThis->Sound2);
+	BSSoundHandle_Stop(&Sound2);
+	unsigned char kf83 = BSSoundHandle_IsValid(&Sound2);
 	if ((unsigned char)kf83)
 	{
-	BSSoundHandle_Release(&apThis->Sound2, 1);
+	BSSoundHandle_Release(&Sound2, 1);
 	}
 	}
 }
@@ -988,7 +987,6 @@ public:
 };
 
 
-
 namespace BSResource
 {
     // What a resource handle points at. The top bits of the control word hold the load state.
@@ -1071,7 +1069,6 @@ public:
 
 // ModelLoader* pinstanceS
 extern ModelLoader* BSTSingletonSDMBase_pinstanceS_ModelLoader;
-
 
 
 // The task queue interface singleton.
@@ -1558,7 +1555,6 @@ class NiExtraDataContainer;
 class NiCollisionObject;
 
 
-
 class NiObject : public NiRefObject
 {
 public:
@@ -1598,7 +1594,6 @@ public:
     float fFadeAmount;
     unsigned char eMultType, cMeshLODFadingLevel, ucCurrentMeshLODLevel, ucPreviousMeshLODLevel;
 };
-
 
 
 class NiNode : public NiAVObject

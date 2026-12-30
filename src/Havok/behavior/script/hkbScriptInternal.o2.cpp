@@ -3647,12 +3647,13 @@ struct CodeGenerator
 {
     uint8_t pad0[0x7dd0];
     void* m7dd0; // +0x7dd0
+    void* getTopFun();
 };
 
 
-void* hkbInternal_hks_CodeGenerator_getTopFun(CodeGenerator* apArg1)
+void*CodeGenerator::getTopFun()
 {
-    return apArg1->m7dd0;
+    return m7dd0;
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_getTopFun
 
@@ -4087,12 +4088,14 @@ public:
   virtual unsigned int VSlot4();
   virtual unsigned int GetLine();
 };
-struct CodeGenerator { char pad[0x20]; CompilerStateInterface* m_stateInterface; };
+    struct CodeGenerator { char pad[0x20]; CompilerStateInterface* m_stateInterface;
+    unsigned int appendCodeABC(unsigned int op, unsigned int a, unsigned int b, unsigned int c);
+};
 unsigned int hkbInternal_hks_CodeGenerator_appendCode(CodeGenerator* cg, unsigned int instr, unsigned int line);
-unsigned int hkbInternal_hks_CodeGenerator_appendCodeABC(CodeGenerator* self, unsigned int op, unsigned int a, unsigned int b, unsigned int c)
+unsigned int CodeGenerator::appendCodeABC(unsigned int op, unsigned int a, unsigned int b, unsigned int c)
 {
   unsigned int instr = (unsigned int)((((unsigned long long)c << 8) & 0x1ff00u) | (((unsigned long long)op << 25) & 0xfe000000u) | (((unsigned long long)b << 17) & 0x3fe0000u) | (a & 0xffu));
-  return hkbInternal_hks_CodeGenerator_appendCode(self, instr, self->m_stateInterface->GetLine());
+  return hkbInternal_hks_CodeGenerator_appendCode(this, instr, m_stateInterface->GetLine());
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_appendCodeABC
 
@@ -5395,6 +5398,7 @@ struct CodeGenerator
 {
     uint8_t pad0[0x10];
     void* m10; // +0x10
+    void resolveTypeDecoration(void* apArg2, Object2* apArg3, Object* apArg4);
 };
 
 void* hkbInternal_hks_StructUtil_findProto_InternString(void*, void*);
@@ -5402,7 +5406,7 @@ int hkbInternal_hks_StructUtil_resolveType(void*, void*, void*, void*);
 void* hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(void*, const char*);
 int hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal(void*, const char*, void*);
 
-void hkbInternal_hks_CodeGenerator_resolveTypeDecoration(CodeGenerator* apArg1, void* apArg2, Object2* apArg3, Object* apArg4)
+void CodeGenerator::resolveTypeDecoration(void* apArg2, Object2* apArg3, Object* apArg4)
 {
     int result = hkbInternal_hks_StructUtil_resolveType(apArg2, apArg2, apArg3, apArg4);
     apArg4->m0 = 0;
@@ -5415,17 +5419,17 @@ void hkbInternal_hks_CodeGenerator_resolveTypeDecoration(CodeGenerator* apArg1, 
                 apArg3->m0 = result;
                 return;
             }
-            hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(apArg1, "Type declaration 'struct' is not allowed.");
+            hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(this, "Type declaration 'struct' is not allowed.");
             return;
         }
-        void* result3 = hkbInternal_hks_StructUtil_findProto_InternString(apArg1->m10, apArg2);
+        void* result3 = hkbInternal_hks_StructUtil_findProto_InternString(m10, apArg2);
         if (result3 != 0)
         {
             apArg3->m0 = 0xc;
             apArg4->m0 = result3;
             return;
         }
-        hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal(apArg1, "Type declaration '%s' does not match any built-in type or structure.", apArg2);
+        hkbInternal_hks_CodeGenerator_signalError_InternString_hkbScriptInternal(this, "Type declaration '%s' does not match any built-in type or structure.", apArg2);
     }
     else
     {
@@ -10149,18 +10153,19 @@ struct CodeGenerator
 {
     uint8_t unk000[0x7e8];
     int field7E8;
+    void patchJumpList(int value, int compare);
 };
 Target* hkbInternal_hks_CodeGenerator_getTopFun(Target*);
 void hkbInternal_hks_CodeGenerator_patchJumpsToHere(void*, uint32_t);
 void hkbInternal_hks_CodeGenerator_patchJumpListAux(CodeGenerator* self, int value, int value2, int value3, int value4);
 
-void hkbInternal_hks_CodeGenerator_patchJumpList(CodeGenerator* self, int value, int compare)
+void CodeGenerator::patchJumpList(int value, int compare)
 {
-    CodeGenerator* obj = reinterpret_cast<CodeGenerator*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(self)));
+    CodeGenerator* obj = reinterpret_cast<CodeGenerator*>(hkbInternal_hks_CodeGenerator_getTopFun(reinterpret_cast<Target*>(this)));
     if (compare == obj->field7E8) {
-        hkbInternal_hks_CodeGenerator_patchJumpsToHere(self, value);
+        hkbInternal_hks_CodeGenerator_patchJumpsToHere(this, value);
     } else {
-        hkbInternal_hks_CodeGenerator_patchJumpListAux(self, value, compare, 0xff, compare);
+        hkbInternal_hks_CodeGenerator_patchJumpListAux(this, value, compare, 0xff, compare);
     }
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_patchJumpList
@@ -10317,6 +10322,7 @@ struct CodeGenerator
 {
     uint8_t pad0[0x20];
     Object2* m20; // +0x20
+    void signalError();
 };
 
 struct Object2
@@ -10326,9 +10332,9 @@ struct Object2
 };
 
 
-void hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal(CodeGenerator* apArg1)
+void CodeGenerator::signalError()
 {
-    apArg1->m20->vf1();
+    m20->vf1();
 }
 }   // namespace ns_hkbInternal_hks_CodeGenerator_signalError_hkbScriptInternal
 
@@ -21599,6 +21605,7 @@ struct Serializer {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t counter;
+    void createPersistReference();
 };
 
 extern const char str_A_reference_to_s_already_exists[];
@@ -21608,32 +21615,32 @@ extern "C" char* hkbInternal_hks_obj_tolstring(lua_State* store, HksObject* reco
 extern "C" void hkbInternal_hksi_luaL_error(lua_State* store, const char* format, char* name);
 extern "C" void hkbInternal_hks_obj_rawset(lua_State* store, HksObject* dest, HksObject* src, HksObject* srcEnd);
 
-void hkbInternal_hks_Serializer_createPersistReference(Serializer* context)
+void Serializer::createPersistReference()
 {
-    if (hkbInternal_hks_Serializer_getReference(context) != 0)
+    if (hkbInternal_hks_Serializer_getReference(this) != 0)
     {
-        lua_State* store = context->store;
+        lua_State* store = this->store;
         HksObject* current = store->current;
         HksObject* previous = (HksObject*)((char*)current - 0x10);
         char* name = (previous < store->limit) ? 0 : hkbInternal_hks_obj_tolstring(store, previous, 0);
-        hkbInternal_hksi_luaL_error(context->store, str_A_reference_to_s_already_exists, name);
+        hkbInternal_hksi_luaL_error(this->store, str_A_reference_to_s_already_exists, name);
     }
 
-    lua_State* store = context->store;
+    lua_State* store = this->store;
     HksObject* current = store->current;
     current[0] = current[-1];
     store->current = current + 1;
 
-    uint64_t counter = context->counter;
+    uint64_t counter = this->counter;
     ++counter;
-    context->counter = counter;
-    lua_State* store2 = context->store;
+    this->counter = counter;
+    lua_State* store2 = this->store;
     HksObject* slot = store2->current;
     slot->id = counter;
     slot->type = 2;
     store2->current = slot + 1;
 
-    lua_State* store3 = context->store;
+    lua_State* store3 = this->store;
     HksObject* end = store3->current;
     HksObject* limit = store3->limit;
     hkbInternal_hks_obj_rawset(store3, limit + 1, end - 2, end - 1);

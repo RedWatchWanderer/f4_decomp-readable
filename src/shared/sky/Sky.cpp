@@ -719,6 +719,7 @@ struct Sky
 	char pada8[0x2e8];
 	unsigned int fAccelBeginPct;
 	unsigned int uiFlags;
+    void ResetWeather();
 };
 
 struct TESWeather
@@ -762,10 +763,10 @@ void Sky_UpdateHDRValues(Sky*);
 void Sky_ClearReferenceEffects(Sky*);
 void Sky_ClearSounds(Sky*, unsigned int);
 
-void Sky_ResetWeather(Sky* apThis)
+void Sky::ResetWeather()
 {
 	Local8 kLocal8;
-	TESWeather* p502 = apThis->pLastWeather;
+	TESWeather* p502 = pLastWeather;
 	if (p502)
 	{
 	unsigned __int64 udb82 = p502->udb8;
@@ -779,20 +780,20 @@ void Sky_ResetWeather(Sky* apThis)
 	}
 	}
 	}
-	unsigned __int64 u882 = apThis->pClouds;
-	apThis->uiFlags = apThis->uiFlags & 0xfffffff7;
-	apThis->pOverrideWeather = 0;
-	apThis->pDefaultWeather = 0;
-	apThis->pLastWeather = 0;
-	apThis->pCurrentWeather = 0;
-	apThis->pCurrentRegion = 0;
-	apThis->fAccelBeginPct = 0;
+	unsigned __int64 u882 = pClouds;
+	uiFlags = uiFlags & 0xfffffff7;
+	pOverrideWeather = 0;
+	pDefaultWeather = 0;
+	pLastWeather = 0;
+	pCurrentWeather = 0;
+	pCurrentRegion = 0;
+	fAccelBeginPct = 0;
 	if (u882)
 	{
 	Clouds_RemoveTextures(u882);
-	Clouds_ClearTransTextures(apThis->pClouds);
+	Clouds_ClearTransTextures(pClouds);
 	}
-	unsigned __int64 ua02 = apThis->pPrecip;
+	unsigned __int64 ua02 = pPrecip;
 	if (ua02)
 	{
 	Precipitation_FlushAll(ua02);
@@ -802,10 +803,10 @@ void Sky_ResetWeather(Sky* apThis)
 	{
 	v4->u2f8 = 0;
 	}
-	Sky_UpdateHDRValues(apThis);
-	Sky_ClearReferenceEffects(apThis);
-	Sky_ClearSounds(apThis, 0);
-	apThis->uiFlags = apThis->uiFlags & 0xffbfffff;
+	Sky_UpdateHDRValues(this);
+	Sky_ClearReferenceEffects(this);
+	Sky_ClearSounds(this, 0);
+	uiFlags = uiFlags & 0xffbfffff;
 }
 }   // namespace ns_Sky_ResetWeather
 
@@ -827,6 +828,7 @@ struct Sky
 	unsigned int fCurrentWeatherPct;
 	char pad364[0x30];
 	unsigned int uiFlags;
+    unsigned int ForceWeather(unsigned __int64 auiArg1, bool auiArg2);
 };
 
 struct Type
@@ -840,28 +842,28 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Calendar;
 void Sky_ResetWeather();
 float Calendar_GetHour(unsigned __int64);
 
-unsigned int Sky_ForceWeather(Sky* apThis, unsigned __int64 auiArg1, bool auiArg2)
+unsigned int Sky::ForceWeather(unsigned __int64 auiArg1, bool auiArg2)
 {
 	Sky_ResetWeather();
-	apThis->pCurrentWeather = auiArg1;
+	pCurrentWeather = auiArg1;
 	if ((unsigned char)((unsigned char)auiArg2))
 	{
-	apThis->pOverrideWeather = auiArg1;
-	apThis->pDefaultWeather = 0;
+	pOverrideWeather = auiArg1;
+	pDefaultWeather = 0;
 	}
 	else
 	{
-	apThis->pDefaultWeather = auiArg1;
-	apThis->pOverrideWeather = 0;
+	pDefaultWeather = auiArg1;
+	pOverrideWeather = 0;
 	}
-	apThis->pLastWeather = 0;
-	apThis->fCurrentWeatherPct = 0x3f800000;
+	pLastWeather = 0;
+	fCurrentWeatherPct = 0x3f800000;
 	BSTSingletonSDMBase_pinstanceS_PlayerRegionState->u48 = 0;
 	float hour = Calendar_GetHour(BSTSingletonSDMBase_pinstanceS_Calendar);
-	unsigned int u3942 = apThis->uiFlags;
-	apThis->fCurrentGameHour = hour;
-	apThis->fLastWeatherUpdate = hour;
-	apThis->uiFlags = (u3942 & 0xfffffffe) | 2;
+	unsigned int u3942 = uiFlags;
+	fCurrentGameHour = hour;
+	fLastWeatherUpdate = hour;
+	uiFlags = (u3942 & 0xfffffffe) | 2;
 	return (u3942 & 0xfffffffe) | 2;
 }
 }   // namespace ns_Sky_ForceWeather
@@ -2128,7 +2130,6 @@ public:
 };
 
 
-
 // src: RTTI (ReferenceEffect)
 class ReferenceEffect
 {
@@ -2258,8 +2259,6 @@ void Sky::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 
 // @f4 0x140654d70
 namespace ns_Sky_LoadGame {
-
-
 
 
 struct BGSSaveLoadGame
@@ -2755,7 +2754,6 @@ namespace ns_Sky_ClearReferenceEffects {
 // src: PC_PDB_2019 0x140655620
 // void Sky::ClearReferenceEffects() (Shared/Sky/Sky.cpp): detaches the current and the last reference effect from
 // their controllers and lets go of them.
-
 
 
 // src: PC_PDB_2019 (ReferenceEffect, reduced)
@@ -3716,7 +3714,6 @@ namespace ns_Sky_ClearWorldMapSkyTextures {
 // addr: 0x140655b20
 // src: PC_PDB_2019 0x140655b20
 // src: public symbol name Sky::ClearWorldMapSkyTextures
-
 
 
 class NiTexture : public NiRefObject {};
@@ -5357,15 +5354,16 @@ struct Sky
 {
     char pad00[0x30];
     uint32_t hCurrentRoom;                       // 0x30
+    void* GetCurrentRoomLightingTemplate();
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(uint32_t* handle, Reference** reference) throw();
 void* ExtraDataList_GetRoomLightingTemplate(void* parent) throw();
 
-void* Sky_GetCurrentRoomLightingTemplate(Sky* owner)
+void*Sky::GetCurrentRoomLightingTemplate()
 {
     Reference* found = 0;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&owner->hCurrentRoom, &found);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&hCurrentRoom, &found);
     RefGuard reference(found);
     if (reference.ptr)
         return ExtraDataList_GetRoomLightingTemplate(reference.ptr->parent);
@@ -5381,6 +5379,7 @@ struct Sky
     uint8_t* pCurrentClimate;
     uint8_t unk48[0x394 - 0x48];
     uint32_t uiFlags;
+    float GetEndSunsetColors();
 };
 
 extern float real_3e2aaaab;
@@ -5389,29 +5388,29 @@ extern float real_41bfeb85;
 extern float Sky_GetSunsetEnd_fcache;
 extern float Sky_GetEndSunsetColors_fcache;
 
-float Sky_GetEndSunsetColors(Sky* state)
+float Sky::GetEndSunsetColors()
 {
-    uint32_t flags = state->uiFlags;
+    uint32_t flags = uiFlags;
     if ((flags & 0x4000) == 0)
         return Sky_GetEndSunsetColors_fcache;
 
-    if ((flags & 0x1000) != 0 && state->pCurrentClimate != 0)
+    if ((flags & 0x1000) != 0 && pCurrentClimate != 0)
     {
-        uint8_t value = state->pCurrentClimate[0x83];
+        uint8_t value = pCurrentClimate[0x83];
         Sky_GetSunsetEnd_fcache = (float)(int)value * real_3e2aaaab;
-        state->uiFlags &= 0xffffefff;
+        uiFlags &= 0xffffefff;
     }
 
     float total = Sky_fDaytimeColorExtension_uValue_str + Sky_GetSunsetEnd_fcache;
     if (total > real_41bfeb85)
     {
         *(uint32_t*)&Sky_GetEndSunsetColors_fcache = 0x41bfeb85u;
-        state->uiFlags &= 0xffffbfff;
+        uiFlags &= 0xffffbfff;
         return Sky_GetEndSunsetColors_fcache;
     }
 
     Sky_GetEndSunsetColors_fcache = total;
-    state->uiFlags &= 0xffffbfff;
+    uiFlags &= 0xffffbfff;
     return Sky_GetEndSunsetColors_fcache;
 }
 }   // namespace ns_Sky_GetEndSunsetColors

@@ -2963,15 +2963,16 @@ struct ProfileCallQueryTranslator {
     char destString1[0x08];     // +0x28
     char destString2[0x08];     // +0x30
     uint32_t field38;           // +0x38
+    void CallQuery();
 };
 
-void GameScript_ProfileCallQueryTranslator_CallQuery(ProfileCallQueryTranslator* self)
+void ProfileCallQueryTranslator::CallQuery()
 {
-    if (self->bQueryCalled)
+    if (bQueryCalled)
         return;
-    if (!self->kQuery)
+    if (!kQuery)
         return;
-    self->bQueryCalled = 1;
+    bQueryCalled = 1;
 
     uint32_t ecallType;
     TypeObject* pobjType = nullptr;
@@ -2981,10 +2982,10 @@ void GameScript_ProfileCallQueryTranslator_CallQuery(ProfileCallQueryTranslator*
     akArgs.field10 = 0;
     BSTArrayBase_ctor(&akArgs.count);
 
-    bool ok = self->kQuery->Query(&ecallType, (void**)&pobjType, &self->field38, &self->kSelfVar_VarType, &akArgs);
+    bool ok = kQuery->Query(&ecallType, (void**)&pobjType, &field38, &kSelfVar_VarType, &akArgs);
     if (ok) {
-        BSFixedString_operator_assign(&self->destString1, &pobjType->name);
-        BSFixedString_operator_assign(&self->destString2, &sUnknownStateC);
+        BSFixedString_operator_assign(&destString1, &pobjType->name);
+        BSFixedString_operator_assign(&destString2, &sUnknownStateC);
     }
 
     ScriptVariable* p = akArgs.data;

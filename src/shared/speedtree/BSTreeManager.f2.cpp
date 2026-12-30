@@ -31,6 +31,7 @@ struct BSTreeManager {
     char unk4C[0x2C];         // 4C
     float fWindStrength;              // 78
     float fLastUpdateTime;     // 7C
+    void Update(BSCullingProcess* source, bool skip);
 };
 
 extern float appTimer_fDelta;      // the frame time in seconds
@@ -51,13 +52,13 @@ void BSTreeManager_UpdateTreeAnimations(BSTreeManager* updater, float frameTime)
 // src: reasoned name (a time-budgeted update; the real name is not known yet).
 // Unless skipped or disabled: gives the update what is left of a 35 ms frame (clamped to the maximum, none when
 // updates get no time), runs it and records how long it took.
-void BSTreeManager_Update(BSTreeManager* updater, BSCullingProcess* source, bool skip)
+void BSTreeManager::Update(BSCullingProcess* source, bool skip)
 {
-    if (skip || !updater->bTreesEnabled || !updater->bTreeAnimationsEnabled) {
+    if (skip || !bTreesEnabled || !bTreeAnimationsEnabled) {
         return;
     }
     const float frameTime = appTimer_fDelta;
-    float budget = 35.0f - (frameTime * 1000.0f - updater->fLastUpdateTime);
+    float budget = 35.0f - (frameTime * 1000.0f - fLastUpdateTime);
     if (!(budget > 0.0f)) {
         budget = 0.0f;
     }
@@ -69,21 +70,20 @@ void BSTreeManager_Update(BSTreeManager* updater, BSCullingProcess* source, bool
     }
     BSTreeNodeUtils_kTreeAnimationTimer = BSPrecisionTimer_GetTimer();
     BSTreeNodeUtils_kTreeAnimationTimer_iTargetTime = static_cast<int64_t>(BSPrecisionTimer_fFrequencyMS * budget);
-    BSLeafAnimNode_fWindNoise = GetWindNoise(BSShaderManager_St_fTimerValues_5 * updater->fWindStrength, 3);
+    BSLeafAnimNode_fWindNoise = GetWindNoise(BSShaderManager_St_fTimerValues_5 * fWindStrength, 3);
     if (source) {
-        BSTreeManager_UpdateTreeVisibility(updater, source);
+        BSTreeManager_UpdateTreeVisibility(this, source);
     }
-    BSTreeManager_UpdateTreeAnimations(updater, frameTime);
-    if (updater->kSortedVisibleTreeA_pBuffer) {
-        updater->kSortedVisibleTreeA_iSize = 0;
+    BSTreeManager_UpdateTreeAnimations(this, frameTime);
+    if (kSortedVisibleTreeA_pBuffer) {
+        kSortedVisibleTreeA_iSize = 0;
     }
-    updater->fLastUpdateTime = static_cast<float>(BSPrecisionTimer_GetTimer() - BSTreeNodeUtils_kTreeAnimationTimer) * BSPrecisionTimer_fFrequencyMSRecip;
+    fLastUpdateTime = static_cast<float>(BSPrecisionTimer_GetTimer() - BSTreeNodeUtils_kTreeAnimationTimer) * BSPrecisionTimer_fFrequencyMSRecip;
 }
 }   // namespace ns_BSTreeManager_Update
 
 // @f4 0x140696160
 // BSTreeManager::SetWindMagnitude  // src: PDB 1.10.155
-
 
 
 extern ShadowSceneNode *BSShaderManager_St;

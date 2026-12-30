@@ -129,7 +129,6 @@ public:
 };
 
 
-
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
     BSPathingSolution(const BSPathingSolution& arPath);
@@ -686,6 +685,7 @@ struct BSPathingSolution
 {
     uint8_t pad0[0xa0];
     unsigned int CurrentPathingNodes_iSize;
+    bool FindPointOnPath(float apArg2, float apArg3, bool apArg4, void* apArg5, void* apArg6, float apArg7);
 };
 
 struct StackObj80
@@ -696,16 +696,16 @@ struct StackObj80
 bool BSPathingSolution_ComputeLocationFromParameter(BSPathingSolution*, float, void*);
 bool BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(BSPathingSolution*, void*, float, float, unsigned char, void*, void*, float);
 
-bool BSPathingSolution_FindPointOnPath(BSPathingSolution* apArg1, float apArg2, float apArg3, bool apArg4, void* apArg5, void* apArg6, float apArg7)
+bool BSPathingSolution::FindPointOnPath(float apArg2, float apArg3, bool apArg4, void* apArg5, void* apArg6, float apArg7)
 {
     unsigned char tmp[12];
     StackObj80 tmp2;
-    bool result = apArg1->CurrentPathingNodes_iSize > 0;
+    bool result = CurrentPathingNodes_iSize > 0;
     if (result)
     {
-        BSPathingSolution_ComputeLocationFromParameter(apArg1, apArg2, tmp);
+        BSPathingSolution_ComputeLocationFromParameter(this, apArg2, tmp);
         tmp2.m0 = tmp;
-        result = BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(apArg1, &tmp2, apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
+        result = BSPathingSolution_FindPointOnPathImpl_BSPathingSpline(this, &tmp2, apArg2, apArg3, apArg4, apArg5, apArg6, apArg7);
     }
     return result;
 }
@@ -744,7 +744,6 @@ void Query::BSPathingSolution_FindPointOnPathOnCylinder(const Vec3* center, floa
 namespace ns_BSPathingSolution_FindTangentOnPath {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
 
 
 class BSPathingSpline {

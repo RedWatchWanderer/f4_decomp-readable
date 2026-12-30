@@ -5274,27 +5274,28 @@ struct GlyphQueue
     void* head;
     uint8_t unkE8[0x20];
     uint8_t container108;
+    void releaseGlyphTree(GlyphNode* item);
 };
 
 void Scaleform_HashSetBase_RemoveAlt_GlyphParamHash(void* container, GlyphNode** slot);
 
-void Scaleform_Render_GlyphQueue_releaseGlyphTree(GlyphQueue* owner, GlyphNode* item)
+void GlyphQueue::releaseGlyphTree(GlyphNode* item)
 {
     if (item == 0)
         return;
 
-    Scaleform_Render_GlyphQueue_releaseGlyphTree(owner, item->child20);
-    Scaleform_Render_GlyphQueue_releaseGlyphTree(owner, item->child28);
+    releaseGlyphTree(item->child20);
+    releaseGlyphTree(item->child28);
 
     if (item->next != 0)
     {
         GlyphNode* slot = item;
-        Scaleform_HashSetBase_RemoveAlt_GlyphParamHash(&owner->container108, &slot);
+        Scaleform_HashSetBase_RemoveAlt_GlyphParamHash(&container108, &slot);
     }
 
     item->next = 0;
-    item->next = owner->head;
-    owner->head = item;
+    item->next = head;
+    head = item;
 }
 }   // namespace ns_Scaleform_Render_GlyphQueue_releaseGlyphTree
 

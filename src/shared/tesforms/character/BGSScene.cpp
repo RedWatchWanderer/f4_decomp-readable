@@ -522,24 +522,25 @@ struct BGSScene {
     uint32_t PhasesA_iAllocSize;
     uint32_t unk3C;
     BSTArrayBase base;
+    void RemovePhase(uint64_t val);
 };
 
-void BGSScene_RemovePhase(BGSScene* obj, uint64_t val) {
-    uint32_t size = obj->base.size;
+void BGSScene::RemovePhase(uint64_t val) {
+    uint32_t size = base.size;
     int32_t idx = -1;
     for (uint32_t i = 0; i < size && idx == -1; ++i) {
-        if (obj->PhasesA_pBuffer[i] == val) {
+        if (PhasesA_pBuffer[i] == val) {
             idx = (int32_t)i;
         }
     }
     if (idx != -1) {
         if (size == 1) {
-            if (obj->PhasesA_pBuffer) {
-                obj->base.size = 0;
+            if (PhasesA_pBuffer) {
+                base.size = 0;
             }
         } else {
-            obj->base.MoveItems(obj->PhasesA_pBuffer, (uint32_t)idx, (uint32_t)(idx + 1), size - (uint32_t)idx - 1, sizeof(uint64_t));
-            obj->base.size--;
+            base.MoveItems(PhasesA_pBuffer, (uint32_t)idx, (uint32_t)(idx + 1), size - (uint32_t)idx - 1, sizeof(uint64_t));
+            base.size--;
         }
     }
 }
@@ -568,16 +569,17 @@ struct BGSScene
 {
     uint8_t m_o0[0x90];
     Array ActionsA;
+    void AddAction(uint64_t ullVal);
 };
 
-void BGSScene_AddAction(BGSScene* pThis, uint64_t ullVal)
+void BGSScene::AddAction(uint64_t ullVal)
 {
     if (ullVal == 0)
     {
         return;
     }
 
-    Array* pArr = &pThis->ActionsA;
+    Array* pArr = &ActionsA;
     uint32_t uiFound = 0xFFFFFFFF;
     uint32_t uiCount = pArr->m_o10;
     for (uint32_t i = 0; i < uiCount && uiFound == 0xFFFFFFFF; ++i)
@@ -717,7 +719,6 @@ bool BGSScene_HasKeyword(__int64 self, __int64 apKeyword, __int64 apData)
 // @f4 0x14058b0a0
 namespace ns_BGSScene_CollectAllKeywords {
 template <class T> class BSScrapArray;
-
 
 
 class IKeywordFormBase {
@@ -1572,6 +1573,7 @@ struct BGSScene
     IdArray ActorProgressionFlagsA;        // 0x78
     uint8_t pad90[0x20];  // 0x90
     BGSScene* pTemplateScene;          // 0xb0
+    uint32_t GetSceneProgressionType(uint32_t key, uint32_t slot);
 };
 
 // Returns the live id array of the owner.  src: reasoned name
@@ -1582,11 +1584,11 @@ extern "C" IdArray* BGSScene_GetActorProgressionFlags(void* owner);
 // Finds the key's position in the id array, then reads the two flag bits that
 // belong to the slot and returns 1 for the first set bit, 2 for the second, or
 // 0 when neither is set.  src: reasoned name
-uint32_t BGSScene_GetSceneProgressionType(BGSScene* self, uint32_t key, uint32_t slot)
+uint32_t BGSScene::GetSceneProgressionType(uint32_t key, uint32_t slot)
 {
-    void* owner = self->pTemplateScene;
+    void* owner = pTemplateScene;
     uint32_t result = 0;
-    IdArray* ids = owner ? BGSScene_GetActors(owner) : &self->ActorsA;
+    IdArray* ids = owner ? BGSScene_GetActors(owner) : &ActorsA;
     uint32_t count = ids->base.size;
     uint32_t bitBase = slot * 2;
     uint32_t found = 0xffffffff;
@@ -1594,7 +1596,7 @@ uint32_t BGSScene_GetSceneProgressionType(BGSScene* self, uint32_t key, uint32_t
         if (((uint32_t*)ids->allocator.data)[i] == key)
             found = i;
     }
-    IdArray* flags = owner ? BGSScene_GetActorProgressionFlags(owner) : &self->ActorProgressionFlagsA;
+    IdArray* flags = owner ? BGSScene_GetActorProgressionFlags(owner) : &ActorProgressionFlagsA;
     if (found < flags->base.size) {
         uint32_t bits = ((uint32_t*)flags->allocator.data)[found];
         uint32_t i = 1;
@@ -2473,6 +2475,7 @@ struct BGSScene {
     void** ActionsA_pBuffer;    // +0x90
     uint8_t pad098[0x08];
     uint32_t ActionsA_iSize; // +0xa0
+    void SetCurrentActionComplete(TESObjectREFR* pArg, int32_t iArg);
 };
 
 // The context handed to each element.  src: reasoned name
@@ -2487,19 +2490,19 @@ extern "C" int32_t BGSScene_SetCurrentActionCompleteFunctor_operator_call(VisitC
 
 // Visits the elements until one of them stops the walk.
 // src: reasoned name
-void BGSScene_SetCurrentActionComplete(BGSScene* self, TESObjectREFR* pArg, int32_t iArg)
+void BGSScene::SetCurrentActionComplete(TESObjectREFR* pArg, int32_t iArg)
 {
     VisitContext context;
-    context.m_pOwner = self;
+    context.m_pOwner = this;
     context.m_pArg = pArg;
     context.m_iArg = iArg;
 
     void** end = NULL;
     void** it = NULL;
-    if (self->ActionsA_iSize)
-        it = self->ActionsA_pBuffer;
-    if (self->ActionsA_iSize)
-        end = self->ActionsA_pBuffer + self->ActionsA_iSize;
+    if (ActionsA_iSize)
+        it = ActionsA_pBuffer;
+    if (ActionsA_iSize)
+        end = ActionsA_pBuffer + ActionsA_iSize;
 
     for (; it != end; ++it)
     {
@@ -3140,7 +3143,6 @@ namespace ns_BGSScene_EndAllSceneDialogue {
 class BGSScene;
 
 
-
 class LocalTESForm {
 public:
     virtual ~LocalTESForm();
@@ -3608,7 +3610,6 @@ namespace ns_BGSScene_GetReferencesSceneID {
 // alias it is registered under, or an invalid id when the reference does not belong to it.
 
 
-
 struct ObjectRefHandle
 {
     uint32_t value;
@@ -3979,7 +3980,6 @@ public:
     TESTopic* successResponse;
     BGSScene* responseScene;
 };
-
 
 
 // src: PC_PDB_2019 0x14058f910
@@ -7401,7 +7401,6 @@ bool BSTScatterTableKernel_GetAt_BGSScene_2(Table* table, TableEntry* entries, u
 // @f4 0x140593440
 namespace ns_TESForm_InitItemTT_BGSScene_TESForm_DefaultFormIDResolver_BGSScene {
 class TESFile;
-
 
 
 TESForm* TESForm_GetFormByNumericID(unsigned int aFormID);
@@ -10920,8 +10919,6 @@ void BSTScatterTableBase_SetAtImpl_BGSScene_BGSKeywordForm_BSTScatterTableHeapAl
 
 // @f4 0x140596b40
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSScene_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator {
-
-
 
 
 // BSTScatterTableBase<BSTScatterTableTraits<BGSScene const*, SCENE_QUESTSTAGEDATA, ...>>  // src: PDB 1.10.155

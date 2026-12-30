@@ -100,7 +100,6 @@ inline bool ArrayBase_BSTArrayBase_ctor::InitialReserve(IAllocatorFunctor& alloc
 }
 
 
-
 template <>
 class BSTArray<CombatBehaviorThread*, BSTArrayHeapAllocator> : public Alloc_BSTArrayHeapAllocator_ctor, public ArrayBase_BSTArrayBase_ctor
 {
@@ -228,27 +227,28 @@ struct CombatBehaviorController {
     uint64_t unk50;
     uint64_t unk58;
     ChildNode* pDefaultThread;
+    void Start(void* arg);
 };
 
 void CombatBehaviorController_Abort(CombatBehaviorController* self);
 ChildNode* CombatBehaviorThread_ctor(ChildNode* mem, CombatBehaviorController* owner, uint32_t flag);
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(ChildNode* node, void* arg);
 
-void CombatBehaviorController_Start(CombatBehaviorController* self, void* arg)
+void CombatBehaviorController::Start(void* arg)
 {
-    CombatBehaviorController_Abort(self);
+    CombatBehaviorController_Abort(this);
     ChildNode* node = (ChildNode*)HeapAlloc(0x198);
     if (node)
-        node = CombatBehaviorThread_ctor(node, self, 0);
-    self->pDefaultThread = node;
+        node = CombatBehaviorThread_ctor(node, this, 0);
+    pDefaultThread = node;
     CombatBehaviorThread_Descend_CombatBehaviorTreeNode(node, arg);
-    PointerArray* arr = &self->ThreadArray;
+    PointerArray* arr = &ThreadArray;
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> functor(arr);
     uint32_t index = arr->AddUninitialized(functor, arr->capacity, 8);
     if (index != 0xffffffff) {
         ChildNode** slot = (ChildNode**)arr->data + index;
         if (slot)
-            *slot = self->pDefaultThread;
+            *slot = pDefaultThread;
     }
 }
 }   // namespace ns_CombatBehaviorController_Start
@@ -704,24 +704,25 @@ struct CombatBehaviorController {
     uint32_t ThreadArray_iAllocSize;
     uint32_t unk3C;
     BSTArrayBase base;
+    void RemoveThread(uint64_t val);
 };
 
-void CombatBehaviorController_RemoveThread(CombatBehaviorController* obj, uint64_t val) {
-    uint32_t size = obj->base.size;
+void CombatBehaviorController::RemoveThread(uint64_t val) {
+    uint32_t size = base.size;
     int32_t idx = -1;
     for (uint32_t i = 0; i < size && idx == -1; ++i) {
-        if (obj->ThreadArray_pBuffer[i] == val) {
+        if (ThreadArray_pBuffer[i] == val) {
             idx = (int32_t)i;
         }
     }
     if (idx != -1) {
         if (size == 1) {
-            if (obj->ThreadArray_pBuffer) {
-                obj->base.size = 0;
+            if (ThreadArray_pBuffer) {
+                base.size = 0;
             }
         } else {
-            obj->base.MoveItems(obj->ThreadArray_pBuffer, (uint32_t)idx, (uint32_t)(idx + 1), size - (uint32_t)idx - 1, sizeof(uint64_t));
-            obj->base.size--;
+            base.MoveItems(ThreadArray_pBuffer, (uint32_t)idx, (uint32_t)(idx + 1), size - (uint32_t)idx - 1, sizeof(uint64_t));
+            base.size--;
         }
     }
 }

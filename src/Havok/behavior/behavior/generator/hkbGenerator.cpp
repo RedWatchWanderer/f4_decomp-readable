@@ -202,16 +202,17 @@ struct hkbGenerator {
     uint64_t unk68;
     uint64_t unk70;
     hkbGeneratorSyncInfo* m_syncInfo;
+    void discardSyncInfo();
 };
 
-void hkbGenerator_discardSyncInfo(hkbGenerator* owner)
+void hkbGenerator::discardSyncInfo()
 {
-    void* buffer = owner->m_syncInfo;
+    void* buffer = m_syncInfo;
     if (buffer) {
         TlsBlock* tls = (TlsBlock*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         tls->allocator->unk10(buffer, 0xa8);
     }
-    owner->m_syncInfo = 0;
+    m_syncInfo = 0;
 }
 }   // namespace ns_hkbGenerator_discardSyncInfo
 

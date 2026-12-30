@@ -669,20 +669,21 @@ struct hkbBehaviorClient {
     uint8_t unk00[0x20];
     hkbClientCharacterState** m_characters_m_data;
     int32_t m_characters_m_size;
+    hkbClientCharacterState* getCharacterStateById(void* key) const;
 };
 
-hkbClientCharacterState* hkbBehaviorClient_getCharacterStateById(const hkbBehaviorClient* table, void* key)
+hkbClientCharacterState*hkbBehaviorClient::getCharacterStateById(void* key) const
 {
-    int64_t count = table->m_characters_m_size;
+    int64_t count = m_characters_m_size;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0)
     {
-        hkbClientCharacterState** entry = table->m_characters_m_data;
+        hkbClientCharacterState** entry = m_characters_m_data;
         do
         {
             if ((*entry)->key == key)
-                return table->m_characters_m_data[index];
+                return m_characters_m_data[index];
             ++i;
             ++index;
             ++entry;
@@ -1074,7 +1075,6 @@ struct hkArray
     int m_size;
     int m_capacityAndFlags;
 };
-
 
 
 template <typename T>
@@ -1632,7 +1632,6 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkbClientCharacterState {
 class hkClass;
 
 
-
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
 {
@@ -1758,8 +1757,6 @@ struct hkContainerHeapAllocator
 {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-
-
 
 
 namespace hkArrayUtil
@@ -1918,11 +1915,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 void* hkPointerMap_operator_new_ushort()
@@ -1966,9 +1959,7 @@ namespace ns_hkPointerMap_operator_delete_hkReferencedObject {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -1996,9 +1987,7 @@ namespace ns_hkRemoteObjectClientSideListener_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -2068,9 +2057,6 @@ typedef volatile long* hkAtomicLongPtr;
 class hkbAuxiliaryNodeInfo : public hkReferencedObject
 {
 };
-
-
-
 
 
 class hkMemoryAllocator
@@ -2973,8 +2959,6 @@ struct hkContainerHeapAllocator
 {
     static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; }
 };
-
-
 
 
 namespace hkArrayUtil

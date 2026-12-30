@@ -505,33 +505,34 @@ struct BSSystemMonitor {
   MemoryOperation pool[1024];
   RecordQueue pending, recycled;
   bool timedWait;
+    void DoMemOpsThreadProc();
 };
 // src: BSSystemMonitor::MemOpsThread calls this routine on its monitor.
-void BSSystemMonitor_DoMemOpsThreadProc(BSSystemMonitor *worker) {
+void BSSystemMonitor::DoMemOpsThreadProc() {
   ScratchBuffer storage;
   MemoryManager_AutoScrapBuffer_ctor_uint64(&storage, sizeof(MemoryOperationPacket), 8);
   MemoryOperationPacket *packet = new (storage.data) MemoryOperationPacket;
-  while (worker->running) {
-    WaitForSingleObjectEx(worker->available, worker->timedWait ? 1000 : ~0ul,
+  while (running) {
+    WaitForSingleObjectEx(available, timedWait ? 1000 : ~0ul,
                           false);
-    while (MemoryOperation *record = worker->pending.BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps()) {
+    while (MemoryOperation *record = pending.BSTLocklessQueue_PtrMultiProdCons_Next_BSSystemMonitorMessageMemOps()) {
       packet->records[packet->count] = *record;
       ++packet->count;
-      worker->recycled.BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(record);
-      SetEvent(worker->returned);
+      recycled.BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemMonitorMessageMemOps(record);
+      SetEvent(returned);
       if (packet->count == 256) {
         unsigned written;
-        lockPacketWriter(worker->writerLock);
-        worker->writer.send(written, packet, packet->size);
-        unlockPacketWriter(worker->writerLock);
+        lockPacketWriter(writerLock);
+        writer.send(written, packet, packet->size);
+        unlockPacketWriter(writerLock);
         new (packet) MemoryOperationPacket;
       }
     }
     if (packet->count) {
       unsigned written;
-      lockPacketWriter(worker->writerLock);
-      worker->writer.send(written, packet, packet->size);
-      unlockPacketWriter(worker->writerLock);
+      lockPacketWriter(writerLock);
+      writer.send(written, packet, packet->size);
+      unlockPacketWriter(writerLock);
       new (packet) MemoryOperationPacket;
     }
   }

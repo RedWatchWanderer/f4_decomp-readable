@@ -1432,14 +1432,15 @@ struct EditorKit
     void* pad[2];
     DocView* source;
     void* target;
+    void CopyToClipboard(uint64_t start, uint64_t end, bool withExtra);
 };
 
 // Copies the text between two positions of the source to the target, optionally with extra data.
-void Scaleform_GFx_Text_EditorKit_CopyToClipboard(EditorKit* self, uint64_t start, uint64_t end, bool withExtra)
+void EditorKit::CopyToClipboard(uint64_t start, uint64_t end, bool withExtra)
 {
-    if (self->target == 0)
+    if (target == 0)
         return;
-    DocView* source = self->source;
+    DocView* source = this->source;
     if (source->flags & 0x10)
         return;
     if (end < start)
@@ -1452,15 +1453,15 @@ void Scaleform_GFx_Text_EditorKit_CopyToClipboard(EditorKit* self, uint64_t star
     Scaleform_Render_Text_StyledText_GetText_WStringBuffer(source->document, &text, start, end);
     if (withExtra)
     {
-        StyledText* document = self->source->document;
+        StyledText* document = this->source->document;
         ExtraRef_Scaleform_RefCountNTSImpl_Release extra(document->Scaleform_Render_Text_StyledText_CopyStyledText(start, end));
-        Scaleform_GFx_Clipboard_SetTextAndStyledText(self->target, text.c_str(), text.Length, extra.p);
+        Scaleform_GFx_Clipboard_SetTextAndStyledText(target, text.c_str(), text.Length, extra.p);
         if (extra.p)
             Scaleform_RefCountNTSImpl_Release(extra.p);
     }
     else
     {
-        Scaleform_GFx_Clipboard_SetText_wchar_t(self->target, text.c_str(), text.Length);
+        Scaleform_GFx_Clipboard_SetText_wchar_t(target, text.c_str(), text.Length);
     }
     Scaleform_WStringBuffer_dtor(&text);
 }

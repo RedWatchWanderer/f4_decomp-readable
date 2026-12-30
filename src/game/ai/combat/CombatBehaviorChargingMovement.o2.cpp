@@ -1587,9 +1587,6 @@ class CombatSharedPathT : public Path {
 };
 
 
-
-
-
 template <class Path, class Request, class Destination>
 class CombatPathT : public Path {
 public:
@@ -10513,6 +10510,7 @@ struct CombatPathingSearchArea
 {
     char pad00[0x10];
     char list[0x8];             // 0x10
+    bool CheckLocation(const Point3* point, float radius);
 };
 
 extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
@@ -10520,7 +10518,7 @@ extern uint8_t CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType
 int BSTArray_ForEach_lambda_d7f30910(void* list, QueryRef* visitor);
 
 // True when BSTArray_ForEach_lambda_d7f30910 reports 1 for the sphere query at the point.
-bool CombatPathingSearchArea_CheckLocation_float(CombatPathingSearchArea* owner, const Point3* point, float radius)
+bool CombatPathingSearchArea::CheckLocation(const Point3* point, float radius)
 {
     Query query;
     query.flags = 0;
@@ -10529,7 +10527,7 @@ bool CombatPathingSearchArea_CheckLocation_float(CombatPathingSearchArea* owner,
     query.center = *point;
     query.radius = radius;
     QueryRef ref = { &query };
-    return BSTArray_ForEach_lambda_d7f30910(owner->list, &ref) == 1;
+    return BSTArray_ForEach_lambda_d7f30910(list, &ref) == 1;
 }
 }   // namespace ns_CombatPathingSearchArea_CheckLocation_float
 

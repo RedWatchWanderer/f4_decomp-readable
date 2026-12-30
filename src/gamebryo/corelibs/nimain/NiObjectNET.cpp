@@ -618,7 +618,6 @@ NiObjectNET::NiObjectNET_GetExtraData(const char* name)
 // @f4 0x141b97a60
 
 
-
 class NiObjectNET : public NiObject {
 public:
     BSFixedString name;
@@ -662,6 +661,7 @@ struct NiExtraDataContainer {
 struct NiObjectNET {
     uint8_t unk00[0x20];
     NiExtraDataContainer* pExtra;
+    void RemoveAllExtraData();
 };
 
 extern "C" {
@@ -671,8 +671,8 @@ void BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_dtor(NiExtraDataContai
 void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* p);
 }
 
-void NiObjectNET_RemoveAllExtraData(NiObjectNET* self) {
-    NiExtraDataContainer* s = self->pExtra;
+void NiObjectNET::RemoveAllExtraData() {
+    NiExtraDataContainer* s = pExtra;
     if (s) {
         {
             AutoWriteLock guard(&s->lock18);
@@ -682,7 +682,7 @@ void NiObjectNET_RemoveAllExtraData(NiObjectNET* self) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(s, false);
-        self->pExtra = 0;
+        pExtra = 0;
     }
 }
 }   // namespace ns_NiObjectNET_RemoveAllExtraData
@@ -808,6 +808,7 @@ struct NiObjectNET
 {
 	char pad00[0x20];
 	unsigned __int64 pExtra;
+    unsigned char InsertExtraData(unsigned __int64 auiArg1);
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -816,13 +817,13 @@ void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 NiExtraDataContainer_ctor(unsigned __int64, unsigned int);
 void NiExtraDataContainer_Add(unsigned __int64, unsigned __int64);
 
-unsigned char NiObjectNET_InsertExtraData(NiObjectNET* apThis, unsigned __int64 auiArg1)
+unsigned char NiObjectNET::InsertExtraData(unsigned __int64 auiArg1)
 {
 	if (!auiArg1)
 	{
 	return 0;
 	}
-	if (!apThis->pExtra)
+	if (!pExtra)
 	{
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
@@ -836,9 +837,9 @@ unsigned char NiObjectNET_InsertExtraData(NiObjectNET* apThis, unsigned __int64 
 	unsigned __int64 r2 = NiExtraDataContainer_ctor(r1, 1);
 	v0 = r2;
 	}
-	apThis->pExtra = v0;
+	pExtra = v0;
 	}
-	NiExtraDataContainer_Add(apThis->pExtra, auiArg1);
+	NiExtraDataContainer_Add(pExtra, auiArg1);
 	return 1;
 }
 }   // namespace ns_NiObjectNET_InsertExtraData

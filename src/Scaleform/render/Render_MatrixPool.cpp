@@ -418,17 +418,18 @@ struct EntryHandleTable
     char pad0[0x10];
     MatrixPoolListNode FullPages;
     MatrixPoolListNode PartiallyFreePages;
+    EntryHandle* AllocEntry(void* header);
 };
 
 extern "C" bool Scaleform_Render_MatrixPoolImpl_EntryHandleTable_allocEntryPage(EntryHandleTable* table);
 
 // Scaleform::Render::MatrixPoolImpl::EntryHandleTable::AllocEntry  // src: PDB 1.10.155
-EntryHandle* Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEntry(EntryHandleTable* table, void* header)
+EntryHandle*EntryHandleTable::AllocEntry(void* header)
 {
-    if (table->PartiallyFreePages.IsEmpty() && !Scaleform_Render_MatrixPoolImpl_EntryHandleTable_allocEntryPage(table))
+    if (PartiallyFreePages.IsEmpty() && !Scaleform_Render_MatrixPoolImpl_EntryHandleTable_allocEntryPage(this))
         return nullptr;
 
-    MatrixPoolHandlePage* page = (MatrixPoolHandlePage*)table->PartiallyFreePages.pNext;
+    MatrixPoolHandlePage* page = (MatrixPoolHandlePage*)PartiallyFreePages.pNext;
     EntryHandle* freeEntry = page->pFreeList;
     void* nextHeader = freeEntry->pHeader;
     ++page->UseCount;
@@ -440,10 +441,10 @@ EntryHandle* Scaleform_Render_MatrixPoolImpl_EntryHandleTable_AllocEntry(EntryHa
         page->pPrev = (MatrixPoolListNode*)-1;
         page->pNext = (MatrixPoolListNode*)-1;
 
-        page->pPrev = table->FullPages.pPrev;
-        page->pNext = (MatrixPoolListNode*)&table->FullPages;
-        table->FullPages.pPrev->pNext = page;
-        table->FullPages.pPrev = page;
+        page->pPrev = FullPages.pPrev;
+        page->pNext = (MatrixPoolListNode*)&FullPages;
+        FullPages.pPrev->pNext = page;
+        FullPages.pPrev = page;
     }
     freeEntry->pHeader = header;
     return freeEntry;

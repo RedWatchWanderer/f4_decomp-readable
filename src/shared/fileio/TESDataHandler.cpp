@@ -2783,7 +2783,6 @@ struct TESFile {
 struct TESWorldSpace;
 
 
-
 struct TESDataHandler {
     char pad_0000[0x1012];
     unsigned __int8 ucGameSettingsLoadState;  // 1012  src: PDB 1.10.155
@@ -4240,9 +4239,10 @@ struct TESDataHandler {
   Form **forms;
   unsigned long long allocator;
   unsigned count;
+    void TemplateActorBaseCopy();
 };
-void TESDataHandler_TemplateActorBaseCopy(TESDataHandler *manager) {
-  for (Form *form : *manager) {
+void TESDataHandler::TemplateActorBaseCopy() {
+  for (Form *form : *this) {
     form->model.methods->reset(&form->model, false);
     BGSDestructibleObjectForm_InitHealthFromOwner(&form->modelData, form);
     ObjectTemplate *object = form->TESForm_GetFormComponent_2('TJBO');
@@ -4260,7 +4260,7 @@ void TESDataHandler_TemplateActorBaseCopy(TESDataHandler *manager) {
             else
               BSsprintf_char_uint64(label, sizeof(label), "(%u)", i);
             char *payload = mod->data;
-            Visitor visit = {&form, manager};
+            Visitor visit = {&form, this};
             unsigned count;
             const ObjectModification::Property *props;
             mod->properties(payload, props, count);
@@ -5060,8 +5060,6 @@ public:
     uint8_t unkD8[0xd0];
     TESRace* race;
 };
-
-
 
 
 struct ModEntry {
@@ -8123,7 +8121,6 @@ class GridCellArray {
 public:
     ForEachResult ForEachAttachedCell(LoadedRefFunc const& arFunc);
 };
-
 
 
 namespace BSResource { namespace Archive2 { class StreamOpenedEvent; } }
@@ -13934,16 +13931,18 @@ class TESFileCollection : public BSTArrayHeapAllocator
 {
 public:
     BSTArrayBase base;  // 0x10
+public:
+    uint32_t AddNormalFile(TESFile* value);
 };
 
 // Appends the pointer, growing the block when it is full, and returns its index.
-uint32_t TESFileCollection_AddNormalFile(TESFileCollection* array, TESFile* value)
+uint32_t TESFileCollection::AddNormalFile(TESFile* value)
 {
-    const uint32_t available = array->capacity;
-    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(array);
-    const uint32_t index = array->base.AddUninitialized(allocator, available, sizeof(void*));
+    const uint32_t available = capacity;
+    BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
+    const uint32_t index = base.AddUninitialized(allocator, available, sizeof(void*));
     if (index != uint32_t(-1))
-        new (static_cast<void**>(array->data) + index) void*(value);
+        new (static_cast<void**>(data) + index) void*(value);
     return index;
 }
 }   // namespace ns_TESFileCollection_AddNormalFile
@@ -15433,7 +15432,6 @@ public:
             aFunctor(*it);
     }
 };
-
 
 
 // src: PC_PDB_2019 (TESDataHandler, reduced to the story manager node arrays)

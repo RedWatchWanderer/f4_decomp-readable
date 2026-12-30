@@ -1221,17 +1221,18 @@ struct HUDQuickContainerDataModel {
     uint8_t IsPipboyActive_EventDataStruct_OptionalValue_hasValue;
     uint8_t unk1a2[0x1a4 - 0x1a2];
     BSSpinLock lock;
+    bool GetPipboyActive();
 };
 
-bool HUDQuickContainerDataModel_GetPipboyActive(HUDQuickContainerDataModel* holder)
+bool HUDQuickContainerDataModel::GetPipboyActive()
 {
-    BSSpinLock* lock = &holder->lock;
+    BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, 0);
 
     bool result = false;
-    if (holder->IsPipboyActive_EventDataStruct_OptionalValue_hasValue != 0)
+    if (IsPipboyActive_EventDataStruct_OptionalValue_hasValue != 0)
     {
-        result = (holder->IsPipboyActive_EventDataStruct_OptionalValue_AlignedBuffer == 1);
+        result = (IsPipboyActive_EventDataStruct_OptionalValue_AlignedBuffer == 1);
     }
 
     if (lock != 0)
@@ -11133,7 +11134,6 @@ void BSTEventSource_UnregisterSink_QuickContainerStateEvent(void *source, void *
 extern const unsigned char BSTEventSink_BSTValueRequestEvent_QuickContainerStateEvent_vftable[]; // vtable of BSTEventSink<BSTValueRequestEvent<QuickContainerStateEvent> >
 extern const unsigned char BSTValueEventSource_QuickContainerStateEvent_vftable[]; // vtable of BSTValueEventSource<QuickContainerStateEvent>
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent; // pinstanceS of the global request-event source
-
 
 
 struct BSTOptional { // src: PDB 1.10.155

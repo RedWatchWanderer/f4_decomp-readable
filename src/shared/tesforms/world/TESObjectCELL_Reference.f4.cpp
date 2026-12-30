@@ -964,8 +964,6 @@ public:
 };
 
 
-
-
 // src: PC_PDB_2019 (TESBoundObject: its form type at 0x1a)
 class TESBoundObject
 {
@@ -1899,10 +1897,6 @@ public:
 };
 
 
-
-
-
-
 // src: PC_PDB_2019 class key and base; modding community full name component
 class TESFullName : public BaseFormComponent {
     BSFixedString fullName;
@@ -2069,8 +2063,6 @@ private:
     NiPointer<NiTimeController> m_spControllers;
     NiExtraDataContainer* pExtra;
 };
-
-
 
 
 class NiUpdateData {
@@ -2666,6 +2658,8 @@ class QueuedCellAttachManager
 public:
 	char pad00[0x50];
 	BSNonReentrantSpinLock Lock;   // 0x50
+public:
+    void QueueAttach(const NiPointer<NiNode>& apParentNode, TESObjectREFR& aChildRef, bool aRunMultiboundTest);
 };
 
 // Anonymous-namespace members of QueuedCellAttachManager, written as free functions with the same ABI.
@@ -2674,12 +2668,12 @@ void QueuedCellAttachManager_QueueAttachImpl(QueuedCellAttachManager* apThis, co
 
 // src: PC_PDB_2019 0x1403e3fb0
 // `anonymous namespace'::QueuedCellAttachManager::QueueAttach(NiPointer<NiNode> const&, TESObjectREFR&, bool)
-void QueuedCellAttachManager_QueueAttach(QueuedCellAttachManager* apThis, const NiPointer<NiNode>& apParentNode, TESObjectREFR& aChildRef, bool aRunMultiboundTest)
+void QueuedCellAttachManager::QueueAttach(const NiPointer<NiNode>& apParentNode, TESObjectREFR& aChildRef, bool aRunMultiboundTest)
 {
-	BSAutoLock<BSNonReentrantSpinLock> kLocker(apThis->Lock);
+	BSAutoLock<BSNonReentrantSpinLock> kLocker(Lock);
 	NiPointer<QueuedCellAttach> spExisting;
-	QueuedCellAttachManager_UnqueueAttachImpl(apThis, aChildRef, spExisting);
-	QueuedCellAttachManager_QueueAttachImpl(apThis, apParentNode, aChildRef, aRunMultiboundTest);
+	QueuedCellAttachManager_UnqueueAttachImpl(this, aChildRef, spExisting);
+	QueuedCellAttachManager_QueueAttachImpl(this, apParentNode, aChildRef, aRunMultiboundTest);
 }
 }   // namespace ns_QueuedCellAttachManager_QueueAttach
 

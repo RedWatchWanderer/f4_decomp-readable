@@ -644,8 +644,6 @@ class hkMemoryAllocator;
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc; // hkContainerHeapAllocator::s_alloc
 
 
-
-
 struct Vertex
 {
     Vertex* m_next;
@@ -1520,6 +1518,7 @@ struct hkgpMesh
 {
     uint8_t pad0[0x80];
     hkgpConvexHull* m_convexHull; // +0x80
+    void invalidateConvexHull();
 };
 
 struct hkgpConvexHull
@@ -1528,13 +1527,13 @@ struct hkgpConvexHull
 };
 
 
-void hkgpMesh_invalidateConvexHull(hkgpMesh* apArg1)
+void hkgpMesh::invalidateConvexHull()
 {
-    if (apArg1->m_convexHull != 0)
+    if (m_convexHull != 0)
     {
-        apArg1->m_convexHull->vf0(1);
+        m_convexHull->vf0(1);
     }
-    apArg1->m_convexHull = 0;
+    m_convexHull = 0;
 }
 }   // namespace ns_hkgpMesh_invalidateConvexHull
 
@@ -2899,12 +2898,13 @@ struct hkgpMesh
 {
     uint8_t pad0[0x88];
     unsigned char m_hasErrors; // +0x88
+    void reportBadAreaTriangle();
 };
 
 
-void hkgpMesh_reportBadAreaTriangle(hkgpMesh* apArg1)
+void hkgpMesh::reportBadAreaTriangle()
 {
-    apArg1->m_hasErrors = 1;
+    m_hasErrors = 1;
 }
 }   // namespace ns_hkgpMesh_reportBadAreaTriangle
 
@@ -9652,8 +9652,6 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 
-
-
 // src: PC_PDB_2019 (hkgpJobQueue)
 class hkgpJobQueue
 {
@@ -9788,11 +9786,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 void* hkArrayBase_hkgpMeshBase_Edge_operator_new()
@@ -9812,11 +9806,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 void* hkPointerMap_operator_new_hkgpMeshBase()
@@ -9852,11 +9842,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 void* hkgpMeshInternals_Ring_operator_new()
@@ -9936,7 +9922,6 @@ namespace ns_hkGeometryProcessing_HashTable_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
@@ -9955,9 +9940,7 @@ namespace ns_hkArrayBase_hkgpMeshBase_Edge_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -9985,9 +9968,7 @@ namespace ns_hkArrayBase_operator_delete_hkgpTriangulatorBase {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -10015,9 +9996,7 @@ namespace ns_hkArrayBase_hkgpMesh_SingleEdge_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -10045,9 +10024,7 @@ namespace ns_hkArrayBase_hkgpMeshInternals_VertexPointer_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -10075,9 +10052,7 @@ namespace ns_hkPointerMap_operator_delete_hkgpMeshBase {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -10175,7 +10150,6 @@ namespace ns_hkgpMesh_ExternShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
@@ -10194,9 +10168,7 @@ namespace ns_hkgpMeshInternals_Ring_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -10224,9 +10196,7 @@ namespace ns_hkgpMesh_TriangleShape_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -10840,7 +10810,6 @@ struct SingleEdge
 }
 
 
-
 typedef hkArray<hkgpMesh::SingleEdge, hkContainerHeapAllocator> EdgeArray;
 
 // src: PC_PDB_2019 0x1419636e0
@@ -11345,7 +11314,6 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkArrayBase_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_append {
 // src: Havok (hkArrayBase<T>::_append(alloc, a, numElems) for a 8-byte element): reserves room (max(new size, twice
 // the capacity) through hkArrayUtil::_reserve) when needed, copies the elements to the end and grows the size.
-
 
 
 struct Element
@@ -19230,7 +19198,6 @@ uint64_t hkArray_reserve_hkgpTriangulatorType(uint64_t arg1, uint64_t arg2, uint
 namespace ns_hkArray_hkgpMeshBase_Edge_hkContainerHeapAllocator_reserve {
 // Havok's heap allocator interface.  src: modding community (Buffout 4 PDB)
 class hkMemoryAllocator;
-
 
 
 // Havok's untyped array growth.  src: modding community (Buffout 4 PDB)

@@ -986,6 +986,7 @@ struct EquippedWeaponData {
     uint8_t unk00[0x78];
     BSSoundHandle slots[5];
     uint8_t bReverbSoundIsTail;
+    void StopLoopingFireSounds();
 };
 
 extern uint64_t BSSoundHandle_NullHandle;
@@ -996,29 +997,29 @@ extern "C" void BSSoundHandle_Stop(BSSoundHandle* slot);
 extern "C" void BSSoundHandle_Play(BSSoundHandle* slot);
 extern "C" void BSSoundHandle_FadeOutAndRelease(BSSoundHandle* slot, uint32_t count);
 
-void EquippedWeaponData_StopLoopingFireSounds(EquippedWeaponData* object)
+void EquippedWeaponData::StopLoopingFireSounds()
 {
-    if (!BSSoundHandle_IsPlaying(&object->slots[0]))
+    if (!BSSoundHandle_IsPlaying(&slots[0]))
         return;
-    if (!BSSoundHandle_GetLoopType(&object->slots[0]))
+    if (!BSSoundHandle_GetLoopType(&slots[0]))
         return;
-    BSSoundHandle_Stop(&object->slots[0]);
+    BSSoundHandle_Stop(&slots[0]);
 
-    object->slots[0].iSoundID = 0xffffffff;
-    object->slots[0].bAssumeSuccess = 0x0; object->slots[0].eState = 0x0;
+    slots[0].iSoundID = 0xffffffff;
+    slots[0].bAssumeSuccess = 0x0; slots[0].eState = 0x0;
 
     uint64_t global = BSSoundHandle_NullHandle;
-    BSSoundHandle* slot = &object->slots[1];
+    BSSoundHandle* slot = &slots[1];
 
     if ((uint32_t)global == slot->iSoundID)
         return;
 
-    if (object->bReverbSoundIsTail)
+    if (bReverbSoundIsTail)
     {
-        if ((uint32_t)global != object->slots[3].iSoundID)
-            BSSoundHandle_FadeOutAndRelease(&object->slots[3], 500);
+        if ((uint32_t)global != slots[3].iSoundID)
+            BSSoundHandle_FadeOutAndRelease(&slots[3], 500);
         BSSoundHandle_Play(slot);
-        object->slots[3] = *slot;
+        slots[3] = *slot;
     }
     else
     {
@@ -3848,14 +3849,15 @@ struct MiddleHighProcessData {
 struct AIProcess {
     uint8_t unk00[8];
     MiddleHighProcessData* pMiddleHigh;
+    void SetupSubgraphData(void* arg, IAnimationStanceData** source);
 };
 
 bool AnimationStanceDataSingleton_GetStanceDataForSubgraph(IAnimationStanceData** source, IAnimationStanceData** out);
 void AIProcess_GenerateStanceData(AIProcess* owner, void* arg);
 
-void AIProcess_SetupSubgraphData(AIProcess* owner, void* arg, IAnimationStanceData** source)
+void AIProcess::SetupSubgraphData(void* arg, IAnimationStanceData** source)
 {
-    MiddleHighProcessData* holder = owner->pMiddleHigh;
+    MiddleHighProcessData* holder = pMiddleHigh;
     if (holder == 0)
         return;
 
@@ -3866,7 +3868,7 @@ void AIProcess_SetupSubgraphData(AIProcess* owner, void* arg, IAnimationStanceDa
 
     if (*source != 0 && AnimationStanceDataSingleton_GetStanceDataForSubgraph(source, &saved))
     {
-        MiddleHighProcessData* current = owner->pMiddleHigh;
+        MiddleHighProcessData* current = pMiddleHigh;
         IAnimationStanceData* previous = current->spStanceData;
         IAnimationStanceData* incoming = saved;
         if (incoming != previous)
@@ -3880,7 +3882,7 @@ void AIProcess_SetupSubgraphData(AIProcess* owner, void* arg, IAnimationStanceDa
     }
     else
     {
-        MiddleHighProcessData* current = owner->pMiddleHigh;
+        MiddleHighProcessData* current = pMiddleHigh;
         IAnimationStanceData* previous = current->spStanceData;
         if (previous != 0)
         {
@@ -3890,8 +3892,8 @@ void AIProcess_SetupSubgraphData(AIProcess* owner, void* arg, IAnimationStanceDa
         }
     }
 
-    if (original != owner->pMiddleHigh->spStanceData)
-        AIProcess_GenerateStanceData(owner, arg);
+    if (original != pMiddleHigh->spStanceData)
+        AIProcess_GenerateStanceData(this, arg);
 
     if (original != 0 && _InterlockedDecrement(reinterpret_cast<long*>(&original->uiRefCount)) == 0)
         original->unk00(1);
@@ -13841,7 +13843,6 @@ class IAnimationGraphManagerHolder {
 public:
     virtual ~IAnimationGraphManagerHolder();
 };
-
 
 
 struct BSActiveGraphIfInactiveEvent;

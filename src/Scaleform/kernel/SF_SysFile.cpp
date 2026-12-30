@@ -808,22 +808,23 @@ struct SysFile {
             Scaleform_RefCountImpl_Release(pFile);
         pFile = value;
     }
+    bool Open(void* source, int flags, int mode);
 };
 
 // Loads the object; with flag 0x20 the result is wrapped in a 0x38-byte holder. On failure an empty
 // placeholder is stored and false returned.
-bool Scaleform_SysFile_Open(SysFile* self, void* source, int flags, int mode)
+bool SysFile::Open(void* source, int flags, int mode)
 {
-    self->Set(Scaleform_FileFILEOpen(source, flags, mode));
-    if (self->pFile && self->pFile->IsValid()) {
+    Set(Scaleform_FileFILEOpen(source, flags, mode));
+    if (pFile && pFile->IsValid()) {
         if (flags & 0x20) {
             void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x38, 0);
-            self->Set(memory ? Scaleform_BufferedFile_ctor_File(memory, self->pFile) : 0);
+            Set(memory ? Scaleform_BufferedFile_ctor_File(memory, pFile) : 0);
         }
         return true;
     }
     void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0x10, 0);
-    self->Set(memory ? (File*)new (memory) EmptyRefCounted : 0);
+    Set(memory ? (File*)new (memory) EmptyRefCounted : 0);
     return false;
 }
 }   // namespace ns_Scaleform_SysFile_Open

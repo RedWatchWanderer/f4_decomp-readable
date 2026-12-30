@@ -788,8 +788,6 @@ struct EngineGlobals {
 };
 
 
-
-
 struct BSSceneGraph {
     uint8_t unknown00[0x140];
     NiPointer<NiCamera> unk140;
@@ -2053,6 +2051,7 @@ struct Main {
     uint8_t bResetGame;
     uint8_t bFullReset;
     uint8_t bGameActive;
+    void SetActive(bool value);
 };
 
 struct BSInputDeviceManager {
@@ -2086,7 +2085,7 @@ void BSTimer_Disable(uint64_t* counter);
 void PlayerControls_ForceReleaseHeldStateHandlers(void* target);
 void PlayerControls_SetupHeldStatesForForceRelease(void* target);
 
-void Main_SetActive(Main* output, bool value)
+void Main::SetActive(bool value)
 {
     uint8_t enable = bAlwaysActive_uValue_str != 0 ? 1 : value;
 
@@ -2116,7 +2115,7 @@ void Main_SetActive(Main* output, bool value)
         BSTimer_Disable(&appTimer);
     }
 
-    output->bGameActive = enable;
+    bGameActive = enable;
 }
 }   // namespace ns_Main_SetActive
 

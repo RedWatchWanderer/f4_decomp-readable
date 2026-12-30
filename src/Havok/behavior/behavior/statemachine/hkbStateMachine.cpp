@@ -274,14 +274,6 @@ typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 
 
-
-
-
-
-
-
-
-
 class hkbNodeInfo;
 class hkbGeneratorSyncInfo;
 class hkbEventPayload;
@@ -324,7 +316,6 @@ public:
     hkbGeneratorSyncInfo* m_syncInfo;
     char m_pad[4]; // the Havok header's own member
 };
-
 
 
 class hkbStateMachine : public hkbGenerator
@@ -1062,8 +1053,6 @@ void hkbStateMachine::getActiveVariablesSpecial(hkPointerMap<int, bool, hkContai
 // @f4 0x14189a130
 namespace ns_hkbStateMachine_generate {
 // src: PC_PDB_2019 0x14189a130
-
-
 
 
 class hkbStateMachine
@@ -2989,7 +2978,6 @@ class hkbGenerator : public hkbNode
 };
 
 
-
 class hkbStateMachine : public hkbGenerator
 {
     class EventPropertyArray;
@@ -3094,12 +3082,6 @@ typedef unsigned __int64 hkUlong;
 class hkMemoryAllocator;
 
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
-
-
-
-
-
-
 
 
 class hkbStateMachine
@@ -4515,19 +4497,20 @@ struct hkbStateMachine {
     int32_t m_states_m_size;
     uint32_t m_states_m_capacityAndFlags;
     void* m_wildcardTransitions;
+    void removeTransitionsToState(int mode);
 };
 
 void hkbStateMachine_removeTransitionsToState_TransitionInfoArray(uint32_t mode, void* target);
 
-void hkbStateMachine_removeTransitionsToState(hkbStateMachine* owner, int mode)
+void hkbStateMachine::removeTransitionsToState(int mode)
 {
-    for (int32_t i = 0; i < owner->m_states_m_size; ++i) {
-        StateInfo* entry = owner->m_states_m_data[i];
+    for (int32_t i = 0; i < m_states_m_size; ++i) {
+        StateInfo* entry = m_states_m_data[i];
         hkbStateMachine_removeTransitionsToState_TransitionInfoArray(mode, entry->target);
     }
 
-    if (owner->m_wildcardTransitions != 0)
-        hkbStateMachine_removeTransitionsToState_TransitionInfoArray(mode, owner->m_wildcardTransitions);
+    if (m_wildcardTransitions != 0)
+        hkbStateMachine_removeTransitionsToState_TransitionInfoArray(mode, m_wildcardTransitions);
 }
 }   // namespace ns_hkbStateMachine_removeTransitionsToState
 
@@ -4825,18 +4808,19 @@ struct hkbStateMachine
     char second110[0x10];
     char pad120[0x24];
     uint16_t m_sCurrentStateIndexAndEntered;
+    void updateTransitionIntervalsForTime(float value);
 };
 
 void hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray(hkbStateMachine* table, float value, void* entry, void* target);
 
-void hkbStateMachine_updateTransitionIntervalsForTime(hkbStateMachine* table, float value)
+void hkbStateMachine::updateTransitionIntervalsForTime(float value)
 {
-    uint16_t index = table->m_sCurrentStateIndexAndEntered >> 1;
-    StateInfo* entry = table->m_states_m_data[index];
-    hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray(table, value, entry->value50, table->first100);
+    uint16_t index = m_sCurrentStateIndexAndEntered >> 1;
+    StateInfo* entry = m_states_m_data[index];
+    hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray(this, value, entry->value50, first100);
 
-    if (table->m_wildcardTransitions != 0)
-        hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray(table, value, table->m_wildcardTransitions, table->second110);
+    if (m_wildcardTransitions != 0)
+        hkbStateMachine_updateTransitionIntervalsForTime_TransitionInfoArray(this, value, m_wildcardTransitions, second110);
 }
 }   // namespace ns_hkbStateMachine_updateTransitionIntervalsForTime
 
@@ -4924,18 +4908,19 @@ struct hkbStateMachine
     char payload110[0x10];
     char pad120[0x24];
     uint16_t m_sCurrentStateIndexAndEntered;
+    void updateTransitionIntervalsForEvent(int value);
 };
 
 void hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray(void* owner, int value, void* entry, void* target);
 
-void hkbStateMachine_updateTransitionIntervalsForEvent(hkbStateMachine* owner, int value)
+void hkbStateMachine::updateTransitionIntervalsForEvent(int value)
 {
-    uint32_t index = owner->m_sCurrentStateIndexAndEntered >> 1;
-    StateInfo* entry = owner->m_states_m_data[index];
-    hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray(owner, value, entry->value50, &owner->payload100);
+    uint32_t index = m_sCurrentStateIndexAndEntered >> 1;
+    StateInfo* entry = m_states_m_data[index];
+    hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray(this, value, entry->value50, &payload100);
 
-    if (owner->m_wildcardTransitions != 0)
-        hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray(owner, value, owner->m_wildcardTransitions, &owner->payload110);
+    if (m_wildcardTransitions != 0)
+        hkbStateMachine_updateTransitionIntervalsForEvent_TransitionInfoArray(this, value, m_wildcardTransitions, &payload110);
 }
 }   // namespace ns_hkbStateMachine_updateTransitionIntervalsForEvent
 
@@ -5129,7 +5114,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
 
 
 class hkbNode
@@ -5496,20 +5480,21 @@ struct hkbStateMachine
     void** m_states_m_data;
     uint8_t unk0d8[0x6c];
     uint16_t m_sCurrentStateIndexAndEntered;
+    void sendCurrentStateOnEnter(void* arg);
 };
 
 void hkbStateMachine_StateInfo_onEnter(void* element, void* arg, hkbStateMachine* self);
 
-void hkbStateMachine_sendCurrentStateOnEnter(hkbStateMachine* self, void* arg)
+void hkbStateMachine::sendCurrentStateOnEnter(void* arg)
 {
-    uint16_t flags = self->m_sCurrentStateIndexAndEntered;
+    uint16_t flags = m_sCurrentStateIndexAndEntered;
     if (flags & 1)
         return;
 
-    void** elements = self->m_states_m_data;
+    void** elements = m_states_m_data;
     uint64_t index = flags;
-    hkbStateMachine_StateInfo_onEnter(elements[index >> 1], arg, self);
-    self->m_sCurrentStateIndexAndEntered |= 1;
+    hkbStateMachine_StateInfo_onEnter(elements[index >> 1], arg, this);
+    m_sCurrentStateIndexAndEntered |= 1;
 }
 }   // namespace ns_hkbStateMachine_sendCurrentStateOnEnter
 
@@ -5521,17 +5506,18 @@ struct hkbStateMachine
     void** m_states_m_data;
     uint8_t unkd8[0x6c];
     uint16_t m_sCurrentStateIndexAndEntered;
+    void sendCurrentStateOnExit(void* arg);
 };
 
 void hkbStateMachine_StateInfo_onExit(void* entry, void* arg, hkbStateMachine* owner);
 
-void hkbStateMachine_sendCurrentStateOnExit(hkbStateMachine* owner, void* arg)
+void hkbStateMachine::sendCurrentStateOnExit(void* arg)
 {
-    uint16_t handle = owner->m_sCurrentStateIndexAndEntered;
+    uint16_t handle = m_sCurrentStateIndexAndEntered;
     if (handle & 1) {
-        void* entry = owner->m_states_m_data[static_cast<size_t>(handle) >> 1];
-        hkbStateMachine_StateInfo_onExit(entry, arg, owner);
-        owner->m_sCurrentStateIndexAndEntered &= 0xfffe;
+        void* entry = m_states_m_data[static_cast<size_t>(handle) >> 1];
+        hkbStateMachine_StateInfo_onExit(entry, arg, this);
+        m_sCurrentStateIndexAndEntered &= 0xfffe;
     }
 }
 }   // namespace ns_hkbStateMachine_sendCurrentStateOnExit
@@ -5641,7 +5627,6 @@ void hkArrayUtil::constructWithCopy<hkbEventProperty>(hkbEventProperty* t, int n
 namespace ns_hkbBehaviorGraph_copySyncInfo_1_1 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
-
 
 
 class hkbGeneratorSyncInfo
@@ -5875,7 +5860,6 @@ hkLocalPointerMap<hkbStateMachine::TransitionInfo*, int, hkContainerHeapAllocato
 // @f4 0x1418a1560
 namespace ns_hkbEventProperty_ctor_hkbEventBase {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
-
 
 
 template <class T>
@@ -6443,11 +6427,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 void* hkPointerMap_int_int_hkContainerHeapAllocator_operator_new()
@@ -6620,9 +6600,7 @@ namespace ns_hkbEventProperty_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -6882,11 +6860,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 extern void hkbStateMachine_EventPropertyArray_dtor(hkReferencedObject* self);
@@ -6994,10 +6968,6 @@ namespace ns_hkbEventProperty_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // hkMemoryRouter::s_memoryRouter (TLS slot of the thread's router)
-
-
-
-
 
 
 // src: Havok (hkbEventBase / hkbEventProperty)
@@ -7279,8 +7249,6 @@ void hkArrayBase<hkbStateMachine::TransitionInfo>::_clearAndDeallocate(hkMemoryA
 namespace ns_hkArrayBase_hkbEventProperty_clearAndDeallocate {
 
 
-
-
 // class key unknown (no RTTI)
 class hkbEventProperty {
 public:
@@ -7294,7 +7262,6 @@ template <int VALUE>
 struct TraitBool {
 };
 }
-
 
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
@@ -7868,8 +7835,6 @@ public:
 };
 
 
-
-
 // class key unknown (no RTTI)
 class hkbEventProperty {
 public:
@@ -7883,7 +7848,6 @@ template <int VALUE>
 struct TraitBool {
 };
 }
-
 
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
@@ -8110,7 +8074,6 @@ void Arr::Clear() {
 // @f4 0x1418a33e0
 namespace ns_hkArray_hkbEventProperty_hkContainerHeapAllocator_clearAndDeallocate {
 typedef volatile long hkAtomicCount;
-
 
 
 class hkMemoryAllocator {

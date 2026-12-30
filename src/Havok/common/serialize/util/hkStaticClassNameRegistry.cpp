@@ -158,16 +158,17 @@ struct hkStaticClassNameRegistry
     void* m_classes; // +0x18
     int m_classVersion; // +0x20
     int m_ready; // +0x24
+    void checkIfReady();
 };
 
 void hkVersionUtil_recomputeClassMemberOffsets(void*, int);
 
-void hkStaticClassNameRegistry_checkIfReady(hkStaticClassNameRegistry* apArg1)
+void hkStaticClassNameRegistry::checkIfReady()
 {
-    if (apArg1->m_ready == 0)
+    if (m_ready == 0)
     {
-        hkVersionUtil_recomputeClassMemberOffsets(apArg1->m_classes, apArg1->m_classVersion);
-        apArg1->m_ready = 1;
+        hkVersionUtil_recomputeClassMemberOffsets(m_classes, m_classVersion);
+        m_ready = 1;
     }
 }
 }   // namespace ns_hkStaticClassNameRegistry_checkIfReady

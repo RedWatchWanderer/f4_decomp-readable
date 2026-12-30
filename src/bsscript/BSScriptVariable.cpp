@@ -596,6 +596,7 @@ struct Variable {
     uint32_t VarType_uData_eRawType;   // 0x00
     uint32_t pad004;
     void* uiValue;   // 0x08
+    void ClearRefVariables();
 };
 
 // Resolves the descriptor's kind.  src: reasoned name
@@ -621,10 +622,10 @@ struct TempDescriptor {
 
 // Processes the descriptor's kind and, for the six-kind case, resolves the source block
 // through a temporary descriptor.  src: reasoned name
-void BSScript_Variable_ClearRefVariables(Variable* self)
+void Variable::ClearRefVariables()
 {
-    int32_t kind = BSScript_TypeInfo_GetRawType(self);
-    uint32_t VarType_uData_eRawType = self->VarType_uData_eRawType;
+    int32_t kind = BSScript_TypeInfo_GetRawType(this);
+    uint32_t VarType_uData_eRawType = this->VarType_uData_eRawType;
 
     if ((uint32_t)(VarType_uData_eRawType - 0xb) <= 6)
         goto cleanup;
@@ -638,8 +639,8 @@ void BSScript_Variable_ClearRefVariables(Variable* self)
 
     {
         void* selected;
-        if (BSScript_TypeInfo_GetRawType(self) == 6 && self->uiValue != NULL)
-            selected = self->uiValue;
+        if (BSScript_TypeInfo_GetRawType(this) == 6 && uiValue != NULL)
+            selected = uiValue;
         else
             selected = InvalidVarValueC;
 
@@ -649,13 +650,13 @@ void BSScript_Variable_ClearRefVariables(Variable* self)
         local.pointer = NULL;
 
         BSScript_Variable_Assign((Variable*)&local, selected);
-        BSScript_Variable_ClearRefVariables((Variable*)&local);
+        ((Variable*)&local)->ClearRefVariables();
         BSScript_Variable_Cleanup((Variable*)&local);
     }
     return;
 
 cleanup:
-    BSScript_Variable_Cleanup(self);
+    BSScript_Variable_Cleanup(this);
 }
 }   // namespace ns_BSScript_Variable_ClearRefVariables
 

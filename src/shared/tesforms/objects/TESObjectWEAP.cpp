@@ -796,6 +796,8 @@ public:
 	char pada0[0x10];
 	Memberb0_Object kb0;
 	Memberb8_Object kb8;
+public:
+    void Clear();
 };
 
 class BGSAimModel
@@ -821,38 +823,38 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 void BGSTypedFormValuePair_Clear(void*);
 
-void TESObjectWEAP_InstanceData_Clear(InstanceData* apThis)
+void InstanceData::Clear()
 {
-	unsigned __int64 u982 = apThis->u98;
+	unsigned __int64 u982 = u98;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)u982, false);
-	apThis->u98 = 0;
-	apThis->V2();
-	apThis->V8();
-	apThis->V5();
-	BGSAimModel* p882 = apThis->p88;
+	u98 = 0;
+	V2();
+	V8();
+	V5();
+	BGSAimModel* p882 = p88;
 	if (p882)
 	{
 	if (((unsigned char)(p882->iFormFlags >> 0xe) & 1))
 	{
 	p882->V0(1);
-	apThis->p88 = 0;
+	p88 = 0;
 	}
 	}
-	BGSZoomData* p902 = apThis->p90;
+	BGSZoomData* p902 = p90;
 	if (p902)
 	{
 	if (((unsigned char)(p902->iFormFlags >> 0xe) & 1))
 	{
 	p902->V0(1);
-	apThis->p90 = 0;
+	p90 = 0;
 	}
 	}
-	BGSTypedFormValuePair_Clear(&apThis->kb0);
-	BGSTypedFormValuePair_Clear(&apThis->kb8);
+	BGSTypedFormValuePair_Clear(&kb0);
+	BGSTypedFormValuePair_Clear(&kb8);
 }
 }   // namespace ns_TESObjectWEAP_InstanceData_Clear
 
@@ -1141,7 +1143,6 @@ void BSTArrayBase_ctor(BSTArrayBase* arrayBase);                          // BST
 template <class T, class Allocator = BSTArrayHeapAllocator>
 struct BSTArray : Allocator, BSTArrayBase {
 };
-
 
 
 // src: PDB 1.10.155
@@ -1785,34 +1786,35 @@ struct Data {
     unsigned char otherWeaponStats[0x44];
     FormLink<ActorValueInfo> skill;
     FormLink<ActorValueInfo> resistance;
+    void Init(TESForm* owner);
 };
 
 // Normalize weapon data and resolve the file-local references in the instance.
-void TESObjectWEAP_Data_Init(Data* weapon, TESForm* owner)
+void Data::Init(TESForm* owner)
 {
-    if (weapon->speed <= 0) weapon->speed = 1;
-    if (weapon->reloadSpeed <= 0) weapon->reloadSpeed = 1;
-    if (weapon->attackDelay < 0) weapon->attackDelay = 0;
-    if (weapon->reach <= 0) weapon->reach = 1;
+    if (speed <= 0) speed = 1;
+    if (reloadSpeed <= 0) reloadSpeed = 1;
+    if (attackDelay < 0) attackDelay = 0;
+    if (reach <= 0) reach = 1;
     uint32_t formId;
-    weapon->ammo.Resolve(owner, formId);
-    weapon->npcAmmoList.Resolve(owner, formId);
-    weapon->attackSound.Resolve(owner, formId);
-    weapon->firstPersonAttackSound.Resolve(owner, formId);
-    weapon->attackLoopSound.Resolve(owner, formId);
-    weapon->failedAttackSound.Resolve(owner, formId);
-    weapon->idleSound.Resolve(owner, formId);
-    weapon->equipSound.Resolve(owner, formId);
-    weapon->unequipSound.Resolve(owner, formId);
-    weapon->fastEquipSound.Resolve(owner, formId);
-    weapon->spellEffect.Resolve(owner, formId);
-    weapon->impactData.Resolve(owner, formId);
-    weapon->aimModel.Resolve(owner, formId);
-    weapon->zoomData.Resolve(owner, formId);
-    if (weapon->skill.form) weapon->skill.Resolve(owner, formId);
-    if (weapon->resistance.form) weapon->resistance.Resolve(owner, formId);
-    if (weapon->rangedData && weapon->rangedData->projectile.form)
-        weapon->rangedData->projectile.Resolve(owner, formId);
+    ammo.Resolve(owner, formId);
+    npcAmmoList.Resolve(owner, formId);
+    attackSound.Resolve(owner, formId);
+    firstPersonAttackSound.Resolve(owner, formId);
+    attackLoopSound.Resolve(owner, formId);
+    failedAttackSound.Resolve(owner, formId);
+    idleSound.Resolve(owner, formId);
+    equipSound.Resolve(owner, formId);
+    unequipSound.Resolve(owner, formId);
+    fastEquipSound.Resolve(owner, formId);
+    spellEffect.Resolve(owner, formId);
+    impactData.Resolve(owner, formId);
+    aimModel.Resolve(owner, formId);
+    zoomData.Resolve(owner, formId);
+    if (skill.form) skill.Resolve(owner, formId);
+    if (resistance.form) resistance.Resolve(owner, formId);
+    if (rangedData && rangedData->projectile.form)
+        rangedData->projectile.Resolve(owner, formId);
 }
 }   // namespace ns_TESObjectWEAP_Data_Init
 
@@ -1840,18 +1842,6 @@ public:
     BGSMod::Template::Items objectTemplate;   // 0x30
     uint64_t unk50, unk58, unk60;
 };
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 // The first part of the class: up to the components this function returns.
@@ -4457,12 +4447,6 @@ public:
     uint64_t PreviewTransform_pTransform;
     uint64_t SoundTagComponent;
 };
-
-
-
-
-
-
 
 
 class BGSPreloadable : public BaseFormComponent
@@ -13312,7 +13296,6 @@ enum ENUM_FORM_ID
 };
 
 
-
 // src: PDB 1.10.155 (class TESBoundObject: the base and the size, 0x68)
 class TESBoundObject : public TESForm
 {
@@ -13799,7 +13782,6 @@ enum BSVisitControl
     kStop = 1,
 };
 }
-
 
 
 typedef BSTSmartPointer<::BSConnectPoint::Parent, ::BSTSmartPointerIntrusiveRefCount> ConnectPointParentPtr;
@@ -14718,8 +14700,6 @@ struct AllocatorFunctorStorage {
 };
 
 }  // namespace
-
-
 
 
 // BSTArray<IKeywordFormBase const *,BSScrapArrayAllocator>::Add<TESRace *>  src: PDB 1.10.155
@@ -15779,7 +15759,6 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 
-
 // A BSTArrayAllocatorFunctor<BSScrapArrayAllocator>, its vtable set by hand.
 struct Unknown_Functor {
     const void* const* vtable;
@@ -15827,7 +15806,6 @@ inline void Unknown_Visit(const Unknown_Lambda& arFunc, const BGSKeyword* apKeyw
         arFunc.rKeywords.Add(apKeyword);
     }
 }
-
 
 
 // src: PC_PDB_2019 BGSKeywordForm
@@ -16083,8 +16061,6 @@ int TESLeveledList_ForEachNonListFormRecursive_lambda_0f2050cf(TESLeveledList* t
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_BSConnectPoint_ForEachParent_lambda_29ed50ab {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-
 
 
 template<class T>
@@ -18494,8 +18470,6 @@ uint32_t BSTArray_BSTEventSink_WeaponFiredEvent_BSTArrayHeapAllocator_Add(Pointe
 // @f4 0x140358fd0
 namespace ns_BSTArray_TESObjectWEAP_BSScrapArrayAllocator_Add {
 uint32_t BSTArrayBase_AddUninitialized( void* base, void* functor, uint32_t capacity, uint32_t elemSize );
-
-
 
 
 template <class T>

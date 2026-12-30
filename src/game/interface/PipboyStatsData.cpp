@@ -1151,15 +1151,16 @@ struct PipboyStatsData {
   char groupState[8];
   ValueMap<void *> groupMap;
   ValueMap<ActiveEffect *> effectMap;
+    void RemoveEffect(ActiveEffect *const &effect);
 };
 // src: STRING Effects, removal from a grouped Pip-Boy effect list.
-void PipboyStatsData_RemoveEffect(PipboyStatsData *list, ActiveEffect *const &effect) {
+void PipboyStatsData::RemoveEffect(ActiveEffect *const &effect) {
   PipboyValue *value = 0;
-  list->effectMap.find(effect, value);
+  effectMap.find(effect, value);
   if (value) {
     void *key = effect->source;
     PipboyValue *group = 0;
-    list->groupMap.find(key, group);
+    groupMap.find(key, group);
     if (group) {
       PipboyArray *children = group->PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyStatsData_ActiveEffectsArrayKeySC);
       for (unsigned i = 0; i < children->GetSize(); ++i)
@@ -1168,45 +1169,45 @@ void PipboyStatsData_RemoveEffect(PipboyStatsData *list, ActiveEffect *const &ef
           break;
         }
       if (!children->GetSize()) {
-        for (unsigned i = 0; i < list->pActiveEffectsArray->GetSize(); ++i)
-          if (list->pActiveEffectsArray->items[i] == group) {
-            list->pActiveEffectsArray->RemoveElement(i);
+        for (unsigned i = 0; i < pActiveEffectsArray->GetSize(); ++i)
+          if (pActiveEffectsArray->items[i] == group) {
+            pActiveEffectsArray->RemoveElement(i);
             break;
           }
         do {
           void *key = effect->source;
-          unsigned h = list->groupMap.hash(key);
-          if (!list->groupMap.entries)
+          unsigned h = groupMap.hash(key);
+          if (!groupMap.entries)
             break;
           ValueMap<void *>::Entry *e =
-              list->groupMap.entries + (h & (list->groupMap.capacity - 1));
+              groupMap.entries + (h & (groupMap.capacity - 1));
           if (!e->next)
             break;
           ValueMap<void *>::Entry *prev = 0;
           do {
             if (e->key == key) {
               ValueMap<void *>::Entry *next = e->next;
-              if (next == list->groupMap.sentinel) {
+              if (next == groupMap.sentinel) {
                 if (prev)
-                  prev->next = list->groupMap.sentinel;
+                  prev->next = groupMap.sentinel;
                 e->next = 0;
               } else {
                 e->next = 0;
                 memcpy_s(e, sizeof(*e), next, sizeof(*e));
                 next->next = 0;
               }
-              ++list->groupMap.freeCount;
+              ++groupMap.freeCount;
               break;
             }
             prev = e;
             e = e->next;
-          } while (e != list->groupMap.sentinel);
+          } while (e != groupMap.sentinel);
         } while (false);
       }
     }
-    unsigned hash = list->effectMap.hash(effect);
+    unsigned hash = effectMap.hash(effect);
     Visitor visit = {&value};
-    list->effectMap.BSTScatterTableKernel_ConditionalRemoveAt_ActiveEffect(list->effectMap.entries, hash, effect, visit);
+    effectMap.BSTScatterTableKernel_ConditionalRemoveAt_ActiveEffect(effectMap.entries, hash, effect, visit);
   }
 }
 }   // namespace ns_PipboyStatsData_RemoveEffect

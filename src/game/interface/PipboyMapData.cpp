@@ -2094,6 +2094,7 @@ class PipboyObject;
 struct PipboyMapData {
     uint8_t pad000[0x230];
     PipboyObject*   pLocalMapExtents;  // +0x230
+    void UpdateLocalMapExtents();
 };
 
 extern "C" void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3* c, NiPoint3* b, NiPoint3* a);
@@ -2101,7 +2102,7 @@ extern "C" void PipboyMapData_UpdateMapExtents(PipboyMapData* self, void* target
 
 // Projects the three helper points to 2D and forwards them.
 // src: reasoned name
-void PipboyMapData_UpdateLocalMapExtents(PipboyMapData* self)
+void PipboyMapData::UpdateLocalMapExtents()
 {
     NiPoint3 a, b, c;
     nsPipboy_LocalMap_GetLocalMapCameraExtents(&c, &b, &a);
@@ -2110,7 +2111,7 @@ void PipboyMapData_UpdateLocalMapExtents(PipboyMapData* self)
     NiPoint2 pb = { b.x, b.y };
     NiPoint2 pc = { c.x, c.y };
 
-    PipboyMapData_UpdateMapExtents(self, self->pLocalMapExtents, &pc, &pb, &pa);
+    PipboyMapData_UpdateMapExtents(this, pLocalMapExtents, &pc, &pb, &pa);
 }
 }   // namespace ns_PipboyMapData_UpdateLocalMapExtents
 
@@ -7218,7 +7219,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
     BSEventNotifyControl_Stop = 1
 };
-
 
 
 struct PlayerUpdateEvent;

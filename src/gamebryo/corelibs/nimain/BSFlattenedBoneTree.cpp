@@ -91,7 +91,6 @@ bool NiAVObject::BSFlattenedBoneTree_GetBoneByTransform(void* value, BSFlattened
 namespace ns_BSFlattenedBoneTree_GetBoneByName {
 
 
-
 // src: PC_PDB_2019 (NiAVObject, reduced)
 class NiAVObject : public NiRefObject
 {
@@ -719,9 +718,6 @@ class NiNode;
 class FlattenedBone;
 
 
-
-
-
 // NiNode: adds children list
 class NiNode : public NiAVObject {
 public:
@@ -1135,24 +1131,25 @@ struct BSFlattenedBoneTree {
     int32_t iBoneCount;
     uint32_t iExpandedBoneCount;
     FlattenedBone* pBoneA;
+    void AttachDeferredNodes();
 };
 
 Target* BSFlattenedBoneTree_GetOrCreateBoneNode_int(BSFlattenedBoneTree* owner, int id, uint8_t* flag);
 
-void BSFlattenedBoneTree_AttachDeferredNodes(BSFlattenedBoneTree* owner)
+void BSFlattenedBoneTree::AttachDeferredNodes()
 {
-    if ((uint8_t)(owner->m_uFlags >> 50) & 1) {
+    if ((uint8_t)(m_uFlags >> 50) & 1) {
         uint8_t flag = 0;
-        for (int i = 0; i < owner->iBoneCount; i++) {
-            FlattenedBone* entry = &owner->pBoneA[i];
+        for (int i = 0; i < iBoneCount; i++) {
+            FlattenedBone* entry = &pBoneA[i];
             if (entry->pending98) {
-                Target* target = BSFlattenedBoneTree_GetOrCreateBoneNode_int(owner, entry->id80, &flag);
+                Target* target = BSFlattenedBoneTree_GetOrCreateBoneNode_int(this, entry->id80, &flag);
                 if (target && entry->data88)
                     target->Apply(entry->data88, true);
                 entry->pending98 = 0;
             }
         }
-        owner->m_uFlags &= ~(1ULL << 50);
+        m_uFlags &= ~(1ULL << 50);
     }
 }
 }   // namespace ns_BSFlattenedBoneTree_AttachDeferredNodes
@@ -2091,8 +2088,6 @@ class NiPointer {
 public:
     T* object;
 };
-
-
 
 
 // src: PC_PDB_2019, NiExtraDataContainer member symbols.

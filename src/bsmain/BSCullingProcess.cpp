@@ -187,27 +187,28 @@ struct BSCuller {
     second = 0;
     third = 0;
   }
+    int Add(NiAVObject *object, const NiBound &bound, int start);
 };
 bool BSPreCulledObjects_QEnabled();
-int BSCuller_Add(BSCuller *work, NiAVObject *object, const NiBound &bound,
+int BSCuller::Add(NiAVObject *object, const NiBound &bound,
                   int start) {
   int next = -1;
-  bool skip = BSPreCulledObjects_QEnabled() && !work->bIgnorePrecull;
+  bool skip = BSPreCulledObjects_QEnabled() && !bIgnorePrecull;
   if (start < 0) {
-    work->objects[work->count] = object;
-    work->putBound(bound);
-    work->finish(object->flagged() || skip);
+    objects[count] = object;
+    putBound(bound);
+    finish(object->flagged() || skip);
   }
   if (!skip && object->IsGeometry() && object->IsGeometry()->type == 15) {
     InstancedGeometry *geometry = static_cast<InstancedGeometry *>(object);
     unsigned i = start > 0 ? start : 0;
     for (; i < geometry->instanceCount; ++i) {
-      if (work->count >= 512)
+      if (count >= 512)
         break;
       const NiBound &instance = geometry->instances[i].bound;
-      work->objects[work->count] = 0;
-      work->putBound(instance);
-      work->finish(object->flagged());
+      objects[count] = 0;
+      putBound(instance);
+      finish(object->flagged());
     }
     if (i < geometry->instanceCount)
       next = i;
@@ -228,6 +229,7 @@ struct BSCuller
 	unsigned int uiSize;
 	char pad3a6c[0x3];
 	unsigned char bIgnorePrecull;
+    void Process(bool auiArg1);
 };
 
 struct BSCompoundFrustum
@@ -240,23 +242,23 @@ unsigned char BSPreCulledObjects_QEnabled();
 void BSCuller_ProcessCompoundFrustum(BSCuller*, unsigned int);
 void BSCuller_ProcessVectorFrustum(BSCuller*, unsigned int);
 
-void BSCuller_Process(BSCuller* apThis, bool auiArg1)
+void BSCuller::Process(bool auiArg1)
 {
-	if (apThis->uiSize > 0)
+	if (uiSize > 0)
 	{
 	unsigned char enabled = BSPreCulledObjects_QEnabled();
-	if (!(unsigned char)enabled || apThis->bIgnorePrecull)
+	if (!(unsigned char)enabled || bIgnorePrecull)
 	{
-	BSCompoundFrustum* p3a602 = apThis->pCompoundFrustum;
+	BSCompoundFrustum* p3a602 = pCompoundFrustum;
 	if (p3a602)
 	{
 	if (p3a602->iFreeOp)
 	{
-	BSCuller_ProcessCompoundFrustum(apThis, (unsigned char)((unsigned char)auiArg1));
+	BSCuller_ProcessCompoundFrustum(this, (unsigned char)((unsigned char)auiArg1));
 	return;
 	}
 	}
-	BSCuller_ProcessVectorFrustum(apThis, (unsigned char)((unsigned char)auiArg1));
+	BSCuller_ProcessVectorFrustum(this, (unsigned char)((unsigned char)auiArg1));
 	}
 	}
 }
@@ -6492,14 +6494,15 @@ struct BatchCull {
     uint32_t CullParamA_iSize;
     uint32_t pad4;
     void* BatchCompleteEvent;
+    void WaitBatch();
 };
-void CullingJob_BatchCull_WaitBatch(BatchCull* owner)
+void BatchCull::WaitBatch()
 {
-    if (owner->BatchParamA_iSize != 0) {
-        WaitForSingleObjectEx(owner->BatchCompleteEvent, 0xFFFFFFFF, 0);
-        QueueBlock* block = owner->BatchParamA_pBuffer;
+    if (BatchParamA_iSize != 0) {
+        WaitForSingleObjectEx(BatchCompleteEvent, 0xFFFFFFFF, 0);
+        QueueBlock* block = BatchParamA_pBuffer;
         if (block) {
-            uint32_t n = owner->BatchParamA_iSize;
+            uint32_t n = BatchParamA_iSize;
             if (n != 0) {
                 uint64_t remaining = n;
                 QueueEntry* entry = &block->entries[0];
@@ -6513,10 +6516,10 @@ void CullingJob_BatchCull_WaitBatch(BatchCull* owner)
                     entry = (QueueEntry*)((char*)entry + 0x68);
                 } while (--remaining);
             }
-            owner->BatchParamA_iSize = 0;
+            BatchParamA_iSize = 0;
         }
-        if (owner->CullParamA_pBuffer)
-            owner->CullParamA_iSize = 0;
+        if (CullParamA_pBuffer)
+            CullParamA_iSize = 0;
     }
 }
 }   // namespace ns_CullingJob_BatchCull_WaitBatch

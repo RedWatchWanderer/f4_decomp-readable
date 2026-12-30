@@ -1463,6 +1463,7 @@ struct PoolSlot {
 struct TreeText {
     uint8_t unk00[0x28];
     void* payload;
+    void SetBackgroundColor(unsigned long index);
 };
 
 extern "C" {
@@ -1470,9 +1471,9 @@ extern "C" {
     void Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(void* object);
 }
 
-void Scaleform_Render_TreeText_SetBackgroundColor_ulong(TreeText* node, unsigned long index)
+void TreeText::SetBackgroundColor(unsigned long index)
 {
-    int64_t address = (int64_t)node;
+    int64_t address = (int64_t)this;
     PageHeader* page = (PageHeader*)(address & 0xFFFFFFFFFFFFF000LL);
     int64_t offset = address - (int64_t)page - 0x38;
     int64_t slotIndex = offset / 0x38;
@@ -1481,11 +1482,11 @@ void Scaleform_Render_TreeText_SetBackgroundColor_ulong(TreeText* node, unsigned
     if (slot->counter != 0)
         *(uint32_t*)((uint8_t*)slot->counter + 0x13C) = index;
 
-    uint8_t* block = (uint8_t*)Scaleform_Render_ContextImpl_Entry_getWritableData(node, 0x400);
+    uint8_t* block = (uint8_t*)Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x400);
     block[0xA0] |= 1;
 
-    if (node->payload == 0)
-        Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(node);
+    if (payload == 0)
+        Scaleform_Render_ContextImpl_Entry_addToPropagateImpl(this);
 }
 }   // namespace ns_Scaleform_Render_TreeText_SetBackgroundColor_ulong
 

@@ -616,8 +616,6 @@ struct BSTSmartPointerIntrusiveRefCount {};
 class CombatPathingRequest {};
 
 
-
-
 template <class T>
 class BSScrapArray {
 public:
@@ -2078,7 +2076,6 @@ class BSTSmallArray : public BSTSmallArrayHeapAllocator<sizeof(T) * N>, public B
 };
 
 
-
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
     BSTSmallArray<BSVirtualPathingNode, 2> VirtualPathingNodes;
@@ -2435,7 +2432,6 @@ void CombatPathBuilderStandard_ValidateStartAndGoal(CombatPathBuilder* builder)
 // @f4 0x1411e5c80
 namespace ns_CombatPathBuilderStandard_BuildStraightPath {
 // src: PDB 1.10.155
-
 
 
 // src: PDB 1.10.155
@@ -3192,6 +3188,7 @@ struct CombatPathBuilderOpen
     uint64_t unk70;
     uint64_t unk78;
     CombatRayCastPath sub;
+    void ValidateStart(void* arg);
 };
 
 struct Holder
@@ -3219,11 +3216,11 @@ bool CombatRayCastPath_BuildPath_BSPathingLocation_BSScrapArray_BSNavmeshEdgeLoc
 void BSScrapArrayAllocator_Deallocate(void* local);
 void BSTArrayBase_dtor(void* holder);
 
-void CombatPathBuilderOpen_ValidateStart(CombatPathBuilderOpen* state, void* arg)
+void CombatPathBuilderOpen::ValidateStart(void* arg)
 {
-    if (state->status != 1)
+    if (status != 1)
     {
-        if (BSPathingLocation_HasNavMeshData(&state->field18, arg))
+        if (BSPathingLocation_HasNavMeshData(&field18, arg))
             return;
 
         Local local;
@@ -3232,14 +3229,14 @@ void CombatPathBuilderOpen_ValidateStart(CombatPathBuilderOpen* state, void* arg
         local.unk10 = 0;
         BSTArrayBase_ctor((BSTArrayBase*)&local.holder);
 
-        if (CombatPathBuilder_FindCloseEdges(state, &state->field18, fCombatPathingStartRayCastPathDistance_uValue_str, &local))
+        if (CombatPathBuilder_FindCloseEdges(this, &field18, fCombatPathingStartRayCastPathDistance_uValue_str, &local))
         {
-            bool ok = CombatRayCastPath_BuildPath_BSPathingLocation_BSScrapArray_BSNavmeshEdgeLocation(&state->sub, &state->field18, &local);
-            state->status = ok ? 1 : 3;
+            bool ok = CombatRayCastPath_BuildPath_BSPathingLocation_BSScrapArray_BSNavmeshEdgeLocation(&sub, &field18, &local);
+            status = ok ? 1 : 3;
         }
         else
         {
-            state->status = 5;
+            status = 5;
         }
 
         if (local.unk08 != 0)
@@ -3251,8 +3248,8 @@ void CombatPathBuilderOpen_ValidateStart(CombatPathBuilderOpen* state, void* arg
         return;
     }
 
-    if (!CombatRayCastPath_GetResult(&state->sub, &state->field18))
-        state->status = 5;
+    if (!CombatRayCastPath_GetResult(&sub, &field18))
+        status = 5;
 }
 }   // namespace ns_CombatPathBuilderOpen_ValidateStart
 
@@ -5914,8 +5911,6 @@ namespace ns_AStarSearch_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle_3_ctor 
 class BSNavmesh;
 
 
-
-
 class CombatNavmeshSearchNode {
     BSFastNavmeshTriLocation location;
     float cost;
@@ -8069,7 +8064,6 @@ void BSPathingNodeArrayScrap::DestructItems(uint32_t start, uint32_t count)
 namespace ns_AStarSearch_GetAStarNode {
 class CombatNavmeshSearchNode;
 struct BSFastNavmeshEdgeHandle;
-
 
 
 template <class TNode, class TEdge, int N>

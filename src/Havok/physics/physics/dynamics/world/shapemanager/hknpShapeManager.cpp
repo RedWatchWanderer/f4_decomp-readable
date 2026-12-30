@@ -1557,6 +1557,7 @@ struct MutableShapeInfo
 {
     uint64_t unk00;
     void* unk08;
+    void deinit();
 };
 
 struct Target
@@ -1577,14 +1578,14 @@ extern uint8_t hknpShapeManager_MutableShapeInfo_onShapeDestroyed;
 void hkSignal1_unsubscribe_uchar(void* target, void* out, void* owner, void* callback);
 void hkSignal0_unsubscribe(void* target, void* out, void* owner, void* callback);
 
-void hknpShapeManager_MutableShapeInfo_deinit(MutableShapeInfo* owner)
+void MutableShapeInfo::deinit()
 {
-    Target* target = (Target*)owner->unk08;
+    Target* target = (Target*)unk08;
     void* result = target->unk38();
     uint8_t local[8];
-    hkSignal1_unsubscribe_uchar(result, local, owner, &hknpShapeManager_MutableShapeInfo_onShapeMutated_address);
-    hkSignal0_unsubscribe((uint8_t*)result + 8, local, owner, &hknpShapeManager_MutableShapeInfo_onShapeDestroyed);
-    owner->unk08 = 0;
+    hkSignal1_unsubscribe_uchar(result, local, this, &hknpShapeManager_MutableShapeInfo_onShapeMutated_address);
+    hkSignal0_unsubscribe((uint8_t*)result + 8, local, this, &hknpShapeManager_MutableShapeInfo_onShapeDestroyed);
+    unk08 = 0;
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_deinit
 
@@ -1623,6 +1624,7 @@ struct hknpShapeManager;
 struct MutableShapeInfo
 {
     hknpShapeManager* m0; // +0x0
+    void* onShapeDestroyed();
 };
 
 struct hknpShapeManager
@@ -1633,11 +1635,11 @@ struct hknpShapeManager
 
 void hknpShapeManager_MutableShapeInfo_deinit(void*);
 
-void* hknpShapeManager_MutableShapeInfo_onShapeDestroyed(MutableShapeInfo* apArg1)
+void*MutableShapeInfo::onShapeDestroyed()
 {
-    hknpShapeManager_MutableShapeInfo_deinit(apArg1);
-    void* value = apArg1->m0;
-    apArg1->m0->m_isAnyShapeMutated = 1;
+    hknpShapeManager_MutableShapeInfo_deinit(this);
+    void* value = m0;
+    m0->m_isAnyShapeMutated = 1;
     return value;
 }
 }   // namespace ns_hknpShapeManager_MutableShapeInfo_onShapeDestroyed
@@ -1923,7 +1925,6 @@ namespace ns_hkSignal1_Slot_operator_delete_uchar {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
 
 
@@ -1940,7 +1941,6 @@ void hkSignal1_Slot_operator_delete_uchar(void* p)
 // @f4 0x141750890
 namespace ns_hkSignal0_Slot_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
 
 
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;

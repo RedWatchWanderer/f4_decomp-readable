@@ -694,7 +694,6 @@ void BSReadWriteLock_UnlockRead(void* lock);
 void BSReadWriteLock_LockForWrite(void* lock);
 
 
-
 class ExtraRandomTeleportMarker : public BSExtraData {};
 
 struct BaseExtraList
@@ -2736,14 +2735,15 @@ struct TESObjectREFR {
     uint32_t iFormFlags;
     uint8_t unk14[0xcc];
     TESBoundObject* data_pObjectReference;
+    void DamageObject(void* arg, float value, bool flag);
 };
 
 void* BGSDestructibleObjectForm_GetDestructionForm(void* handle);
 void BGSDestructibleObjectForm_DamageObject(void* object, TESObjectREFR* self, void* arg, float xmm3, uint8_t flag);
 
-void TESObjectREFR_DamageObject_ActorValueInfo(TESObjectREFR* self, void* arg, float value, bool flag)
+void TESObjectREFR::DamageObject(void* arg, float value, bool flag)
 {
-    uint32_t flags = self->iFormFlags;
+    uint32_t flags = iFormFlags;
     uint32_t high = flags;
     uint8_t bit24 = (uint8_t)(high >> 24);
     if (bit24 & 1)
@@ -2751,9 +2751,9 @@ void TESObjectREFR_DamageObject_ActorValueInfo(TESObjectREFR* self, void* arg, f
         uint8_t bit23 = (uint8_t)(flags >> 23);
         if (!(bit23 & 1) || flag)
         {
-            void* object = BGSDestructibleObjectForm_GetDestructionForm(self->data_pObjectReference);
+            void* object = BGSDestructibleObjectForm_GetDestructionForm(data_pObjectReference);
             if (object)
-                BGSDestructibleObjectForm_DamageObject(object, self, arg, value, flag);
+                BGSDestructibleObjectForm_DamageObject(object, this, arg, value, flag);
         }
     }
 }
@@ -5626,6 +5626,7 @@ struct TESObjectREFR
         typedef void (*SetFlag)(TESObjectREFR*, bool);
         reinterpret_cast<SetFlag>(vtable[slot])(this, altered);
     }
+    void SetRefPersists(bool disabled);
 };
 
 struct BSSpinLock
@@ -5698,21 +5699,21 @@ bool TESObjectCELL_GetPersistentCell(const TESObjectCELL* cell);
 void TESWorldSpace_AddPersistentRef(TESWorldSpace* world, TESObjectREFR* reference);
 void TESWorldSpace_RemovePersistentRef(TESWorldSpace* world, TESObjectREFR* reference);
 
-void TESObjectREFR_SetRefPersists(TESObjectREFR* reference, bool disabled)
+void TESObjectREFR::SetRefPersists(bool disabled)
 {
-    const TESObjectCELL* cell = reference->GetSaveParentCell();
-    TESForm_SetPersistentFlag(reference, disabled);
+    const TESObjectCELL* cell = GetSaveParentCell();
+    TESForm_SetPersistentFlag(this, disabled);
     if (disabled)
     {
         if (cell && !cell->IsInterior() && !TESObjectCELL_GetPersistentCell(cell))
         {
-            return TESWorldSpace_AddPersistentRef(cell->GetWorldSpace(), reference);
+            return TESWorldSpace_AddPersistentRef(cell->GetWorldSpace(), this);
         }
     }
     else if (cell && TESObjectCELL_GetPersistentCell(cell))
     {
-        TESWorldSpace_RemovePersistentRef(cell->GetWorldSpace(), reference);
-        reference->SetAltered(true);
+        TESWorldSpace_RemovePersistentRef(cell->GetWorldSpace(), this);
+        SetAltered(true);
     }
 }
 }   // namespace ns_TESObjectREFR_SetRefPersists
@@ -8989,6 +8990,7 @@ struct TESObjectREFR {
     KeywordSource src50;
     uint8_t pad58[0xa8];
     ExtraList* spExtraList;
+    void RemoveKeyword(const Keyword* kw);
 };
 
 void ExtraDataList_AddKeywordOverride(ExtraList* list, const Keyword& kw, bool flag);
@@ -8996,19 +8998,19 @@ bool ExtraDataList_GetKeywordOverride(ExtraList* list, const Keyword& kw, bool& 
 void ExtraDataList_RemoveKeywordOverride(ExtraList* list, const Keyword& kw);
 void TESObjectREFR_PostKeywordsModified(TESObjectREFR* ref);
 
-void TESObjectREFR_RemoveKeyword(TESObjectREFR* self, const Keyword* kw)
+void TESObjectREFR::RemoveKeyword(const Keyword* kw)
 {
     if (kw) {
-        if (self->src50.HasKeyword(kw, 0)) {
-            ExtraDataList_AddKeywordOverride(self->spExtraList, *kw, false);
-            self->MarkChanged(0x80000000);
+        if (src50.HasKeyword(kw, 0)) {
+            ExtraDataList_AddKeywordOverride(spExtraList, *kw, false);
+            MarkChanged(0x80000000);
         } else {
             bool v = false;
-            if (!ExtraDataList_GetKeywordOverride(self->spExtraList, *kw, v) || !v)
+            if (!ExtraDataList_GetKeywordOverride(spExtraList, *kw, v) || !v)
                 return;
-            ExtraDataList_RemoveKeywordOverride(self->spExtraList, *kw);
+            ExtraDataList_RemoveKeywordOverride(spExtraList, *kw);
         }
-        TESObjectREFR_PostKeywordsModified(self);
+        TESObjectREFR_PostKeywordsModified(this);
     }
 }
 }   // namespace ns_TESObjectREFR_RemoveKeyword
@@ -10294,6 +10296,8 @@ public:
     TESNPC* data_pObjectReference;
     uint8_t reserved[0x108 - 0xe8];
     uint16_t usRefScale;
+public:
+    float GetScale();
 };
 
 float TESNPC_GetHeight(TESNPC* form, TESObjectREFR* actor, void* weapon);
@@ -10301,12 +10305,12 @@ float TESNPC_GetHeight(TESNPC* form, TESObjectREFR* actor, void* weapon);
 extern const float real_3c23d70a;
 
 // Scales the actor's level by a constant, and by the form's modifier when it is of type 0x2d.
-float TESObjectREFR_GetScale(TESObjectREFR* actor)
+float TESObjectREFR::GetScale()
 {
-    float value = (float)actor->usRefScale * real_3c23d70a;
-    TESNPC* form = actor->data_pObjectReference;
+    float value = (float)usRefScale * real_3c23d70a;
+    TESNPC* form = data_pObjectReference;
     if (form && form->cFormType == 0x2d) {
-        value *= TESNPC_GetHeight(form, actor, actor->GetWeapon());
+        value *= TESNPC_GetHeight(form, this, GetWeapon());
     }
     return value;
 }
@@ -14248,6 +14252,7 @@ struct TESObjectREFR
     TESBoundObject* data_pObjectReference; // +0xe0
     TESObjectREFR(const TESObjectREFR& rhs_) : cFormType((&rhs_.cFormType)[0]) { memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pad1b, (&rhs_.pad1b)[0], sizeof(pad1b)); }
     TESObjectREFR() {}
+    void GetCalcLevel(void* apArg1);
 };
 
 struct Object2
@@ -14262,15 +14267,15 @@ void TESObjectREFR_GetCalcLevel_bool(void*, unsigned char);
 template<class T> inline T QLoad(const T& v) { return v;
 }
 
-void TESObjectREFR_GetCalcLevel(TESObjectREFR* apThis, void* apArg1)
+void TESObjectREFR::GetCalcLevel(void* apArg1)
 {
-    Object2* value = (((&apThis->cFormType)[0] == 0x41 ? apThis : 0) != 0) ? ((Object2*)QLoad(apThis->data_pObjectReference)) : 0;
+    Object2* value = (((&cFormType)[0] == 0x41 ? this : 0) != 0) ? ((Object2*)QLoad(data_pObjectReference)) : 0;
     if (value != 0)
     {
-        TESActorBaseData_GetLevel(&value->m68, apArg1, apThis);
+        TESActorBaseData_GetLevel(&value->m68, apArg1, this);
         return;
     }
-    TESObjectREFR_GetCalcLevel_bool(apThis, 1);
+    TESObjectREFR_GetCalcLevel_bool(this, 1);
 }
 }   // namespace ns_TESObjectREFR_GetCalcLevel
 
@@ -15398,7 +15403,6 @@ namespace ns_TESObjectREFR_PostRemoveWornObject {
 // Stand-in for the form half of the reference. The virtual entries are listed in
 // the order the game's TESForm base vtable holds them, so that AddChange sits at
 // slot 13 (byte offset 0x68 of the primary vtable).
-
 
 
 void TESObjectREFR_PostRemoveWornObject(TESForm* form)
@@ -17470,6 +17474,7 @@ struct TESObjectREFR
     unsigned char cFormType; // +0x1a
     uint8_t pad1b[0xc5];
     Object2* data_pObjectReference; // +0xe0
+    void AttachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* apRef3D);
 };
 
 struct Object2
@@ -17518,14 +17523,14 @@ void* BGSBodyPartData_GetBodyPart_BGSEquipSlot(void*, void*);
 void* TESRace_GetBodyPartData(void*, void*, void*);
 void* BSFixedString_QString(void*);
 
-void TESObjectREFR_AttachEmbeddedWeapon(TESObjectREFR* apThis, TESObjectWEAP* apWeapon, NiAVObject* apRef3D)
+void TESObjectREFR::AttachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* apRef3D)
 {
     void* value22 = 0;
     void* value23 = apRef3D;
     void* value24 = apWeapon;
-    if ((apThis->cFormType == 0x41 ? apThis : 0) != 0)
+    if ((cFormType == 0x41 ? this : 0) != 0)
     {
-        auto t1 = apThis->data_pObjectReference->m1b8;
+        auto t1 = data_pObjectReference->m1b8;
         void* result = TESRace_GetBodyPartData(t1, apWeapon, apRef3D);
         void* value18 = 0;
         void* value19 = apRef3D;
@@ -17594,6 +17599,7 @@ struct TESObjectREFR
     unsigned char cFormType;
     uint8_t pad1b[0xc5];
     Object2* data_pObjectReference;
+    void DetachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* apRef3D);
 };
 
 struct Object2
@@ -17646,13 +17652,13 @@ void* TESRace_GetBodyPartData(void*, void*, void*);
 void* BSFixedString_QString(void*);
 extern "C" __declspec(dllimport) int __cdecl atoi(char const*);
 
-void TESObjectREFR_DetachEmbeddedWeapon(TESObjectREFR* apThis, TESObjectWEAP* apWeapon, NiAVObject* apRef3D)
+void TESObjectREFR::DetachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* apRef3D)
 {
     unsigned char ucattachmentIndex;
     StackObj20 tmp3;
-    if ((apThis->cFormType == 0x41 ? apThis : 0) != 0)
+    if ((cFormType == 0x41 ? this : 0) != 0)
     {
-        void* hoist0 = apThis->data_pObjectReference->m1b8;
+        void* hoist0 = data_pObjectReference->m1b8;
         void* result = TESRace_GetBodyPartData(hoist0, apWeapon, apRef3D);
         if (result != 0 && apWeapon != 0 && apWeapon->pEmbeddedWeaponMod != 0 && apRef3D != 0)
         {
@@ -17678,7 +17684,7 @@ void TESObjectREFR_DetachEmbeddedWeapon(TESObjectREFR* apThis, TESObjectWEAP* ap
             }
             tmp3.m0 = &ucattachmentIndex;
             tmp3.m8 = &apWeapon;
-            tmp3.m10 = apThis;
+            tmp3.m10 = this;
             tmp3.m18 = &apRef3D;
             void* result7 = apRef3D->vf4();
             NiNode_ForEachChild_lambda_cbf364f3(result7, &tmp3);
@@ -18351,7 +18357,6 @@ namespace ns_TESObjectREFR_Get3D {
 // The object's 3D: this thread's override 3D when this is the thread's override reference, else the root node of
 // its loaded data, or none when it is not loaded.
 // Written after the matched Skyrim SE source of the same virtual (skyrim_decomp, CC0).
-
 
 
 struct LOADED_REF_DATA
@@ -20901,7 +20906,6 @@ extern "C" __declspec(thread) NiObjectNET* TESObjectREFR_pBackgroundLoading3D;
 extern "C" const float real_3f800000;
 
 
-
 // src: PDB 1.10.155
 struct LOADED_REF_DATA {
     char pad[8];
@@ -20981,9 +20985,6 @@ namespace ns_TESObjectREFR_TalkingSequenceUpdate {
 // TESObjectREFR::TalkingSequenceUpdate (Shared/TESForms/World/TESObjectREFR.cpp): drives the talking animation
 // sequence of a speaking reference, from the lip-sync phonemes of the playing line when its lip file is loaded,
 // otherwise by sweeping the sequence back and forth.
-
-
-
 
 
 // src: PC_PDB_2019 (LipSynchAnim, reduced)
@@ -23570,7 +23571,6 @@ namespace ns_TESObjectREFR_ApplyMovementDelta {
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 
 
-
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 public:
@@ -23578,13 +23578,6 @@ public:
     operator DirectX::XMVECTOR() const { return _mm_load_ps(&x); }
 
 };
-
-
-
-
-
-
-
 
 
 class BSActiveGraphIfInactiveEvent;
@@ -24734,7 +24727,6 @@ namespace DirectX {
 }
 
 
-
 // DEG_360: 360 degrees (bss, runtime-initialized).
 extern const float DEG_360_TESObjectREFR;
 
@@ -24840,18 +24832,9 @@ class TESFileArray;
 class BGSInventoryList;
 
 
-
-
-
-
-
-
-
-
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-
 
 
 class TESBoundObject : public TESForm
@@ -25821,7 +25804,6 @@ namespace ns_TESObjectREFR_RemoveWaterRefFromWaterSystem {
 // src: PC_PDB_2019 0x140410af0 (Shared/TESForms/World/TESObjectREFR.cpp)
 // TESObjectREFR::RemoveWaterRefFromWaterSystem: when this water reference's 3D was registered with the water system,
 // removes it from there, clears the registered flag and refreshes the pre-culled 3D map entry of the reference.
-
 
 
 // TESWaterSystem::pinstanceS
@@ -27052,7 +27034,6 @@ extern "C" void RefrAudioUtils_ControlParentedMarkers(void* self, uint8_t flag, 
 #pragma push_macro("BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS")
 namespace ns_RefrAudioUtils_InitRefrLoopingSound {
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
-
 
 
 namespace RefrAudioUtils

@@ -9495,13 +9495,14 @@ struct VM
     uint64_t unkc0;
     uint64_t unkc8;
     Object2 array;
+    void RegisterGlobalObject(void* value);
 };
 
 void Scaleform_ArrayDataBase_Reserve_GlobalObject(Object2* array, Object2* allocator, uint64_t newCapacity);
 
-void Scaleform_GFx_AS3_VM_RegisterGlobalObject(VM* object, void* value)
+void VM::RegisterGlobalObject(void* value)
 {
-    Object2* array = &object->array;
+    Object2* array = &this->array;
     uint64_t newSize = array->size + 1;
 
     if (newSize < array->size)
@@ -12729,14 +12730,15 @@ struct ASStringNode
 {
     char pad00[0x18];
     int count;
+    void Release();
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* self);
 
-void Scaleform_GFx_ASStringNode_Release(ASStringNode* self)
+void ASStringNode::Release()
 {
-    if (--self->count == 0)
-        Scaleform_GFx_ASStringNode_ReleaseNode(self);
+    if (--count == 0)
+        Scaleform_GFx_ASStringNode_ReleaseNode(this);
 }
 }   // namespace ns_Scaleform_GFx_ASStringNode_Release
 
@@ -12841,6 +12843,7 @@ struct Value
     WeakProxy* item;
     void* unk10;
     void* unk18;
+    void Release();
 };
 
 struct ScrapItemManager
@@ -12863,27 +12866,27 @@ struct ScrapItemManager
 extern MemoryManager* Scaleform_Memory_pGlobalHeap;
 extern "C" void Scaleform_GFx_AS3_Value_ReleaseInternal(Value* holder);
 
-void Scaleform_GFx_AS3_Value_Release(Value* holder)
+void Value::Release()
 {
-    uint32_t flags = holder->flags;
+    uint32_t flags = this->flags;
     int32_t low = (int32_t)(flags & 0x1f);
     if (low <= 9)
         return;
 
     if (((uint8_t)(flags >> 9) & 1) != 0)
     {
-        WeakProxy* item = holder->item;
+        WeakProxy* item = this->item;
         if (--item->refCount == 0)
             (*reinterpret_cast<ScrapItemManager**>(&Scaleform_Memory_pGlobalHeap))->unk60(item);
 
-        holder->item = 0;
-        holder->flags &= 0xfffffde0;
-        holder->unk10 = 0;
-        holder->unk18 = 0;
+        this->item = 0;
+        this->flags &= 0xfffffde0;
+        unk10 = 0;
+        unk18 = 0;
     }
     else
     {
-        return Scaleform_GFx_AS3_Value_ReleaseInternal(holder);
+        return Scaleform_GFx_AS3_Value_ReleaseInternal(this);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Value_Release

@@ -2205,19 +2205,20 @@ struct DisplayObjectBase
     virtual void unk00();
     virtual void unk08();
     virtual void* unk10();
+    void GetLevelMatrix(Transform* out);
 };
 
 void Scaleform_Render_Matrix2x4_float_Prepend(void* destination, void* source);
 
-void Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_Render(DisplayObjectBase* object, Transform* out)
+void DisplayObjectBase::GetLevelMatrix(Transform* out)
 {
-    void* child = *(void**)((uint8_t*)object + 0x38);
+    void* child = *(void**)((uint8_t*)this + 0x38);
 
     if (child != nullptr)
     {
-        Scaleform_GFx_DisplayObjectBase_GetLevelMatrix_Render((DisplayObjectBase*)child, out);
+        ((DisplayObjectBase*)child)->GetLevelMatrix(out);
 
-        void* result = object->unk10();
+        void* result = unk10();
         Scaleform_Render_Matrix2x4_float_Prepend(out, result);
         return;
     }

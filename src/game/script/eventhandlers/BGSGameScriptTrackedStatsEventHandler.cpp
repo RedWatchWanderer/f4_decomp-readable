@@ -926,6 +926,7 @@ struct StatsEventList
     void* Objects;
     uint8_t pad10[0x8];
     int count;
+    void DumpEventInformationToLog(void* apLinePrefix, void* apEvent, void* aObject, void* aScriptName, void* arLogger);
 };
 
 struct Entry
@@ -955,16 +956,16 @@ void BSScript_ICachedErrorMessage_dtor(void*);
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(void*, void*, unsigned int);
 bool BSScript_IsTypeOrParentType(void*, void*);
 
-void GameScript_Internal_StatsEventList_DumpEventInformationToLog(StatsEventList* apThis, void* apLinePrefix, void* apEvent, void* aObject, void* aScriptName, void* arLogger)
+void StatsEventList::DumpEventInformationToLog(void* apLinePrefix, void* apEvent, void* aObject, void* aScriptName, void* arLogger)
 {
     CachedErrorMessage msg;
     void* value = 0;
     void* objects = 0;
-    int count = apThis->count;
+    int count = this->count;
     int index = 0;
     if (count != 0)
     {
-        objects = apThis->Objects;
+        objects = Objects;
         index = count;
         value = (uint8_t*)objects + (((unsigned __int64)(uint32_t)index) << 4);
     }

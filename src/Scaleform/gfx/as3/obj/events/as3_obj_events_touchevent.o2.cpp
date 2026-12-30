@@ -15724,17 +15724,18 @@ struct TouchEvent
     uint64_t unk58;
     uint64_t unk60;
     InteractiveObject* ptr;
+    void relatedObjectGet(InteractiveObject** target);
 };
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(InteractiveObject* object);
 
-void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_relatedObjectGet_SPtr(TouchEvent* holder, InteractiveObject** target)
+void TouchEvent::relatedObjectGet(InteractiveObject** target)
 {
-    InteractiveObject* const* slot = &holder->ptr;
+    InteractiveObject* const* slot = &ptr;
     if (slot == target)
         return;
 
-    InteractiveObject* old = holder->ptr;
+    InteractiveObject* old = ptr;
     if (old != 0)
         old->RefCount = (old->RefCount + 1) & 0x8fbfffff;
 
@@ -15752,7 +15753,7 @@ void Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_relatedObjectGet_SPtr(Touc
         }
     }
 
-    *target = holder->ptr;
+    *target = ptr;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_TouchEvent_relatedObjectGet_SPtr
 

@@ -411,6 +411,7 @@ struct StructTypeInfo
     uint8_t   m_auGap58[0x08];
     MapEntry* m_pBuckets;       // +0x60
     uint32_t  m_uiState;        // +0x68
+    uint32_t GetVariableUserFlags(const uint64_t* pKey, bool bSkip);
 };
 
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* pOut, uint64_t uiKey, uint32_t uiSeed);
@@ -454,19 +455,19 @@ struct MapRecord
 
 // Looks the key up and returns the stride field of the record it names.
 // src: reasoned name
-uint32_t BSScript_StructTypeInfo_GetVariableUserFlags(StructTypeInfo* self, const uint64_t* pKey, bool bSkip)
+uint32_t StructTypeInfo::GetVariableUserFlags(const uint64_t* pKey, bool bSkip)
 {
-    if (self->m_uiState == 3 || !bSkip)
+    if (m_uiState == 3 || !bSkip)
     {
         uint32_t uiHash;
         BSCRC32_GenerateCRC_uint64(&uiHash, *pKey, 0);
 
         MapEntry* pFound = 0;
-        if (FindEntry(self, uiHash, pKey, &pFound))
+        if (FindEntry(this, uiHash, pKey, &pFound))
         {
             uint32_t uiIndex = pFound->m_uiIndex;
-            if (uiIndex < self->m_uiArrayCount)
-                return ((MapRecord*)self->m_pArray)[uiIndex].m_uiField20;
+            if (uiIndex < m_uiArrayCount)
+                return ((MapRecord*)m_pArray)[uiIndex].m_uiField20;
         }
     }
 

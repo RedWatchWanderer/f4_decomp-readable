@@ -65,12 +65,13 @@ extern void* text_hknpCollideEvents[];
 struct hknpManifoldStatusEvent {
     char unk00[0x18];
     unsigned char m_status;  // 18
+    void* getStatusAsString() const;
 };
 
 // src: reasoned; the global table entry for the object's type byte. Name unknown.
-void* hknpManifoldStatusEvent_getStatusAsString(const hknpManifoldStatusEvent* object)
+void*hknpManifoldStatusEvent::getStatusAsString() const
 {
-    return text_hknpCollideEvents[object->m_status];
+    return text_hknpCollideEvents[m_status];
 }
 }   // namespace ns_hknpManifoldStatusEvent_getStatusAsString
 
@@ -953,8 +954,6 @@ void hknpManifoldProcessedEvent::getManifold(const hknpWorld& world, hkcdManifol
 // src: PC_PDB_2019 0x141739d60  hknpManifoldProcessedEvent::printCommand (Havok 2014.1, hknpEvents.cpp)
 
 class hknpWorld;
-
-
 
 
 void hknpManifoldProcessedEvent::printCommand(hknpWorld* world, hkOstream& out) const

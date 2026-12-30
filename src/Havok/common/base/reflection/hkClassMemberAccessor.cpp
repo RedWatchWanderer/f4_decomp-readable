@@ -515,6 +515,7 @@ struct hkClassMemberAccessor
 {
     void* m_address;
     void* m_member;
+    void connect(uint8_t* base, void* klass, void* memberName);
 };
 
 struct hkClassMember
@@ -529,13 +530,13 @@ struct hkClassMember
 
 hkClassMember* hkClass_getMemberByName(void* arg3, void* arg4);
 
-void hkClassMemberAccessor_connect_hkClass(hkClassMemberAccessor* result, uint8_t* base, void* klass, void* memberName)
+void hkClassMemberAccessor::connect(uint8_t* base, void* klass, void* memberName)
 {
-    result->m_address = 0;
+    m_address = 0;
     hkClassMember* source = hkClass_getMemberByName(klass, memberName);
-    result->m_member = source;
+    m_member = source;
     if (source != 0)
-        result->m_address = base + source->m_offset;
+        m_address = base + source->m_offset;
 }
 }   // namespace ns_hkClassMemberAccessor_connect_hkClass
 

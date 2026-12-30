@@ -22807,13 +22807,14 @@ struct URLRequest
     uint64_t base68;
     uint64_t base70;
     SPtr Headers;
+    void requestHeadersGet(SPtr& apArg2);
 };
 
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_net_URLRequest_requestHeadersGet_SPtr(URLRequest* apArg1, SPtr& apArg2)
+void URLRequest::requestHeadersGet(SPtr& apArg2)
 {
-    SPtr* source = &apArg1->Headers;
+    SPtr* source = &Headers;
     if (source == &apArg2)
         return;
 

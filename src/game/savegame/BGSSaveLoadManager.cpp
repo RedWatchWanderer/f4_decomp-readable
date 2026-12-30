@@ -3096,6 +3096,7 @@ struct RefCounted {
 struct BGSSaveLoadManager {
     char pad[0x198];
     RefCounted* spScreenshot;
+    void SaveGameHeader(BGSSaveLoadFile* arg);
 };
 
 struct GlobalState {
@@ -3124,12 +3125,12 @@ extern void BSThreadStagesManager_ResetThreadStages();
 extern void BGSSaveLoadManager_BufferSceneScreenShot(BGSSaveLoadManager*);
 extern void BGSSaveLoadHeader_SaveHeader(void*, RefCounted**);
 
-void BGSSaveLoadManager_SaveGameHeader(BGSSaveLoadManager* owner, BGSSaveLoadFile* arg)
+void BGSSaveLoadManager::SaveGameHeader(BGSSaveLoadFile* arg)
 {
     pSaveLoadGame->bits |= 4;
 
     GlobalState* state = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
-    void* result = InterfaceStrings_QFaderMenu(owner, arg);
+    void* result = InterfaceStrings_QFaderMenu(this, arg);
     if (UI_GetMenuOpen_BSFixedString(state, result)) {
         GlobalState* s = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
         s->flag = (s->flag == 0);
@@ -3138,13 +3139,13 @@ void BGSSaveLoadManager_SaveGameHeader(BGSSaveLoadManager* owner, BGSSaveLoadFil
         BSGraphics_gRenderer = 1;
         Main_Swap(appMain);
         BSThreadStagesManager_ResetThreadStages();
-        BGSSaveLoadManager_BufferSceneScreenShot(owner);
+        BGSSaveLoadManager_BufferSceneScreenShot(this);
 
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag = (BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag == 0);
         Interface3D_Renderer_DisableAll(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag == 0);
     }
 
-    RefCounted* ref = owner->spScreenshot;
+    RefCounted* ref = spScreenshot;
     RefCounted* tmp = ref;
     if (ref) {
         _InterlockedIncrement(&ref->count);
@@ -8004,7 +8005,6 @@ public:
 };
 
 
-
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -8236,7 +8236,6 @@ void BSTScatterTableKernel_DestructEntry_BSFixedString_BSTScatterTableHeapAlloca
 
 // @f4 0x140cf9710
 namespace ns_BSTArray_DestructItems_NiPointer_bhkCharProxyController {
-
 
 
 template <class T, class Allocator>

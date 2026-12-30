@@ -10127,6 +10127,7 @@ struct GlobalObjectCPP
 {
     uint8_t pad0[0x28];
     Object2* pTraits; // +0x28
+    void clearInterval(void* apArg2, unsigned long apArg3);
 };
 
 struct Object2
@@ -10149,9 +10150,9 @@ struct Object4
 
 void Scaleform_GFx_MovieImpl_ClearIntervalTimer(void*, int);
 
-void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_clearInterval(GlobalObjectCPP* apArg1, void* apArg2, unsigned long apArg3)
+void GlobalObjectCPP::clearInterval(void* apArg2, unsigned long apArg3)
 {
-    Scaleform_GFx_MovieImpl_ClearIntervalTimer(apArg1->pTraits->m80->m2d0->m10, apArg3);
+    Scaleform_GFx_MovieImpl_ClearIntervalTimer(pTraits->m80->m2d0->m10, apArg3);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_clearInterval
 
@@ -10168,6 +10169,7 @@ struct GlobalObjectCPP
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
+    void clearTimeout(void* apArg2, unsigned long apArg3);
 };
 
 struct Object2
@@ -10190,9 +10192,9 @@ struct Object4
 
 void Scaleform_GFx_MovieImpl_ClearIntervalTimer(void*, int);
 
-void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_clearTimeout(GlobalObjectCPP* apArg1, void* apArg2, unsigned long apArg3)
+void GlobalObjectCPP::clearTimeout(void* apArg2, unsigned long apArg3)
 {
-    Scaleform_GFx_MovieImpl_ClearIntervalTimer(apArg1->m28->m80->m2d0->m10, apArg3);
+    Scaleform_GFx_MovieImpl_ClearIntervalTimer(m28->m80->m2d0->m10, apArg3);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_clearTimeout
 
@@ -10881,6 +10883,7 @@ struct GlobalObjectCPP
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
+    void describeType(void* apArg2, void* apArg3);
 };
 
 struct Object2
@@ -10910,19 +10913,21 @@ struct Object4
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_describeType(GlobalObjectCPP* apArg1, void* apArg2, void* apArg3)
+void GlobalObjectCPP::describeType(void* apArg2, void* apArg3)
 {
-    apArg1->m28->m80->m38->vf9(apArg1->m28->m80, apArg2, apArg3);
+    m28->m80->m38->vf9(m28->m80, apArg2, apArg3);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_describeType
 
 // @f4 0x1421a4b00
 namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_dotallGet {
-struct RegExp { unsigned char unknown[0x60]; unsigned flags; };
+    struct RegExp { unsigned char unknown[0x60]; unsigned flags;
+    void dotallGet(unsigned char* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_RegExp_dotallGet(const RegExp* self, unsigned char* result)
+void RegExp::dotallGet(unsigned char* result) const
 {
-    *result = (self->flags & 0x4u) != 0;
+    *result = (flags & 0x4u) != 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_dotallGet
 
@@ -11020,11 +11025,13 @@ class VM;
 void escapeMultiByteInternal(VM&, ASString&, const ASString&);
 }}}
 struct Runtime { unsigned char unknown[0x80]; Scaleform::GFx::AS3::VM* vm; };
-struct GlobalObjectCPP { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct GlobalObjectCPP { unsigned char unknown[0x28]; Runtime* runtime;
+    void escapeMultiByte(Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& source) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_escapeMultiByte(const GlobalObjectCPP* self, Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& source)
+void GlobalObjectCPP::escapeMultiByte(Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& source) const
 {
-    Scaleform::GFx::AS3::escapeMultiByteInternal(*self->runtime->vm, result, source);
+    Scaleform::GFx::AS3::escapeMultiByteInternal(*runtime->vm, result, source);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_escapeMultiByte
 
@@ -11045,11 +11052,13 @@ void Scaleform::GFx::AS3::Classes::fl::Math::floor(double& result, double x) {
 
 // @f4 0x1421a4e60
 namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_extendedGet {
-struct RegExp { unsigned char unknown[0x60]; unsigned flags; };
+    struct RegExp { unsigned char unknown[0x60]; unsigned flags;
+    void extendedGet(unsigned char* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_RegExp_extendedGet(const RegExp* self, unsigned char* result)
+void RegExp::extendedGet(unsigned char* result) const
 {
-    *result = (self->flags & 0x8u) != 0;
+    *result = (flags & 0x8u) != 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_extendedGet
 
@@ -11597,6 +11606,7 @@ struct GlobalObjectCPP
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
+    void getTimer(Object6* apArg2);
 };
 
 struct Object2
@@ -11639,9 +11649,9 @@ struct Object6
 };
 
 
-void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_getTimer(GlobalObjectCPP* apArg1, Object6* apArg2)
+void GlobalObjectCPP::getTimer(Object6* apArg2)
 {
-    apArg2->m0 = apArg1->m28->m80->m2d0->m10->vf11(apArg2);
+    apArg2->m0 = m28->m80->m2d0->m10->vf11(apArg2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_getTimer
 
@@ -11742,11 +11752,12 @@ struct RegExp
 {
     unsigned char unknown[0x60];
     unsigned char value;
+    void ignoreCaseGet(unsigned char* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_RegExp_ignoreCaseGet(const RegExp* self, unsigned char* result)
+void RegExp::ignoreCaseGet(unsigned char* result) const
 {
-    *result = self->value & 1;
+    *result = value & 1;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_ignoreCaseGet
 
@@ -11938,11 +11949,12 @@ struct RegExp
 {
     unsigned char unknown[0x5c];
     unsigned value;
+    void lastIndexGet(unsigned* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_RegExp_lastIndexGet(const RegExp* self, unsigned* result)
+void RegExp::lastIndexGet(unsigned* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_lastIndexGet
 
@@ -12108,6 +12120,7 @@ struct FunctionBase
     virtual void vf20();
     virtual void vf21();
     virtual int vf22(void*);
+    void lengthGet(Object2* apArg2);
 };
 
 struct Object2
@@ -12116,9 +12129,9 @@ struct Object2
 };
 
 
-void Scaleform_GFx_AS3_Instances_FunctionBase_lengthGet(FunctionBase* apArg1, Object2* apArg2)
+void FunctionBase::lengthGet(Object2* apArg2)
 {
-    apArg2->m0 = apArg1->vf22(apArg2);
+    apArg2->m0 = vf22(apArg2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_FunctionBase_lengthGet
 
@@ -14444,13 +14457,14 @@ struct QName
     uint64_t unk30;
     uint64_t unk38;
     ASStringNode* target;
+    void localNameGet(ASStringNode** slot);
 };
 
 void Scaleform_GFx_ASStringNode_ReleaseNode(ASStringNode* object);
 
-void Scaleform_GFx_AS3_Instances_fl_QName_localNameGet(QName* owner, ASStringNode** slot)
+void QName::localNameGet(ASStringNode** slot)
 {
-    ASStringNode* incoming = owner->target;
+    ASStringNode* incoming = target;
     ++incoming->refCount;
 
     ASStringNode* previous = *slot;
@@ -14752,11 +14766,13 @@ void Scaleform_GFx_AS3_Instances_fl_Date_monthUTCSet(Scaleform::GFx::AS3::Instan
 
 // @f4 0x1421a69d0
 namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_multilineGet {
-struct RegExp { unsigned char unknown[0x60]; unsigned flags; };
+    struct RegExp { unsigned char unknown[0x60]; unsigned flags;
+    void multilineGet(unsigned char* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_RegExp_multilineGet(const RegExp* self, unsigned char* result)
+void RegExp::multilineGet(unsigned char* result) const
 {
-    *result = (self->flags & 0x2u) != 0;
+    *result = (flags & 0x2u) != 0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_multilineGet
 
@@ -15397,6 +15413,7 @@ struct XMLList
     void* TargetObject;
     Object2* TargetProperty;
     void* TargetNamespace;
+    void prototypeGet(Object5* apArg2);
 };
 
 struct Object2
@@ -15442,18 +15459,18 @@ void Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(Object3*, void*);
 void* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(void*, void*);
 void* Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Namespace_SetPtr_AS3_All_2(void*, void*);
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_prototypeGet(XMLList* apArg1, Object5* apArg2)
+void XMLList::prototypeGet(Object5* apArg2)
 {
-    void* traits = apArg1->pTraits;
+    void* traits = pTraits;
     Object5* resultHolder = apArg2;
-    void* targetNamespace = apArg1->TargetNamespace;
+    void* targetNamespace = TargetNamespace;
     Object3* result;
 
-    if (targetNamespace != 0 && apArg1->TargetObject != 0 && apArg1->TargetProperty != 0)
+    if (targetNamespace != 0 && TargetObject != 0 && TargetProperty != 0)
     {
-        Object2* targetProperty = apArg1->TargetProperty;
+        Object2* targetProperty = TargetProperty;
         ++targetProperty->refCount;
-        void* targetObject = apArg1->TargetObject;
+        void* targetObject = TargetObject;
         result = Scaleform_GFx_AS3_Traits_Alloc(traits);
         if (result != 0)
         {
@@ -17043,15 +17060,16 @@ struct RegExp
     Traits* pTraits;      // 0x28
     char pad30[0x20];
     uint64_t Pattern;               // 0x50 (tagged String data)
+    void sourceGet(Counted** dst);
 };
 
 Counted* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* strings, const char* data, uint64_t length);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Counted* object);
 
-void Scaleform_GFx_AS3_Instances_fl_RegExp_sourceGet_ASString(RegExp* self, Counted** dst)
+void RegExp::sourceGet(Counted** dst)
 {
-    void* strings = self->pTraits->inner->pool->pStringManager;
-    Buffer* buf = (Buffer*)(self->Pattern & ~3ull);
+    void* strings = pTraits->inner->pool->pStringManager;
+    Buffer* buf = (Buffer*)(Pattern & ~3ull);
     Counted* created = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(strings, buf->data, buf->length & 0x7fffffffffffffffull);
     created->refCount += 2;
     Counted* old = *dst;
@@ -17215,11 +17233,12 @@ struct Date
 {
     unsigned char unknown[0x48];
     unsigned __int64 value;
+    void timeGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_Date_timeGet(const Date* self, unsigned __int64* result)
+void Date::timeGet(unsigned __int64* result) const
 {
-    *result = self->value;
+    *result = value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_Date_timeGet
 
@@ -17328,11 +17347,13 @@ class VM;
 void unescapeMultiByteInternal(VM&, ASString&, const ASString&);
 }}}
 struct Runtime { unsigned char unknown[0x80]; Scaleform::GFx::AS3::VM* vm; };
-struct GlobalObjectCPP { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct GlobalObjectCPP { unsigned char unknown[0x28]; Runtime* runtime;
+    void unescapeMultiByte(Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& source) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_unescapeMultiByte(const GlobalObjectCPP* self, Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& source)
+void GlobalObjectCPP::unescapeMultiByte(Scaleform::GFx::ASString& result, const Scaleform::GFx::ASString& source) const
 {
-    Scaleform::GFx::AS3::unescapeMultiByteInternal(*self->runtime->vm, result, source);
+    Scaleform::GFx::AS3::unescapeMultiByteInternal(*runtime->vm, result, source);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_unescapeMultiByte
 

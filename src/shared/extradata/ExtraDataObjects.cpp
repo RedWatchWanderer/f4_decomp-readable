@@ -299,8 +299,6 @@ enum CAUSE_OF_DEATH : int;
 }
 
 
-
-
 // src: PC_PDB_2019 array type and allocator
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -2919,7 +2917,6 @@ class BSUntypedPointerHandle {
 };
 
 
-
 template<class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -5031,8 +5028,6 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
 
 
-
-
 // Extra data holding the water light references a placed water object owns.
 // src: PDB 1.10.155 ExtraWaterLightRefs : BSExtraData
 struct ExtraWaterLightRefs : BSExtraData {
@@ -5340,12 +5335,13 @@ struct ExtraLitWaterRefs
 {
     char pad00[0x18];
     ListNode RefList;    // 0x18
+    void AddReference(TESObjectREFR* item);
 };
 
-void ExtraLitWaterRefs_AddReference(ExtraLitWaterRefs* self, TESObjectREFR* item)
+void ExtraLitWaterRefs::AddReference(TESObjectREFR* item)
 {
     ScopedMemoryContext scope(0x5e);
-    ListNode* head = &self->RefList;
+    ListNode* head = &RefList;
     for (ListNode* node = head; node; node = node->next)
     {
         if (node->item == item)
@@ -7557,17 +7553,19 @@ extern "C" void BSTArrayBase_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_dtor(void*);
 
 extern "C" void PatrolRefData_dtor(void*);
-struct ExtraPatrolRefData { char pad[0x18]; void* field18; };
-void ExtraPatrolRefData_Clear(ExtraPatrolRefData* self)
+    struct ExtraPatrolRefData { char pad[0x18]; void* field18;
+    void Clear();
+};
+void ExtraPatrolRefData::Clear()
 {
-    void* p = self->field18;
+    void* p = field18;
     if (p) {
         PatrolRefData_dtor(p);
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, nullptr);
     }
-    self->field18 = nullptr;
+    field18 = nullptr;
 }
 }   // namespace ns_ExtraPatrolRefData_Clear
 
@@ -9836,7 +9834,6 @@ namespace ns_ExtraAliasInstanceArray_GetAliasID {
 class TESQuest;
 
 
-
 class BGSBaseAlias {
 public:
     void* vtable;
@@ -11048,7 +11045,6 @@ struct MemoryContextScope
 
 
 class NiNode;
-
 
 
 class BGSProjectile;
@@ -16705,7 +16701,6 @@ void ExtraObjectSavedUnrecoverableSubgraphs::StoreSavedActiveButReleasedSubgraph
 
 // @f4 0x1400c8140
 namespace ns_ExtraIgnoredAttractKeywords_SaveGame {
-
 
 
 template <class T, class Allocator>

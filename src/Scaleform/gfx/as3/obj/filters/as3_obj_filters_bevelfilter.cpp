@@ -4185,7 +4185,6 @@ struct Value
 };
 
 
-
 struct ASStringNode : public HandlerBaseA, public HandlerBaseB
 {
 };
@@ -4561,7 +4560,6 @@ struct Value
 {
     ConvertResult Scaleform_GFx_AS3_Value_Convert2UInt32(uint32_t* out) const;
 };
-
 
 
 struct ASStringNode : public HandlerBaseA, public HandlerBaseB
@@ -12712,6 +12710,7 @@ struct SelfVtbl
 struct BevelFilter
 {
     SelfVtbl* m_pVtbl;  // 0x00
+    void blurXGet(double* result);
 };
 
 // The returned object.  src: reasoned name
@@ -12723,9 +12722,9 @@ struct Object
 
 // Stores the scaled value as a double.
 // src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXGet(BevelFilter* self, double* result)
+void BevelFilter::blurXGet(double* result)
 {
-    Object* obj = (Object*)self->m_pVtbl->m_pfnA0(self);
+    Object* obj = (Object*)m_pVtbl->m_pfnA0(this);
     *result = (double)(obj->m_f20 * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXGet
@@ -12978,6 +12977,7 @@ struct SelfVtbl
 struct BevelFilter
 {
     SelfVtbl* m_pVtbl;  // 0x00
+    void blurYGet(double* result);
 };
 
 // The returned object.  src: reasoned name
@@ -12989,9 +12989,9 @@ struct Object
 
 // Stores the scaled value as a double.
 // src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYGet(BevelFilter* self, double* result)
+void BevelFilter::blurYGet(double* result)
 {
-    Object* obj = (Object*)self->m_pVtbl->m_pfnA0(self);
+    Object* obj = (Object*)m_pVtbl->m_pfnA0(this);
     *result = (double)(obj->m_f24 * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYGet
@@ -13225,12 +13225,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct BitmapFilter { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct BitmapFilter { unsigned char unknown[0x28]; Runtime* runtime;
+    void clone() const;
+};
 extern const char str_The_method_instance_BitmapFilter_clone_i[];
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_clone(const BitmapFilter* binding)
+void BitmapFilter::clone() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_instance_BitmapFilter_clone_i);
+    runtime->services->log->Write(2, str_The_method_instance_BitmapFilter_clone_i);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BitmapFilter_clone
 
@@ -13409,6 +13411,7 @@ struct ColorMatrixFilter {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
+    void clone(RefCounted** slot);
 };
 
 void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
@@ -13430,9 +13433,9 @@ inline void Variant::Release()
     }
 }
 
-void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_SPtr(ColorMatrixFilter* holder, RefCounted** slot)
+void ColorMatrixFilter::clone(RefCounted** slot)
 {
-    void* inner = (void*)holder->unk28;
+    void* inner = (void*)unk28;
     void* found = Scaleform_GFx_AS3_Traits_Alloc(inner);
     RefCounted* result = found != 0 ? (RefCounted*)Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(found, inner) : 0;
 
@@ -13440,7 +13443,7 @@ void Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_clone_SPtr(ColorMa
     Variant variant;
     variant.bits = 0;
     variant.value = 0;
-    Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_SPtr(holder, &local);
+    Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixGet_SPtr(this, &local);
     void* localCopy = local;
     Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_matrixSet(result, &variant, localCopy);
 
@@ -14088,11 +14091,13 @@ Result** Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_clone_AS3_Obj_Filters
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_colorGet {
 struct Color { unsigned char rgb[3], alpha; };
 struct Data { unsigned char unknown[0x3c]; Color color; };
-struct DisplacementMapFilter { unsigned char unknown[0x40]; Data* data; };
+    struct DisplacementMapFilter { unsigned char unknown[0x40]; Data* data;
+    void colorGet(Color* result);
+};
 
-void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_colorGet(DisplacementMapFilter* self, Color* result)
+void DisplacementMapFilter::colorGet(Color* result)
 {
-    Color color = self->data->color;
+    Color color = data->color;
     color.alpha = 0;
     *result = color;
 }
@@ -14486,6 +14491,7 @@ struct SelfVtbl
 struct BevelFilter
 {
     SelfVtbl* m_pVtbl;  // 0x00
+    void distanceGet(double* result);
 };
 
 // The returned object.  src: reasoned name
@@ -14497,9 +14503,9 @@ struct Object
 
 // Stores the scaled value as a double.
 // src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_distanceGet(BevelFilter* self, double* result)
+void BevelFilter::distanceGet(double* result)
 {
-    Object* obj = (Object*)self->m_pVtbl->m_pfnA0(self);
+    Object* obj = (Object*)m_pVtbl->m_pfnA0(this);
     *result = (double)(obj->m_f3c * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_distanceGet
@@ -14786,12 +14792,13 @@ struct BevelFilter
 	virtual void Slot18();
 	virtual void Slot19();
 	virtual ColorRecord* GetRecord();
+    void highlightAlphaGet(double* a_result);
 };
 
 // Hands back the alpha of the owner's second colour as a fraction of 255.
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightAlphaGet(BevelFilter* a_owner, double* a_result)
+void BevelFilter::highlightAlphaGet(double* a_result)
 {
-	*a_result = a_owner->GetRecord()->m_color38.a / 255.0;
+	*a_result = GetRecord()->m_color38.a / 255.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightAlphaGet
 
@@ -14828,13 +14835,14 @@ struct BevelFilter
     virtual void unknown090();
     virtual void unknown098();
     virtual Result* unknown0a0(uint32_t index, double scale);
+    void highlightAlphaSet(uint32_t index, double scale);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightAlphaSet(BevelFilter* object, uint32_t index, double scale)
+void BevelFilter::highlightAlphaSet(uint32_t index, double scale)
 {
     scale *= real_406fe00000000000;
     int64_t value = (int64_t)scale;
-    Result* result = object->unknown0a0(index, scale);
+    Result* result = unknown0a0(index, scale);
     result->unknown03b = (uint8_t)value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_highlightAlphaSet
@@ -15886,33 +15894,39 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet(uint64_t 
 // @f4 0x1423e0910
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_qualityGet {
 struct Data { unsigned char unknown[0x1c]; unsigned value; };
-struct BlurFilter { unsigned char unknown[0x40]; Data* data; };
+    struct BlurFilter { unsigned char unknown[0x40]; Data* data;
+    void qualityGet(unsigned* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_qualityGet(const BlurFilter* self, unsigned* result)
+void BlurFilter::qualityGet(unsigned* result) const
 {
-    *result = self->data->value;
+    *result = data->value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BlurFilter_qualityGet
 
 // @f4 0x1423e0920
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_qualityGet {
 struct Data { unsigned char unknown[0x1c]; unsigned value; };
-struct DropShadowFilter { unsigned char unknown[0x40]; Data* data; };
+    struct DropShadowFilter { unsigned char unknown[0x40]; Data* data;
+    void qualityGet(unsigned* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_qualityGet(const DropShadowFilter* self, unsigned* result)
+void DropShadowFilter::qualityGet(unsigned* result) const
 {
-    *result = self->data->value;
+    *result = data->value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DropShadowFilter_qualityGet
 
 // @f4 0x1423e0930
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_qualityGet {
 struct Data { unsigned char unknown[0x1c]; unsigned value; };
-struct GlowFilter { unsigned char unknown[0x40]; Data* data; };
+    struct GlowFilter { unsigned char unknown[0x40]; Data* data;
+    void qualityGet(unsigned* result) const;
+};
 
-void Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_qualityGet(const GlowFilter* self, unsigned* result)
+void GlowFilter::qualityGet(unsigned* result) const
 {
-    *result = self->data->value;
+    *result = data->value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_GlowFilter_qualityGet
 
@@ -16302,12 +16316,13 @@ struct BevelFilter
 	virtual void Slot18();
 	virtual void Slot19();
 	virtual ColorRecord* GetRecord();
+    void shadowAlphaGet(double* a_result);
 };
 
 // Hands back the alpha of the owner's first colour as a fraction of 255.
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowAlphaGet(BevelFilter* a_owner, double* a_result)
+void BevelFilter::shadowAlphaGet(double* a_result)
 {
-	*a_result = a_owner->GetRecord()->m_color34.a / 255.0;
+	*a_result = GetRecord()->m_color34.a / 255.0;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowAlphaGet
 
@@ -16336,12 +16351,14 @@ public:
     virtual void* Slot18() = 0;
     virtual void* Slot19() = 0;
     virtual void* Slot20() = 0;
+public:
+    void shadowAlphaSet(int32_t, double aValue);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowAlphaSet(BevelFilter* apSelf, int32_t, double aValue)
+void BevelFilter::shadowAlphaSet(int32_t, double aValue)
 {
     int64_t scaled = static_cast<int64_t>(aValue * 255.0);
-    uint8_t* target = reinterpret_cast<uint8_t*>(apSelf->Slot20());
+    uint8_t* target = reinterpret_cast<uint8_t*>(Slot20());
     target[0x37] = static_cast<uint8_t>(scaled);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_shadowAlphaSet

@@ -636,7 +636,6 @@ namespace ns_BipedAnim_RemoveClothingAndArmor {
 // BipedAnim::RemoveClothingAndArmor: strip every clothing/armor part from the object slots. // src: PDB 1.10.155
 
 
-
 extern unsigned char bSkipRemovePart;  // bSkipRemovePart // src: PDB 1.10.155
 
 void BipedAnim_RemovePart_BIPOBJECT(BipedAnim* pAnim, BIPOBJECT* pObject, bool bRemove);  // BipedAnim::RemovePart // src: PDB 1.10.155
@@ -683,6 +682,7 @@ struct BipedAnim
 
     enum { SlotCount = 44 };
     BIPOBJECT slots[2 * SlotCount];
+    void RemoveAllParts();
 };
 
 struct BSSpinLock
@@ -713,17 +713,17 @@ extern bool bSkipRemovePart;
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t retries);
 void BipedAnim_RemovePart_BIPOBJECT(BipedAnim* model, BIPOBJECT* slot, bool reset);
 
-void BipedAnim_RemoveAllParts(BipedAnim* model)
+void BipedAnim::RemoveAllParts()
 {
     BSSpinLock_Lock(&sPartsCriticalSection, 0);
 
-    BIPOBJECT* slot = model->slots + BipedAnim::SlotCount;
+    BIPOBJECT* slot = slots + BipedAnim::SlotCount;
     size_t remaining = BipedAnim::SlotCount;
     do
     {
         if (!bSkipRemovePart)
-            BipedAnim_RemovePart_BIPOBJECT(model, slot - BipedAnim::SlotCount, true);
-        BipedAnim_RemovePart_BIPOBJECT(model, slot, true);
+            BipedAnim_RemovePart_BIPOBJECT(this, slot - BipedAnim::SlotCount, true);
+        BipedAnim_RemovePart_BIPOBJECT(this, slot, true);
         ++slot;
     } while (--remaining);
 
@@ -842,10 +842,6 @@ void BipedAnim::Revert()
 }   // namespace ns_BipedAnim_Revert
 
 // @f4 0x1401bfe50
-
-
-
-
 
 
 // src: PC_PDB_2019 0x1401bfe50
@@ -3808,7 +3804,6 @@ struct ArrayElementDeleter {
 }
 
 
-
 // The collision object of a scene-graph object.  src: RTTI
 
 // A pointer that holds a reference on its object.  src: RTTI (NiPointer); layout src: reasoned
@@ -3943,9 +3938,6 @@ int NiNode_ForEachChild_lambda_8a2b0c07(NiNode* owner, Closure* closure)
 namespace ns_NiNode_ForEachChild_lambda_ef41a04c {
 // src: PC_PDB_2019 class and member names, with scene object layouts from the modding community.
 class NiNode;
-
-
-
 
 
 class NiAVObject : public NiObjectNET
@@ -5092,9 +5084,6 @@ class ScrapHeap;
 void BSTArrayBase_dtor(BSTArrayBase* array);
 
 
-
-
-
 // BSTArray<NiPointer<NiAVObject>, BSScrapArrayAllocator>
 struct NiPointerNiAVObjectArray : BSScrapArrayAllocator, BSTArrayBase {
     void BSTArray_NiPointer_NiAVObject_BSScrapArrayAllocator_dtor();  // BSTArray::~BSTArray  // src: modding community (Buffout 4 PDB)
@@ -6103,7 +6092,6 @@ namespace ns_NiTArray_Compact_NiTNewInterface {
 // Source: disassembly of 0x1401c8680 + PDB layouts (NiTArray<NiPointer<NiAVObject>,...>, NiPointer<NiAVObject>) + NiRefObject.h
 
 
-
 // src: PC_PDB_2019 NiTNewInterface<NiPointer<NiAVObject> > (static Allocate / Deallocate, bound in the shared map)
 template <class T>
 class NiTNewInterface
@@ -6174,14 +6162,6 @@ class NiCollisionObject;
 class NiExtraDataContainer;
 class NiNode;
 class NiTimeController;
-
-
-
-
-
-
-
-
 
 
 template <class T, class Allocator> class NiTArray {

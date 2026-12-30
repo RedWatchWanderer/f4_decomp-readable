@@ -182,12 +182,13 @@ struct PathNodes : BSTArrayHeapAllocator, BSTArrayBase {
 struct BSPathingSolution {
     unsigned char pathState[0x90];
     PathNodes CurrentPathingNodes;
+    float ComputeDetailedPathLength() const;
 };
 
-float BSPathingSolution_ComputeDetailedPathLength(const BSPathingSolution* path) {
+float BSPathingSolution::ComputeDetailedPathLength() const {
     float length = 0.0f;
-    for (unsigned i = 1; i < path->CurrentPathingNodes.size; ++i) {
-        length += path->CurrentPathingNodes[i].position.distanceTo(path->CurrentPathingNodes[i - 1].position);
+    for (unsigned i = 1; i < CurrentPathingNodes.size; ++i) {
+        length += CurrentPathingNodes[i].position.distanceTo(CurrentPathingNodes[i - 1].position);
     }
     return length;
 }
@@ -294,7 +295,6 @@ float MeasurePathLength(const CurvePath &path, unsigned first, unsigned last)
 // @f4 0x14249e820
 namespace ns_BSPathingSolution_GetSplineParametersFromPercentage {
 // src: PC_PDB_2019 0x14249e820
-
 
 
 class BSPathingNode {

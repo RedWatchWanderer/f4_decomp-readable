@@ -298,6 +298,7 @@ struct SimpleAnimationGraphManagerHolder
 {
     uint8_t pad0[0x10];
     SimpleAnimationGraphManagerLoadingTask* spLoadingTask; // +0x10
+    void ClearLoadingTask();
 };
 
 struct SimpleAnimationGraphManagerLoadingTask
@@ -313,18 +314,18 @@ struct SimpleAnimationGraphManagerLoadingTask
 void IAnimationGraphManagerLoadingTask_CancelLoadingTask(void*);
 extern "C" __declspec(dllimport) void __stdcall Sleep(int);
 
-void SimpleAnimationGraphManagerHolder_ClearLoadingTask(SimpleAnimationGraphManagerHolder* apArg1)
+void SimpleAnimationGraphManagerHolder::ClearLoadingTask()
 {
-    if (apArg1->spLoadingTask != 0)
+    if (spLoadingTask != 0)
     {
-        if (apArg1->spLoadingTask->uiState != 3)
+        if (spLoadingTask->uiState != 3)
         {
-            IAnimationGraphManagerLoadingTask_CancelLoadingTask(apArg1->spLoadingTask);
+            IAnimationGraphManagerLoadingTask_CancelLoadingTask(spLoadingTask);
         }
-        if (apArg1->spLoadingTask->uiState != 4)
+        if (spLoadingTask->uiState != 4)
         {
             int cur = 0;
-            while (apArg1->spLoadingTask->uiState != 3)
+            while (spLoadingTask->uiState != 3)
             {
                 int value4;
                 int value5;
@@ -343,10 +344,10 @@ void SimpleAnimationGraphManagerHolder_ClearLoadingTask(SimpleAnimationGraphMana
             }
         }
     }
-    if (apArg1->spLoadingTask != 0)
+    if (spLoadingTask != 0)
     {
-        SimpleAnimationGraphManagerLoadingTask* value6 = apArg1->spLoadingTask;
-        apArg1->spLoadingTask = 0;
+        SimpleAnimationGraphManagerLoadingTask* value6 = spLoadingTask;
+        spLoadingTask = 0;
         long count0 = _InterlockedDecrement((long*)&value6->iRefCount);
         if (count0 == 0)
         {

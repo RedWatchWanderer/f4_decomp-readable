@@ -23,7 +23,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-
 class hkbGenerator : public hkReferencedObject
 {
 };
@@ -161,7 +160,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-
 class hkbBehaviorGraphData : public hkReferencedObject
 {
 };
@@ -279,8 +277,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-
-
 class hkbBehaviorGraph : public hkReferencedObject
 {
 public:
@@ -328,7 +324,6 @@ void hkbBehaviorGraph::setEventIdMap(hkbSymbolIdMap* eventIdMap)
 namespace ns_hkbBehaviorGraph_setAttributeIdMap {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
-
 
 
 class hkbSymbolIdMap : public hkReferencedObject
@@ -434,7 +429,6 @@ void hkbBehaviorGraph::setVariableIdMap(hkbSymbolIdMap* variableIdMap) {
 namespace ns_hkbBehaviorGraph_setCharacterPropertyIdMap {
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
-
 
 
 class hkbSymbolIdMap : public hkReferencedObject
@@ -741,13 +735,14 @@ struct hkbBehaviorGraph
 {
     uint8_t unk00[0x118];
     void* m_nodeTemplateToCloneMap;
+    void* getNodeClone(hkbNode* arg) const;
 };
 
 void* hkMapBase_getWithDefault_uint64(void* target, void* arg, int flags);
 
-void* hkbBehaviorGraph_getNodeClone(const hkbBehaviorGraph* owner, hkbNode* arg)
+void*hkbBehaviorGraph::getNodeClone(hkbNode* arg) const
 {
-    void* target = owner->m_nodeTemplateToCloneMap;
+    void* target = m_nodeTemplateToCloneMap;
     if (target != 0)
         return hkMapBase_getWithDefault_uint64(target, arg, 0);
     return arg;
@@ -860,8 +855,6 @@ hkbNode *hkbBehaviorGraph::getOrCreateNodeClone(const hkbContext &context, hkbNo
 
 // @f4 0x14173db10
 namespace ns_hkbBehaviorGraph_deleteNodeClone {
-
-
 
 
 typedef hkMapBase<unsigned __int64, unsigned __int64, hkMapOperations<unsigned __int64> > hkNodeMap;
@@ -1011,13 +1004,14 @@ extern Object hkContainerHeapAllocator_s_alloc;
 struct hkbBehaviorGraph {
     uint8_t unk00[0x40];
     uint16_t m_id;
+    void computeUniqueNodeIds(void* tag);
 };
 
 void hkbBehaviorGraph_computeUniqueNodeIdsInternal(hkbBehaviorGraph* owner, void* tag, ValueBuffer* buffer);
 
-void hkbBehaviorGraph_computeUniqueNodeIds(hkbBehaviorGraph* owner, void* tag)
+void hkbBehaviorGraph::computeUniqueNodeIds(void* tag)
 {
-    if (owner->m_id != 0)
+    if (m_id != 0)
         return;
 
     ValueBuffer buffer;
@@ -1025,7 +1019,7 @@ void hkbBehaviorGraph_computeUniqueNodeIds(hkbBehaviorGraph* owner, void* tag)
     buffer.unk08 = 0;
     buffer.count = static_cast<int32_t>(0x80000000u);
 
-    hkbBehaviorGraph_computeUniqueNodeIdsInternal(owner, tag, &buffer);
+    hkbBehaviorGraph_computeUniqueNodeIdsInternal(this, tag, &buffer);
 
     int32_t count = buffer.count;
     buffer.unk08 = 0;
@@ -1443,8 +1437,6 @@ struct hkContainerHeapAllocator
 };
 
 
-
-
 namespace hkArrayUtil
 {
 // Destroys n elements, last first.
@@ -1584,7 +1576,6 @@ namespace ns_hkbNode_createAndAccessNodeInfo {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter::s_memoryRouter (TLS index)
-
 
 
 class hkbNode;

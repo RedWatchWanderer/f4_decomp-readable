@@ -7810,7 +7810,6 @@ enum BSEventNotifyControl {
 };
 
 
-
 // Sent when the player is moved.  src: PC_PDB_2019 (PositionPlayerEvent)
 struct PositionPlayerEvent {
     // The real value names are not known; 0 is sent before the move and 3 after it.
@@ -7902,7 +7901,6 @@ enum BSEventNotifyControl
 class TESSleepStopEvent;
 class TESWaitStartEvent;
 class TESWaitStopEvent;
-
 
 
 class BSPathManager
@@ -8067,7 +8065,6 @@ struct TESWaitStopEvent
 {
     bool bInterrupted;
 };
-
 
 
 class BSPathManager
@@ -8288,7 +8285,6 @@ enum BSEventNotifyControl {
 };
 
 
-
 struct TESSleepStopEvent;
 struct TESWaitStartEvent;
 struct TESWaitStopEvent;
@@ -8398,9 +8394,6 @@ namespace ns_BSTCommonMessageQueue_BSPackedTask_Push {
 
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);   // __imp_Sleep 0x142c175b8
-
-
-
 
 
 typedef BSAutoLock<BSSpinLock> BSSpinLockGuard;
@@ -9122,9 +9115,11 @@ public:
     {
         virtual bool operator()(const uint32_t* id);
     };
+public:
+    void SwitchToLoadedSet();
 };
 
-void PlayerSleepWaitMovementControllerAdapter_SwitchToLoadedSet(PlayerSleepWaitMovementControllerAdapter* unused)
+void PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSet()
 {
     IdArray* array = BSTSingletonSDMBase_pinstanceS_ProcessLists;
     PlayerSleepWaitMovementControllerAdapter::SwitchToLoadedSetControllerFunctor functor;

@@ -288,31 +288,33 @@ class TESSpellList
 public:
     void* vtbl;
     SpellData* pSpellData;
+public:
+    void RemoveSpell(TESLevSpell* apSpell, bool abMaintainOrder);
 };
 
-void TESSpellList_RemoveSpell_TESLevSpell(TESSpellList* self, TESLevSpell* apSpell, bool abMaintainOrder)
+void TESSpellList::RemoveSpell(TESLevSpell* apSpell, bool abMaintainOrder)
 {
-    if (!self->pSpellData)
+    if (!pSpellData)
         return;
 
-    for (uint32_t i = 0; i < self->pSpellData->uiLevSpellCount; ++i)
+    for (uint32_t i = 0; i < pSpellData->uiLevSpellCount; ++i)
     {
-        if (self->pSpellData->pLevSpells[i] == apSpell)
+        if (pSpellData->pLevSpells[i] == apSpell)
         {
-            TESLevSpell** pSlot = &self->pSpellData->pLevSpells[i];
+            TESLevSpell** pSlot = &pSpellData->pLevSpells[i];
             if (abMaintainOrder)
             {
-                for (uint32_t j = i; j < self->pSpellData->uiLevSpellCount - 1; ++j)
+                for (uint32_t j = i; j < pSpellData->uiLevSpellCount - 1; ++j)
                 {
                     i = j + 1;
-                    self->pSpellData->pLevSpells[j] = self->pSpellData->pLevSpells[i];
+                    pSpellData->pLevSpells[j] = pSpellData->pLevSpells[i];
                 }
             }
             else
             {
-                *pSlot = self->pSpellData->pLevSpells[self->pSpellData->uiLevSpellCount - 1];
+                *pSlot = pSpellData->pLevSpells[pSpellData->uiLevSpellCount - 1];
             }
-            i = self->pSpellData->uiLevSpellCount--;
+            i = pSpellData->uiLevSpellCount--;
         }
     }
 }
@@ -430,8 +432,6 @@ class SpellItem : public TESForm
 class TESLevSpell : public TESForm
 {
 };
-
-
 
 
 #pragma pack(push, 1)

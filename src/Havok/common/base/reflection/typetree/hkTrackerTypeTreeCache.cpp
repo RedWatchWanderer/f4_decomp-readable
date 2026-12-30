@@ -242,13 +242,14 @@ struct hkTrackerTypeTreeCache
 {
     uint8_t pad0[0x140];
     unsigned char m140; // +0x140
+    void getNamedNode(void* apArg2);
 };
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkTrackerTypeTreeCache_getNamedNode(hkTrackerTypeTreeCache* apArg1, void* apArg2)
+void hkTrackerTypeTreeCache::getNamedNode(void* apArg2)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m140, apArg2, 0);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m140, apArg2, 0);
 }
 }   // namespace ns_hkTrackerTypeTreeCache_getNamedNode
 
@@ -473,7 +474,6 @@ hkTrackerTypeTreeCache::hkTrackerTypeTreeCache()
 // @f4 0x141abcae0
 namespace ns_hkStringMap_hkTrackerTypeTreeNode_hkContainerHeapAllocator_ctor {
 // src: PC_PDB_2019 0x141abcae0
-
 
 
 template<class T, class Alloc>

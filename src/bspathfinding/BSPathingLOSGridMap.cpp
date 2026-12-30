@@ -178,7 +178,6 @@ extern "C" void BSPathingLOSGridMap_Initialize(BSPathingLOSGridMap* self, void* 
 namespace ns_BSPathingLOSGridMap_Clear {
 
 
-
 template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
 
@@ -970,6 +969,7 @@ struct BSPathingLOSGridCell {
     uint32_t SeenTriangleList_iSize;
     Source* pNavMeshInfo;
     uint32_t iNavMeshGridCellIndex;
+    bool IsLocationSeen(BSPathingLocation* key);
 };
 
 bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(Source* source, BSNavmesh** out);
@@ -996,16 +996,16 @@ static bool Lookup(BSPathingLOSGridCell* self, BSNavmesh* held, BSPathingLocatio
     return false;
 }
 
-bool BSPathingLOSGridCell_IsLocationSeen(BSPathingLOSGridCell* self, BSPathingLocation* key)
+bool BSPathingLOSGridCell::IsLocationSeen(BSPathingLocation* key)
 {
-    if (self->bAllSeen)
+    if (bAllSeen)
         return true;
     BSNavmesh* held = 0;
     bool result;
-    if (!BSNavmeshInfo_GetNavMesh_BSTSmartPointer(self->pNavMeshInfo, &held))
+    if (!BSNavmeshInfo_GetNavMesh_BSTSmartPointer(pNavMeshInfo, &held))
         result = false;
     else
-        result = Lookup(self, held, key);
+        result = Lookup(this, held, key);
     ReleaseHeld(held);
     return result;
 }

@@ -298,10 +298,6 @@ namespace ns_BSDismembermentExtraData_ClearAndDetachAllObjectsForBodyPart {
 // src: public symbol name, PC_PDB_2019 0x1402ad560
 
 
-
-
-
-
 template <class T, class Allocator>
 class LocalBSTArray : public Allocator, public BSTArrayBase
 {
@@ -1127,21 +1123,23 @@ void BGSDismembermentManager_DismemberStateRing_DeallocateState(void* apArg1, vo
 namespace ns_BGSDismembermentManager_DismemberStateRing_LockForIteration {
 // addr: 0x1402afed0
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t ms);
-struct DismemberStateRing { uint8_t pad[0x8300]; volatile int64_t lock; };
+    struct DismemberStateRing { uint8_t pad[0x8300]; volatile int64_t lock;
+    void LockForIteration();
+};
 // src: reasoned lock acquire with backoff
-void BGSDismembermentManager_DismemberStateRing_LockForIteration(DismemberStateRing* self)
+void DismemberStateRing::LockForIteration()
 {
     const uint64_t mask = 0xefffffffffffffffULL;
     uint32_t spins = 0;
-    uint64_t exp = self->lock & mask;
-    uint64_t old = _InterlockedCompareExchange64(&self->lock, exp + 1, exp);
+    uint64_t exp = lock & mask;
+    uint64_t old = _InterlockedCompareExchange64(&lock, exp + 1, exp);
     while (old != exp) {
         uint32_t ms;
         if (spins < 10000) { ++spins; ms = 0; }
         else ms = 1;
         Sleep(ms);
         exp = old & mask;
-        old = _InterlockedCompareExchange64(&self->lock, exp + 1, exp);
+        old = _InterlockedCompareExchange64(&lock, exp + 1, exp);
     }
 }
 }   // namespace ns_BGSDismembermentManager_DismemberStateRing_LockForIteration
@@ -2872,8 +2870,6 @@ public:
     void unmarkForWrite();
     void unmarkForRead();
 };
-
-
 
 
 // src: RTTI and modding community
@@ -6052,7 +6048,6 @@ namespace ns_BSTObjectArena_CopyTo_HavokBodySaveLoad {
 // src: PC_PDB_2019 0x1402b8310
 
 
-
 template <class T, class AllocT, uint32_t PageCount>
 class BSTObjectArena : public AllocT {
 public:
@@ -6841,7 +6836,6 @@ enum ForEachResult {
 }  // namespace BSContainer
 
 
-
 // One severed limb the manager spawned for a cut.  src: PDB 1.10.155
 struct SeveredLimbData {
     void* spLimb;  // NiPointer<BSSubIndexTriShape>
@@ -7051,7 +7045,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
 
 
 // The collision object of a scene-graph object.  src: RTTI
@@ -10348,7 +10341,6 @@ void Tree::Clear()
 namespace ns_BSTObjectArena_dtor_NiAVObject {
 
 
-
 // A pair of values.  src: PC_PDB_2019 (class name)
 template <class T1, class T2>
 struct BSTTuple {
@@ -11903,7 +11895,6 @@ namespace ns_BSTObjectArena_HavokBodySaveLoad_BSTObjectArenaHeapAlloc_16_Add {
 // Shared/TempEffects/BSDismember.cpp
 // Reserves a slot in the arena, copy-constructs the element into it and
 // returns the index of the new element.
-
 
 
 #define LocalHavokBodySaveLoad HavokBodySaveLoad

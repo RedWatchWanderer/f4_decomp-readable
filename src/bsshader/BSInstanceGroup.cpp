@@ -423,24 +423,26 @@ class BSInstanceGroup
 public:
     uint8_t pad00[0x160];
     BSInstanceGeomArray kGeomArray;
+public:
+    void RemoveAll();
 };
 
 // src: PC_PDB_2019 0x1428a1d50
-void BSInstanceGroup_RemoveAll(BSInstanceGroup* self)
+void BSInstanceGroup::RemoveAll()
 {
     uint32_t index = 0;
-    if (index < self->kGeomArray.count)
+    if (index < kGeomArray.count)
     {
         const uint64_t mask = 0xfffffff7ffffffffULL;
         do
         {
-            BSGeometry* geom = (BSGeometry*)self->kGeomArray.data[index];
+            BSGeometry* geom = (BSGeometry*)kGeomArray.data[index];
             if (geom)
                 geom->flags &= mask;
             ++index;
-        } while (index < self->kGeomArray.count);
+        } while (index < kGeomArray.count);
     }
-    BSInstanceGeomArray* array = &self->kGeomArray;
+    BSInstanceGeomArray* array = &kGeomArray;
     if (array->data)
     {
         BSTArrayHeapAllocator_Deallocate(array);

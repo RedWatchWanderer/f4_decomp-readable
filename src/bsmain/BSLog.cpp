@@ -471,15 +471,16 @@ struct LogWriteThread
     BSSpinLock kArrayLock;
     char gap[4];
     LogArray kLogs;
+    void RemoveLog(BSLog* apLog);
 };
 
 // Removes a log from the writer's queue.  // src: PDB 1.10.155
-void LogWriteThread_RemoveLog(LogWriteThread* this_, BSLog* apLog)
+void LogWriteThread::RemoveLog(BSLog* apLog)
 {
-    BSSpinLock* pLock = &this_->kArrayLock;
+    BSSpinLock* pLock = &kArrayLock;
     BSSpinLock_Lock(pLock, nullptr);
 
-    uint32_t iSize = this_->kLogs.size;
+    uint32_t iSize = kLogs.size;
     uint32_t found = 0xFFFFFFFFu;
     uint32_t i = 0;
     if (iSize != 0)
@@ -488,7 +489,7 @@ void LogWriteThread_RemoveLog(LogWriteThread* this_, BSLog* apLog)
         {
             if (found != 0xFFFFFFFFu)
                 break;
-            if (((BSLog**)this_->kLogs.data)[i] == apLog)
+            if (((BSLog**)kLogs.data)[i] == apLog)
                 found = i;
             ++i;
         } while (i < iSize);
@@ -496,14 +497,14 @@ void LogWriteThread_RemoveLog(LogWriteThread* this_, BSLog* apLog)
             goto unlock;
         if (iSize == 1)
         {
-            if (this_->kLogs.data != nullptr)
-                this_->kLogs.size = 0;
+            if (kLogs.data != nullptr)
+                kLogs.size = 0;
         }
         else
         {
-            BSTArrayBase_MoveItems(&this_->kLogs.size, this_->kLogs.data, found, found + 1u,
+            BSTArrayBase_MoveItems(&kLogs.size, kLogs.data, found, found + 1u,
                           iSize - found - 1u, sizeof(BSLog*));
-            --this_->kLogs.size;
+            --kLogs.size;
         }
     }
 

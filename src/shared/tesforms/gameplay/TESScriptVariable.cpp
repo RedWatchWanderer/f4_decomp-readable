@@ -11,6 +11,7 @@ struct ScriptVariable
 	char pad09[0x7];
 	unsigned __int64 cName_pString;
 	unsigned int u18;
+    void Load(TESFile* object2);
 };
 
 
@@ -73,11 +74,11 @@ Dest* ScriptVariable_ctor_TESScriptVariable_2(Dest* dest, const Src* src) {
 uint32_t TESFile_GetTESChunk(void*);
 void TESFile_GetChunkData_uint(void*, void*, uint32_t);
 
-void ScriptVariable_Load(ScriptVariable* object, TESFile* object2)
+void ScriptVariable::Load(TESFile* object2)
 {
     if (object2 != 0) {
         if (TESFile_GetTESChunk(object2) == 0x44534c53) {
-            TESFile_GetChunkData_uint(object2, object, 12);
+            TESFile_GetChunkData_uint(object2, this, 12);
         }
     }
 }

@@ -74,10 +74,11 @@ namespace ns_hkClass_getParent {
 struct hkClass {
     uint64_t m_name;
     hkClass* m_parent;
+    const hkClass* getParent() const;
 };
 
-const hkClass* hkClass_getParent(const hkClass* self) {
-    return self->m_parent;
+const hkClass*hkClass::getParent() const {
+    return m_parent;
 }
 }   // namespace ns_hkClass_getParent
 
@@ -238,13 +239,14 @@ struct hkClass {
     void* unk10;            // 10
     hkClassEnum* m_declaredEnums;            // 18
     int m_numDeclaredEnums;              // 20
+    int getNumEnums() const;
 };
 
 // src: reasoned; sums the +0x20 counts of the node and every node after it. Name unknown.
-int hkClass_getNumEnums(const hkClass* node)
+int hkClass::getNumEnums() const
 {
-    const hkClass* n = node->m_parent;
-    int total = node->m_numDeclaredEnums;
+    const hkClass* n = m_parent;
+    int total = m_numDeclaredEnums;
     for (; n; n = n->m_parent) {
         total += n->m_numDeclaredEnums;
     }
@@ -265,12 +267,13 @@ struct hkClass {
     hkClass* m_parent;                  // 08
     void* unk10;                  // 10
     hkClassEnum* m_declaredEnums;  // 18
+    hkClassEnum* getDeclaredEnum(int i) const;
 };
 
 // src: reasoned; address of element i. Name unknown.
-hkClassEnum* hkClass_getDeclaredEnum(const hkClass* table, int i)
+hkClassEnum*hkClass::getDeclaredEnum(int i) const
 {
-    return &table->m_declaredEnums[i];
+    return &m_declaredEnums[i];
 }
 }   // namespace ns_hkClass_getDeclaredEnum
 
@@ -310,10 +313,11 @@ struct hkClass
     int unk18;
     int unk1c;
     int m_numDeclaredEnums;
+    int getNumDeclaredEnums() const;
 };
-int hkClass_getNumDeclaredEnums(const hkClass* record)
+int hkClass::getNumDeclaredEnums() const
 {
-    return record->m_numDeclaredEnums;
+    return m_numDeclaredEnums;
 }
 }   // namespace ns_hkClass_getNumDeclaredEnums
 
@@ -445,13 +449,14 @@ struct hkClass {
     void* unk20;            // 20
     hkClassMember* m_declaredMembers;            // 28
     int m_numDeclaredMembers;              // 30
+    int getNumMembers() const;
 };
 
 // src: reasoned; sums the +0x30 counts of the node and every node after it. Name unknown.
-int hkClass_getNumMembers(const hkClass* node)
+int hkClass::getNumMembers() const
 {
-    const hkClass* n = node->m_parent;
-    int total = node->m_numDeclaredMembers;
+    const hkClass* n = m_parent;
+    int total = m_numDeclaredMembers;
     for (; n; n = n->m_parent) {
         total += n->m_numDeclaredMembers;
     }
@@ -475,12 +480,13 @@ struct hkClass {
     hkClassEnum* m_declaredEnums;                  // 18
     void* unk20;                  // 20
     hkClassMember* m_declaredMembers;  // 28
+    hkClassMember* getDeclaredMember(int i) const;
 };
 
 // src: reasoned; address of element i. Name unknown.
-hkClassMember* hkClass_getDeclaredMember(const hkClass* table, int i)
+hkClassMember*hkClass::getDeclaredMember(int i) const
 {
-    return &table->m_declaredMembers[i];
+    return &m_declaredMembers[i];
 }
 }   // namespace ns_hkClass_getDeclaredMember
 
@@ -545,10 +551,11 @@ struct hkClass
     int unk28;
     int unk2c;
     int m_numDeclaredMembers;
+    int getNumDeclaredMembers() const;
 };
-int hkClass_getNumDeclaredMembers(const hkClass* record)
+int hkClass::getNumDeclaredMembers() const
 {
-    return record->m_numDeclaredMembers;
+    return m_numDeclaredMembers;
 }
 }   // namespace ns_hkClass_getNumDeclaredMembers
 
@@ -1153,8 +1160,6 @@ void* hkClass::getFlags() {
 extern const char s_defaultClassBuffer[];   // hkClass zero-default storage
 
 
-
-
 static inline const void* getDefaultPtr(const void* defaults, int offset)
 {
     if (offset == HK_CLASS_ZERO_DEFAULT)
@@ -1290,23 +1295,24 @@ struct Entry {
 struct hkCustomAttributes {
     Entry* m_attributes;
     int32_t m_numAttributes;
+    Entry* getAttribute(void* context) const;
 };
 
 int hkString_strCmp(uint64_t key, void* context);
 
-Entry* hkCustomAttributes_getAttribute(const hkCustomAttributes* array, void* context)
+Entry*hkCustomAttributes::getAttribute(void* context) const
 {
     int index = 0;
-    if (array->m_numAttributes > 0)
+    if (m_numAttributes > 0)
     {
         do
         {
             uint64_t itemOffset = (uint64_t)index * sizeof(Entry);
-            char* itemBase = (char*)array->m_attributes;
+            char* itemBase = (char*)m_attributes;
             if (hkString_strCmp(*(uint64_t*)(itemBase + itemOffset), context) == 0)
-                return (Entry*)((char*)&array->m_attributes[index] + 8);
+                return (Entry*)((char*)&m_attributes[index] + 8);
             ++index;
-        } while (index < array->m_numAttributes);
+        } while (index < m_numAttributes);
     }
     return 0;
 }
@@ -1360,7 +1366,6 @@ void hkTypedUnion::setObject(void* value, void* extra)
 // @f4 0x1415006a0
 namespace ns_hkTypedUnion_setSimple {
 // Havok 2014 class-member support types (hkClass.obj).
-
 
 
 // Storage large enough for the widest class member type (16 ints = 64 bytes).

@@ -63,41 +63,42 @@ struct ReleaseNote  // src: PDB 1.10.155
     ReleaseNoteString sUpdated;      // 0x30
     ReleaseNoteString sId;           // 0x40
     int iVersion;                    // 0x50
+    void SetReleaseNote(const UgcReleaseNote* releaseNote);
 };
 
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* destination, const char* source, int count);
 void BSPlatform_BSUserContent_ReleaseNote_Clear(ReleaseNote* note);
 
-void BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote(ReleaseNote* note, const UgcReleaseNote* releaseNote)
+void ReleaseNote::SetReleaseNote(const UgcReleaseNote* releaseNote)
 {
-    BSPlatform_BSUserContent_ReleaseNote_Clear(note);
+    BSPlatform_BSUserContent_ReleaseNote_Clear(this);
 
     const char* text = releaseNote->m_description.m_first;
     if (releaseNote->m_description.m_end == text)
         text = releaseNote->m_description.m_buffer;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&note->sDescription, text, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&sDescription, text, 0);
 
     text = releaseNote->m_versionName.m_first;
     if (releaseNote->m_versionName.m_end == text)
         text = releaseNote->m_versionName.m_buffer;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&note->sVersionName, text, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&sVersionName, text, 0);
 
     text = releaseNote->m_published.m_first;
     if (releaseNote->m_published.m_end == text)
         text = releaseNote->m_published.m_buffer;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&note->sPublished, text, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&sPublished, text, 0);
 
     text = releaseNote->m_updated.m_first;
     if (releaseNote->m_updated.m_end == text)
         text = releaseNote->m_updated.m_buffer;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&note->sUpdated, text, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&sUpdated, text, 0);
 
     text = releaseNote->m_id.m_first;
     if (releaseNote->m_id.m_end == text)
         text = releaseNote->m_id.m_buffer;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&note->sId, text, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&sId, text, 0);
 
-    note->iVersion = releaseNote->m_version;
+    iVersion = releaseNote->m_version;
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_SetReleaseNote
 
@@ -2650,6 +2651,7 @@ struct BSSearchParams
 {
     uint8_t pad0[0x30];
     void* Categories_pBuffer; // +0x30
+    void ClearCategories();
 };
 
 struct Object2
@@ -2666,17 +2668,17 @@ struct Object3
 void operator_delete_array(void*);
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 
-void BSPlatform_BSSearchParams_ClearCategories(BSSearchParams* apArg1)
+void BSSearchParams::ClearCategories()
 {
-    Object3* value7 = (Object3*)apArg1->Categories_pBuffer;
-    Object2* value8 = (Object2*)&apArg1->Categories_pBuffer;
-    if (apArg1->Categories_pBuffer != 0)
+    Object3* value7 = (Object3*)Categories_pBuffer;
+    Object2* value8 = (Object2*)&Categories_pBuffer;
+    if (Categories_pBuffer != 0)
     {
-        Object2* sub = (Object2*)&apArg1->Categories_pBuffer;
-        Object3* value6 = (Object3*)apArg1->Categories_pBuffer;
+        Object2* sub = (Object2*)&Categories_pBuffer;
+        Object3* value6 = (Object3*)Categories_pBuffer;
         if (sub->m10 != 0)
         {
-            void* value2 = apArg1->Categories_pBuffer;
+            void* value2 = Categories_pBuffer;
             int value3 = sub->m10;
             Object3* cur = (Object3*)value2;
             unsigned __int64 cur2 = (unsigned int)value3;

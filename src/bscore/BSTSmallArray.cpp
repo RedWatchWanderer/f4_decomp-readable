@@ -145,26 +145,27 @@ struct BSTSmallArrayHeapAllocatorCore
 	unsigned int u0;
 	char pad04[0x4];
 	unsigned __int64 Buffer;
+    void Deallocate();
 };
 
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 void MemoryManager_UpdateInitState(void*, void*);
 
-void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArrayHeapAllocatorCore* apThis)
+void BSTSmallArrayHeapAllocatorCore::Deallocate()
 {
-	if (!(apThis->u0 & 0x80000000))
+	if (!(u0 & 0x80000000))
 	{
-	unsigned __int64 v0 = apThis->Buffer;
+	unsigned __int64 v0 = Buffer;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	}
 	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, false);
-	apThis->u0 = 0x80000000;
+	u0 = 0x80000000;
 	return;
 	}
-	apThis->u0 = 0x80000000;
+	u0 = 0x80000000;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocatorCore_Deallocate
 

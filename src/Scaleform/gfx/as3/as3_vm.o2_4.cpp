@@ -2144,6 +2144,7 @@ struct VM
     Namespace* m_defaultNamespace;
     char m_padding3[0x1e0 - 0x1b0];
     TraitsManager* m_traitsHolder;
+    Namespace& GetInternedNamespace(int kind, const StringDataPtr& text);
 };
 
 extern "C" ASStringNode* Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(void* manager, const char* text, unsigned __int64 length);
@@ -2173,16 +2174,16 @@ static inline void releaseNode(ASStringNode* node)
 }
 
 // src: PC_PDB_2019 0x1420a7660
-Namespace& Scaleform_GFx_AS3_VM_GetInternedNamespace_StringDataPtr(VM* self, int kind, const StringDataPtr& text)
+Namespace&VM::GetInternedNamespace(int kind, const StringDataPtr& text)
 {
-    void* manager = *(void**)((char*)self->m_stringManagerHolder + 0x208);
+    void* manager = *(void**)((char*)m_stringManagerHolder + 0x208);
     ASStringNode* node = Scaleform_GFx_ASStringManager_CreateStringNode_char_uint64_2(manager, text.m_data, text.m_length);
     ASStringNode** slot = &node;
     retainNode(*slot);
     Namespace* result;
     if (nodeHasFlags(node) || kind != 0)
     {
-        TraitsManager* traits = *(TraitsManager**)((char*)self->m_traitsHolder + 0xc8);
+        TraitsManager* traits = *(TraitsManager**)((char*)m_traitsHolder + 0xc8);
         if (!(S9_AS3_All & 1))
         {
             S9_AS3_All |= 1;
@@ -2194,7 +2195,7 @@ Namespace& Scaleform_GFx_AS3_VM_GetInternedNamespace_StringDataPtr(VM* self, int
     }
     else
     {
-        result = self->m_defaultNamespace;
+        result = m_defaultNamespace;
     }
     releaseNode(node);
     return *result;

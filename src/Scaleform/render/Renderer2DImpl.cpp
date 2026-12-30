@@ -2264,12 +2264,13 @@ struct Renderer2DImpl
     MeshKeyManager* pMeshKeyManager;   // DD0
     char        gap[0x40];
     ListNode    mComplexMeshUpdateList;   // E18
+    void UpdateComplexMeshes();
 };
 
-void Scaleform_Render_Renderer2DImpl_UpdateComplexMeshes(Renderer2DImpl* owner)
+void Renderer2DImpl::UpdateComplexMeshes()
 {
-    Lock::Locker guard(&owner->pMeshKeyManager->lock);
-    for (ListNode* node = owner->mComplexMeshUpdateList.pNext; node != &owner->mComplexMeshUpdateList; node = node->pNext) {
+    Lock::Locker guard(&pMeshKeyManager->lock);
+    for (ListNode* node = mComplexMeshUpdateList.pNext; node != &mComplexMeshUpdateList; node = node->pNext) {
         Scaleform_Render_ComplexMesh_updateFills((ListedItem*)((char*)node - 0xa0));
     }
 }

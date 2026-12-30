@@ -876,12 +876,13 @@ struct HksCharacterBuffer
 {
     uint8_t pad0[0x18];
     void* m18; // +0x18
+    void reset();
 };
 
 
-void hkbInternal_hks_HksCharacterBuffer_reset(HksCharacterBuffer* apArg1)
+void HksCharacterBuffer::reset()
 {
-    apArg1->m18 = 0;
+    m18 = 0;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_reset
 
@@ -896,24 +897,25 @@ struct HksCharacterBuffer
     char* data;
     uint64_t capacity;
     uint64_t size;
+    int push(char ch);
 };
 
-int hkbInternal_hks_HksCharacterBuffer_push(HksCharacterBuffer* self, char ch)
+int HksCharacterBuffer::push(char ch)
 {
-    if (self->size >= self->capacity)
+    if (size >= capacity)
     {
-        uint64_t newCapacity = self->capacity + self->capacity;
-        char* newData = (char*)hkbInternal_hks_getMemoryNoHeader(self->luaState, newCapacity, 13);
+        uint64_t newCapacity = capacity + capacity;
+        char* newData = (char*)hkbInternal_hks_getMemoryNoHeader(luaState, newCapacity, 13);
         if (!newData)
             return 0;
-        memcpy(newData, self->data, self->capacity);
-        void** luaWords = (void**)self->luaState;
-        hkbInternal_hks_MemoryManager_release(luaWords[2], self->data, self->capacity, 13);
-        self->data = newData;
-        self->capacity = newCapacity;
+        memcpy(newData, data, capacity);
+        void** luaWords = (void**)luaState;
+        hkbInternal_hks_MemoryManager_release(luaWords[2], data, capacity, 13);
+        data = newData;
+        capacity = newCapacity;
     }
-    self->data[self->size] = ch;
-    ++self->size;
+    data[size] = ch;
+    ++size;
     return 1;
 }
 }   // namespace ns_hkbInternal_hks_HksCharacterBuffer_push
@@ -1102,20 +1104,21 @@ struct CompilerReader
     uint32_t unk28;
     uint8_t current;
     uint8_t previous;
+    void skipNext();
 };
 void hkbInternal_hks_CompilerReader_advance(LocalReader*);
 
-void hkbInternal_hks_CompilerReader_skipNext(CompilerReader* reader)
+void CompilerReader::skipNext()
 {
-    ++reader->cursor;
-    if (--reader->remaining == 0)
+    ++cursor;
+    if (--remaining == 0)
     {
-        hkbInternal_hks_CompilerReader_advance(reinterpret_cast<LocalReader*>(reader));
+        hkbInternal_hks_CompilerReader_advance(reinterpret_cast<LocalReader*>(this));
     }
     else
     {
-        reader->previous = reader->current;
-        reader->current = *(uint8_t*)reader->cursor;
+        previous = current;
+        current = *(uint8_t*)cursor;
     }
 }
 }   // namespace ns_hkbInternal_hks_CompilerReader_skipNext
@@ -1129,6 +1132,7 @@ struct CompilerReader
 {
     uint8_t pad0[0x20];
     Object2* m20; // +0x20
+    int peekNext();
 };
 
 struct Object2
@@ -1137,9 +1141,9 @@ struct Object2
 };
 
 
-int hkbInternal_hks_CompilerReader_peekNext(CompilerReader* apArg1)
+int CompilerReader::peekNext()
 {
-    return apArg1->m20->m0;
+    return m20->m0;
 }
 }   // namespace ns_hkbInternal_hks_CompilerReader_peekNext
 
@@ -1151,12 +1155,13 @@ struct CompilerReader
 {
     uint8_t pad0[0x28];
     int m28; // +0x28
+    bool hasMore();
 };
 
 
-bool hkbInternal_hks_CompilerReader_hasMore(CompilerReader* apArg1)
+bool CompilerReader::hasMore()
 {
-    return (apArg1->m28 == 0);
+    return (m28 == 0);
 }
 }   // namespace ns_hkbInternal_hks_CompilerReader_hasMore
 
@@ -1190,28 +1195,29 @@ struct CompilerReader
     uint32_t unk28;
     uint8_t state2c;
     uint8_t prevState2d;
+    void advance();
 };
 
-void hkbInternal_hks_CompilerReader_advance(CompilerReader* reader)
+void CompilerReader::advance()
 {
     void* out;
-    void* result = reader->read(reader->context, reader->unk10, &out);
+    void* result = read(context, unk10, &out);
 
     if (result != 0 && out != 0)
     {
-        reader->data = out;
-        uint8_t oldState = reader->state2c;
-        reader->cursor = result;
-        reader->prevState2d = oldState;
-        reader->state2c = *(uint8_t*)result;
+        data = out;
+        uint8_t oldState = state2c;
+        cursor = result;
+        prevState2d = oldState;
+        state2c = *(uint8_t*)result;
     }
     else
     {
-        uint8_t oldState = reader->state2c;
-        reader->unk28 = 1;
-        reader->data = 0;
-        reader->prevState2d = oldState;
-        reader->state2c = 0;
+        uint8_t oldState = state2c;
+        unk28 = 1;
+        data = 0;
+        prevState2d = oldState;
+        state2c = 0;
     }
 }
 }   // namespace ns_hkbInternal_hks_CompilerReader_advance
@@ -1515,6 +1521,7 @@ struct CompilerLexer
 {
     uint8_t pad0[0x88];
     CompilerStateInterface* m88; // +0x88
+    void signalError();
 };
 
 struct CompilerStateInterface
@@ -1524,9 +1531,9 @@ struct CompilerStateInterface
 };
 
 
-void hkbInternal_hks_CompilerLexer_signalError(CompilerLexer* apArg1)
+void CompilerLexer::signalError()
 {
-    apArg1->m88->vf1();
+    m88->vf1();
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_signalError
 

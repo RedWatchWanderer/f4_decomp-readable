@@ -1887,20 +1887,21 @@ struct DrawingContext {
     float x1;
     float y1;
     uint8_t unkcc;
+    void FinishPath();
 };
 
 void Scaleform_GFx_DrawingContext_LineTo(DrawingContext* object, float x1, float y1);
 
-void Scaleform_GFx_DrawingContext_FinishPath(DrawingContext* object)
+void DrawingContext::FinishPath()
 {
-    if ((object->unkcc & 0x10) != 0)
+    if ((unkcc & 0x10) != 0)
     {
-        float x0 = object->x0;
-        float x1 = object->x1;
-        object->unkcc &= 0xef;
-        if (x0 != x1 || object->y0 != object->y1)
+        float x0 = this->x0;
+        float x1 = this->x1;
+        unkcc &= 0xef;
+        if (x0 != x1 || y0 != y1)
         {
-            Scaleform_GFx_DrawingContext_LineTo(object, object->x1, object->y1);
+            Scaleform_GFx_DrawingContext_LineTo(this, this->x1, y1);
         }
     }
 }
@@ -2433,22 +2434,23 @@ struct DrawingContext
     float mc0; // +0xc0
     uint8_t padc4[0x8];
     unsigned char mcc; // +0xcc
+    void LineTo(float apArg2, float apArg3);
 };
 
 void Scaleform_Render_ShapeDataPacked_LineTo(void*, void*, float, float);
 void Scaleform_GFx_DrawingContext_NewPath(DrawingContext*, float, float);
 
-void Scaleform_GFx_DrawingContext_LineTo(DrawingContext* apArg1, float apArg2, float apArg3)
+void DrawingContext::LineTo(float apArg2, float apArg3)
 {
-    if ((apArg1->mcc & 8) == 0)
+    if ((mcc & 8) == 0)
     {
-        Scaleform_GFx_DrawingContext_NewPath(apArg1, apArg1->mbc, apArg1->mc0);
+        Scaleform_GFx_DrawingContext_NewPath(this, mbc, mc0);
     }
-    Scaleform_Render_ShapeDataPacked_LineTo(apArg1->m38, &apArg1->m84, apArg2, apArg3);
-    apArg1->mcc &= -3;
-    apArg1->mbc = apArg2;
-    apArg1->mc0 = apArg3;
-    apArg1->mcc |= -0x80;
+    Scaleform_Render_ShapeDataPacked_LineTo(m38, &m84, apArg2, apArg3);
+    mcc &= -3;
+    mbc = apArg2;
+    mc0 = apArg3;
+    mcc |= -0x80;
 }
 }   // namespace ns_Scaleform_GFx_DrawingContext_LineTo
 

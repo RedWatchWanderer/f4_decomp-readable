@@ -883,12 +883,13 @@ struct GameVM {
     uint64_t kProfiler_ktimer_uiFirstTime; uint64_t unk5D8; uint64_t unk5E0; uint64_t unk5E8; uint64_t unk5F0;
     BSSpinLock lock;
     bool bFrozen;
+    void Freeze(bool value);
 };
 
-void GameVM_Freeze(GameVM* self, bool value)
+void GameVM::Freeze(bool value)
 {
-    Guard g(&self->lock);
-    self->bFrozen = value;
+    Guard g(&lock);
+    bFrozen = value;
 }
 }   // namespace ns_GameVM_Freeze
 
@@ -1072,18 +1073,19 @@ struct GameVM
     uint8_t unk0b8[0x5f8 - 0xb8];
     BSSpinLock lock;
     uint8_t bFrozen;
+    bool IsCompletelyFrozen();
 };
 
-bool GameVM_IsCompletelyFrozen(GameVM* holder)
+bool GameVM::IsCompletelyFrozen()
 {
-    BSSpinLock* lock = &holder->lock;
+    BSSpinLock* lock = &this->lock;
     bool result = false;
 
     lock->Lock(0);
 
-    if (holder->bFrozen != 0)
+    if (bFrozen != 0)
     {
-        result = holder->pImpl->unk30();
+        result = pImpl->unk30();
     }
 
     if (lock != 0)
@@ -3652,6 +3654,8 @@ public:
 // Menu listening to several event sources (sinks at 0x18, 0x28, 0x40 and 0x48).
 class GameVM : public MenuBase, public SinkA, public SinkB, public SinkC, public SinkD
 {
+public:
+    void RegisterForAllGameEvents();
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BasicEventHandler;
@@ -3678,7 +3682,7 @@ void TESObjectREFR_Events_RegisterForUniqueIDChange(SinkD* sink);
 void BSInputEnableManager_RegisterForLayerDestroyed(void* source, SinkA* sink);
 
 // Calls the eight data sources, then registers the menu's event sinks.
-void GameVM_RegisterForAllGameEvents(GameVM* menu)
+void GameVM::RegisterForAllGameEvents()
 {
     GameScript_BasicEventHandler_RegisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_BasicEventHandler);
     GameScript_CombatEventHandler_RegisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_CombatEventHandler);
@@ -3688,10 +3692,10 @@ void GameVM_RegisterForAllGameEvents(GameVM* menu)
     GameScript_SleepEventHandler_RegisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_SleepEventHandler);
     GameScript_TrackedStatsEventHandler_RegisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler);
     GameScript_WaitEventHandler_RegisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler);
-    TESObjectREFR_Events_RegisterForFormDeleteEvent(menu);
-    TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent(menu);
-    TESObjectREFR_Events_RegisterForUniqueIDChange(menu);
-    BSInputEnableManager_RegisterForLayerDestroyed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, menu);
+    TESObjectREFR_Events_RegisterForFormDeleteEvent(this);
+    TESObjectREFR_Events_RegisterForResolveNPCTemplatesEvent(this);
+    TESObjectREFR_Events_RegisterForUniqueIDChange(this);
+    BSInputEnableManager_RegisterForLayerDestroyed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, this);
 }
 }   // namespace ns_GameVM_RegisterForAllGameEvents
 
@@ -3710,6 +3714,7 @@ struct GameVM {
     uint8_t part28[0x18];       // 0x28
     uint8_t part40[0x8];        // 0x40
     uint8_t part48[0x8];        // 0x48
+    void UnregisterForAllGameEvents();
 };
 
 extern void* BSTSingletonSDMBase_pinstanceS_BasicEventHandler;
@@ -3735,7 +3740,7 @@ void TESObjectREFR_Events_UnregisterForResolveNPCTemplatesEvent(void* part);
 void TESObjectREFR_Events_UnregisterForUniqueIDChange(void* part);
 void BSInputEnableManager_UnregisterForLayerDestroyed(void* registry, void* part);
 
-void GameVM_UnregisterForAllGameEvents(GameVM* object)
+void GameVM::UnregisterForAllGameEvents()
 {
     GameScript_BasicEventHandler_UnregisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_BasicEventHandler);
     GameScript_CombatEventHandler_UnregisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_CombatEventHandler);
@@ -3745,10 +3750,10 @@ void GameVM_UnregisterForAllGameEvents(GameVM* object)
     GameScript_SleepEventHandler_UnregisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_SleepEventHandler);
     GameScript_TrackedStatsEventHandler_UnregisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_TrackedStatsEventHandler);
     GameScript_WaitEventHandler_UnregisterForAllGameEvents(BSTSingletonSDMBase_pinstanceS_WaitEventHandler);
-    TESObjectREFR_Events_UnregisterForFormDeleteEvent(object ? object->part28 : 0);
-    TESObjectREFR_Events_UnregisterForResolveNPCTemplatesEvent(object ? object->part40 : 0);
-    TESObjectREFR_Events_UnregisterForUniqueIDChange(object ? object->part48 : 0);
-    BSInputEnableManager_UnregisterForLayerDestroyed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, object ? object->part18 : 0);
+    TESObjectREFR_Events_UnregisterForFormDeleteEvent(this ? part28 : 0);
+    TESObjectREFR_Events_UnregisterForResolveNPCTemplatesEvent(this ? part40 : 0);
+    TESObjectREFR_Events_UnregisterForUniqueIDChange(this ? part48 : 0);
+    BSInputEnableManager_UnregisterForLayerDestroyed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, this ? part18 : 0);
 }
 }   // namespace ns_GameVM_UnregisterForAllGameEvents
 
@@ -5466,7 +5471,6 @@ public:
     BSFixedString& operator=(const char* apString);
     const char* pData;
 };
-
 
 
 struct VersionErrorFunctor

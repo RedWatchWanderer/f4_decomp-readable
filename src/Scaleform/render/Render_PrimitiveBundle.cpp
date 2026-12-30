@@ -3181,15 +3181,16 @@ struct ComplexPrimitiveBundle {
     char reserved[0x38];
     void* interfacePtr;
     InstanceArray instances;
+    void Draw(HAL* hal);
 };
 
-void Scaleform_Render_ComplexPrimitiveBundle_Draw(ComplexPrimitiveBundle* bundle, HAL* hal)
+void ComplexPrimitiveBundle::Draw(HAL* hal)
 {
-    uint64_t size = bundle->instances.size;
+    uint64_t size = instances.size;
     uint64_t index = 0;
     if (size != 0)
     {
-        void* iface = &bundle->interfacePtr;
+        void* iface = &interfacePtr;
 
         do
         {
@@ -3198,11 +3199,11 @@ void Scaleform_Render_ComplexPrimitiveBundle_Draw(ComplexPrimitiveBundle* bundle
             item.index = index;
             hal->vtbl->draw(hal, &item);
 
-            ScaleformMesh* pObject = bundle->instances.data[index].mesh.pObject;
-            uint64_t count = bundle->instances.size - 1;
+            ScaleformMesh* pObject = instances.data[index].mesh.pObject;
+            uint64_t count = instances.size - 1;
             if (index < count)
             {
-                MeshPtr* mesh = &bundle->instances.data[index + 1].mesh;
+                MeshPtr* mesh = &instances.data[index + 1].mesh;
                 do
                 {
                     if (mesh->pObject != pObject)

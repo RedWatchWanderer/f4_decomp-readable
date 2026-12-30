@@ -91,25 +91,26 @@ struct Instance
     uint8_t state;
     uint8_t active : 1;
     uint8_t visible : 1;
+    void Load(ScrapStreamer* reader);
 };
 
-void BGSMod_Attachment_Instance_Load(Instance* reference, ScrapStreamer* reader)
+void Instance::Load(ScrapStreamer* reader)
 {
-    reference->referenceId = reader->Read<uint32_t>();
+    referenceId = reader->Read<uint32_t>();
     if (reader->version > 0x30)
     {
-        reference->state = *reader->cursor;
+        state = *reader->cursor;
         ++reader->cursor;
         const uint8_t active = reader->Read<uint8_t>();
         const uint8_t visible = reader->Read<uint8_t>();
-        reference->active = active;
-        reference->visible = visible;
+        this->active = active;
+        this->visible = visible;
     }
     else
     {
-        reference->active = 1;
-        reference->visible = 1;
-        reference->state = 0;
+        this->active = 1;
+        this->visible = 1;
+        state = 0;
     }
 }
 }   // namespace ns_BGSMod_Attachment_Instance_Load

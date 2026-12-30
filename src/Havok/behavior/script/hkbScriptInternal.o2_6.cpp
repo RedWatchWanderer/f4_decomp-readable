@@ -1589,15 +1589,16 @@ struct netTransportTCPIP
 {
     char unk00[0x30];
     uintptr_t socket;
+    void resetSocket();
 };
 
-void hkbInternal_hks_netTransportTCPIP_resetSocket(netTransportTCPIP* connection)
+void netTransportTCPIP::resetSocket()
 {
-    if (hkbInternal_hks_netTransportTCPIP_isInvalidSocket(connection->socket) == 0)
+    if (hkbInternal_hks_netTransportTCPIP_isInvalidSocket(socket) == 0)
     {
-        ((void (__stdcall *)(uintptr_t, int))imp_shutdown)(connection->socket, 2);
-        ((void (__stdcall *)(uintptr_t))imp_closesocket)(connection->socket);
-        connection->socket = (uintptr_t)-1;
+        ((void (__stdcall *)(uintptr_t, int))imp_shutdown)(socket, 2);
+        ((void (__stdcall *)(uintptr_t))imp_closesocket)(socket);
+        socket = (uintptr_t)-1;
     }
 }
 }   // namespace ns_hkbInternal_hks_netTransportTCPIP_resetSocket
@@ -1623,6 +1624,7 @@ struct netTransportTCPIP {
     uint64_t socketHandle;
     uint32_t listenParam;
     uint32_t errorCode;
+    void SetupListeningSocket();
 };
 
 int hkbInternal_hks_netTransportTCPIP_isInvalidSocket(uint64_t handle);
@@ -1630,32 +1632,32 @@ int hkbInternal_hks_netTransportTCPIP_setNonBlocking(netTransportTCPIP* listener
 int hkbInternal_bindImpl(uint64_t handle, uint32_t value);
 void hkbInternal_hks_netTransportTCPIP_resetSocket(netTransportTCPIP* listener);
 
-void hkbInternal_hks_netTransportTCPIP_SetupListeningSocket(netTransportTCPIP* listener)
+void netTransportTCPIP::SetupListeningSocket()
 {
-    listener->socketHandle = socket(2, 1, 6);
+    socketHandle = socket(2, 1, 6);
 
-    if (hkbInternal_hks_netTransportTCPIP_isInvalidSocket(listener->socketHandle) != 0)
+    if (hkbInternal_hks_netTransportTCPIP_isInvalidSocket(socketHandle) != 0)
     {
-        listener->errorCode = 0xfffffff1;
-        listener->state = 1;
+        errorCode = 0xfffffff1;
+        state = 1;
         return;
     }
 
-    if (hkbInternal_hks_netTransportTCPIP_setNonBlocking(listener) != 0)
+    if (hkbInternal_hks_netTransportTCPIP_setNonBlocking(this) != 0)
         goto failed;
 
-    if (hkbInternal_bindImpl(listener->socketHandle, listener->listenParam) != 0)
+    if (hkbInternal_bindImpl(socketHandle, listenParam) != 0)
         goto failed;
 
-    if (listen(listener->socketHandle, 0x7fffffff) != 0)
+    if (listen(socketHandle, 0x7fffffff) != 0)
         goto failed;
 
     return;
 
 failed:
-    hkbInternal_hks_netTransportTCPIP_resetSocket(listener);
-    listener->errorCode = 0xfffffff0;
-    listener->state = 1;
+    hkbInternal_hks_netTransportTCPIP_resetSocket(this);
+    errorCode = 0xfffffff0;
+    state = 1;
 }
 }   // namespace ns_hkbInternal_hks_netTransportTCPIP_SetupListeningSocket
 
@@ -1771,14 +1773,15 @@ struct netTransportTCPIP
     uint64_t m_recvBufferSize;
     uint64_t unk28;
     SOCKET socket;
+    int setNonBlocking();
 };
 
 extern "C" int (__stdcall* imp_ioctlsocket)(SOCKET s, long cmd, u_long* argp);
 
-int hkbInternal_hks_netTransportTCPIP_setNonBlocking(netTransportTCPIP* holder)
+int netTransportTCPIP::setNonBlocking()
 {
     u_long mode = 1;
-    return imp_ioctlsocket(holder->socket, 0x8004667e, &mode);
+    return imp_ioctlsocket(socket, 0x8004667e, &mode);
 }
 }   // namespace ns_hkbInternal_hks_netTransportTCPIP_setNonBlocking
 
@@ -1795,12 +1798,13 @@ struct netTransportTCPIP
     uint64_t m_recvBufferSize;
     uint64_t unk28;
     SOCKET socket;
+    int setBlocking();
 };
 
-int hkbInternal_hks_netTransportTCPIP_setBlocking(netTransportTCPIP* holder)
+int netTransportTCPIP::setBlocking()
 {
     u_long mode = 0;
-    return imp_ioctlsocket(holder->socket, 0x8004667e, &mode);
+    return imp_ioctlsocket(socket, 0x8004667e, &mode);
 }
 }   // namespace ns_hkbInternal_hks_netTransportTCPIP_setBlocking
 
@@ -2818,14 +2822,15 @@ struct LuaObject
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
+    void AssignNil();
 };
 
 void hkbInternal_LuaPlus_LuaObject_ChangeState(void*);
 
-void hkbInternal_LuaPlus_LuaObject_AssignNil(LuaObject* apArg1)
+void LuaObject::AssignNil()
 {
-    hkbInternal_LuaPlus_LuaObject_ChangeState(apArg1);
-    apArg1->m8 = 0;
+    hkbInternal_LuaPlus_LuaObject_ChangeState(this);
+    m8 = 0;
 }
 }   // namespace ns_hkbInternal_LuaPlus_LuaObject_AssignNil
 

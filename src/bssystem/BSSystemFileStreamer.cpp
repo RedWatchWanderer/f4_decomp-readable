@@ -188,7 +188,6 @@ public:
 };
 
 
-
 class BSCriticalSection
 {
 public:
@@ -3079,14 +3078,15 @@ struct Streamer
     Entry* pAllocEnd;        // 0x208
     Entry* pTombstone;       // 0x210
     Entry** ppTombstoneSlot; // 0x218
+    Entry** FindSlot(unsigned int auiID, uint64_t auiPageNo);
 };
 
 // Finds the cache slot for a file/page pair, reusing a free slot if present. // src: PDB 1.10.155
-Entry** BSSystemFileStreamer_Streamer_FindSlot(Streamer* streamer, unsigned int auiID, uint64_t auiPageNo)
+Entry**Streamer::FindSlot(unsigned int auiID, uint64_t auiPageNo)
 {
     Entry** result = nullptr;
     if (auiID == 0xFFFFFFFFu)
-        return streamer->ppTombstoneSlot;
+        return ppTombstoneSlot;
 
     char found = 0;
     uint64_t index = auiPageNo & 0x3FFF;
@@ -3096,21 +3096,21 @@ Entry** BSSystemFileStreamer_Streamer_FindSlot(Streamer* streamer, unsigned int 
         if (found)
             return result;
 
-        Entry* entry = streamer->CacheTable[index];
+        Entry* entry = CacheTable[index];
         if (entry == nullptr)
         {
             if (result == nullptr)
-                result = &streamer->CacheTable[index];
+                result = &CacheTable[index];
             found = true;
         }
-        else if (entry == streamer->pTombstone)
+        else if (entry == pTombstone)
         {
             if (result == nullptr)
-                result = &streamer->CacheTable[index];
+                result = &CacheTable[index];
         }
         else if (entry->uiID == auiID && entry->uiPageNo == auiPageNo)
         {
-            result = &streamer->CacheTable[index];
+            result = &CacheTable[index];
             found = true;
         }
         index = (5 * index + 1) & 0x3FFF;
@@ -4931,7 +4931,6 @@ public:
 };
 
 
-
 class BSCriticalSection {
 public:
     CRITICAL_SECTION Section;   // guess: wraps a Windows critical section (40 bytes)
@@ -5636,30 +5635,31 @@ struct Streamer {
   void *chunks;
   char workerState[0x84];
   volatile bool running;
+    void RunPhysicalRead();
 };
 extern unsigned BSSystemFile_DoReadAt(BSSystemFile *, void *, unsigned __int64, void *,
                               unsigned __int64 *);
 extern void BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add(void *, Entry *);
 extern void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void *, ControlRequest *);
-void BSSystemFileStreamer_Streamer_RunPhysicalRead(Streamer *worker) {
-  while (worker->running) {
-    WaitForSingleObjectEx(worker->wakeEvent, ~0UL, 1);
+void Streamer::RunPhysicalRead() {
+  while (running) {
+    WaitForSingleObjectEx(wakeEvent, ~0UL, 1);
     unsigned completed = 0;
-    for (PhysicalRequest *entry = worker->queues->pending.pop(); entry;
-         entry = worker->queues->pending.pop()) {
+    for (PhysicalRequest *entry = queues->pending.pop(); entry;
+         entry = queues->pending.pop()) {
       Entry *chunk = entry->pEntry;
       void *stream = entry->uiOffset;
       ControlRequest *read = entry->pReq;
       BSSystemFile *result = entry->pFile;
       entry->pEntry = 0;
-      worker->queues->recycled.push(entry);
+      queues->recycled.push(entry);
       if (chunk) {
         unsigned status = BSSystemFile_DoReadAt(result, chunk->buffer, 0x10000, stream,
                                         &chunk->transferred);
         result->uiFlags &= 0x80000000;
         result->uiFlags |= status;
         chunk->state = 0;
-        BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add(worker->chunks, chunk);
+        BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add(chunks, chunk);
       } else {
         unsigned __int64 transferred = 0;
         unsigned status = BSSystemFile_DoReadAt(result, read->buffer, read->size,
@@ -5670,7 +5670,7 @@ void BSSystemFileStreamer_Streamer_RunPhysicalRead(Streamer *worker) {
           _InterlockedExchangeAdd64(read->totalBytes, transferred);
         CompletionTag *count = read->completionCount;
         void **event = read->event;
-        BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&worker->storage->completed, read);
+        BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&storage->completed, read);
         if (count) {
           const unsigned nextTag = *count + 1;
           *count = nextTag;
@@ -5679,12 +5679,12 @@ void BSSystemFileStreamer_Streamer_RunPhysicalRead(Streamer *worker) {
           SetEvent(*event);
       }
       if (++completed >= 16) {
-        SetEvent(worker->progressEvent);
+        SetEvent(progressEvent);
         completed = 0;
       }
     }
     if (completed)
-      SetEvent(worker->progressEvent);
+      SetEvent(progressEvent);
   }
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_RunPhysicalRead

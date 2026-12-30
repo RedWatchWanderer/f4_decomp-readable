@@ -1761,6 +1761,7 @@ struct SoundHandleArray {
 struct Explosion : TESObjectREFR {
     char pad[0x550];
     SoundHandleArray SoundHandleA;  // 0x558
+    bool AddSound(const BGSSoundDescriptorForm& arSound);
 };
 
 extern "C" void* TESObjectREFR_Get3D(void* object);
@@ -1773,9 +1774,9 @@ extern "C" void BSSoundHandle_SetObjectToFollow(void* handle, void* object);
 extern "C" void BSSoundHandle_Play(void* handle);
 
 // Explosion::AddSound  // src: PC_PDB_2019 0x140faf950
-bool Explosion_AddSound(Explosion* self, const BGSSoundDescriptorForm& arSound)
+bool Explosion::AddSound(const BGSSoundDescriptorForm& arSound)
 {
-    NiAVObject* object3D = (NiAVObject*)TESObjectREFR_Get3D(self);
+    NiAVObject* object3D = (NiAVObject*)TESObjectREFR_Get3D(this);
     float listenerDistance;
     if (object3D != nullptr) {
         const NiPoint3* point = &object3D->position;
@@ -1801,7 +1802,7 @@ bool Explosion_AddSound(Explosion* self, const BGSSoundDescriptorForm& arSound)
             BSSoundHandle_SetObjectToFollow(&newHandle, object3D);
         BSSoundHandle_Play(&newHandle);
 
-        SoundHandleArray* array = &self->SoundHandleA;
+        SoundHandleArray* array = &SoundHandleA;
         AllocatorFunctor functor(array);
         unsigned int index = BSTArrayBase_AddUninitialized(&array->base, &functor, array->core.uiAllocSize, 8);
         if (index != 0xFFFFFFFFu) {
@@ -2174,29 +2175,30 @@ struct Explosion
     ItemSmallArray SoundHandleA;     // 0x558
     uint8_t pad588[0x70];
     uint32_t uiFlags;           // 0x5f8
+    void UpdateAudioLifetime();
 };
 
 void BSTArray_ForEach_lambda_6b8bcab9(ItemSmallArray* items, ValidityVisitor* visitor);
 uint64_t BSSoundHandle_GetDuration(TrackedItem* const* item);
 
 // When every item is valid, marks the tracker ready and sets the delay from the longest item time (in ms).
-void Explosion_UpdateAudioLifetime(Explosion* tracker)
+void Explosion::UpdateAudioLifetime()
 {
     bool allValid = true;
     ValidityVisitor visitor = { &allValid };
-    BSTArray_ForEach_lambda_6b8bcab9(&tracker->SoundHandleA, &visitor);
+    BSTArray_ForEach_lambda_6b8bcab9(&SoundHandleA, &visitor);
     if (allValid)
     {
-        tracker->uiFlags |= 0x200;
+        uiFlags |= 0x200;
         uint64_t longest = 0;
-        TrackedItem** item = tracker->SoundHandleA.begin();
-        TrackedItem** end = tracker->SoundHandleA.end();
+        TrackedItem** item = SoundHandleA.begin();
+        TrackedItem** end = SoundHandleA.end();
         for (; item != end; ++item)
         {
             if (BSSoundHandle_GetDuration(item) > longest)
                 longest = BSSoundHandle_GetDuration(item);
         }
-        tracker->fAudioLifetime = (float)longest * 0.001f + tracker->fAge;
+        fAudioLifetime = (float)longest * 0.001f + fAge;
     }
 }
 }   // namespace ns_Explosion_UpdateAudioLifetime

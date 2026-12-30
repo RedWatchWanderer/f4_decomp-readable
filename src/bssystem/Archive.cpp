@@ -1129,20 +1129,21 @@ struct Archive {
   bool hasNames() const { return ((oFlags >> 1) & 1) != 0; }
   bool Archive_CheckInvalidateFile(const ArchiveFile *, const char *) const;
   const char *Archive_GetFileString(ArchiveIndex, ArchiveIndex) const;
+    bool FindFileInDirectory(ArchiveIndex folderIndex, const BSHash &name, ArchiveIndex &result, const char *path, bool includeBoth);
 };
-bool Archive_FindFileInDirectory(Archive *archive, ArchiveIndex folderIndex,
+bool Archive::FindFileInDirectory(ArchiveIndex folderIndex,
                    const BSHash &name, ArchiveIndex &result,
                    const char *path, bool includeBoth) {
-  if (archive->cArchiveFlags & 1)
+  if (cArchiveFlags & 1)
     return false;
   bool found = false;
-  BSDirectoryEntry &folder = archive->pDirectories[folderIndex];
-  ArchiveIndex index = archive->lastFile;
+  BSDirectoryEntry &folder = pDirectories[folderIndex];
+  ArchiveIndex index = lastFile;
   if (index < folder.uiFiles) {
     const ArchiveFile &file = folder.pFiles[index];
-    if (file.available(archive->cArchiveFlags, includeBoth) &&
+    if (file.available(cArchiveFlags, includeBoth) &&
         name.compare(file.name) == 0) {
-      if (!archive->Archive_CheckInvalidateFile(&file, path)) {
+      if (!Archive_CheckInvalidateFile(&file, path)) {
         result = index;
         found = true;
         goto done;
@@ -1169,15 +1170,15 @@ bool Archive_FindFileInDirectory(Archive *archive, ArchiveIndex folderIndex,
           break;
       } while (half);
       const ArchiveFile &file = *entry;
-      if (!order && file.available(archive->cArchiveFlags, includeBoth) &&
-          !archive->Archive_CheckInvalidateFile(&file, path)) {
+      if (!order && file.available(cArchiveFlags, includeBoth) &&
+          !Archive_CheckInvalidateFile(&file, path)) {
         result = index;
         found = true;
-        archive->lastFile = index;
-        if (path && ArchiveManager_bCheckRuntimeCollisions && archive->hasNames()) {
+        lastFile = index;
+        if (path && ArchiveManager_bCheckRuntimeCollisions && hasNames()) {
           char baseName[_MAX_PATH];
           _splitpath_s(path, 0, 0, 0, 0, baseName, sizeof(baseName), 0, 0);
-          if (_stricmp(archive->Archive_GetFileString(folderIndex, index), baseName))
+          if (_stricmp(Archive_GetFileString(folderIndex, index), baseName))
             found = false;
         }
       }

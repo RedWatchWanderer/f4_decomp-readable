@@ -245,7 +245,6 @@ bool NiStream::Load(NiBinaryStream* pkIstr)
 // Private stand-ins until include/ has the types.
 
 
-
 // Gamebryo's object stream: virtual slots 00-0F and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 class NiStream
@@ -355,8 +354,6 @@ extern "C" void NiStream_LoadCString(NiStream* self, void** out)
 namespace ns_NiStream_SaveCString {
 // src: PC_PDB_2019 0x141bb99c0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp
-
-
 
 
 template <class T>
@@ -478,7 +475,6 @@ public:
     } kData;
     unsigned int uiSize;
 };
-
 
 
 class NiStream
@@ -646,6 +642,7 @@ struct NiStream
 {
 	char pad00[0x398];
 	NiBinaryStream* m_pkIstr;
+    void ReadLinkID();
 };
 
 class NiBinaryStream
@@ -680,10 +677,10 @@ struct Elem4_8
 
 extern __declspec(thread) Type* pLinkIDAS;
 
-void NiStream_ReadLinkID(NiStream* apThis)
+void NiStream::ReadLinkID()
 {
 	Local8 kLocal8;
-	NiBinaryStream* p3982 = apThis->m_pkIstr;
+	NiBinaryStream* p3982 = m_pkIstr;
 	unsigned __int64 r0 = p3982->DoRead(&kLocal8, 4);
 	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
 	Type* v1 = (Type*)pLinkIDAS;
@@ -1939,7 +1936,6 @@ public:
 };
 
 
-
 // src: RTTI (NiStream). Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
 class NiStream
@@ -1992,7 +1988,6 @@ class bhkNPCollisionObject;
 class NiStream;
 
 
-
 template <class T>
 class NiTLargeObjectArray
 {
@@ -2005,7 +2000,6 @@ public:
     uint32_t _size;
     uint32_t _growBy;
 };
-
 
 
 // src: RTTI (NiStream). Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
@@ -2402,7 +2396,6 @@ public:
     } kData;
     unsigned int uiSize;
 };
-
 
 
 class NiStream
@@ -4758,7 +4751,6 @@ namespace ns_NiTStringTemplateMap_ClearValue_NiObject {
 typedef NiObject* (*NiObjectCreator)();
 
 
-
 template <class T>
 class NiTPointerAllocator : public BSPointerAllocator
 {
@@ -5688,7 +5680,6 @@ namespace ns_NiTLargeArray_SetAt {
 // NiTLargeArray<NiPointer<NiObject>, NiTNewInterface<NiPointer<NiObject>>>::SetAt
 // src: PC_PDB_2019 0x141bbf050
 // src: New Vegas twin NiTLargeArray::SetAt (fnv_decomp gamebryo2.2/corelibs/nimain/nistream.cpp), CC0
-
 
 
 template <class T, class TAlloc>

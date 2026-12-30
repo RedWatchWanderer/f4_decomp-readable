@@ -2616,20 +2616,21 @@ struct BindTaskData
     uint8_t unknown000[0xe0];
     uint32_t bindState;
     TaskSystem* taskSystem;
+    void SetBindState(unsigned int state);
 };
 
-void Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState(BindTaskData* object, unsigned int state)
+void BindTaskData::SetBindState(unsigned int state)
 {
-    TaskSystem* taskSystem = object->taskSystem;
+    TaskSystem* taskSystem = this->taskSystem;
     if (taskSystem)
     {
         taskSystem->mutex.DoLock();
-        object->bindState = state;
-        object->taskSystem->condition.NotifyAll();
+        bindState = state;
+        this->taskSystem->condition.NotifyAll();
         taskSystem->mutex.Unlock();
     }
     else
-        object->bindState = state;
+        bindState = state;
 }
 }   // namespace ns_Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState
 

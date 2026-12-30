@@ -108,13 +108,14 @@ namespace ns_BSSystemFile_Invalidate {
 struct BSSystemFile
 {
 	unsigned int uiFlags;
+    void Invalidate();
 };
 void BSSystemFile_InvalidateFile(BSSystemFile* apThis);
 
-void BSSystemFile_Invalidate(BSSystemFile* apThis)
+void BSSystemFile::Invalidate()
 {
-	apThis->uiFlags = 1;
-	BSSystemFile_InvalidateFile(apThis);
+	uiFlags = 1;
+	BSSystemFile_InvalidateFile(this);
 }
 }   // namespace ns_BSSystemFile_Invalidate
 

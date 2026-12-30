@@ -949,6 +949,7 @@ struct TerminalMenu {
     void* pUIMovie;
     uint8_t unk48[0x208];
     uint64_t uiResponseTextTimeout;
+    void SetResponseText(const char* apText, uint32_t auiHowLongMS);
 };
 
 extern char str_empty;
@@ -959,23 +960,23 @@ void UIUtils_CreateManagedString(void* apMovie, Value* apValue, const char* apTe
 void Scaleform_GFx_Value_ObjectInterface_SetMember(void* apObjectInterface, const char* apData, const char* apName, Value* apValue, bool abIsDisplayObject);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* apObjectInterface, Value* apValue, const char* apData);
 
-void TerminalMenu_SetResponseText(TerminalMenu* apThis, const char* apText, uint32_t auiHowLongMS)
+void TerminalMenu::SetResponseText(const char* apText, uint32_t auiHowLongMS)
 {
     const char* text = (apText != 0) ? apText : &str_empty;
 
     Value value;
     value.pObjectInterface = 0;
     value.Type = 0;
-    UIUtils_CreateManagedString(apThis->pUIMovie, &value, text);
+    UIUtils_CreateManagedString(pUIMovie, &value, text);
 
-    Scaleform_GFx_Value_ObjectInterface_SetMember(apThis->MenuObj.pObjectInterface, apThis->MenuObj.mValue, &str_responseText, &value, (apThis->MenuObj.Type & 0x8F) == 0xA);
+    Scaleform_GFx_Value_ObjectInterface_SetMember(MenuObj.pObjectInterface, MenuObj.mValue, &str_responseText, &value, (MenuObj.Type & 0x8F) == 0xA);
     if ((uint8_t)(value.Type >> 6) & 1)
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value.pObjectInterface, &value, value.mValue);
 
     if (*text != 0)
-        apThis->uiResponseTextTimeout = auiHowLongMS + appTimer_uiLastTime;
+        uiResponseTextTimeout = auiHowLongMS + appTimer_uiLastTime;
     else
-        apThis->uiResponseTextTimeout = 0;
+        uiResponseTextTimeout = 0;
 }
 }   // namespace ns_TerminalMenu_SetResponseText
 

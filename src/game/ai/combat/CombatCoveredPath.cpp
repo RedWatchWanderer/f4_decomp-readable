@@ -1894,6 +1894,7 @@ struct CombatCoveredPath
     uint64_t spSuppressiveFireBehavior;
     uint32_t CoverTimer_fStartTime;
     uint32_t CoverTimer_fTargetTime;
+    void LeaveCoverLocation();
 };
 
 extern int CombatEventT_CombatSuppressiveFireRequest_uiEventID;
@@ -1902,9 +1903,9 @@ void CombatController_ClearStance(RefCounted* object);
 void CombatPtr_ctor(CombatPtr* data, CombatCoveredPath* self);
 void CombatEventSource_Unregister(RefCounted* object, uint32_t value, CombatPtr* data);
 
-void CombatCoveredPath_LeaveCoverLocation(CombatCoveredPath* self)
+void CombatCoveredPath::LeaveCoverLocation()
 {
-    uint32_t key = self->hActor;
+    uint32_t key = hActor;
     LookupResult lookup;
     lookup.object = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((const uint32_t*)&key, (Reference**)&lookup);
@@ -1914,37 +1915,37 @@ void CombatCoveredPath_LeaveCoverLocation(CombatCoveredPath* self)
     {
         if (found->ref328 != 0)
         {
-            if (self->spCoverLocation != 0)
+            if (spCoverLocation != 0)
             {
-                uint8_t flag = (uint8_t)(self->Flags >> 13);
+                uint8_t flag = (uint8_t)(Flags >> 13);
                 if (flag & 1)
                 {
                     CombatController_ClearStance(found->ref328);
                     CombatPtr temp;
-                    CombatPtr_ctor(&temp, self);
+                    CombatPtr_ctor(&temp, this);
                     CombatEventSource_Unregister(found->ref328, CombatEventT_CombatSuppressiveFireRequest_uiEventID, &temp);
-                    self->Flags &= 0xffffdfff;
+                    Flags &= 0xffffdfff;
                 }
             }
         }
     }
 
-    self->CoverTimer_fStartTime = 0xff7fffff;
-    (&self->CoverTimer_fTargetTime)[0] = 0xff7fffff;
+    CoverTimer_fStartTime = 0xff7fffff;
+    (&CoverTimer_fTargetTime)[0] = 0xff7fffff;
 
-    RefCounted* first = self->spAimController;
+    RefCounted* first = spAimController;
     if (first != 0)
     {
-        self->spAimController = 0;
+        spAimController = 0;
         long count0 = _InterlockedDecrement(&first->refCount);
         if (count0 == 0)
             ((void (*)(RefCounted*))first->vtable[1])(first);
     }
 
-    RefCounted* second = self->spCoverLocation;
+    RefCounted* second = spCoverLocation;
     if (second != 0)
     {
-        self->spCoverLocation = 0;
+        spCoverLocation = 0;
         if (_InterlockedDecrement(&second->refCount) == 0)
             ((void (*)(RefCounted*))second->vtable[1])(second);
     }
@@ -6597,8 +6598,6 @@ public:
 };
 
 
-
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
@@ -10512,11 +10511,13 @@ public:
         return AllocHeap(size);
     }
     static void operator delete(void*) throw() {}
+public:
+    CombatPathingSearchArea* Clone() const;
 };
 
-CombatPathingSearchArea* CombatPathingSearchArea_Clone(const CombatPathingSearchArea* self) {
+CombatPathingSearchArea*CombatPathingSearchArea::Clone() const {
     CombatPathingSearchArea* area = new CombatPathingSearchArea();
-    BSTArray_CopyTo_CombatMathUtilities((uint8_t*)self + 0x10, area ? &area->m_data : nullptr);
+    BSTArray_CopyTo_CombatMathUtilities((uint8_t*)this + 0x10, area ? &area->m_data : nullptr);
     return area;
 }
 }   // namespace ns_CombatPathingSearchArea_Clone
@@ -11180,7 +11181,6 @@ void ObjectDeleter::BSTDerivedCreator_CombatPathingRequestCovered_BSPathingReque
 // @f4 0x1408b8bd0
 namespace ns_BSTArray_DestructItems_NiPointer_CombatCoverSearchDebugData {
 extern "C" long _InterlockedDecrement(long volatile* value);
-
 
 
 class CombatCoverSearchDebugData : public NiRefObject {};

@@ -53,8 +53,6 @@ namespace ns_hkMatrix3d_isApproximatelyEqualSimd {
 // Havok/Common/Base/Math/Matrix/hkMatrix3d.cpp
 
 
-
-
 class hkMatrix3d
 {
 public:
@@ -221,16 +219,17 @@ struct __declspec(align(32)) hkMatrix3d
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
+    void changeBasis(void* second);
 };
 
 void hkMatrix3d_setMulInverse(hkMatrix3d* state, void* first, void* second);
 void hkMatrix3d_setMul(void* first, void* second, hkMatrix3d* state);
 
-void hkMatrix3d_changeBasis(hkMatrix3d* first, void* second)
+void hkMatrix3d::changeBasis(void* second)
 {
     hkMatrix3d state;
-    hkMatrix3d_setMulInverse(&state, first, second);
-    hkMatrix3d_setMul(first, second, &state);
+    hkMatrix3d_setMulInverse(&state, this, second);
+    hkMatrix3d_setMul(this, second, &state);
 }
 }   // namespace ns_hkMatrix3d_changeBasis
 

@@ -169,15 +169,16 @@ struct InvMarkerData
     uint16_t usXRot;      // 0x04
     uint16_t usYRot;     // 0x06
     uint16_t usZRot;      // 0x08
+    void SaveBinary(NiStream& stream);
 };
 
 // Loads the record's fields from the stream (the three shorts first, then the value).
-void InvMarkerData_SaveBinary(InvMarkerData* record, NiStream& stream)
+void InvMarkerData::SaveBinary(NiStream& stream)
 {
-    stream.LoadBinary(record->usXRot);
-    stream.LoadBinary(record->usYRot);
-    stream.LoadBinary(record->usZRot);
-    stream.LoadBinary(record->fScale);
+    stream.LoadBinary(usXRot);
+    stream.LoadBinary(usYRot);
+    stream.LoadBinary(usZRot);
+    stream.LoadBinary(fScale);
 }
 }   // namespace ns_InvMarkerData_SaveBinary
 

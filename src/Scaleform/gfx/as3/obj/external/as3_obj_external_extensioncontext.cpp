@@ -1794,6 +1794,7 @@ struct ExternalInterface
 {
     uint8_t pad0[0x28];
     Traits* m28; // +0x28
+    void addCallback(void* apArg2, void* apArg3, void* apArg4);
 };
 
 struct Traits
@@ -1810,9 +1811,9 @@ struct Object3
 
 void Scaleform_GFx_AS3_MovieRoot_AddInvokeAlias(void*, void*, void*);
 
-void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_addCallback(ExternalInterface* apArg1, void* apArg2, void* apArg3, void* apArg4)
+void ExternalInterface::addCallback(void* apArg2, void* apArg3, void* apArg4)
 {
-    Scaleform_GFx_AS3_MovieRoot_AddInvokeAlias(apArg1->m28->m80->m2d0, apArg3, apArg4);
+    Scaleform_GFx_AS3_MovieRoot_AddInvokeAlias(m28->m80->m2d0, apArg3, apArg4);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_addCallback
 
@@ -1947,6 +1948,7 @@ struct ExternalInterface
 {
 	char pad00[0x28];
 	Traits* pTraits;
+    void marshallExceptionsGet(Arg1* apArg1);
 };
 
 struct Local8
@@ -2004,11 +2006,11 @@ Result0* Scaleform_GFx_StateBag_GetLogState(void*, void*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(void*, void*);
 
-void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsGet(ExternalInterface* apThis, Arg1* apArg1)
+void ExternalInterface::marshallExceptionsGet(Arg1* apArg1)
 {
 	Local8 kLocal8;
 	apArg1->u0 = 0;
-	Result0* logState = Scaleform_GFx_StateBag_GetLogState(&apThis->pTraits->pVM->p2d0->p10->k10, &kLocal8);
+	Result0* logState = Scaleform_GFx_StateBag_GetLogState(&pTraits->pVM->p2d0->p10->k10, &kLocal8);
 	unsigned __int64 v0 = kLocal8.u0;
 	Type8_0* v1 = logState->p0;
 	if (v0)
@@ -2037,6 +2039,7 @@ struct ExternalInterface
 {
 	char pad00[0x28];
 	Traits* p28;
+    void marshallExceptionsSet();
 };
 
 struct Local8
@@ -2094,10 +2097,10 @@ Result0* Scaleform_GFx_StateBag_GetLogState(void*, void*);
 void Scaleform_RefCountImpl_Release(unsigned __int64);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogWarning(void*, void*);
 
-void Scaleform_GFx_AS3_Classes_fl_external_ExternalInterface_marshallExceptionsSet(ExternalInterface* apThis)
+void ExternalInterface::marshallExceptionsSet()
 {
 	Local8 kLocal8;
-	Result0* logState = Scaleform_GFx_StateBag_GetLogState(&apThis->p28->pVM->p2d0->p10->k10, &kLocal8);
+	Result0* logState = Scaleform_GFx_StateBag_GetLogState(&p28->pVM->p2d0->p10->k10, &kLocal8);
 	unsigned __int64 v0 = kLocal8.u0;
 	Type7_0* v1 = logState->p0;
 	if (v0)

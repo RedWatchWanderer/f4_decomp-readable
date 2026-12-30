@@ -165,6 +165,7 @@ struct TESForm
 struct BGSLoadGameSubBuffer
 {
     uint64_t Buffer;
+    void LoadHavokData(TESForm* apForm);
 };
 
 struct FormData
@@ -198,14 +199,14 @@ static inline bool FlagsEnabled(LOADED_REF_DATA* flags)
 }
 
 // src: PC_PDB_2019 0x140d07420
-void BGSLoadGameSubBuffer_LoadHavokData(BGSLoadGameSubBuffer* self, TESForm* apForm)
+void BGSLoadGameSubBuffer::LoadHavokData(TESForm* apForm)
 {
     BGSLoadFormBuffer lfb;
     BGSLoadGameBuffer_ctor(&lfb);
     BGSLoadFormData_ctor(&lfb.data);
     lfb.vptr = &BGSLoadFormBuffer_vftable;
 
-    BGSLoadGameSubBuffer_CreateLoadFormData(self, &lfb, apForm);
+    BGSLoadGameSubBuffer_CreateLoadFormData(this, &lfb, apForm);
 
     TESObjectREFR* ref = apForm->vptr->unk198(apForm);
     if (ref)
@@ -213,7 +214,7 @@ void BGSLoadGameSubBuffer_LoadHavokData(BGSLoadGameSubBuffer* self, TESForm* apF
         if (FlagsEnabled(ref->pLoadedData))
             TESObjectREFR_LoadHavokData(ref, &lfb);
         else
-            ExtraDataList_SetSavedHavokData(ref->spExtraList, self);
+            ExtraDataList_SetSavedHavokData(ref->spExtraList, this);
     }
     else
     {
@@ -769,14 +770,15 @@ struct PendingBucket {
 
 struct BGSSaveLoadQueuedSubBufferMap {
     PendingBucket buckets[1];
+    void LoadQueuedSubBuffers(int32_t bucket);
 };
 
 void QueuedSubBufferLoadFunctor_operator_call(int32_t* bucket, void* first, void* second);
 
 // Flushes every pending entry in the bucket and resets its counters to the entry count.
-void BGSSaveLoadQueuedSubBufferMap_LoadQueuedSubBuffers(BGSSaveLoadQueuedSubBufferMap* table, int32_t bucket) {
+void BGSSaveLoadQueuedSubBufferMap::LoadQueuedSubBuffers(int32_t bucket) {
     int32_t key = bucket;
-    PendingBucket* slot = &table->buckets[bucket];
+    PendingBucket* slot = &buckets[bucket];
     PendingEntry* entry = slot->entries;
     if (entry) {
         for (uint32_t remaining = slot->count; remaining != 0;) {

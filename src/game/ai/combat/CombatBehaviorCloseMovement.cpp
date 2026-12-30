@@ -351,6 +351,7 @@ struct CombatBehaviorContextCloseMovement
                 previous->DeleteThis();
         }
     }
+    void Enter();
 };
 
 struct MemoryManager;
@@ -362,16 +363,16 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(void* memory, TimerSource* source, uint32_t mode, float interval, bool enabled);
 
-void CombatBehaviorContextCloseMovement_Enter(CombatBehaviorContextCloseMovement* pointer)
+void CombatBehaviorContextCloseMovement::Enter()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatTrackTargetAimController), 0, false);
     CombatTrackTargetAimController* task = memory ? CombatTrackTargetAimController_ctor(memory, CombatBehaviorController_pCurrentThread->manager->GetSource(),
                                            2, FLT_MAX, true) : 0;
-    pointer->Reset(task);
+    Reset(task);
 
-    CombatTrackTargetAimController* active = pointer->spAimController;
+    CombatTrackTargetAimController* active = spAimController;
     if (active->IsReady(AITimer_fTimer))
         active->Advance();
 }
@@ -403,9 +404,6 @@ void CombatBehaviorContextCloseMovement::SaveGame(unsigned __int64 auiArg1)
 namespace ns_CombatBehaviorContextCloseMovement_LoadGame {
 
 
-
-
-
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
@@ -430,7 +428,6 @@ class CombatTrackTargetAimController : public CombatObject {
 // src: PC_PDB_2019 (CombatTargetLocation)
 class CombatTargetLocation : public CombatObject {
 };
-
 
 
 // A blackboard of static members.  src: PC_PDB_2019 CombatStaticBlackboard
@@ -715,9 +712,6 @@ void CombatBehaviorAdvance::SaveGame(BGSSaveFormBuffer* collector)
 
 // @f4 0x1410f8490
 namespace ns_CombatBehaviorAdvance_LoadGame {
-
-
-
 
 
 // src: PC_PDB_2019 (CombatObject)
@@ -1709,6 +1703,7 @@ struct CombatPath
 struct CombatBehaviorCircleDistant
 {
     CombatPath* spPath;
+    void Update();
 };
 
 extern __declspec(thread) CombatContext* CombatBehaviorController_pCurrentThread;
@@ -1716,18 +1711,18 @@ bool CombatBehavior_CheckTargetChanged(CombatBehaviorCircleDistant* task);
 void CombatBehaviorThread_SetFailed(CombatContext* context, bool reset);
 void CombatBehaviorThread_Ascend(CombatContext* context);
 
-void CombatBehaviorCircleDistant_Update(CombatBehaviorCircleDistant* task)
+void CombatBehaviorCircleDistant::Update()
 {
     const uint32_t finished = 6;
-    task->spPath->Update();
-    if (!memcmp(&task->spPath->eState, &finished, sizeof(finished)))
+    spPath->Update();
+    if (!memcmp(&spPath->eState, &finished, sizeof(finished)))
     {
         CombatContext* context = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(context, true);
         return CombatBehaviorThread_Ascend(context);
     }
 
-    if (task->spPath->eState - 1 > 3 || CombatBehavior_CheckTargetChanged(task))
+    if (spPath->eState - 1 > 3 || CombatBehavior_CheckTargetChanged(this))
         return CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
 }
 }   // namespace ns_CombatBehaviorCircleDistant_Update
@@ -4981,7 +4976,6 @@ public:
 };
 
 
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
@@ -5133,7 +5127,6 @@ public:
     CombatCoveredPath(void* a, void* b) { CombatCoveredPath_ctor_Actor(this, a, b); }
     char data[0x70];
 };
-
 
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
@@ -5392,8 +5385,6 @@ public:
     CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
     char data[0x38];
 };
-
-
 
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
@@ -6863,8 +6854,6 @@ struct BSScrapArray : BSScrapArrayAllocator, BSTArrayBase {
         return p;
     }
 };
-
-
 
 
 // The virtual-table prefix of the navmesh search up to AddStartNode.  src: PDB 1.10.155
@@ -9507,8 +9496,6 @@ public:
 };
 
 
-
-
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
@@ -9669,7 +9656,6 @@ public:
     int32_t m_sharedState;          // +40
     uint8_t padShared44[0x58 - 0x44];
 };
-
 
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
@@ -9750,8 +9736,6 @@ public:
 };
 
 
-
-
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
@@ -9901,7 +9885,6 @@ public:
 };
 
 
-
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
 template <class Goal, class Search>
 class CombatPathingRequestGeneric
@@ -9978,8 +9961,6 @@ class BSUntypedPointerHandle
 public:
     uint32_t m_handle;
 };
-
-
 
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
@@ -10127,7 +10108,6 @@ public:
     int32_t m_coveredState;         // 40
     uint8_t pad44[0x78 - 0x44];
 };
-
 
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)
@@ -10328,7 +10308,6 @@ public:
 };
 
 extern CombatPathManager* BSTSingletonSDMBase_pinstanceS_CombatPathManager;    // the combat path manager
-
 
 
 // src: symbol map (CombatPathingRequestGeneric<Goal, Search>)

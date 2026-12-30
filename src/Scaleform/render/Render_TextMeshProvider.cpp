@@ -1121,6 +1121,7 @@ struct TextMeshProvider
     uint8_t pad80[0x10];
     void* m90;
     void* m98;
+    void Clear();
 };
 
 struct Object2
@@ -1159,34 +1160,34 @@ void Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(void*
 void Scaleform_Render_TextMeshProvider_UnpinSlots(void*);
 void Scaleform_Render_TextPrimitiveBundle_removeEntryFromLayers(void*, void*);
 
-void Scaleform_Render_TextMeshProvider_Clear(TextMeshProvider* apArg1)
+void TextMeshProvider::Clear()
 {
-    if ((apArg1->m20 & 6) != 0)
+    if ((m20 & 6) != 0)
     {
-        apArg1->m20 &= ~2;
-        if ((apArg1->m20 & 6) == 4)
+        m20 &= ~2;
+        if ((m20 & 6) == 4)
         {
-            apArg1->m20 &= ~4;
-            Scaleform_Render_TextMeshProvider_UnpinSlots(apArg1);
+            m20 &= ~4;
+            Scaleform_Render_TextMeshProvider_UnpinSlots(this);
         }
-        apArg1->m8->m10 = apArg1->m10;
-        apArg1->m10->m8 = apArg1->m8;
-        (*(__int64*)&apArg1->m8) = -1;
-        (*(__int64*)&apArg1->m10) = -1;
+        m8->m10 = m10;
+        m10->m8 = m8;
+        (*(__int64*)&m8) = -1;
+        (*(__int64*)&m10) = -1;
     }
-    if (apArg1->m90 != 0)
+    if (m90 != 0)
     {
-        Scaleform_Render_TextPrimitiveBundle_removeEntryFromLayers(apArg1->m90, apArg1->m98);
-        apArg1->m90 = 0;
-        apArg1->m98 = 0;
+        Scaleform_Render_TextPrimitiveBundle_removeEntryFromLayers(m90, m98);
+        m90 = 0;
+        m98 = 0;
     }
-    Scaleform_Render_TextMeshProvider_ClearEntries(apArg1);
-    Scaleform_ArrayDataBase_ClearAndRelease_TextMeshEntry(&apArg1->m48);
-    Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(apArg1->m68, apArg1->m70);
-    Scaleform_Memory_pGlobalHeap->vf12(apArg1->m68);
-    apArg1->m68 = 0;
-    apArg1->m70 = 0;
-    apArg1->m78 = 0;
+    Scaleform_Render_TextMeshProvider_ClearEntries(this);
+    Scaleform_ArrayDataBase_ClearAndRelease_TextMeshEntry(&m48);
+    Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(m68, m70);
+    Scaleform_Memory_pGlobalHeap->vf12(m68);
+    m68 = 0;
+    m70 = 0;
+    m78 = 0;
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_Clear
 

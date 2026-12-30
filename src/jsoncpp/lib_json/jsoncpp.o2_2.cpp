@@ -434,6 +434,7 @@ struct Value
         double realValue;
     };
     int8_t type;
+    bool isUInt64() const;
 };
 
 inline bool IsIntegral(double number)
@@ -442,18 +443,18 @@ inline bool IsIntegral(double number)
     return modf(number, &integerPart) == 0.0;
 }
 
-bool Json_Value_isUInt64(const Value* value)
+bool Value::isUInt64() const
 {
-    switch (value->type)
+    switch (type)
     {
     case Value::SignedInteger:
-        return value->signedValue >= 0;
+        return signedValue >= 0;
     case Value::UnsignedInteger:
         return true;
     case Value::Real:
-        return value->realValue >= 0.0 &&
-               value->realValue < 18446744073709551616.0 &&
-               IsIntegral(value->realValue);
+        return realValue >= 0.0 &&
+               realValue < 18446744073709551616.0 &&
+               IsIntegral(realValue);
     default:
         return false;
     }

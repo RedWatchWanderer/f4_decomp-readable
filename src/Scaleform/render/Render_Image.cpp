@@ -2318,6 +2318,7 @@ struct ImageData
     void* m10; // +0x10
     Palette* m18; // +0x18
     unsigned char m20; // +0x20
+    void Clear();
 };
 
 struct Object2
@@ -2353,29 +2354,29 @@ struct Object4
 
 extern Object2* Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_Render_ImageData_Clear(ImageData* apArg1)
+void ImageData::Clear()
 {
-    if ((apArg1->m8 & 2) != 0)
+    if ((m8 & 2) != 0)
     {
-        void* value = apArg1->m10;
-        apArg1->m8 = apArg1->m8 & 0xfd;
+        void* value = m10;
+        m8 = m8 & 0xfd;
         Scaleform_Memory_pGlobalHeap->vf12(value);
     }
-    apArg1->m8 &= -5;
-    apArg1->m0 = 0;
-    apArg1->m9 = 0;
-    apArg1->m10 = &apArg1->m20;
-    (&apArg1->ma)[0] = 1;
-    if (apArg1->m18 != 0)
+    m8 &= -5;
+    m0 = 0;
+    m9 = 0;
+    m10 = &m20;
+    (&ma)[0] = 1;
+    if (m18 != 0)
     {
-        void* value3 = apArg1->m18;
-        if (_InterlockedDecrement((long*)&apArg1->m18->m0) == 0)
+        void* value3 = m18;
+        if (_InterlockedDecrement((long*)&m18->m0) == 0)
         {
             Scaleform_Memory_pGlobalHeap->vf12(value3);
         }
     }
-    apArg1->m18 = 0;
-    Object4* sub = (Object4*)&apArg1->m20;
+    m18 = 0;
+    Object4* sub = (Object4*)&m20;
     sub->m0 = 0;
     sub->m8 = 0;
     sub->m10 = 0;

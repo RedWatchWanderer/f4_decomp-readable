@@ -388,6 +388,7 @@ inline StickPoint unitDirection(const StickPoint &p) {
 struct PipboyManager {
   char inputState[0x24];
   StickPoint InputVector;
+    void SetInputGraphVariables();
 };
 
 struct AnimationGraphHolder {};
@@ -405,8 +406,8 @@ extern float fPipboyRotationInputScalar_uValue_str;
 void IAnimationGraphManagerHolder_SetGraphVariable_float(AnimationGraphHolder *, const ParameterName &, float);
 
 // Publishes the Pip-Boy input axes and heading to the player animation graph.
-void PipboyManager_SetInputGraphVariables(PipboyManager *input) {
-  StickPoint &axis = input->InputVector;
+void PipboyManager::SetInputGraphVariables() {
+  StickPoint &axis = InputVector;
   if (StickPoint::magnitude(axis.x, axis.y) < 0.01 || _isnan(axis.x) ||
       _isnan(axis.y)) {
     axis.x = axis.y = 0.0f;

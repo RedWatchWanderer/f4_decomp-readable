@@ -327,7 +327,6 @@ public:
 };
 
 
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     char referenceState[0xf0 - 0x30];
@@ -918,7 +917,6 @@ namespace ns_CombatController_AddTarget {
 // src: PC_PDB_2019 0x14089de40
 
 
-
 class Actor {
 public:
     virtual void vf000() = 0; virtual void GetFormComponentType() = 0; virtual void InitializeDataComponent() = 0; virtual void ClearDataComponent() = 0;
@@ -1191,8 +1189,6 @@ template <class T, class Allocator> class BSTArray : public Allocator, public BS
 public:
   T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
 };
-
-
 
 
 template <class T> class NiPointer {
@@ -1916,15 +1912,11 @@ class TESCombatStyle;
 class TESObjectREFR;
 
 
-
-
 struct BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent
 {
     struct Event;
 }
-
-
 
 
 // src: RTTI (base types) and reasoned name (target position)
@@ -3767,7 +3759,6 @@ public:
 };
 
 
-
 class CombatController : public CombatEventSource
 {
 public:
@@ -4196,8 +4187,6 @@ public:
 };
 
 
-
-
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -4205,8 +4194,6 @@ class BSPointerHandleManagerInterface
 public:
     __declspec(noalias) static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer) throw();
 };
-
-
 
 
 extern const BSPointerHandle<Actor> BSUntypedPointerHandle_21_5_hNull;   // the invalid actor handle
@@ -4419,20 +4406,21 @@ struct CombatController {
     Element** CombatAreaArray_pBuffer;
     void* fielde8;
     uint32_t CombatAreaArray_iSize;
+    void RemoveCombatArea(TESForm* key, unsigned int expected);
 };
 
 void CombatController_RemoveCombatArea(CombatController* group, int32_t index);
 
-void CombatController_RemoveCombatArea_TESForm(CombatController* self, TESForm* key, unsigned int expected)
+void CombatController::RemoveCombatArea(TESForm* key, unsigned int expected)
 {
     int32_t found = -1;
     uint32_t i = 0;
-    uint32_t count = self->CombatAreaArray_iSize;
+    uint32_t count = CombatAreaArray_iSize;
     if (count) {
         do {
             if (found != -1)
                 break;
-            Element* element = self->CombatAreaArray_pBuffer[i];
+            Element* element = CombatAreaArray_pBuffer[i];
             if (element->key == key) {
                 if (!expected || ((int32_t (*)(Element*))element->vtable[2])(element) == expected)
                     found = i;
@@ -4440,7 +4428,7 @@ void CombatController_RemoveCombatArea_TESForm(CombatController* self, TESForm* 
             ++i;
         } while (i < count);
     }
-    CombatController_RemoveCombatArea(self, found);
+    CombatController_RemoveCombatArea(this, found);
 }
 }   // namespace ns_CombatController_RemoveCombatArea_TESForm
 
@@ -6581,7 +6569,6 @@ struct ArrayElementDeleter {
     }
 };
 }
-
 
 
 // A combat behavior tree.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (its name at +8)

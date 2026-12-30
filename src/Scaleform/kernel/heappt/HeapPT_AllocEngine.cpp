@@ -56,6 +56,7 @@ struct AllocEngine
     uint8_t checkFlag;
     uint8_t unk6e9[0x1f];
     uint64_t threshold;
+    void Alloc(uint64_t size, uint64_t count);
 };
 
 extern uint32_t TinyPow2AllocType[];
@@ -65,11 +66,11 @@ uint64_t Scaleform_HeapPT_AllocEngine_allocTiny(AllocEngine* allocator, uint32_t
 void Scaleform_HeapPT_AllocEngine_allocBitSet(AllocEngine* allocator, uint64_t value, uint64_t blockSize);
 void Scaleform_HeapPT_AllocEngine_allocSysDirect(AllocEngine* allocator, uint64_t value, uint64_t blockSize);
 
-void Scaleform_HeapPT_AllocEngine_Alloc(AllocEngine* allocator, uint64_t size, uint64_t count)
+void AllocEngine::Alloc(uint64_t size, uint64_t count)
 {
-    uint64_t limit = allocator->limit;
+    uint64_t limit = this->limit;
     if (count - 1 <= limit)
-        return Scaleform_HeapPT_AllocEngine_Alloc_2(allocator, size, count);
+        return Scaleform_HeapPT_AllocEngine_Alloc_2(this, size, count);
 
     uint64_t minimum = 32;
     if (size < minimum)
@@ -84,17 +85,17 @@ void Scaleform_HeapPT_AllocEngine_Alloc(AllocEngine* allocator, uint64_t size, u
 
     uint64_t value = (blockSize - 1 + size) & ~(blockSize - 1);
 
-    if (allocator->checkFlag != 0 && value <= (8ULL << allocator->shift)) {
-        if (Scaleform_HeapPT_AllocEngine_allocTiny(allocator, TinyPow2AllocType[(value - 1) >> allocator->shift]) != 0)
+    if (checkFlag != 0 && value <= (8ULL << shift)) {
+        if (Scaleform_HeapPT_AllocEngine_allocTiny(this, TinyPow2AllocType[(value - 1) >> shift]) != 0)
             return;
-        if (Scaleform_HeapPT_AllocEngine_allocTiny(allocator, TinyPow2AllocType[(value - 1) >> allocator->shift]) != 0)
+        if (Scaleform_HeapPT_AllocEngine_allocTiny(this, TinyPow2AllocType[(value - 1) >> shift]) != 0)
             return;
     }
 
-    if (value < allocator->threshold)
-        Scaleform_HeapPT_AllocEngine_allocBitSet(allocator, value, blockSize);
+    if (value < threshold)
+        Scaleform_HeapPT_AllocEngine_allocBitSet(this, value, blockSize);
     else
-        Scaleform_HeapPT_AllocEngine_allocSysDirect(allocator, value, blockSize);
+        Scaleform_HeapPT_AllocEngine_allocSysDirect(this, value, blockSize);
 }
 }   // namespace ns_Scaleform_HeapPT_AllocEngine_Alloc
 

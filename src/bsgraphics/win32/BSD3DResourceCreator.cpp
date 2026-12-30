@@ -449,7 +449,6 @@ struct ID3D11UnorderedAccessView;
 struct ID3D11Query;
 
 
-
 template <class T> class BSTAtomicValue
 {
 public:
@@ -2377,8 +2376,6 @@ protected:
     uint64_t uiUnknown40;   // meaning unknown
     uint64_t uiUnknown48;   // meaning unknown
 };
-
-
 
 
 template <> struct BSTAtomicValue<unsigned int>
@@ -8306,6 +8303,7 @@ struct D3DBufferHeap {
     uint32_t counts[16];       // +0x080
     char padC0[0x48];
     ScatterTree tree;          // +0x108
+    void InsertFreeBlock(StoreBlock* node);
 };
 
 // Inserts the entry into the overflow tree and reports the entry it found.
@@ -8314,32 +8312,32 @@ extern "C" void BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAcces
 
 // Adds an entry to its bucket, or to the overflow tree when its key has no
 // direct bucket.  src: reasoned name
-void BSD3DResourceCreator_BufferAllocator_D3DBufferHeap_InsertFreeBlock(D3DBufferHeap* self, StoreBlock* node)
+void D3DBufferHeap::InsertFreeBlock(StoreBlock* node)
 {
     uint32_t index = ((node->keyAndFlags >> 8) & 0x1FFFFF) - 1;
 
     if (index < 16)
     {
-        if (self->buckets[index] == 0)
+        if (buckets[index] == 0)
         {
             node->next = node;
             node->prev = node;
-            self->buckets[index] = node;
+            buckets[index] = node;
         }
         else
         {
-            node->next = self->buckets[index];
-            node->prev = self->buckets[index]->prev;
-            self->buckets[index]->prev->next = node;
-            self->buckets[index]->prev = node;
-            self->buckets[index] = node;
+            node->next = buckets[index];
+            node->prev = buckets[index]->prev;
+            buckets[index]->prev->next = node;
+            buckets[index]->prev = node;
+            buckets[index] = node;
         }
-        self->counts[index]++;
+        counts[index]++;
     }
     else
     {
         StoreBlock* found = 0;
-        BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(&self->tree, node, &found);
+        BSTIntrusiveRBTree_StoreBlock_unsigned_int_A0xae24bf95_FreeAccess_Insert(&tree, node, &found);
 
         StoreBlock* link = found;
         if (link == node)

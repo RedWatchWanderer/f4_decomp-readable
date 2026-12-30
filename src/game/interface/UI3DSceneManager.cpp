@@ -1196,7 +1196,6 @@ template <class T> struct NiPointer
 class NiLight;
 
 
-
 class NiLight : public NiAVObject
 {
 };
@@ -1305,14 +1304,15 @@ struct MenuLight
 {
     uint8_t unknown000[0x28];
     void* pNext;
+    void SetLast(MenuLight* child);
 };
 
-void MenuLight_SetLast(MenuLight* object, MenuLight* child)
+void MenuLight::SetLast(MenuLight* child)
 {
-    void* previous = object->pNext;
+    void* previous = pNext;
     if (previous)
-        MenuLight_SetLast((MenuLight*)previous, child);
-    object->pNext = child;
+        ((MenuLight*)previous)->SetLast(child);
+    pNext = child;
 }
 }   // namespace ns_MenuLight_SetLast
 
@@ -1689,7 +1689,6 @@ void INTERFACE_LIGHT_SCHEMEArray::MoveItems(uint32_t destIndex, uint32_t srcInde
 // @f4 0x1412b7fa0
 namespace ns_BSTArray_Remove_ImageSpaceModifierInstance {
 extern "C" long _InterlockedDecrement(long volatile* value);
-
 
 
 template <class T, class Allocator> class BSTArray;

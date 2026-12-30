@@ -873,13 +873,14 @@ struct AllocationContextScope {
 
 struct MemoryPager {
     uint32_t uiPageSize;
+    bool AllocatePage(void*& arpPage, uint64_t& aruiPageIndex);
 };
 
-bool BSBTreeFile_MemoryPager_AllocatePage(MemoryPager* apPager, void*& arpPage, uint64_t& aruiPageIndex) {
+bool MemoryPager::AllocatePage(void*& arpPage, uint64_t& aruiPageIndex) {
     AllocationContextScope kScope;
     kScope.Enter(9);
     MemoryManager* pManager = GetMemoryManager();
-    void* pPage = MemoryManager_Allocate(pManager, apPager->uiPageSize, 0x80, true);
+    void* pPage = MemoryManager_Allocate(pManager, uiPageSize, 0x80, true);
     arpPage = pPage;
     aruiPageIndex = reinterpret_cast<uint64_t>(pPage);
     kScope.Leave();

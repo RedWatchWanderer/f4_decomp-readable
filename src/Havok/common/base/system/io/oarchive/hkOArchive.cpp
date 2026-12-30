@@ -211,11 +211,13 @@ class hkOArchive
 {
 public:
     void writeArrayGeneric(void const* data, int count, int elementSize);
+public:
+    void write64(void const* value);
 };
 
-void hkOArchive_write64(hkOArchive* object, void const* value)
+void hkOArchive::write64(void const* value)
 {
-    ((hkOArchive*)object)->writeArrayGeneric(&value, 8, 1);
+    ((hkOArchive*)this)->writeArrayGeneric(&value, 8, 1);
 }
 }   // namespace ns_hkOArchive_write64
 
@@ -227,11 +229,13 @@ class hkOArchive
 {
 public:
     void writeArrayGeneric(void const* data, int count, int elementSize);
+public:
+    void write64u(void const* value);
 };
 
-void hkOArchive_write64u(hkOArchive* object, void const* value)
+void hkOArchive::write64u(void const* value)
 {
-    ((hkOArchive*)object)->writeArrayGeneric(&value, 8, 1);
+    ((hkOArchive*)this)->writeArrayGeneric(&value, 8, 1);
 }
 }   // namespace ns_hkOArchive_write64u
 
@@ -512,8 +516,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-
-
 class hkOArchive : public hkReferencedObject
 {
 public:
@@ -556,11 +558,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 extern void hkOArchive_dtor(hkReferencedObject* self);

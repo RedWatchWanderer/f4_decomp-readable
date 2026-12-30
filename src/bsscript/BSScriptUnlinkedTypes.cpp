@@ -1253,28 +1253,29 @@ struct InstructionBuilder
     InstructionStream* stack;
     uint32_t startingCount;
     uint32_t count;
+    void RevertAllArguments();
 };
 
-void BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(InstructionBuilder* scope)
+void InstructionBuilder::RevertAllArguments()
 {
-    RecordBlock* block = scope->stack->lastBlock;
+    RecordBlock* block = stack->lastBlock;
     if (!block)
         return;
 
-    scope->stack->count -= scope->count;
+    stack->count -= count;
     RecordBlock* exhausted = 0;
-    while (scope->count)
+    while (count)
     {
         if (exhausted)
         {
             block = exhausted->previous;
             block->next = 0;
-            scope->stack->appendLink = &block->next;
-            ScrapHeap_Deallocate(scope->stack->allocator, exhausted);
-            scope->stack->lastBlock = block;
+            stack->appendLink = &block->next;
+            ScrapHeap_Deallocate(stack->allocator, exhausted);
+            stack->lastBlock = block;
         }
 
-        uint32_t removeCount = scope->count;
+        uint32_t removeCount = count;
         uint32_t oldCount = block->count;
         if (removeCount >= oldCount)
         {
@@ -1284,7 +1285,7 @@ void BSScript_UnlinkedTypes_InstructionBuilder_RevertAllArguments(InstructionBui
 
         Record* record = block->records + (oldCount - 1);
         block->count = oldCount - removeCount;
-        scope->count -= removeCount;
+        count -= removeCount;
         if (removeCount)
         {
             do
@@ -2835,7 +2836,6 @@ protected:
 };
 
 
-
 namespace BSContainer {
     // Deletes each element it visits.  src: PC_PDB_2019 (class name)
     template <class T>
@@ -3105,7 +3105,6 @@ public:
 
     BSStringPool::Entry* pData;
 };
-
 
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult: the enumerators)

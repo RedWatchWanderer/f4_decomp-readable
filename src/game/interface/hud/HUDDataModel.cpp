@@ -947,6 +947,7 @@ struct HUDDataModel
 	HUDNotificationsModel NotificationsModel;
 	HUDActiveEffectsModel ActiveEffectsModel;
 	Member1320_Object ConditionBoy;
+    void UpdateHUDModels();
 };
 
 struct Local8
@@ -967,21 +968,21 @@ void nsStatsMenuUtils_ConditionBoyFunctor_ctor(void*);
 void BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(void*, void*);
 void HUDDataModel_UpdateCompassModel(HUDDataModel*);
 
-void HUDDataModel_UpdateHUDModels(HUDDataModel* apThis)
+void HUDDataModel::UpdateHUDModels()
 {
 	Local8 kLocal8;
-	HUDTargetHealthModel_UpdateHUDModel(&apThis->TargetHealthModel);
-	HUDRadiationModel_UpdateHUDModel(&apThis->RadiationModel);
-	HUDExplosivesDataModel_UpdateHUDModel(&apThis->ExplosivesDataModel);
-	HUDDirectionalHitIndicatorDataModel_UpdateHUDModel(&apThis->DirectionalHitIndicatorDataModel);
-	HUDAmmoCountModel_UpdateHUDModel(&apThis->AmmoCountModel);
-	HUDMessagesModel_UpdateHUDModel(&apThis->MessagesModel);
-	HUDPerkVaultBoyModel_UpdateHUDModel(&apThis->PerkVaultBoyModel);
-	HUDNotificationsModel_UpdateHUDModel(&apThis->NotificationsModel);
-	HUDActiveEffectsModel_UpdateHUDModel(&apThis->ActiveEffectsModel);
+	HUDTargetHealthModel_UpdateHUDModel(&TargetHealthModel);
+	HUDRadiationModel_UpdateHUDModel(&RadiationModel);
+	HUDExplosivesDataModel_UpdateHUDModel(&ExplosivesDataModel);
+	HUDDirectionalHitIndicatorDataModel_UpdateHUDModel(&DirectionalHitIndicatorDataModel);
+	HUDAmmoCountModel_UpdateHUDModel(&AmmoCountModel);
+	HUDMessagesModel_UpdateHUDModel(&MessagesModel);
+	HUDPerkVaultBoyModel_UpdateHUDModel(&PerkVaultBoyModel);
+	HUDNotificationsModel_UpdateHUDModel(&NotificationsModel);
+	HUDActiveEffectsModel_UpdateHUDModel(&ActiveEffectsModel);
 	nsStatsMenuUtils_ConditionBoyFunctor_ctor(&kLocal8);
-	BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(&apThis->ConditionBoy, &kLocal8);
-	HUDDataModel_UpdateCompassModel(apThis);
+	BSTValueEventSource_ConditionBoyEvent_SetValueIfDifferent(&ConditionBoy, &kLocal8);
+	HUDDataModel_UpdateCompassModel(this);
 }
 }   // namespace ns_HUDDataModel_UpdateHUDModels
 

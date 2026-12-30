@@ -362,22 +362,23 @@ struct NiIntegersExtraData {
     uint32_t m_uiSize;      // +0x18
     char reserved1[4];
     void* m_piValue;          // +0x20
+    void SetArray(uint32_t count, const int* src);
 };
 
-void NiIntegersExtraData_SetArray(NiIntegersExtraData* self, uint32_t count, const int* src)
+void NiIntegersExtraData::SetArray(uint32_t count, const int* src)
 {
-    NiFree(self->m_piValue);
+    NiFree(m_piValue);
     if (src != 0 && count != 0) {
         uint32_t n = count;
-        self->m_uiSize = count;
-        self->m_piValue = NiMalloc_uint64((size_t)count * 4);
+        m_uiSize = count;
+        m_piValue = NiMalloc_uint64((size_t)count * 4);
         if (n != 0) {
             for (uint32_t i = 0; i < n; ++i)
-                ((int*)self->m_piValue)[i] = src[i];
+                ((int*)m_piValue)[i] = src[i];
         }
     } else {
-        self->m_uiSize = 0;
-        self->m_piValue = 0;
+        m_uiSize = 0;
+        m_piValue = 0;
     }
 }
 }   // namespace ns_NiIntegersExtraData_SetArray

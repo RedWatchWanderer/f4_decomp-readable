@@ -513,8 +513,6 @@ namespace BSScript
 }
 
 
-
-
 template <class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {};
 
 struct InputEnableLayerDestroyedEvent;
@@ -1070,13 +1068,14 @@ struct CallbackList
     uint32_t pad24;
     uint64_t unk28;
     Unknown_Table table;
+    void ReceivedGraphDead();
 };
 
-void GameScript_Internal_CallbackList_ReceivedGraphDead(CallbackList* owner)
+void CallbackList::ReceivedGraphDead()
 {
     ContextScope context(18);
-    for (uint32_t i = 0; i < owner->callCount.size; ++i) {
-        Unknown_Call* call = static_cast<Unknown_Call**>(owner->calls.data)[i];
+    for (uint32_t i = 0; i < callCount.size; ++i) {
+        Unknown_Call* call = static_cast<Unknown_Call**>(calls.data)[i];
         if (call->waiters) {
             --call->waiters;
         }
@@ -1085,16 +1084,16 @@ void GameScript_Internal_CallbackList_ReceivedGraphDead(CallbackList* owner)
             call->vm->Unk31(call->stackID, &result);
         }
     }
-    Unknown_CallPtr* items = static_cast<Unknown_CallPtr*>(owner->calls.data);
+    Unknown_CallPtr* items = static_cast<Unknown_CallPtr*>(calls.data);
     if (items) {
-        uint32_t count = owner->callCount.size;
+        uint32_t count = callCount.size;
         for (uint32_t i = 0; i < count; ++i) {
             items[i].~Unknown_CallPtr();
         }
-        owner->calls.Deallocate();
-        owner->callCount.size = 0;
+        calls.Deallocate();
+        callCount.size = 0;
     }
-    Unknown_Table* table = &owner->table;
+    Unknown_Table* table = &this->table;
     BSTScatterTableBase_ForEachImpl_AnimationEventCallback_ForEachResult(table, GameScript_GraphDeadFunctor);
     Unknown_Entry* entry = table->entries;
     if (entry) {
@@ -2184,8 +2183,6 @@ public:
 
     long uiRefCount;
 };
-
-
 
 
 namespace BSScript {
@@ -3857,7 +3854,6 @@ public:
 };
 
 
-
 template <class T>
 class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 };
@@ -4242,7 +4238,6 @@ public:
 extern BSFixedString FixedStrings_strGraphDeleting;
 
 
-
 template <class T, class Alloc, int N>
 class BSTObjectArena : public Alloc {
 public:
@@ -4395,7 +4390,6 @@ public:
 };
 
 
-
 template <class T, class Allocator, int N>
 class BSTObjectArena : public Allocator {
 public:
@@ -4522,7 +4516,6 @@ public:
 namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 }
-
 
 
 template <class K>

@@ -2923,7 +2923,6 @@ struct Value
 };
 
 
-
 struct Handler : public HandlerBaseA, public HandlerBaseB
 {
 };
@@ -15763,6 +15762,7 @@ struct FocusManager
 {
     uint8_t pad0[0x28];
     Traits* m28; // +0x28
+    void alwaysEnableArrowKeysSet(void* apArg2, bool apArg3);
 };
 
 struct Traits
@@ -15792,12 +15792,12 @@ struct Object5
 };
 
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_alwaysEnableArrowKeysSet(FocusManager* apArg1, void* apArg2, bool apArg3)
+void FocusManager::alwaysEnableArrowKeysSet(void* apArg2, bool apArg3)
 {
-    if (apArg1->m28->m80->m3c0 != 0)
+    if (m28->m80->m3c0 != 0)
     {
-        Object5* value = apArg1->m28->m80->m2d0->m10;
-        apArg1->m28->m80->m2d0->m10->m2f80 &= -0x3000001;
+        Object5* value = m28->m80->m2d0->m10;
+        m28->m80->m2d0->m10->m2f80 &= -0x3000001;
         value->m2f80 |= (apArg3 & 3) * 0x1000000;
     }
 }
@@ -16129,11 +16129,12 @@ struct GamePadAnalogEvent
 {
     unsigned char unknown[0x64];
     unsigned ControllerIdx;
+    void controllerIdxGet(unsigned* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_controllerIdxGet(const GamePadAnalogEvent* self, unsigned* result)
+void GamePadAnalogEvent::controllerIdxGet(unsigned* result) const
 {
-    *result = self->ControllerIdx;
+    *result = ControllerIdx;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_controllerIdxGet
 
@@ -17082,6 +17083,7 @@ struct FocusManager
 {
 	char pad00[0x28];
 	Traits* pTraits;
+    void getControllerFocusGroup(Arg1* apArg1, unsigned long auiArg2);
 };
 
 struct Traits
@@ -17173,9 +17175,9 @@ struct Arg1
 	unsigned int u0;
 };
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getControllerFocusGroup(FocusManager* apThis, Arg1* apArg1, unsigned long auiArg2)
+void FocusManager::getControllerFocusGroup(Arg1* apArg1, unsigned long auiArg2)
 {
-	Type2_80* p802 = apThis->pTraits->p80;
+	Type2_80* p802 = pTraits->p80;
 	if (p802->u3c0)
 	{
 	unsigned int r0 = p802->p2d0->p10->V57((unsigned int)auiArg2);
@@ -17314,6 +17316,7 @@ struct FocusManager
 {
 	char pad00[0x28];
 	Traits* p28;
+    void getFocusGroupMask(Arg1* apArg1, InteractiveObject* apArg2);
 };
 
 struct Traits
@@ -17341,11 +17344,11 @@ struct Arg1
 
 unsigned short Scaleform_GFx_InteractiveObject_GetFocusGroupMask(unsigned __int64);
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_FocusManager_getFocusGroupMask(FocusManager* apThis, Arg1* apArg1, InteractiveObject* apArg2)
+void FocusManager::getFocusGroupMask(Arg1* apArg1, InteractiveObject* apArg2)
 {
-	if (apThis->p28->p80->u3c0)
+	if (p28->p80->u3c0)
 	{
-	Traits* p282 = apThis->p28;
+	Traits* p282 = p28;
 	unsigned short u602 = Scaleform_GFx_InteractiveObject_GetFocusGroupMask(apArg2->u60);
 	unsigned int v1 = (unsigned short)u602;
 	apArg1->u0 = v1;
@@ -18755,6 +18758,7 @@ struct Extensions
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
+    void noInvisibleAdvanceGet(Object6* apArg2);
 };
 
 struct Traits
@@ -18789,11 +18793,11 @@ struct Object6
 };
 
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_noInvisibleAdvanceGet(Extensions* apArg1, Object6* apArg2)
+void Extensions::noInvisibleAdvanceGet(Object6* apArg2)
 {
-    if (apArg1->pTraits->m80->m3c0 != 0)
+    if (pTraits->m80->m3c0 != 0)
     {
-        apArg2->m0 = ((unsigned int)apArg1->pTraits->m80->m2d0->m10->m2f80 >> 0xb) & 1;
+        apArg2->m0 = ((unsigned int)pTraits->m80->m2d0->m10->m2f80 >> 0xb) & 1;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_noInvisibleAdvanceGet
@@ -18812,6 +18816,7 @@ struct Extensions
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
+    void noInvisibleAdvanceSet(void* apArg2, bool apArg3);
 };
 
 struct Traits
@@ -18841,16 +18846,16 @@ struct Object5
 };
 
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_noInvisibleAdvanceSet(Extensions* apArg1, void* apArg2, bool apArg3)
+void Extensions::noInvisibleAdvanceSet(void* apArg2, bool apArg3)
 {
-    if (apArg1->pTraits->pVM->m3c0 != 0)
+    if (pTraits->pVM->m3c0 != 0)
     {
         if (apArg3 != 0)
         {
-            apArg1->pTraits->pVM->m2d0->m10->m2f80 |= 0x800;
+            pTraits->pVM->m2d0->m10->m2f80 |= 0x800;
             return;
         }
-        apArg1->pTraits->pVM->m2d0->m10->m2f80 &= -0x801;
+        pTraits->pVM->m2d0->m10->m2f80 &= -0x801;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_noInvisibleAdvanceSet
@@ -18868,6 +18873,7 @@ struct Extensions
 {
 	char pad00[0x28];
 	Traits* pTraits;
+    void numControllersGet(Arg1* apArg1);
 };
 
 struct Traits
@@ -18948,9 +18954,9 @@ struct Arg1
 	unsigned int u0;
 };
 
-void Scaleform_GFx_AS3_Classes_fl_gfx_Extensions_numControllersGet(Extensions* apThis, Arg1* apArg1)
+void Extensions::numControllersGet(Arg1* apArg1)
 {
-	Type2_80* p802 = apThis->pTraits->p80;
+	Type2_80* p802 = pTraits->p80;
 	if (p802->u3c0)
 	{
 	unsigned int r0 = p802->p2d0->p10->V46();
@@ -20655,11 +20661,12 @@ struct GamePadAnalogEvent
 {
     unsigned char unknown[0x68];
     unsigned __int64 XValue;
+    void xvalueGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_xvalueGet(const GamePadAnalogEvent* self, unsigned __int64* result)
+void GamePadAnalogEvent::xvalueGet(unsigned __int64* result) const
 {
-    *result = self->XValue;
+    *result = XValue;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_xvalueGet
 
@@ -20683,11 +20690,12 @@ struct GamePadAnalogEvent
 {
     unsigned char unknown[0x70];
     unsigned __int64 YValue;
+    void yvalueGet(unsigned __int64* result) const;
 };
 
-void Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_yvalueGet(const GamePadAnalogEvent* self, unsigned __int64* result)
+void GamePadAnalogEvent::yvalueGet(unsigned __int64* result) const
 {
-    *result = self->YValue;
+    *result = YValue;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_gfx_GamePadAnalogEvent_yvalueGet
 

@@ -2065,28 +2065,29 @@ struct BGSCameraShotContext {
   void *shotContext;
   unsigned char index, shotMode, playing, blend, enabled;
   NiPoint3 CurrentCameraPos;
+    void ResetCamera();
 };
 
-void BGSCameraShotContext_ResetCamera(BGSCameraShotContext *state) {
-  state->time = 0;
-  state->timeRate = 0;
-  state->timeScale = 1;
-  state->motion.reset();
-  state->RefrRelativeLocationPos = NiPoint3_INFINITY_POINT3;
-  state->focusMotion.reset();
-  state->focusMotion.position = NiPoint3_INFINITY_POINT3;
-  state->spLocationNode.reset();
-  state->spTargetNode.reset();
-  state->sourceHandle = BSUntypedPointerHandle_21_5_hNull;
-  state->targetHandle = BSUntypedPointerHandle_21_5_hNull;
-  state->sourceNode.reset();
-  state->targetNode.reset();
-  BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&state->hCameraHandle, 0);
-  state->index = 0xff;
-  state->CurrentCameraPos = NiPoint3_ZERO;
-  state->currentShot = 0;
-  state->playing = false;
-  state->enabled = true;
+void BGSCameraShotContext::ResetCamera() {
+  time = 0;
+  timeRate = 0;
+  timeScale = 1;
+  motion.reset();
+  RefrRelativeLocationPos = NiPoint3_INFINITY_POINT3;
+  focusMotion.reset();
+  focusMotion.position = NiPoint3_INFINITY_POINT3;
+  spLocationNode.reset();
+  spTargetNode.reset();
+  sourceHandle = BSUntypedPointerHandle_21_5_hNull;
+  targetHandle = BSUntypedPointerHandle_21_5_hNull;
+  sourceNode.reset();
+  targetNode.reset();
+  BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(&hCameraHandle, 0);
+  index = 0xff;
+  CurrentCameraPos = NiPoint3_ZERO;
+  currentShot = 0;
+  playing = false;
+  enabled = true;
 }
 }   // namespace ns_BGSCameraShotContext_ResetCamera
 
@@ -2152,14 +2153,15 @@ struct BGSCameraShotContext
     uint32_t fCameraPosYaw;
     bool cCameraHasRotation;
     bool bResetSprings;
+    void ResetContext();
 };
 
-void BGSCameraShotContext_ResetContext(BGSCameraShotContext* state)
+void BGSCameraShotContext::ResetContext()
 {
-    state->LocationSpring.Reset();
-    state->LocationRadiusSpring.Reset();
-    state->TargetSpring.Reset();
-    state->RotationOffsetSpring.Reset();
+    LocationSpring.Reset();
+    LocationRadiusSpring.Reset();
+    TargetSpring.Reset();
+    RotationOffsetSpring.Reset();
 
     if (!(BSFixedString_QEmptyString_local_static_guard & 1))
     {
@@ -2167,10 +2169,10 @@ void BGSCameraShotContext_ResetContext(BGSCameraShotContext* state)
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&state->label, &BSFixedString_QEmptyString_empty);
-    state->bResetSprings = true;
-    state->pPrevLocationNode = 0;
-    state->pPrevTargetNode = 0;
+    BSFixedString_operator_assign(&label, &BSFixedString_QEmptyString_empty);
+    bResetSprings = true;
+    pPrevLocationNode = 0;
+    pPrevTargetNode = 0;
 }
 }   // namespace ns_BGSCameraShotContext_ResetContext
 

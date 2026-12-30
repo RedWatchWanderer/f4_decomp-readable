@@ -3423,6 +3423,7 @@ struct Tracer
 {
     uint8_t pad0[0x20];
     Object2* CF; // +0x20
+    bool EmitGetAbsObject(void* apArg2, Value* apArg3, bool apArg4);
 };
 
 struct Object2
@@ -3454,9 +3455,9 @@ void Scaleform_GFx_AS3_Tracer_EmitGetAbsObject2(Tracer*, void*, void*);
 void Scaleform_GFx_AS3_Tracer_EmitPopPrevResult(Tracer*, void*);
 Object5* Scaleform_GFx_AS3_VM_GetValueTraits(void*, void*, void*, unsigned char);
 
-bool Scaleform_GFx_AS3_Tracer_EmitGetAbsObject(Tracer* apArg1, void* apArg2, Value* apArg3, bool apArg4)
+bool Tracer::EmitGetAbsObject(void* apArg2, Value* apArg3, bool apArg4)
 {
-    Object5* result = (Object5*)(Scaleform_GFx_AS3_VM_GetValueTraits(apArg1->CF->m28->m28, apArg3, apArg3, apArg4));
+    Object5* result = (Object5*)(Scaleform_GFx_AS3_VM_GetValueTraits(CF->m28->m28, apArg3, apArg3, apArg4));
     if ((apArg3->m0 & 0x1f) != 0xd)
     {
         unsigned char result2 = result->vf3();
@@ -3467,9 +3468,9 @@ bool Scaleform_GFx_AS3_Tracer_EmitGetAbsObject(Tracer* apArg1, void* apArg2, Val
     }
     if (apArg4 != 0)
     {
-        Scaleform_GFx_AS3_Tracer_EmitPopPrevResult(apArg1, apArg2);
+        Scaleform_GFx_AS3_Tracer_EmitPopPrevResult(this, apArg2);
     }
-    Scaleform_GFx_AS3_Tracer_EmitGetAbsObject2(apArg1, apArg2, apArg3);
+    Scaleform_GFx_AS3_Tracer_EmitGetAbsObject2(this, apArg2, apArg3);
     return true;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Tracer_EmitGetAbsObject
@@ -4908,19 +4909,20 @@ struct MovieRoot
 {
     uint8_t pad00[0x88];
     ActionQueueType ActionQueue;
+    void ExecuteActionQueues();
 };
 template<class T> inline bool QTest(const T& v) { return !!v; }
 
-void Scaleform_GFx_AS3_MovieRoot_ExecuteActionQueues(MovieRoot* self)
+void MovieRoot::ExecuteActionQueues()
 {
     for (unsigned i = 0; i < 6; i++)
     {
-        ActionQueueIterator it(&self->ActionQueue, (int)i);
+        ActionQueueIterator it(&ActionQueue, (int)i);
 
         const ActionEntry* entry = Scaleform_GFx_AS3_MovieRoot_ActionQueueIterator_getNext(&it);
         while (entry != 0)
         {
-            Scaleform_GFx_AS3_MovieRoot_ActionEntry_Execute(entry, self);
+            Scaleform_GFx_AS3_MovieRoot_ActionEntry_Execute(entry, this);
             entry = Scaleform_GFx_AS3_MovieRoot_ActionQueueIterator_getNext(&it);
         }
     }
@@ -10757,6 +10759,7 @@ struct ASRefCountCollector
     uint32_t divisorDC;
     uint32_t unkE0;
     uint8_t flagE4;
+    void ForceCollect(void* argument, uint32_t flags);
 };
 struct CallData
 {
@@ -10769,9 +10772,9 @@ extern "C" uint64_t Scaleform_GFx_AS3_RefCountCollector_328_GetRootsCount(ASRefC
 extern "C" void Scaleform_RefCountImpl_AddRef(void* argument);
 extern "C" void Scaleform_GFx_AS3_RefCountCollector_328_Collect(ASRefCountCollector* object, uint32_t selector, bool flag, CallData* data);
 extern "C" void Scaleform_RefCountImpl_Release(void* argument);
-void Scaleform_GFx_AS3_ASRefCountCollector_ForceCollect(ASRefCountCollector* object, void* argument, uint32_t flags)
+void ASRefCountCollector::ForceCollect(void* argument, uint32_t flags)
 {
-    ASRefCountCollector* state = object;
+    ASRefCountCollector* state = this;
     if (state->flagE4 > 0)
         return;
 
@@ -18325,11 +18328,12 @@ struct VM
     uint64_t unk220;
     uint64_t unk228;
     Vector* middle230;
+    void* GetClassVector();
 };
 
-void* Scaleform_GFx_AS3_VM_GetClassVector(VM* outer)
+void*VM::GetClassVector()
 {
-    Traits* inner = outer->middle230->ITraits;
+    Traits* inner = middle230->ITraits;
     if (inner->unk88 == 0)
         reinterpret_cast<void (*)(Traits*)>(inner->vtable[10])(inner);
     return inner->unk88;

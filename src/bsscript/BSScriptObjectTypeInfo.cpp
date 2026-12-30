@@ -215,26 +215,27 @@ struct ObjectTypeInfo
     int m40;
     char pad44[0xc];
     void* __restrict m50;
+    uint32_t GetUserFlagValue(void* apArg2, bool apArg3);
 };
 
 void* BSFixedString_QString(void*, void*, unsigned char, int32_t);
 void* BSScript_ObjectTypeInfo_LinearSearch(ObjectTypeInfo*, void*, uint32_t, void*) throw();
-uint32_t BSScript_ObjectTypeInfo_GetUserFlagValue(ObjectTypeInfo* apArg1, void* apArg2, bool apArg3)
+uint32_t ObjectTypeInfo::GetUserFlagValue(void* apArg2, bool apArg3)
 {
     void* result;
     void* result2;
-    if ((3 & apArg1->m40) != 3)
+    if ((3 & m40) != 3)
     {
-        if (!(apArg3 == 0 && (apArg1->m40 & 3) == 2))
+        if (!(apArg3 == 0 && (m40 & 3) == 2))
         {
             goto L_60;
         }
     }
-    result = BSFixedString_QString(apArg2, apArg2, apArg3, 3 & apArg1->m40);
-    result2 = BSScript_ObjectTypeInfo_LinearSearch(apArg1, (&apArg1->m50)[0], ((unsigned int)apArg1->m40 >> 3) & 0x1fu, result);
+    result = BSFixedString_QString(apArg2, apArg2, apArg3, 3 & m40);
+    result2 = BSScript_ObjectTypeInfo_LinearSearch(this, (&m50)[0], ((unsigned int)m40 >> 3) & 0x1fu, result);
     if (result2)
     {
-        int64_t ecx = (int32_t)result2 - (int)apArg1->m50;
+        int64_t ecx = (int32_t)result2 - (int)m50;
         int eax = 0x1;
         eax <<= (ecx >> 3);
         return eax;
@@ -630,7 +631,6 @@ enum LinkValidState
     kLinkedInvalid = 2,
     kLinkedValid = 3
 };
-
 
 
 // Refcount policy of a smart pointer that counts through the object.  src: PDB 1.10.155

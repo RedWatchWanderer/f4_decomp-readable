@@ -480,7 +480,6 @@ public:
 };
 
 
-
 template <class B>
 class CombatStaticBlackboard : public B
 {
@@ -583,6 +582,7 @@ struct CombatBehaviorAttack
     uint8_t pad0[0x8];
     CombatAttackData* pAttackData; // +0x8
     unsigned char m10; // +0x10
+    void SaveGame(void* apArg2);
 };
 
 struct CombatAttackData
@@ -606,12 +606,12 @@ void* BSFixedString_QString(void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void CombatBehaviorAttack_SaveGame(CombatBehaviorAttack* apArg1, void* apArg2)
+void CombatBehaviorAttack::SaveGame(void* apArg2)
 {
     void* value3;
-    if (apArg1->pAttackData != 0)
+    if (pAttackData != 0)
     {
-        value3 = &apArg1->pAttackData->pAttackData->m10;
+        value3 = &pAttackData->pAttackData->m10;
     }
     else
     {
@@ -625,7 +625,7 @@ void CombatBehaviorAttack_SaveGame(CombatBehaviorAttack* apArg1, void* apArg2)
     }
     void* result3 = BSFixedString_QString(value3);
     BGSSaveGameBuffer_SaveString(apArg2, result3, 0);
-    AITimer_SaveGame(&apArg1->m10, apArg2);
+    AITimer_SaveGame(&m10, apArg2);
 }
 }   // namespace ns_CombatBehaviorAttack_SaveGame
 
@@ -2206,7 +2206,6 @@ int Find_BGSAttackData(Object* object, uint64_t* key, uint32_t startIndex)
 
 // @f4 0x141169b70
 namespace ns_Find_lambda_5f3b6869 {
-
 
 
 // src: PDB 1.10.155

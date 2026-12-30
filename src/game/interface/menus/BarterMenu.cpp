@@ -353,6 +353,7 @@ struct BarterMenu {
     char pad460[0x18];
     char mapA[0x80];        // +0x478
     char mapB[0x08];        // +0x4F8
+    void ClearTradingData();
 };
 
 void InventoryInterface_Handle_dtor(Slot* slot);
@@ -389,9 +390,9 @@ __forceinline Message* NewMessage() // Q14: cl will not inline it twice on its o
     return m;
 }
 
-void BarterMenu_ClearTradingData(BarterMenu* selfArg)
+void BarterMenu::ClearTradingData()
 {
-    BarterMenu* self = selfArg; // Q14: copying the parameter frees its home slot for the message locals
+    BarterMenu* self = this; // Q14: copying the parameter frees its home slot for the message locals
 
     Slot* slot = self->BarteredItems_pTable;
     if (slot) {
@@ -1365,7 +1366,6 @@ namespace InventoryInterface {
 }
 
 
-
 struct BarterMenuTentativeInventoryUIInterface : public InventoryUserUIInterface {
     const InventoryUserUIInterfaceEntry* begin() const {
         const InventoryUserUIInterfaceEntry* p = 0;
@@ -1671,6 +1671,7 @@ struct BarterMenu
     unsigned int uiSize;
     char pad1[0x18];
     BarterEntry* pTable;
+    unsigned int GetCapsOwedByPlayer() const;
 };
 
 static bool IsEmptyEntry(const BarterEntry* cur, const BarterEntry* end)
@@ -1678,21 +1679,21 @@ static bool IsEmptyEntry(const BarterEntry* cur, const BarterEntry* end)
     return cur < end && cur->pNext == nullptr;
 }
 
-unsigned int BarterMenu_GetCapsOwedByPlayer(const BarterMenu* self)
+unsigned int BarterMenu::GetCapsOwedByPlayer() const
 {
     unsigned int caps = 0;
     BarterEntry* entry = nullptr;
     BarterEntry* end = nullptr;
 
-    if (self->pTable != nullptr)
+    if (pTable != nullptr)
     {
-        end = &self->pTable[self->uiSize];
-        entry = self->pTable;
+        end = &pTable[uiSize];
+        entry = pTable;
         while (IsEmptyEntry(entry, end))
             ++entry;
     }
 
-    BarterEntry* stop = (self->pTable != nullptr) ? &self->pTable[self->uiSize] : nullptr;
+    BarterEntry* stop = (pTable != nullptr) ? &pTable[uiSize] : nullptr;
 
     while (entry != stop)
     {

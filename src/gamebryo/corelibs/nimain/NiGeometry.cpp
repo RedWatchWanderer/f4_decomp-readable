@@ -767,6 +767,7 @@ struct NiGeometry
 	char pad110[0x10];
 	Type2_120* p120;
 	Type1_128* p128;
+    void UpdatePropertyControllers(unsigned __int64 auiArg1);
 };
 
 class Type1_128
@@ -869,11 +870,11 @@ public:
 	unsigned __int64 u18;
 };
 
-void NiGeometry_UpdatePropertyControllers(NiGeometry* apThis, unsigned __int64 auiArg1)
+void NiGeometry::UpdatePropertyControllers(unsigned __int64 auiArg1)
 {
-	if (((unsigned char)(apThis->m_uFlags >> 0x2e) & 1))
+	if (((unsigned char)(m_uFlags >> 0x2e) & 1))
 	{
-	Type1_128* p1282 = apThis->p128;
+	Type1_128* p1282 = p128;
 	if (p1282)
 	{
 	if (p1282->u18)
@@ -881,7 +882,7 @@ void NiGeometry_UpdatePropertyControllers(NiGeometry* apThis, unsigned __int64 a
 	p1282->V41();
 	}
 	}
-	Type2_120* p1202 = apThis->p120;
+	Type2_120* p1202 = p120;
 	if (p1202)
 	{
 	if (p1202->u18)

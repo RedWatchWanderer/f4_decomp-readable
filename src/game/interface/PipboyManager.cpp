@@ -537,6 +537,7 @@ struct PipboyManager
     unsigned char m198; // +0x198
     uint8_t pad199[0x2d];
     unsigned char bPipboyOpening; // +0x1c6
+    void PlayPipboyLoadHolotapeAnim(BGSNote* apArg2, bool apArg3);
 };
 
 struct Object2
@@ -572,7 +573,7 @@ void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 void atexit_PipboyManager_PlayPipboyLoadHolotapeAnim_strholotapeLoaded();
 
-void PipboyManager_PlayPipboyLoadHolotapeAnim(PipboyManager* apArg1, BGSNote* apArg2, bool apArg3)
+void PipboyManager::PlayPipboyLoadHolotapeAnim(BGSNote* apArg2, bool apArg3)
 {
     void* result;
     void* result2;
@@ -602,11 +603,11 @@ void PipboyManager_PlayPipboyLoadHolotapeAnim(PipboyManager* apArg1, BGSNote* ap
         result = BSFixedString_ctor_char(strholotapeLoaded, "holotapeLoaded");
         result2 = atexit_atonexit(atexit_PipboyManager_PlayPipboyLoadHolotapeAnim_strholotapeLoaded);
     }
-    if (apArg1->bPipboyOpening == 0)
+    if (bPipboyOpening == 0)
     {
-        apArg1->bPipboyOpening = (apArg3 == 0);
+        bPipboyOpening = (apArg3 == 0);
     }
-    apArg1->pHolotapeToLoad = apArg2;
+    pHolotapeToLoad = apArg2;
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
@@ -643,7 +644,7 @@ void PipboyManager_PlayPipboyLoadHolotapeAnim(PipboyManager* apArg1, BGSNote* ap
         }
         value14 = value13;
     }
-    result13 = BSFixedString_operator_assign(&apArg1->m190, value14);
+    result13 = BSFixedString_operator_assign(&m190, value14);
     L_fd: ;
     result14 = PlayerCamera_StartPipboyMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
     value17 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
@@ -651,16 +652,16 @@ void PipboyManager_PlayPipboyLoadHolotapeAnim(PipboyManager* apArg1, BGSNote* ap
     result16 = UIMessageQueue_AddMessage(value17, result15, 0);
     if (apArg3 == 0)
     {
-        result17 = BSFixedString_operator_assign(&apArg1->m198, strholotapeLoaded);
-        result18 = PipboyManager_StartAnimationGraphListening(apArg1);
+        result17 = BSFixedString_operator_assign(&m198, strholotapeLoaded);
+        result18 = PipboyManager_StartAnimationGraphListening(this);
         TaskQueueInterface_QueueShowPipboy(TaskQueueInterface_pInstance, 0x87);
         return;
     }
-    if (apArg1->bPipboyOpening == 0)
+    if (bPipboyOpening == 0)
     {
         result19 = BSFixedString_QEmptyString();
-        result20 = BSFixedString_operator_assign(&apArg1->m198, result19);
-        result21 = PipboyManager_OnPipboyOpenAnim(apArg1);
+        result20 = BSFixedString_operator_assign(&m198, result19);
+        result21 = PipboyManager_OnPipboyOpenAnim(this);
     }
 }
 }   // namespace ns_PipboyManager_PlayPipboyLoadHolotapeAnim
@@ -758,6 +759,7 @@ struct PipboyManager
     unsigned char m190; // +0x190
     uint8_t pad191[0x7];
     void* strOpenAnimEvent; // +0x198
+    void* OnPipboyOpenAnim();
 };
 
 struct Object2
@@ -782,21 +784,21 @@ void* UIMessageQueue_AddMessage(void*, Object3*, int);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedString_QEmptyString_empty();
 
-void* PipboyManager_OnPipboyOpenAnim(PipboyManager* apArg1)
+void*PipboyManager::OnPipboyOpenAnim()
 {
-    PipboyManager_InitPipboy(apArg1);
+    PipboyManager_InitPipboy(this);
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
         BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, str_empty);
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    if (apArg1->strOpenAnimEvent == BSFixedString_QEmptyString_empty)
+    if (strOpenAnimEvent == BSFixedString_QEmptyString_empty)
     {
-        PipboyManager_OnPipboyOpened(apArg1);
+        PipboyManager_OnPipboyOpened(this);
     }
     Object2* result5 = InterfaceStrings_QPipboyMenu();
-    Object3* sub = (Object3*)&apArg1->m190;
+    Object3* sub = (Object3*)&m190;
     if (sub->m0 == result5->m0)
     {
         return UIMessageQueue_AddMessage(BSTSingletonSDMBase_pinstanceS_UIMessageQueue, sub, 1);
@@ -910,10 +912,6 @@ public:
 class PlayerCharacter : public TESObjectREFR {};
 
 extern PlayerCharacter* pPlayer_2;
-
-
-
-
 
 
 // src: PC_PDB_2019 0x140c1f420
@@ -1433,9 +1431,10 @@ struct PipboyManager
 	unsigned __int64 strCloseAnimEvent;   // 0x1a0
 	char pad1[0x1f];
 	bool bPipboyClosing;                 // 0x1c7
+    void PlayPipboyCloseAnim(bool abNoAnim);
 };
 
-void PipboyManager_PlayPipboyCloseAnim(PipboyManager* self, bool abNoAnim)
+void PipboyManager::PlayPipboyCloseAnim(bool abNoAnim)
 {
 	if ((S6_PipboyManager & 1) == 0)
 	{
@@ -1443,20 +1442,20 @@ void PipboyManager_PlayPipboyCloseAnim(PipboyManager* self, bool abNoAnim)
 		BSFixedString_ctor_char((unsigned __int64)&strpipboyClosed, (unsigned __int64)str_pipboyClosed);
 		atexit_atonexit((unsigned __int64)&atexit_PipboyManager_PlayPipboyCloseAnim_strpipboyClosed);
 	}
-	if (!self->bPipboyClosing && PipboyManager_QPipboyActive((unsigned __int64)self))
+	if (!bPipboyClosing && PipboyManager_QPipboyActive((unsigned __int64)this))
 	{
-		self->bPipboyClosing = true;
+		bPipboyClosing = true;
 		if (abNoAnim)
 		{
-			BSFixedString_operator_assign((unsigned __int64)&self->strCloseAnimEvent, (unsigned __int64)&strForceClose);
-			PipboyManager_OnPipboyCloseAnim((unsigned __int64)self);
+			BSFixedString_operator_assign((unsigned __int64)&strCloseAnimEvent, (unsigned __int64)&strForceClose);
+			PipboyManager_OnPipboyCloseAnim((unsigned __int64)this);
 		}
 		else
 		{
 			if (PowerArmor_QActorInPowerArmor(pPlayer_2))
-				BSFixedString_operator_assign((unsigned __int64)&self->strCloseAnimEvent, (unsigned __int64)&strPowerArmorClose);
+				BSFixedString_operator_assign((unsigned __int64)&strCloseAnimEvent, (unsigned __int64)&strPowerArmorClose);
 			else
-				BSFixedString_operator_assign((unsigned __int64)&self->strCloseAnimEvent, (unsigned __int64)&strpipboyClosed);
+				BSFixedString_operator_assign((unsigned __int64)&strCloseAnimEvent, (unsigned __int64)&strpipboyClosed);
 		}
 		TaskQueueInterface_QueueClosePipboy(TaskQueueInterface_pInstance);
 	}
@@ -1672,11 +1671,12 @@ struct PipboyManager {
     bool bPipboyActive_OptionalValue_AlignedBuffer;
     uint8_t unk1d1[3];
     BSSpinLock lock;
+    bool QPipboyActive();
 };
 
-bool PipboyManager_QPipboyActive(PipboyManager* self) {
-    LockGuard guard(&self->lock);
-    return self->bPipboyActive_OptionalValue_AlignedBuffer;
+bool PipboyManager::QPipboyActive() {
+    LockGuard guard(&lock);
+    return bPipboyActive_OptionalValue_AlignedBuffer;
 }
 }   // namespace ns_PipboyManager_QPipboyActive
 
@@ -2608,11 +2608,12 @@ struct PipboyManager
 {
     uint8_t unk00[0x1a8];
     uint32_t eLoweringReason;
+    void ProcessLoweringReason();
 };
 
-void PipboyManager_ProcessLoweringReason(PipboyManager* obj)
+void PipboyManager::ProcessLoweringReason()
 {
-    if ((obj->eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2)) || PowerArmor_QActorInPowerArmor(pPlayer_2))
+    if ((eLoweringReason != 2 && !PowerArmor_QActorInPowerArmor(pPlayer_2)) || PowerArmor_QActorInPowerArmor(pPlayer_2))
     {
         void* created = InterfaceStrings_QPipboyMenu();
         void* entry = Interface3D_Renderer_GetByName(created);
@@ -2620,7 +2621,7 @@ void PipboyManager_ProcessLoweringReason(PipboyManager* obj)
             Interface3D_Renderer_Disable(entry);
     }
 
-    switch (obj->eLoweringReason)
+    switch (eLoweringReason)
     {
     case 1:
     {

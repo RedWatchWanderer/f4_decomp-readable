@@ -1285,7 +1285,7 @@
 },
 {
 "address":"0x141ba2270",
-"symbol":"?BSFlattenedBoneTree_AttachDeferredNodes@ns_BSFlattenedBoneTree_AttachDeferredNodes@@YAXPEAUBSFlattenedBoneTree@1@@Z",
+"symbol":"?AttachDeferredNodes@BSFlattenedBoneTree@ns_BSFlattenedBoneTree_AttachDeferredNodes@@QEAAXXZ",
 "size":198
 },
 {
@@ -3003,7 +3003,7 @@
 },
 {
 "address":"0x141b9e210",
-"symbol":"?BSGeometrySegmentData_Init@ns_BSGeometrySegmentData_Init@@YAXPEAUBSGeometrySegmentData@1@II@Z",
+"symbol":"?Init@BSGeometrySegmentData@ns_BSGeometrySegmentData_Init@@QEAAXII@Z",
 "size":695
 },
 {
@@ -21560,7 +21560,7 @@
 },
 {
 "address":"0x141bc6ff0",
-"symbol":"?NiGeometry_UpdatePropertyControllers@ns_NiGeometry_UpdatePropertyControllers@@YAXPEAUNiGeometry@1@_K@Z",
+"symbol":"?UpdatePropertyControllers@NiGeometry@ns_NiGeometry_UpdatePropertyControllers@@QEAAX_K@Z",
 "size":101
 },
 {
@@ -23580,7 +23580,7 @@
 },
 {
 "address":"0x141bc47f0",
-"symbol":"?NiIntegersExtraData_SetArray@ns_NiIntegersExtraData_SetArray@@YAXPEAUNiIntegersExtraData@1@IPEBH@Z",
+"symbol":"?SetArray@NiIntegersExtraData@ns_NiIntegersExtraData_SetArray@@QEAAXIPEBH@Z",
 "size":146
 },
 {
@@ -27917,7 +27917,7 @@
 },
 {
 "address":"0x141b97ae0",
-"symbol":"?NiObjectNET_RemoveAllExtraData@ns_NiObjectNET_RemoveAllExtraData@@YAXPEAUNiObjectNET@1@@Z",
+"symbol":"?RemoveAllExtraData@NiObjectNET@ns_NiObjectNET_RemoveAllExtraData@@QEAAXXZ",
 "size":130
 },
 {
@@ -27937,7 +27937,7 @@
 },
 {
 "address":"0x141b97d50",
-"symbol":"?NiObjectNET_InsertExtraData@ns_NiObjectNET_InsertExtraData@@YAEPEAUNiObjectNET@1@_K@Z",
+"symbol":"?InsertExtraData@NiObjectNET@ns_NiObjectNET_InsertExtraData@@QEAAE_K@Z",
 "size":138
 },
 {
@@ -30713,7 +30713,7 @@
 },
 {
 "address":"0x141bd3460",
-"symbol":"?NiParticlesData_SortData_QuickSort@@YAXPEAUSortData@@HH@Z",
+"symbol":"?QuickSort@SortData@@QEAAXHH@Z",
 "size":281
 },
 {
@@ -34041,7 +34041,7 @@
 },
 {
 "address":"0x141bcea60",
-"symbol":"?NiSkinInstance_BuildBoneWorldTranformArray@ns_NiSkinInstance_BuildBoneWorldTranformArray@@YAXPEAUNiSkinInstance@1@@Z",
+"symbol":"?BuildBoneWorldTranformArray@NiSkinInstance@ns_NiSkinInstance_BuildBoneWorldTranformArray@@QEAAXXZ",
 "size":101
 },
 {
@@ -35980,7 +35980,7 @@
 },
 {
 "address":"0x141bb9fe0",
-"symbol":"?NiStream_ReadLinkID@ns_NiStream_ReadLinkID@@YAXPEAUNiStream@1@@Z",
+"symbol":"?ReadLinkID@NiStream@ns_NiStream_ReadLinkID@@QEAAXXZ",
 "size":138
 },
 {
@@ -41050,7 +41050,7 @@
 },
 {
 "address":"0x141ba57a0",
-"symbol":"?NiTexture_RemoveTextureFromList@ns_NiTexture_RemoveTextureFromList@@YAXPEAUNiTexture@1@@Z",
+"symbol":"?RemoveTextureFromList@NiTexture@ns_NiTexture_RemoveTextureFromList@@QEAAXXZ",
 "size":115
 },
 {
@@ -57188,7 +57188,7 @@
 },
 {
 "address":"0x141c6c740",
-"symbol":"?NiPSysBoundUpdateModifier_SetUpdateSkip@ns_NiPSysBoundUpdateModifier_SetUpdateSkip@@YAXPEAUNiPSysBoundUpdateModifier@1@F@Z",
+"symbol":"?SetUpdateSkip@NiPSysBoundUpdateModifier@ns_NiPSysBoundUpdateModifier_SetUpdateSkip@@QEAAXF@Z",
 "size":591
 },
 {
@@ -75306,7 +75306,7 @@
 },
 {
 "address":"0x141c65eb0",
-"symbol":"?NiMeshPSysData_FillPool@ns_NiMeshPSysData_FillPool@@YAXPEAUNiMeshPSysData@1@IPEAVNiAVObject@1@@Z",
+"symbol":"?FillPool@NiMeshPSysData@ns_NiMeshPSysData_FillPool@@QEAAXIPEAVNiAVObject@2@@Z",
 "size":156
 },
 {
@@ -104587,7 +104587,7 @@
 },
 {
 "address":"0x1418bd7b0",
-"symbol":"?hkaPose_accessUnsyncedPoseLocalSpace@ns_hkaPose_accessUnsyncedPoseLocalSpace@@YAPEAUhkaPose@1@PEAU21@@Z",
+"symbol":"?accessUnsyncedPoseLocalSpace@hkaPose@ns_hkaPose_accessUnsyncedPoseLocalSpace@@QEAAPEAU12@XZ",
 "size":47
 },
 {
@@ -110897,7 +110897,7 @@
 },
 {
 "address":"0x14173d880",
-"symbol":"?hkbBehaviorGraph_getNodeClone@ns_hkbBehaviorGraph_getNodeClone@@YAPEAXPEBUhkbBehaviorGraph@1@PEAVhkbNode@1@@Z",
+"symbol":"?getNodeClone@hkbBehaviorGraph@ns_hkbBehaviorGraph_getNodeClone@@QEBAPEAXPEAVhkbNode@2@@Z",
 "size":24
 },
 {
@@ -110927,7 +110927,7 @@
 },
 {
 "address":"0x14173df30",
-"symbol":"?hkbBehaviorGraph_computeUniqueNodeIds@ns_hkbBehaviorGraph_computeUniqueNodeIds@@YAXPEAUhkbBehaviorGraph@1@PEAX@Z",
+"symbol":"?computeUniqueNodeIds@hkbBehaviorGraph@ns_hkbBehaviorGraph_computeUniqueNodeIds@@QEAAXPEAX@Z",
 "size":102
 },
 {
@@ -112233,7 +112233,7 @@
 },
 {
 "address":"0x14187f6e0",
-"symbol":"?hkbCharacter_refreshOutput@ns_hkbCharacter_refreshOutput@@YAXPEAUhkbCharacter@1@@Z",
+"symbol":"?refreshOutput@hkbCharacter@ns_hkbCharacter_refreshOutput@@QEAAXXZ",
 "size":13
 },
 {

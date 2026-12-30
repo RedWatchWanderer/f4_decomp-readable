@@ -173,7 +173,6 @@ class BGSInventoryList;
 struct LOADED_REF_DATA;
 
 
-
 // src: PC_PDB_2019, extra-data lookup.
 class BaseExtraList
 {
@@ -215,7 +214,6 @@ class TESObjectREFR
 public:
     ExtraDataList* spExtraList;
 };
-
 
 
 class hknpLinearSurfaceVelocity : public hkReferencedObject
@@ -1814,7 +1812,6 @@ void BSTScatterTableKernel_InitializeTable_InitActionI(ArrayObject* obj, void** 
 namespace ns_BGSConveyorBelt_ConveyorBelt_LoadGame {
 
 
-
 class ExtraInitActions;
 
 
@@ -2598,19 +2595,20 @@ struct ConveyorBelt
     uint64_t unk20;
     uint64_t unk28;
     uint8_t On;
+    void SetOn(TESObjectREFR* source, bool value);
 };
 
 bool BSFlattenedBoneTree_GetBoneByName(void* object, void* out, SmartPointer* result);
 void BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(RefCountedHandle* handle, ConveyorBelt** arg);
 
-void BGSConveyorBelt_ConveyorBelt_SetOn(ConveyorBelt* target, TESObjectREFR* source, bool value)
+void ConveyorBelt::SetOn(TESObjectREFR* source, bool value)
 {
-    if (target->On == value)
+    if (On == value)
         return;
 
-    target->On = value;
+    On = value;
 
-    if (target->spSurfVel == 0)
+    if (spSurfVel == 0)
         return;
 
     void* found = source->unk460();
@@ -2621,9 +2619,9 @@ void BGSConveyorBelt_ConveyorBelt_SetOn(ConveyorBelt* target, TESObjectREFR* sou
     sp.ptr = 0;
     sp.unk08 = -1;
 
-    if (BSFlattenedBoneTree_GetBoneByName(found, &target->Target, &sp))
+    if (BSFlattenedBoneTree_GetBoneByName(found, &Target, &sp))
     {
-        ConveyorBelt* arg = target;
+        ConveyorBelt* arg = this;
         BSVisit_TraverseScenegraphNPCollision_lambda_35216c8d(sp.ptr, &arg);
     }
 

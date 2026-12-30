@@ -2956,44 +2956,45 @@ struct BSGeometrySegmentData {
       result = mapping ? mapping->pSegmentStarts[i] : i;
     return result;
   }
+    void Init(unsigned groups, unsigned triangles);
 };
-void BSGeometrySegmentData_Init(BSGeometrySegmentData *data, unsigned groups,
+void BSGeometrySegmentData::Init(unsigned groups,
                    unsigned triangles) {
-  delete[] data->segments;
-  delete[] data->ranges;
-  data->segments = 0;
-  data->ranges = 0;
-  data->groupCount = groups;
-  data->totalCount = data->mapping ? data->mapping->uiTotalNumSegments : groups;
-  if (data->totalCount) {
-    data->segments = new Segment[data->totalCount];
-    for (unsigned i = 0; i < data->totalCount; ++i)
-      data->segments[i].enabled = true;
-    for (unsigned i = 0; i < data->groupCount; ++i) {
-      unsigned id = data->index(i);
-      Segment &s = data->segments[id];
+  delete[] segments;
+  delete[] ranges;
+  segments = 0;
+  ranges = 0;
+  groupCount = groups;
+  totalCount = mapping ? mapping->uiTotalNumSegments : groups;
+  if (totalCount) {
+    segments = new Segment[totalCount];
+    for (unsigned i = 0; i < totalCount; ++i)
+      segments[i].enabled = true;
+    for (unsigned i = 0; i < groupCount; ++i) {
+      unsigned id = index(i);
+      Segment &s = segments[id];
       s.parent = ~0u;
-      if (data->mapping) {
+      if (mapping) {
         unsigned next =
-            i < data->groupCount - 1 ? data->index(i + 1) : data->totalCount;
+            i < groupCount - 1 ? index(i + 1) : totalCount;
         unsigned numChildren = next - id - 1;
         s.children = numChildren;
         unsigned begin = id + 1;
         unsigned end = begin + numChildren;
         for (unsigned j = begin; j < end; ++j) {
-          Segment &child = data->segments[j];
+          Segment &child = segments[j];
           child.parent = id;
           child.children = 0;
         }
       } else
         s.children = 0;
     }
-    data->ranges = new DrawData[data->totalCount];
-    memset(data->ranges, 0, sizeof(DrawData) * data->totalCount);
-    data->rangeCount = 0;
+    ranges = new DrawData[totalCount];
+    memset(ranges, 0, sizeof(DrawData) * totalCount);
+    rangeCount = 0;
   }
-  data->triangleCount = triangles;
-  data->flags = 0;
+  triangleCount = triangles;
+  flags = 0;
 }
 }   // namespace ns_BSGeometrySegmentData_Init
 

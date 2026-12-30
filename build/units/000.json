@@ -154069,7 +154069,7 @@
 },
 {
 "address":"0x1416aacd0",
-"symbol":"?LoadingHandleQueue_PopAllForManager@ns_LoadingHandleQueue_PopAllForManager@@YAXPEAULoadingHandleQueue@1@PEB_K@Z",
+"symbol":"?PopAllForManager@LoadingHandleQueue@ns_LoadingHandleQueue_PopAllForManager@@QEAAXPEB_K@Z",
 "size":228
 },
 {
@@ -158532,7 +158532,7 @@
 },
 {
 "address":"0x14164c1e0",
-"symbol":"?AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph@ns_AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph@@YA_KPEAUAnimationSpeedInformationHelperSingleton@1@PEBUSubgraphIdentifier@1@@Z",
+"symbol":"?GetSpeedInformationForSubgraph@AnimationSpeedInformationHelperSingleton@ns_AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph@@QEAA_KPEBUSubgraphIdentifier@2@@Z",
 "size":169
 },
 {
@@ -162983,7 +162983,7 @@
 },
 {
 "address":"0x141608a80",
-"symbol":"?BSAnimationGraphManager_AddDependentManager@ns_BSAnimationGraphManager_AddDependentManager_bool@@YA_NPEAUBSAnimationGraphManager@1@PEBQEAX_N@Z",
+"symbol":"?AddDependentManager@BSAnimationGraphManager@ns_BSAnimationGraphManager_AddDependentManager_bool@@QEAA_NPEBQEAX_N@Z",
 "size":9
 },
 {
@@ -162993,7 +162993,7 @@
 },
 {
 "address":"0x141608ce0",
-"symbol":"?BSAnimationGraphManager_RemoveDependentManager@ns_BSAnimationGraphManager_RemoveDependentManager@@YA_NPEAUBSAnimationGraphManager@1@PEBQEAX@Z",
+"symbol":"?RemoveDependentManager@BSAnimationGraphManager@ns_BSAnimationGraphManager_RemoveDependentManager@@QEAA_NPEBQEAX@Z",
 "size":9
 },
 {
@@ -205825,7 +205825,7 @@
 },
 {
 "address":"0x141af3840",
-"symbol":"?BSXAudio2Graph_GetDeviceInfo@ns_BSXAudio2Graph_GetDeviceInfo@@YAXPEAUBSXAudio2Graph@1@PEAX@Z",
+"symbol":"?GetDeviceInfo@BSXAudio2Graph@ns_BSXAudio2Graph_GetDeviceInfo@@QEAAXPEAX@Z",
 "size":379
 },
 {

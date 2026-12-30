@@ -238,6 +238,7 @@ struct ImageSpaceEffect {
     ImageSpaceTexture** pTextures_m_pBase;
     uint16_t pTextures_m_usMaxSize;
     uint16_t pTextures_m_usSize;
+    void AcquireRenderTargets();
 };
 
 extern uint8_t BSGraphics_gRenderTargetManager;
@@ -247,11 +248,11 @@ void BSGraphics_RenderTargetManager_AcquireRenderTarget(void* manager, int32_t h
 bool BSGraphics_RenderTargetManager_QIsAcquiredDepthStencil(void* manager, int32_t handle);
 void BSGraphics_RenderTargetManager_AcquireDepthStencil(void* manager, int32_t handle);
 
-void ImageSpaceEffect_AcquireRenderTargets(ImageSpaceEffect* self)
+void ImageSpaceEffect::AcquireRenderTargets()
 {
-    uint32_t count = self->pTextures_m_usSize;
+    uint32_t count = pTextures_m_usSize;
     for (uint32_t i = 2; i < count; ++i) {
-        ImageSpaceTexture* entry = self->pTextures_m_pBase[i];
+        ImageSpaceTexture* entry = pTextures_m_pBase[i];
         if (entry->iRenderTarget >= 0) {
             bool done = !BSGraphics_RenderTargetManager_QIsAcquiredRenderTarget(&BSGraphics_gRenderTargetManager, entry->iRenderTarget);
             entry->AcquiredTarget = done;
@@ -388,15 +389,16 @@ struct ImageSpaceEffect
     uint8_t pad58[0x18];
     PtrArray pEffectInputs;     // +0x70
     PtrArray pEffectOutput;   // +0x88
+    void ApplyEffectTextures(uint32_t index);
 };
 
 void ImageSpaceTexture_SetFilterMode(void* object, int32_t arg);
 
-void ImageSpaceEffect_ApplyEffectTextures(ImageSpaceEffect* owner, uint32_t index)
+void ImageSpaceEffect::ApplyEffectTextures(uint32_t index)
 {
-    Node* node = (Node*)owner->pEffectList.base[index];
-    ChildLink* links = (ChildLink*)owner->pEffectInputs.base[index];
-    uint32_t* indices = (uint32_t*)owner->pEffectOutput.base[index];
+    Node* node = (Node*)pEffectList.base[index];
+    ChildLink* links = (ChildLink*)pEffectInputs.base[index];
+    uint32_t* indices = (uint32_t*)pEffectOutput.base[index];
     uint32_t first = node->first;
     int32_t count = node->children.maxSize;
     for (int32_t i = first; i < count; ++i)
@@ -405,7 +407,7 @@ void ImageSpaceEffect_ApplyEffectTextures(ImageSpaceEffect* owner, uint32_t inde
         if ((int32_t)link->object >= 0)
         {
             int32_t arg = link->arg;
-            void* object = owner->pTextures.base[link->object];
+            void* object = pTextures.base[link->object];
             node->children.SetAt(i, object);
             if (object)
                 ImageSpaceTexture_SetFilterMode(object, arg);
@@ -413,7 +415,7 @@ void ImageSpaceEffect_ApplyEffectTextures(ImageSpaceEffect* owner, uint32_t inde
     }
     for (uint32_t i = 0; i < first; ++i)
     {
-        void* object = owner->pTextures.base[indices[i]];
+        void* object = pTextures.base[indices[i]];
         node->children.SetAt(i, object);
         if (object)
             ImageSpaceTexture_SetFilterMode(object, 0);

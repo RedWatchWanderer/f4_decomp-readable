@@ -635,26 +635,27 @@ struct MoviePlayer
     void* movieName;
     Movie* playing;
     Movie* queued;
+    void Stop();
 };
 
 extern "C" __declspec(dllimport) void BinkPause(BinkMovie* movie, int32_t pause);
 
-void MoviePlayer_Stop(MoviePlayer* player)
+void MoviePlayer::Stop()
 {
-    Movie* playing = player->playing;
+    Movie* playing = this->playing;
     if (playing)
     {
         typedef void (*ReleaseMovie)(Movie*, uint32_t);
         reinterpret_cast<ReleaseMovie>(playing->dispatch[0])(playing, 1);
-        player->playing = 0;
+        this->playing = 0;
     }
-    if (!player->playing)
+    if (!this->playing)
     {
-        Movie* queued = player->queued;
+        Movie* queued = this->queued;
         if (queued)
         {
-            player->playing = queued;
-            player->queued = 0;
+            this->playing = queued;
+            this->queued = 0;
             BinkPause(queued->pBink, 0);
         }
     }

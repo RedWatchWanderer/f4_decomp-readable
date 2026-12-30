@@ -624,30 +624,31 @@ struct BSGFxShaderFXTarget {
     uint64_t unk78, unk80, unk88, unk90, unk98, unka0;
     uint32_t eHUDColorType;
     uint32_t eBackgroundColorType;
+    void ApplyBackgroundColorFromType();
 };
 
-void BSGFxShaderFXTarget_ApplyBackgroundColorFromType(BSGFxShaderFXTarget* p) {
-    int v = (int)p->eBackgroundColorType;
+void BSGFxShaderFXTarget::ApplyBackgroundColorFromType() {
+    int v = (int)eBackgroundColorType;
     if (!v) return;
     --v;
     switch (v) {
     case 0:
-        p->ShaderFX_BackgroundColor_r = BSGFxShaderFXTarget_GameColors_GameplayHUDBackgroundColor_r;
-        p->ShaderFX_BackgroundColor_g = BSGFxShaderFXTarget_GameColors_GameplayHUDBackgroundColor_g;
-        p->ShaderFX_BackgroundColor_b = BSGFxShaderFXTarget_GameColors_GameplayHUDBackgroundColor_b;
-        p->ShaderFX_BackgroundColor_a = 0;
+        ShaderFX_BackgroundColor_r = BSGFxShaderFXTarget_GameColors_GameplayHUDBackgroundColor_r;
+        ShaderFX_BackgroundColor_g = BSGFxShaderFXTarget_GameColors_GameplayHUDBackgroundColor_g;
+        ShaderFX_BackgroundColor_b = BSGFxShaderFXTarget_GameColors_GameplayHUDBackgroundColor_b;
+        ShaderFX_BackgroundColor_a = 0;
         break;
     case 1:
-        p->ShaderFX_BackgroundColor_r = BSGFxShaderFXTarget_GameColors_PlayerSetBackgroundColor_r;
-        p->ShaderFX_BackgroundColor_g = BSGFxShaderFXTarget_GameColors_PlayerSetBackgroundColor_g;
-        p->ShaderFX_BackgroundColor_b = BSGFxShaderFXTarget_GameColors_PlayerSetBackgroundColor_b;
-        p->ShaderFX_BackgroundColor_a = 0;
+        ShaderFX_BackgroundColor_r = BSGFxShaderFXTarget_GameColors_PlayerSetBackgroundColor_r;
+        ShaderFX_BackgroundColor_g = BSGFxShaderFXTarget_GameColors_PlayerSetBackgroundColor_g;
+        ShaderFX_BackgroundColor_b = BSGFxShaderFXTarget_GameColors_PlayerSetBackgroundColor_b;
+        ShaderFX_BackgroundColor_a = 0;
         break;
     case 2:
-        p->ShaderFX_BackgroundColor_r = BSGFxShaderFXTarget_GameColors_PowerArmorBackgroundColor_r;
-        p->ShaderFX_BackgroundColor_g = BSGFxShaderFXTarget_GameColors_PowerArmorBackgroundColor_g;
-        p->ShaderFX_BackgroundColor_b = BSGFxShaderFXTarget_GameColors_PowerArmorBackgroundColor_b;
-        p->ShaderFX_BackgroundColor_a = v - 2;
+        ShaderFX_BackgroundColor_r = BSGFxShaderFXTarget_GameColors_PowerArmorBackgroundColor_r;
+        ShaderFX_BackgroundColor_g = BSGFxShaderFXTarget_GameColors_PowerArmorBackgroundColor_g;
+        ShaderFX_BackgroundColor_b = BSGFxShaderFXTarget_GameColors_PowerArmorBackgroundColor_b;
+        ShaderFX_BackgroundColor_a = v - 2;
         break;
     }
 }
@@ -747,7 +748,6 @@ int32_t BSTObjectArena_Add_BSGFxShaderFXTarget(Arena* pArena, const ArenaEntry* 
 
 // @f4 0x1420f2e40
 namespace ns_BSTArray_Add_UIShaderFXInfo {
-
 
 
 struct UIShaderFXInfo {
@@ -1784,7 +1784,6 @@ enum BSEventNotifyControl {
     BSEventNotifyControl_Continue = 0,
     BSEventNotifyControl_Stop = 1
 };
-
 
 
 struct ApplyColorUpdateEvent;

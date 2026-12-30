@@ -827,18 +827,19 @@ struct ParameterArray
 {
     CachedKeyArray ParametersA;
     bool bPointerMode;
+    void SetIndexMode(KeyLookup* lookup);
 };
 
 uint8_t BGSPackageDataList_GetUIDForData(KeyLookup* lookup, uint64_t key);
 
-void BGSProcedureBase_ParameterArray_SetIndexMode(ParameterArray* cache, KeyLookup* lookup)
+void ParameterArray::SetIndexMode(KeyLookup* lookup)
 {
-    if (cache->bPointerMode)
+    if (bPointerMode)
     {
-        cache->bPointerMode = false;
-        const uint32_t count = cache->ParametersA.count;
-        CachedKey* current = cache->ParametersA.Iterator(0, count);
-        CachedKey* end = cache->ParametersA.Iterator(count, count);
+        bPointerMode = false;
+        const uint32_t count = ParametersA.count;
+        CachedKey* current = ParametersA.Iterator(0, count);
+        CachedKey* end = ParametersA.Iterator(count, count);
         if (current != end)
         {
             do
@@ -1475,7 +1476,6 @@ template BGSProcedureTyped<BGSProcedureBase, kProcedureDoneParamTypes>::BGSProce
 // @f4 0x1406c1470
 namespace ns_BGSProcedureDone_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureDone)
-
 
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);

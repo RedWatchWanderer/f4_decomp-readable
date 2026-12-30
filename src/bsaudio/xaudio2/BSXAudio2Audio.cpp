@@ -2182,9 +2182,10 @@ struct BSXAudio2Graph
 {
     void* unk00;
     IXAudio2* devices;
+    void GetDeviceInfo(void* output);
 };
 
-void BSXAudio2Graph_GetDeviceInfo(BSXAudio2Graph* context, void* output)
+void BSXAudio2Graph::GetDeviceInfo(void* output)
 {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(output, str_empty, 0);
 
@@ -2192,7 +2193,7 @@ void BSXAudio2Graph_GetDeviceInfo(BSXAudio2Graph* context, void* output)
     char buffer[0x400];
     int selected = -1;
     uint32_t count = 0;
-    context->devices->GetDeviceCount(&count);
+    devices->GetDeviceCount(&count);
 
     for (uint32_t index = 0; index < count; ++index)
     {
@@ -2200,7 +2201,7 @@ void BSXAudio2Graph_GetDeviceInfo(BSXAudio2Graph* context, void* output)
         memset(info.unk02, 0, sizeof(info.unk02));
         memset(&info.data, 0, sizeof(info.data));
 
-        context->devices->GetDeviceDetails(index, &info);
+        devices->GetDeviceDetails(index, &info);
 
         if (selected == -1 && (info.data.flagBits & 8))
             selected = (int)index;

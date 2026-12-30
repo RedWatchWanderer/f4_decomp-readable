@@ -2154,6 +2154,7 @@ struct Hairliner {
     char pad1[0x198 - 0x70 - sizeof(PointDeque)];
     float lastX;
     float lastY;
+    int addEventVertex(const SrcVertexType* p);
 };
 
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_OutVertexType(PointDeque* dq, unsigned long long blockIndex);
@@ -2168,18 +2169,18 @@ inline void PushBack(PointDeque* dq, const OutVertexType& v)
 }
 
 // Appends a point (with weight 1) if it differs from the last one; returns last index.
-int Scaleform_Render_Hairliner_addEventVertex_SrcVertexType(Hairliner* self, const SrcVertexType* p)
+int Hairliner::addEventVertex(const SrcVertexType* p)
 {
-    if (p->y != self->lastY || p->x != self->lastX) {
-        self->lastX = p->x;
-        self->lastY = p->y;
+    if (p->y != lastY || p->x != lastX) {
+        lastX = p->x;
+        lastY = p->y;
         OutVertexType pt;
         pt.x = p->x;
         pt.y = p->y;
         pt.z.i = 1;
-        PushBack(&self->points, pt);
+        PushBack(&points, pt);
     }
-    return (int)self->points.count - 1;
+    return (int)points.count - 1;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_addEventVertex_SrcVertexType
 

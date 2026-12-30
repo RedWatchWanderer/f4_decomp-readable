@@ -1599,6 +1599,7 @@ struct GlobalLocations {
     Entry* head;
     Entry* tail;
     Entry* freeList;
+    void Insert(Location* val, uint32_t prio);
 };
 
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
@@ -1606,11 +1607,11 @@ extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" Entry* MemoryManager_Allocate(void* a, uint32_t sz, uint32_t align, uint32_t f);
 
-void BSResource_GlobalLocations_Insert(GlobalLocations* self, Location* val, uint32_t prio) {
-    BSAutoLock<BSSpinLock> g(self->lock);
-    Entry** prev = &self->head;
+void GlobalLocations::Insert(Location* val, uint32_t prio) {
+    BSAutoLock<BSSpinLock> g(lock);
+    Entry** prev = &head;
     Entry* found = 0;
-    Entry* cur = self->head;
+    Entry* cur = head;
     while (cur && cur->prio < prio) {
         if (cur->val == val) {
             found = cur;
@@ -1635,9 +1636,9 @@ void BSResource_GlobalLocations_Insert(GlobalLocations* self, Location* val, uin
             }
         }
         if (!found) {
-            found = self->freeList;
+            found = freeList;
             if (found) {
-                self->freeList = found->next;
+                freeList = found->next;
             } else {
                 if (MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -1654,7 +1655,7 @@ void BSResource_GlobalLocations_Insert(GlobalLocations* self, Location* val, uin
         if (!val->V8()) {
             val->m08 = 1;
         } else {
-            insertPos = &self->tail;
+            insertPos = &tail;
         }
     }
     found->val = val;

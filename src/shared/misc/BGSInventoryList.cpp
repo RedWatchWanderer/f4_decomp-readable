@@ -333,6 +333,7 @@ struct BGSInventoryList
     float fCachedWeight;
     uint32_t hOwner;
     BSReadWriteLock RWLock;
+    void AddItem(ItemForm* form, InventoryStack* stack, uint32_t* oldCount, uint32_t* newCount);
 };
 
 bool BSReadWriteLock_IsWritingThread(BSReadWriteLock* lock);
@@ -341,18 +342,18 @@ void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
 void BGSInventoryList_AddItem_PostLock(BGSInventoryList* inventory, ItemForm* form, InventoryStack* stack,
                    uint32_t* oldCount, uint32_t* newCount);
 
-void BGSInventoryList_AddItem_Stack(BGSInventoryList* inventory, ItemForm* form, InventoryStack* stack,
+void BGSInventoryList::AddItem(ItemForm* form, InventoryStack* stack,
                    uint32_t* oldCount, uint32_t* newCount)
 {
-    BSReadWriteLock* lock = &inventory->RWLock;
+    BSReadWriteLock* lock = &RWLock;
     if (BSReadWriteLock_IsWritingThread(lock))
     {
-        BGSInventoryList_AddItem_PostLock(inventory, form, stack, oldCount, newCount);
+        BGSInventoryList_AddItem_PostLock(this, form, stack, oldCount, newCount);
     }
     else
     {
         BSReadWriteLock_LockForWrite(lock);
-        BGSInventoryList_AddItem_PostLock(inventory, form, stack, oldCount, newCount);
+        BGSInventoryList_AddItem_PostLock(this, form, stack, oldCount, newCount);
         if (lock)
             BSReadWriteLock_UnlockWrite(lock);
     }
@@ -429,8 +430,6 @@ namespace ns_BGSInventoryList_FindItemIndex {
 class TESBoundObject;
 
 
-
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -439,7 +438,6 @@ public:
 	T& operator[](uint32_t uiIndex) { return (this->data)[uiIndex]; }
 	const T& operator[](uint32_t uiIndex) const { return ((const T*)this->data)[uiIndex]; }
 };
-
 
 
 namespace BGSInventoryListEvent { struct Event; }
@@ -1076,7 +1074,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019 0x1401acb20 for the class and fields.
 class BGSInventoryList : public BSTEventSource<BGSInventoryListEvent::Event> {
 public:
@@ -1126,7 +1123,6 @@ public:
 
     uint32_t uiHandle;
 };
-
 
 
 struct BSAutoReadLock {

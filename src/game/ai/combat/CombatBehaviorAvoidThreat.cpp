@@ -884,8 +884,6 @@ namespace ns_CombatBehaviorDodgeThreat_LoadGame {
 class CombatBehaviorAvoidThreatBase;
 
 
-
-
 class CombatBehaviorDodgeThreat;
 class CombatAimController;
 
@@ -926,7 +924,6 @@ public:
     // src: PC_PDB_2019 0x14108b190
     static CombatObject* Load(BGSLoadGameBuffer*);
 };
-
 
 
 // src: PC_PDB_2019 0x1410e2890 (function name)
@@ -1555,20 +1552,21 @@ struct CombatPathingGoalPolicyAvoidThreat {
     uint8_t unk00[0x8];
     float fCurrentThreatScore;
     float fActorHealth;
+    void SaveGame(BGSSaveGameBuffer* buffer) const;
 };
 
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
 
-void CombatPathingGoalPolicyAvoidThreat_SaveGame(const CombatPathingGoalPolicyAvoidThreat* source, BGSSaveGameBuffer* buffer)
+void CombatPathingGoalPolicyAvoidThreat::SaveGame(BGSSaveGameBuffer* buffer) const
 {
-    float x = source->fCurrentThreatScore;
+    float x = fCurrentThreatScore;
     uint32_t newPosition = buffer->iBufferPosition + 4;
     if (newPosition > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
     *reinterpret_cast<float*>(buffer->Buffer + buffer->iBufferPosition) = x;
     buffer->iBufferPosition = newPosition;
 
-    float y = source->fActorHealth;
+    float y = fActorHealth;
     newPosition = buffer->iBufferPosition + 4;
     if (newPosition > buffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
@@ -3147,9 +3145,6 @@ class CombatPath;
 
 // src: RTTI
 class CombatPathingRequest;
-
-
-
 
 
 // src: PC_PDB_2019 CombatFlagsT<__int64>
@@ -6233,7 +6228,6 @@ public:
 };
 
 
-
 // Search goal data, copied by its own copy constructor.  src: reasoned
 struct CombatPathSearchGoalData {
     CombatPathSearchGoalData(const CombatPathSearchGoalData& other) { CombatPathingGoalPolicySearch_ctor(this, &other); }
@@ -6344,8 +6338,6 @@ public:
     CombatPath(void* a, void* b) { CombatPath_ctor(this, a, b); }
     char data[0x38];
 };
-
-
 
 
 // Search goal data, copied by its own copy constructor.  src: reasoned
@@ -11103,8 +11095,6 @@ void MemoryManager_UpdateInitState(void* manager, int* state);
 void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 
-
-
 template <class GoalPolicy, class SearchPolicy>
 class CombatPathRequestGeneric
 {
@@ -12415,7 +12405,6 @@ public:
     unsigned char executionState[0x110];
     unsigned currentFrame;
 };
-
 
 
 class CombatCoverReference {
@@ -14183,6 +14172,7 @@ struct CombatPathingGoalPolicyAvoidThreat
     CombatNavmeshSearch* __restrict m0; // +0x0
     float fCurrentThreatScore; // +0x8
     float fActorHealth; // +0xc
+    bool IsGoal(CombatNavmeshSearchNode* __restrict apArg2);
 };
 
 struct CombatNavmeshSearch
@@ -14209,14 +14199,14 @@ extern float fCombatAvoidThreatThreatScorePercentage_uValue_str;
 extern float fCombatAvoidThreatCalculateThreatScoreTime_uValue_str;
 extern void* __restrict BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 float CombatThreatMap_CalculateThreatScore_BSPointerHandle(void*, void*, void*, float, float, float, float) throw();
-bool CombatPathingGoalPolicyAvoidThreat_IsGoal(CombatPathingGoalPolicyAvoidThreat* __restrict apArg1, CombatNavmeshSearchNode* __restrict apArg2)
+bool CombatPathingGoalPolicyAvoidThreat::IsGoal(CombatNavmeshSearchNode* __restrict apArg2)
 {
     uint32_t tmp;
     float value2;
-    value2 = (&apArg1->m0->spRequest->ActorAttributes_fRadius)[0];
-    tmp = (&apArg1->m0->spRequest->hActor)[0];
-    float score = CombatThreatMap_CalculateThreatScore_BSPointerHandle(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, &tmp, &apArg2->m10, value2, (&apArg1->fActorHealth)[0], 0.0f, fCombatAvoidThreatCalculateThreatScoreTime_uValue_str);
-    float threshold = fCombatAvoidThreatThreatScorePercentage_uValue_str * (&apArg1->fCurrentThreatScore)[0];
+    value2 = (&m0->spRequest->ActorAttributes_fRadius)[0];
+    tmp = (&m0->spRequest->hActor)[0];
+    float score = CombatThreatMap_CalculateThreatScore_BSPointerHandle(BSTSingletonSDMBase_pinstanceS_CombatThreatMap, &tmp, &apArg2->m10, value2, (&fActorHealth)[0], 0.0f, fCombatAvoidThreatCalculateThreatScoreTime_uValue_str);
+    float threshold = fCombatAvoidThreatThreatScorePercentage_uValue_str * (&fCurrentThreatScore)[0];
     return threshold > score;
 }
 }   // namespace ns_CombatPathingGoalPolicyAvoidThreat_IsGoal
@@ -14738,8 +14728,6 @@ public:
 };
 
 
-
-
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
@@ -15002,8 +14990,6 @@ public:
 };
 
 
-
-
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
@@ -15253,8 +15239,6 @@ public:
 };
 
 
-
-
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
 extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
 extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
@@ -15500,8 +15484,6 @@ class BSUntypedPointerHandle
 public:
     uint32_t m_handle;
 };
-
-
 
 
 void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton

@@ -902,6 +902,7 @@ struct BSPathing
     int ExpiredNavmeshArray_iSize; // +0x28
     uint8_t pad2c[0x4];
     unsigned char m30; // +0x30
+    void UnlockExpiredNavMeshesForRead();
 };
 
 struct Object2
@@ -927,21 +928,21 @@ void BSReadWriteLock_UnlockRead(void*);
 void BSReadWriteLock_UnlockWrite(void*);
 void BSTArrayHeapAllocator_Deallocate(Object2*);
 
-void BSPathing_UnlockExpiredNavMeshesForRead(BSPathing* apArg1)
+void BSPathing::UnlockExpiredNavMeshesForRead()
 {
-    BSReadWriteLock_UnlockRead(&apArg1->m30);
-    Object3* value10 = (Object3*)apArg1;
-    if (apArg1->ExpiredNavmeshArray_iSize != 0 && BSReadWriteLock_TryLockForWrite(&apArg1->m30) != 0)
+    BSReadWriteLock_UnlockRead(&m30);
+    Object3* value10 = (Object3*)this;
+    if (ExpiredNavmeshArray_iSize != 0 && BSReadWriteLock_TryLockForWrite(&m30) != 0)
     {
-        Object3* value8 = (Object3*)apArg1->ExpiredNavmeshArray_pBuffer;
-        Object2* value9 = (Object2*)&apArg1->ExpiredNavmeshArray_pBuffer;
-        if (apArg1->ExpiredNavmeshArray_pBuffer != 0)
+        Object3* value8 = (Object3*)ExpiredNavmeshArray_pBuffer;
+        Object2* value9 = (Object2*)&ExpiredNavmeshArray_pBuffer;
+        if (ExpiredNavmeshArray_pBuffer != 0)
         {
-            Object2* sub = (Object2*)&apArg1->ExpiredNavmeshArray_pBuffer;
-            Object3* value7 = (Object3*)apArg1->ExpiredNavmeshArray_pBuffer;
+            Object2* sub = (Object2*)&ExpiredNavmeshArray_pBuffer;
+            Object3* value7 = (Object3*)ExpiredNavmeshArray_pBuffer;
             if (sub->m10 != 0)
             {
-                void* value2 = apArg1->ExpiredNavmeshArray_pBuffer;
+                void* value2 = ExpiredNavmeshArray_pBuffer;
                 int value3 = sub->m10;
                 Object3* cur = (Object3*)value2;
                 unsigned __int64 cur2 = (unsigned int)value3;
@@ -965,7 +966,7 @@ void BSPathing_UnlockExpiredNavMeshesForRead(BSPathing* apArg1)
             value8 = value7;
             value9 = sub;
         }
-        BSReadWriteLock_UnlockWrite(&apArg1->m30);
+        BSReadWriteLock_UnlockWrite(&m30);
         value10 = value8;
     }
 }
@@ -2765,7 +2766,6 @@ unsigned int FindFirstGreaterEqualSorted<float, ArrayQuickSortFunctor<float>, BS
 
 // @f4 0x142498400
 namespace ns_FindFirstGreaterEqualSorted_float_BSScrapArrayAllocator {
-
 
 
 // BSTArray<float, BSScrapArrayAllocator>
@@ -6277,7 +6277,6 @@ bool __fastcall BSScrapArrayAllocator_Allocate(void*, uint32_t, uint32_t);
 bool __fastcall BSScrapArrayAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 void __fastcall BSTArray_DestructItems_BSPathingDoor(void*, uint32_t, uint32_t);
 }
-
 
 
 struct SmartPtrScrapAlloc {

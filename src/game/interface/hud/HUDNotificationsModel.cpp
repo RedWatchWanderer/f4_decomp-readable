@@ -599,28 +599,29 @@ struct HUDNotificationsModel {
     uint32_t DisplayTimer_TimeRemaining;
     uint32_t DisplayTimer_CountdownDuration;
     uint8_t DisplayTimer_IsActive;
+    void UpdateObjectivesVignette();
 };
 
-void HUDNotificationsModel_UpdateObjectivesVignette(HUDNotificationsModel* self)
+void HUDNotificationsModel::UpdateObjectivesVignette()
 {
-    if (self->NotificationsA_pBuffer->state != 0) {
-        LockGuard guard(&self->lock);
+    if (NotificationsA_pBuffer->state != 0) {
+        LockGuard guard(&lock);
         bool pending = false;
-        if (self->CanShowNextObjective_EventDataStruct_OptionalValue_hasValue != 0)
-            pending = self->flagA == 1;
+        if (CanShowNextObjective_EventDataStruct_OptionalValue_hasValue != 0)
+            pending = flagA == 1;
         guard.Release();
         if (pending) {
-            self->events.SetValue(*self->NotificationsA_pBuffer->data);
-            BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Remove(&self->NotificationsA_pBuffer->data, 0, 1);
-            self->DisplayTimer_IsActive = 0;
+            events.SetValue(*NotificationsA_pBuffer->data);
+            BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Remove(&NotificationsA_pBuffer->data, 0, 1);
+            DisplayTimer_IsActive = 0;
         }
     }
-    if (self->NotificationsA_pBuffer->state == 0) {
-        if (self->NotificationsA_iSize > 1 && nsHUDNotifications_IsObjectiveNotification(&self->NotificationsA_pBuffer->list)) {
-            BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Remove(&self->NotificationsA_pBuffer, 0, 1);
+    if (NotificationsA_pBuffer->state == 0) {
+        if (NotificationsA_iSize > 1 && nsHUDNotifications_IsObjectiveNotification(&NotificationsA_pBuffer->list)) {
+            BSTArray_nsHUDTypes_NotificationInfo_BSTArrayHeapAllocator_Remove(&NotificationsA_pBuffer, 0, 1);
             return;
         }
-        HUDNotificationsModel_UpdateDisplayTimers(self, uObjectiveVignetteDisplayTime_Min_uValue_str, uObjectiveVignetteDisplayTime_Max_uValue_str);
+        HUDNotificationsModel_UpdateDisplayTimers(this, uObjectiveVignetteDisplayTime_Min_uValue_str, uObjectiveVignetteDisplayTime_Max_uValue_str);
     }
 }
 }   // namespace ns_HUDNotificationsModel_UpdateObjectivesVignette
@@ -2346,7 +2347,6 @@ class BSFixedStringCS {
 public:
     ~BSFixedStringCS() { BSFixedStringCS_dtor(this); }
 };
-
 
 
 class TESQuest;

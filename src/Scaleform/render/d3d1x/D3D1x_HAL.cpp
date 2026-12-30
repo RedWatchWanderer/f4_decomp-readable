@@ -10279,6 +10279,7 @@ struct FenceWrapperList
         };
         void* slots[2];
     };
+    void SetDevice(ID3D11Device* apArg2, ID3D11DeviceContext* apArg3);
 };
 
 struct Object3
@@ -10302,32 +10303,32 @@ struct Object5
 };
 
 
-void Scaleform_Render_D3D1x_FenceWrapperList_SetDevice(FenceWrapperList* apArg1, ID3D11Device* apArg2, ID3D11DeviceContext* apArg3)
+void FenceWrapperList::SetDevice(ID3D11Device* apArg2, ID3D11DeviceContext* apArg3)
 {
     if (apArg2 != 0)
     {
         apArg2->AddRef(apArg2, apArg3);
     }
-    if (apArg1->m20 != 0)
+    if (m20 != 0)
     {
-        apArg1->m20->unk10();
+        m20->unk10();
     }
-    apArg1->m20 = (Object3*)apArg2;
+    m20 = (Object3*)apArg2;
     if (apArg3 != 0)
     {
         apArg3->AddRef();
     }
-    if (apArg1->m28 != 0)
+    if (m28 != 0)
     {
-        apArg1->m28->unk10();
+        m28->unk10();
     }
-    apArg1->slots[1] = apArg3;
-    if (apArg1->m20 != 0 && apArg3 != 0)
+    slots[1] = apArg3;
+    if (m20 != 0 && apArg3 != 0)
     {
-        apArg1->unk8();
+        unk8();
         return;
     }
-    apArg1->unk10();
+    unk10();
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapperList_SetDevice
 
@@ -12555,20 +12556,21 @@ struct FenceWrapper
     uint64_t pNext;
     ID3D11DeviceContext* pDeviceContext;
     void* pQuery;
+    void WaitFence();
 };
 
 void Scaleform_Thread_Sleep(int unused);
 
-void Scaleform_Render_D3D1x_FenceWrapper_WaitFence(FenceWrapper* owner)
+void FenceWrapper::WaitFence()
 {
-    ID3D11DeviceContext* worker = owner->pDeviceContext;
-    void* task = owner->pQuery;
+    ID3D11DeviceContext* worker = pDeviceContext;
+    void* task = pQuery;
 
     while (worker->GetData(task, 0, 0, 0))
     {
         Scaleform_Thread_Sleep(0);
-        worker = owner->pDeviceContext;
-        task = owner->pQuery;
+        worker = pDeviceContext;
+        task = pQuery;
     }
 }
 }   // namespace ns_Scaleform_Render_D3D1x_FenceWrapper_WaitFence
@@ -12679,11 +12681,12 @@ struct HAL
 {
     uint8_t unk00000[0x389c8];
     ID3D11BlendState* entries[0x29];
+    void destroyBlendStates();
 };
 
-void Scaleform_Render_D3D1x_HAL_destroyBlendStates(HAL* host)
+void HAL::destroyBlendStates()
 {
-    ID3D11BlendState** slot = host->entries;
+    ID3D11BlendState** slot = entries;
     uint64_t remaining = 0x29;
     do
     {
@@ -12694,7 +12697,7 @@ void Scaleform_Render_D3D1x_HAL_destroyBlendStates(HAL* host)
         --remaining;
     } while (remaining != 0);
 
-    memset(host->entries, 0, 0x148);
+    memset(entries, 0, 0x148);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_HAL_destroyBlendStates
 
@@ -12709,11 +12712,12 @@ struct ID3D11Buffer {
 struct HAL {
     uint8_t unk000[0x38b68];
     ID3D11Buffer* objects[8];
+    void destroyConstantBuffers();
 };
 
-void Scaleform_Render_D3D1x_HAL_destroyConstantBuffers(HAL* host)
+void HAL::destroyConstantBuffers()
 {
-    ID3D11Buffer** slot = host->objects;
+    ID3D11Buffer** slot = objects;
     uint64_t remaining = 8;
     do {
         ID3D11Buffer* object = *slot;
@@ -12724,7 +12728,7 @@ void Scaleform_Render_D3D1x_HAL_destroyConstantBuffers(HAL* host)
         --remaining;
     } while (remaining != 0);
 
-    ID3D11Buffer** base = host->objects;
+    ID3D11Buffer** base = objects;
     base[0] = 0;
     base[1] = 0;
     base[2] = 0;
@@ -12749,11 +12753,12 @@ struct HAL
 {
     uint8_t unk00000[0x38b10];
     ID3D11DepthStencilState* objects[8];
+    void destroyDepthStencilStates();
 };
 
-void Scaleform_Render_D3D1x_HAL_destroyDepthStencilStates(HAL* host)
+void HAL::destroyDepthStencilStates()
 {
-    ID3D11DepthStencilState** base = host->objects;
+    ID3D11DepthStencilState** base = objects;
     ID3D11DepthStencilState** slot = base;
     uint64_t remaining = 8;
     do
@@ -12794,11 +12799,12 @@ struct HAL
 {
     uint8_t unknown000[0x38b50];
     RasterStateArray rasterStates;
+    void destroyRasterStates();
 };
 
-void Scaleform_Render_D3D1x_HAL_destroyRasterStates(HAL* object)
+void HAL::destroyRasterStates()
 {
-    RasterStateArray* rasterStates = &object->rasterStates;
+    RasterStateArray* rasterStates = &this->rasterStates;
     for (uint32_t i = 0; i < 3; ++i)
     {
         RasterState* state = rasterStates->states[i];
@@ -13700,12 +13706,13 @@ struct HAL
     uint64_t unk00;
     uint64_t field08;
     ListItem sentinel;
+    void notifyHandlers(uint32_t arg);
 };
 
-void Scaleform_Render_HAL_notifyHandlers(HAL* owner, uint32_t arg)
+void HAL::notifyHandlers(uint32_t arg)
 {
-    ListItem* current = owner->sentinel.next;
-    uint64_t* mark = &owner->sentinel.field08;
+    ListItem* current = sentinel.next;
+    uint64_t* mark = &sentinel.field08;
     while (current != (mark ? reinterpret_cast<ListItem*>(reinterpret_cast<char*>(mark) - 8) : 0))
     {
         ListItem* next = current->next;

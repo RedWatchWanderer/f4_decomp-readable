@@ -267,7 +267,6 @@ public:
 }
 
 
-
 namespace BGSMod
 {
 namespace Container
@@ -615,18 +614,19 @@ struct Mod {
     uint8_t unkC5;
     uint8_t bit0 : 1;
     uint8_t bit1 : 1;
+    void Set(Data* arg);
 };
 
 extern void BGSMod_Container_Set(void* sub88, Data* arg);
 
 // src: reasoned from disassembly
-void BGSMod_Attachment_Mod_Set(Mod* obj, Data* arg) {
-    BGSMod_Container_Set(obj->sub88, arg);
-    obj->bit0 = arg->bOptional;
-    obj->bit1 = arg->bChildrenExclusive;
-    obj->bC2 = arg->cTargetFormType;
-    obj->bC3 = arg->cMaxRank;
-    obj->bC4 = arg->cLvlsPerTierScaledOffset;
+void Mod::Set(Data* arg) {
+    BGSMod_Container_Set(sub88, arg);
+    bit0 = arg->bOptional;
+    bit1 = arg->bChildrenExclusive;
+    bC2 = arg->cTargetFormType;
+    bC3 = arg->cMaxRank;
+    bC4 = arg->cLvlsPerTierScaledOffset;
 }
 }   // namespace ns_BGSMod_Attachment_Mod_Set
 
@@ -634,11 +634,6 @@ void BGSMod_Attachment_Mod_Set(Mod* obj, Data* arg) {
 namespace ns_BGSMod_Attachment_Mod_CanBeUsedOnForm {
 class BGSKeyword;
 class TESObjectMISC;
-
-
-
-
-
 
 
 class BGSKeywordForm : public BaseFormComponent {
@@ -674,8 +669,6 @@ public:
     BGSTypedKeywordValue<Type>* pArray;
     unsigned int uiSize;
 };
-
-
 
 
 namespace BGSMod {
@@ -1269,7 +1262,6 @@ namespace ns_BGSMod_Attachment_Mod_GetHighResLODModel {
 // Layouts and names follow the build's type information for BGSMod_Object.obj (src: PDB 1.10.155).
 
 
-
 struct TESFullName : BaseFormComponent
 {
     char pad08[0x08];
@@ -1378,7 +1370,6 @@ char BGSMod::Attachment::Mod::BGSMod_Attachment_Mod_GetHighResLODModel(char* asB
 // @f4 0x1402f2150
 namespace ns_BGSMod_Attachment_Mod_GetFirstPersonModel {
 // Layouts and names follow the build's type information for BGSMod_Object.obj (src: PDB 1.10.155).
-
 
 
 struct TESFullName : BaseFormComponent
@@ -2093,7 +2084,6 @@ namespace BGSMod {
 }
 
 
-
 class TESBoundObject : public TESObject {
 public:
     struct BOUND_DATA {
@@ -2152,8 +2142,6 @@ public:
     BGSTypedKeywordValue<Type>* pArray;
     unsigned int uiSize;
 };
-
-
 
 
 class BGSAttachParentArray : public BaseFormComponent {
@@ -2280,8 +2268,6 @@ struct INSTANCE_FILTER
     bool bEpic;
     BSScrapArray<BSTTuple<BGSKeyword*, unsigned int>> KeywordChanceA;
 };
-
-
 
 
 class BGSAttachParentArray : public BaseFormComponent

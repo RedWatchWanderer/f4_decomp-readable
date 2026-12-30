@@ -1095,14 +1095,15 @@ struct bhkCollisionFilter
 {
     uint8_t unknown000[0x1a0];
     uint64_t bits[0x2f];
+    void SetMultiLayerCollision(int index, uint64_t value);
 };
 
-void bhkCollisionFilter_SetMultiLayerCollision(bhkCollisionFilter* object, int index, uint64_t value)
+void bhkCollisionFilter::SetMultiLayerCollision(int index, uint64_t value)
 {
     uint64_t mask = 1;
     uint64_t slot = mask << index;
-    object->bits[index] = value;
-    uint64_t* bits = &object->bits[0];
+    this->bits[index] = value;
+    uint64_t* bits = &this->bits[0];
     uint64_t count = 0x2f;
     do
     {
@@ -1147,11 +1148,6 @@ static __forceinline CFilter SelectFilter(CFilter aFilterA, CFilter aFilterB)
 {
     return (aFilterA.uiFilter == 0xffffffff) ? aFilterB : aFilterA;
 }
-
-
-
-
-
 
 
 struct ReadGuard
@@ -1248,7 +1244,6 @@ namespace ns_hknpBSCustomCollisionFilter_isCollisionEnabled_hknpQueryFilterData 
 namespace hknpCollisionQueryType {
 enum Enum : int;
 }
-
 
 
 class hknpCollisionFilter : public hkReferencedObject {
@@ -1387,7 +1382,6 @@ namespace ns_hknpBSCustomCollisionFilter_IsCollisionEnabled {
 namespace hknpCollisionQueryType {
 enum Enum : int;
 }
-
 
 
 class hknpCollisionFilter : public hkReferencedObject {

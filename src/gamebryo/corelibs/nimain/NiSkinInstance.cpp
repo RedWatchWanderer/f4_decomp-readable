@@ -89,7 +89,6 @@ namespace ns_NiSkinInstance_CopyMembers {
 class NiObject;
 
 
-
 class NiSkinInstance;
 
 class NiObject
@@ -109,7 +108,6 @@ public:
     NiPointer<NiSkinData> m_spSkinData;
     NiPointer<NiSkinPartition> m_spSkinPartition;
 };
-
 
 
 // src: PC_PDB_2019 0x141bcdb60 (function name)
@@ -398,7 +396,6 @@ public:
 
     unsigned char unknown008[0x8];
 };
-
 
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
@@ -745,7 +742,6 @@ public:
   BoneData *m_pkBoneData;
   unsigned int m_uiBones;
 };
-
 
 
 class NiSkinInstance {
@@ -1320,15 +1316,12 @@ void* NiMalloc(unsigned __int64 uiSize);
 class NiCloningProcess;
 
 
-
 template <class T>
 class NiPointer
 {
 public:
     T* m_pObject;
 };
-
-
 
 
 // Clone map of NiCloningProcess: entries {key, value, next} of 0x18 bytes, ended by a sentinel.
@@ -1453,14 +1446,15 @@ struct NiSkinInstance {
     uint8_t unk18[0x10];
     NiAVObject** m_ppkBones;    // +0x28
     NiTransform** m_ppkBoneWorldTransforms;    // +0x30
+    void BuildBoneWorldTranformArray();
 };
 
-void NiSkinInstance_BuildBoneWorldTranformArray(NiSkinInstance* owner)
+void NiSkinInstance::BuildBoneWorldTranformArray()
 {
-    uint32_t count = owner->m_spSkinData->m_uiBones;
-    owner->m_ppkBoneWorldTransforms = (NiTransform**)NiMalloc_uint64((uint64_t)count * 8);
+    uint32_t count = m_spSkinData->m_uiBones;
+    m_ppkBoneWorldTransforms = (NiTransform**)NiMalloc_uint64((uint64_t)count * 8);
     for (uint32_t i = 0; i < count; ++i) {
-        owner->m_ppkBoneWorldTransforms[i] = owner->m_ppkBones[i];
+        m_ppkBoneWorldTransforms[i] = m_ppkBones[i];
     }
 }
 }   // namespace ns_NiSkinInstance_BuildBoneWorldTranformArray

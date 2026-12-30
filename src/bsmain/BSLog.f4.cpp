@@ -350,11 +350,12 @@ struct LogWriteThread {
     BSSpinLock lock;
     uint32_t unk64;
     Arr kLogs;
+    void AddLog(BSLog* item);
 };
 
-void LogWriteThread_AddLog(LogWriteThread* self, BSLog* item) {
-    LockGuard guard(&self->lock);
-    Arr* arr = &self->kLogs;
+void LogWriteThread::AddLog(BSLog* item) {
+    LockGuard guard(&lock);
+    Arr* arr = &kLogs;
     uint32_t n = arr->base.size;
     int found = -1;
     for (uint32_t i = 0; i < n && found == -1; ++i) {

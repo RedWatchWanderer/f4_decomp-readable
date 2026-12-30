@@ -1409,7 +1409,6 @@ public:
 };
 
 
-
 // src: PDB 1.10.155
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
@@ -1843,7 +1842,6 @@ class BSUntypedPointerHandle
 {
     uint32_t value;
 };
-
 
 
 template <class T>
@@ -2852,6 +2850,7 @@ struct CombatPath
 {
     uint8_t pad0[0x10];
     int hActor;
+    void StopMoving(float apArg2);
 };
 
 struct Object2
@@ -2884,9 +2883,9 @@ struct __declspec(align(16)) NiPointerActor
     NiPointerActor() : ptr(0) {}
 };
 
-void CombatPath_StopMoving(CombatPath* apArg1, float apArg2)
+void CombatPath::StopMoving(float apArg2)
 {
-    int hpref = apArg1->hActor;
+    int hpref = hActor;
     NiPointerActor spactor;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&hpref, &spactor);
     void* value12 = spactor.ptr;
@@ -3168,7 +3167,6 @@ public:
 private:
     T* pPtr;
 };
-
 
 
 class CombatPathingLocationWeightedGoal {
@@ -4289,7 +4287,6 @@ void CombatPathDestinationLocations::SaveGame(BGSSaveGameBuffer * apSaveGameBuff
 namespace ns_CombatPathDestinationLocations_LoadGame {
 
 
-
 struct BSTTupleBGSWorldLocationFloatArray {
     struct Element {
         BGSWorldLocation location;
@@ -4394,7 +4391,6 @@ namespace ns_CombatPathDestinationRef_SaveGame {
 class BGSSaveGameBuffer;
 class TESObjectREFR;
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer* buffer, uint32_t newSize);
-
 
 
 struct BSHandleRefObject {
@@ -5106,7 +5102,6 @@ public:
 };
 
 
-
 class Actor : public TESObjectREFR
 {
 public:
@@ -5130,8 +5125,6 @@ public:
 extern SettingT<GameSettingCollection> fCombatAnticipateTime;
 extern SettingT<GameSettingCollection> fCombatPathingFloatHeightOffset;
 extern const NiPoint3 NiPoint3_ZERO;   // a zero NiPoint3 (likely NiPoint3::ZERO)
-
-
 
 
 class CombatPathDestinationActor : public CombatPathDestinationRef

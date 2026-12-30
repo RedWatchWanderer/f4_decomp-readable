@@ -68,14 +68,15 @@ struct Type
     int m0; // +0x0
     uint8_t pad4[0xc];
     int m10; // +0x10
+    int getTupleSize();
 };
 
 
-int hkTypeManager_Type_getTupleSize(Type* apArg1)
+int Type::getTupleSize()
 {
-    if (apArg1->m0 == 9)
+    if (m0 == 9)
     {
-        return apArg1->m10;
+        return m10;
     }
     return -1;
 }
@@ -90,14 +91,15 @@ struct Type
     int m0; // +0x0
     uint8_t pad4[0xc];
     void* m10; // +0x10
+    void* getTypeName();
 };
 
 
-void* hkTypeManager_Type_getTypeName(Type* apArg1)
+void*Type::getTypeName()
 {
-    if (apArg1->m0 == 6)
+    if (m0 == 6)
     {
-        return apArg1->m10;
+        return m10;
     }
     return 0;
 }
@@ -933,13 +935,14 @@ struct hkTypeManager
 {
     uint8_t pad0[0x68];
     unsigned char m68; // +0x68
+    void getClass(void* apArg2);
 };
 
 void hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(void*, void*, int);
 
-void hkTypeManager_getClass(hkTypeManager* apArg1, void* apArg2)
+void hkTypeManager::getClass(void* apArg2)
 {
-    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&apArg1->m68, apArg2, 0);
+    hkCachedHashMap_getWithDefault_hkContainerHeapAllocator(&m68, apArg2, 0);
 }
 }   // namespace ns_hkTypeManager_getClass
 
@@ -2105,7 +2108,6 @@ namespace ns_hkPointerMultiMap_unsigned_int_hkTypeManager_Type_remove {
 struct hkTypeManager {
     struct Type;
 };
-
 
 
 template <typename K, typename V, typename Ops = hkMultiMapOperations<K>, typename Alloc = hkContainerHeapAllocator>

@@ -2280,14 +2280,15 @@ struct Entry {
 struct EntryTable {
     uint8_t unk00[0x20];
     Entry head;
+    void FreeEntry(Entry* node);
 };
 
 void Scaleform_Render_ContextImpl_EntryTable_FreeEntryPage(EntryTable* owner, HeapRegion* region);
 
-void Scaleform_Render_ContextImpl_EntryTable_FreeEntry(EntryTable* owner, Entry* node)
+void EntryTable::FreeEntry(Entry* node)
 {
-    Entry* previous = owner->head.prev;
-    Entry* head = &owner->head;
+    Entry* previous = this->head.prev;
+    Entry* head = &this->head;
     node->next = head;
     node->prev = previous;
     head->prev->next = node;
@@ -2300,7 +2301,7 @@ void Scaleform_Render_ContextImpl_EntryTable_FreeEntry(EntryTable* owner, Entry*
     region->lookup->slots[(uint32_t)index] = 0;
 
     if (--region->count == 0)
-        Scaleform_Render_ContextImpl_EntryTable_FreeEntryPage(owner, region);
+        Scaleform_Render_ContextImpl_EntryTable_FreeEntryPage(this, region);
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_EntryTable_FreeEntry
 
@@ -4457,6 +4458,7 @@ struct RenderNotify
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
     ContextNode* m10; // +0x10
+    void ReleaseAllContextData();
 };
 
 struct Object2
@@ -4487,18 +4489,18 @@ extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 void Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
 
-void Scaleform_Render_ContextImpl_RenderNotify_ReleaseAllContextData(RenderNotify* apArg1)
+void RenderNotify::ReleaseAllContextData()
 {
-    Object2* sub = (Object2*)&apArg1->m8;
+    Object2* sub = (Object2*)&m8;
     if ((void*)sub->m8 != (void*)sub)
     {
         void* value2;
         ContextLock* value3;
         do
         {
-            value2 = apArg1->m10->m10;
-            value3 = apArg1->m10->m10->m70;
-            EnterCriticalSection(&apArg1->m10->m10->m70->m10);
+            value2 = m10->m10;
+            value3 = m10->m10->m70;
+            EnterCriticalSection(&m10->m10->m70->m10);
             Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(value2);
             LeaveCriticalSection(&value3->m10);
         } while (sub->m8 != (void*)sub);
@@ -6535,6 +6537,7 @@ struct Context
     void* volatile m98;
     uint8_t pada0[0x38];
     Object2* md8;
+    void shutdownRendering_NoLock();
 };
 
 struct Object2
@@ -6576,11 +6579,11 @@ struct RenderNotify
 
 extern "C" void Scaleform_Event_SetEvent(void*);
 
-void Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(Context* apArg1)
+void Context::shutdownRendering_NoLock()
 {
-    if (apArg1->pRenderer != 0)
+    if (pRenderer != 0)
     {
-        Object2* value = apArg1->md8;
+        Object2* value = md8;
         if (value != 0)
         {
             void* value2 = value->m20;
@@ -6601,7 +6604,7 @@ void Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(Context* apAr
                         {
                             if ((unsigned __int64)cur2->m0 != 0xbad && cur2->m0 != 0)
                             {
-                                apArg1->pRenderer->vf6((uint8_t*)cur2 - 0x18);
+                                pRenderer->vf6((uint8_t*)cur2 - 0x18);
                             }
                             cur2 = (Object5*)((uint8_t*)cur2 + 0x38);
                             cur3 = cur3 - 1;
@@ -6611,11 +6614,11 @@ void Scaleform_Render_ContextImpl_Context_shutdownRendering_NoLock(Context* apAr
                     cur = (Object3*)cur->m8;
                 } while ((void*)cur != value3);
             }
-            apArg1->pRenderer->vf2(apArg1);
-            if (apArg1->m98 != 0)
+            pRenderer->vf2(this);
+            if (m98 != 0)
             {
-                Scaleform_Event_SetEvent((void*)apArg1->m98);
-                apArg1->m98 = 0;
+                Scaleform_Event_SetEvent((void*)m98);
+                m98 = 0;
             }
         }
     }

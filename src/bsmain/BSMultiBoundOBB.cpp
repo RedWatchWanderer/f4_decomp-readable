@@ -70,6 +70,7 @@ struct BSMultiBoundOBB : ShapeBase {
     NiMatrix3 Axis;
     NiMatrix3 second;
     NiMatrix3 third;
+    void CopyMembers(BSMultiBoundOBB* destination) const;
 };
 
 inline void CopyVector(NiMatrix3* destination, const NiMatrix3* source) {
@@ -86,18 +87,18 @@ inline void CopyVector(NiMatrix3* destination, const NiMatrix3* source) {
 void BSMultiBoundAABB_CopyMembers(const BSMultiBoundOBB* source, BSMultiBoundOBB* destination);
 
 // Copies the shape into destination: the base part first, then the three weighted vectors.
-void BSMultiBoundOBB_CopyMembers(const BSMultiBoundOBB* source, BSMultiBoundOBB* destination) {
-    BSMultiBoundAABB_CopyMembers(source, destination);
-    uint32_t mode = source->Axis.mode;
-    float z = source->Axis.z;
-    float y = source->Axis.y;
-    float x = source->Axis.x;
+void BSMultiBoundOBB::CopyMembers(BSMultiBoundOBB* destination) const {
+    BSMultiBoundAABB_CopyMembers(this, destination);
+    uint32_t mode = Axis.mode;
+    float z = Axis.z;
+    float y = Axis.y;
+    float x = Axis.x;
     destination->Axis.mode = mode;
     destination->Axis.x = x;
     destination->Axis.y = y;
     destination->Axis.z = z;
-    CopyVector(&destination->second, &source->second);
-    CopyVector(&destination->third, &source->third);
+    CopyVector(&destination->second, &second);
+    CopyVector(&destination->third, &third);
 }
 }   // namespace ns_BSMultiBoundOBB_CopyMembers
 

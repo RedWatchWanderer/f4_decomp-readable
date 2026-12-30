@@ -1565,6 +1565,7 @@ struct CombatMagicCaster
     virtual Object2* GetMagicTarget(void*, void*);
     uint8_t pad8[0x8];
     CombatInventoryItemMagic* spMagicItem; // +0x10
+    int CheckTargetValid(void* apArg2);
 };
 
 struct Object2
@@ -1601,11 +1602,11 @@ struct StackObj20
 void* BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(Object3*, void*);
 unsigned char CombatMagicCaster_CheckTargetValid_Actor(void*, void*, void*);
 
-int CombatMagicCaster_CheckTargetValid(CombatMagicCaster* apArg1, void* apArg2)
+int CombatMagicCaster::CheckTargetValid(void* apArg2)
 {
     unsigned char tmp[16];
     StackObj20 tmp2;
-    Object2* result = (Object2*)(apArg1->GetMagicTarget(tmp, apArg2));
+    Object2* result = (Object2*)(GetMagicTarget(tmp, apArg2));
     tmp2.m0 = 0;
     Object3* sub = (Object3*)&result->m8;
     Object4* value5;
@@ -1621,7 +1622,7 @@ int CombatMagicCaster_CheckTargetValid(CombatMagicCaster* apArg1, void* apArg2)
         value5 = 0;
         value6 = result->m0;
     }
-    void* value7 = apArg1->spMagicItem;
+    void* value7 = spMagicItem;
     tmp2.m8 = value6;
     unsigned char result3 = CombatMagicCaster_CheckTargetValid_Actor(apArg2, value6, value7);
     if (value5 != 0)
@@ -1910,9 +1911,6 @@ void CombatMagicCasterOffensive_SaveGame(CombatMagicCasterOffensive* apThis, uns
 
 // @f4 0x141055380
 namespace ns_CombatMagicCasterOffensive_LoadGame {
-
-
-
 
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
@@ -2312,9 +2310,6 @@ void CombatMagicCasterWard_SaveGame(CombatMagicCasterWard* apThis, unsigned __in
 namespace ns_CombatMagicCasterWard_LoadGame {
 
 
-
-
-
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
 
 // Saves and loads combat objects by their ids.  src: PC_PDB_2019 CombatObjectT
@@ -2498,7 +2493,6 @@ class BSPointerHandle
 public:
     Handle m_handle;
 };
-
 
 
 // src: PC_PDB_2019 (NiPointer<Actor>)
@@ -3679,7 +3673,6 @@ struct CombatInventoryItemMagic
     char pad[0x38];
     EffectItem* pEffect;
 };
-
 
 
 struct MagicItemHandle

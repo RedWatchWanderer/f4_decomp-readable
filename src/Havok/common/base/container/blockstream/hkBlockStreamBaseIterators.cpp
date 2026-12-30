@@ -26,22 +26,23 @@ struct Reader
     void* chars;
     uint32_t unk10;
     uint32_t length;
+    void setToStartOfStream(Stream* source);
 };
 
-void hkBlockStreamBase_Reader_setToStartOfStream(Reader* result, Stream* source)
+void Reader::setToStartOfStream(Stream* source)
 {
     void* block = *source->unk20;
-    result->data = block;
+    data = block;
 
     void* chars = (uint8_t*)block + 0x20;
-    result->chars = chars;
+    this->chars = chars;
 
     uint32_t length = *(uint16_t*)block;
-    result->length = length;
-    result->unk10 = 0x7fffffff;
+    this->length = length;
+    unk10 = 0x7fffffff;
     if (length == 0)
         chars = 0;
-    result->chars = chars;
+    this->chars = chars;
 }
 }   // namespace ns_hkBlockStreamBase_Reader_setToStartOfStream
 
@@ -59,27 +60,28 @@ struct Reader {
     char* region;
     uint32_t remaining;
     uint32_t prefix;
+    void setToRange(const Range* source);
 };
 
-void hkBlockStreamBase_Reader_setToRange(Reader* dest, const Range* source)
+void Reader::setToRange(const Range* source)
 {
     uint32_t count = source->m_numElements;
     if (count == 0) {
-        dest->region = 0;
+        this->region = 0;
         return;
     }
     char* data = source->m_startBlock;
     uint16_t skip = source->m_startByteLocation;
     char* region = data + 0x20 + skip;
-    dest->base = data;
+    base = data;
     char* empty = 0;
     uint32_t prefix = source->prefix;
     uint32_t remaining = count - prefix;
-    dest->prefix = prefix;
+    this->prefix = prefix;
     if (prefix == 0)
         region = empty;
-    dest->remaining = remaining;
-    dest->region = region;
+    this->remaining = remaining;
+    this->region = region;
 }
 }   // namespace ns_hkBlockStreamBase_Reader_setToRange
 
@@ -104,23 +106,24 @@ struct Reader
     void const* unknown008;
     int32_t unknown010;
     int32_t unknown014;
+    void const* advanceToNewBlock();
 };
 
-void const* hkBlockStreamBase_Reader_advanceToNewBlock(Reader* reader)
+void const*Reader::advanceToNewBlock()
 {
-    int32_t remaining = reader->unknown010;
+    int32_t remaining = unknown010;
     if (remaining == 0)
     {
-        reader->unknown000 = NULL;
-        reader->unknown008 = NULL;
+        unknown000 = NULL;
+        unknown008 = NULL;
         return NULL;
     }
-    Block* block = reader->unknown000;
+    Block* block = unknown000;
     Block* next = block->unknown008;
-    reader->unknown000 = next;
+    unknown000 = next;
     if (next == NULL)
     {
-        reader->unknown008 = NULL;
+        unknown008 = NULL;
         return NULL;
     }
     int32_t count = next->unknown000;
@@ -129,14 +132,14 @@ void const* hkBlockStreamBase_Reader_advanceToNewBlock(Reader* reader)
         chunk = count;
     if (chunk <= 0)
     {
-        reader->unknown008 = NULL;
+        unknown008 = NULL;
         return NULL;
     }
     void const* advanced = &next->unknown020;
     int32_t newRemaining = remaining - chunk;
-    reader->unknown014 = chunk;
-    reader->unknown008 = advanced;
-    reader->unknown010 = newRemaining;
+    unknown014 = chunk;
+    unknown008 = advanced;
+    unknown010 = newRemaining;
     _mm_prefetch((char const*)next->unknown008, _MM_HINT_NTA);
     _mm_prefetch((char const*)&next->unknown080, _MM_HINT_NTA);
     return advanced;

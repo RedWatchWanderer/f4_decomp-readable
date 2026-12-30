@@ -296,7 +296,6 @@ int hkStringBuf::indexOf(int unused, int offset)
 namespace ns_hkStringBuf_lastIndexOf {
 
 
-
 class hkStringBuf
 {
 public:
@@ -362,13 +361,14 @@ struct hkStringBuf;
 struct hkStringBuf
 {
     void* m_string_m_data; // +0x0
+    void compareTo();
 };
 
 void hkString_strCmp(void*);
 
-void hkStringBuf_compareTo(hkStringBuf* apArg1)
+void hkStringBuf::compareTo()
 {
-    hkString_strCmp(apArg1->m_string_m_data);
+    hkString_strCmp(m_string_m_data);
 }
 }   // namespace ns_hkStringBuf_compareTo
 
@@ -429,8 +429,6 @@ namespace hkString
 }
 
 
-
-
 class hkStringBuf
 {
 public:
@@ -472,8 +470,6 @@ namespace hkString
 }
 
 
-
-
 class hkStringBuf
 {
 public:
@@ -506,8 +502,6 @@ namespace hkString
 {
     int strLen(const char* s);
 }
-
-
 
 
 class hkStringBuf
@@ -815,9 +809,6 @@ namespace hkMemUtil
 }
 
 
-
-
-
 class hkStringBuf
 {
 public:
@@ -846,7 +837,6 @@ namespace ns_hkStringBuf_chompEnd {
 
 // The Havok in-place array and the string built on it are not part of the shared headers, so
 // the part of them this member needs is declared here.
-
 
 
 // A string that keeps short contents in the object and moves to the heap once it outgrows it.
@@ -1085,8 +1075,6 @@ namespace ns_hkStringBuf_replace {
 typedef unsigned int hkBool32;
 
 
-
-
 class hkStringBuf
 {
 public:
@@ -1148,8 +1136,6 @@ namespace hkString
         return static_cast<char>((c >= 'a' && c <= 'z') ? c - ('a' - 'A') : c);
     }
 }
-
-
 
 
 class hkStringBuf
@@ -1403,7 +1389,6 @@ struct hkContainerTempAllocator
 };
 
 
-
 template <class T, int N, class Allocator>
 class hkInplaceArray : public hkArray<T, Allocator>
 {
@@ -1438,7 +1423,6 @@ hkArray<char, hkContainerTempAllocator>& hkInplaceArray<char, 128, hkContainerTe
 
 // @f4 0x14175d530
 namespace ns_hkArrayBase_char_append_hkStringBuf {
-
 
 
 class hkArrayUtil
@@ -1953,7 +1937,6 @@ namespace ns_hkArray_char_hkContainerTempAllocator_insertAt {
 class hkMemoryAllocator
 {
 };
-
 
 
 // The engine's allocator instances.

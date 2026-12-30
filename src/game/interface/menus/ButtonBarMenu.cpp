@@ -116,6 +116,7 @@ struct ButtonHintData
 	unsigned char bSecondaryButtonDisabled;
 	unsigned char bButtonVisible;
 	unsigned char bButtonFlashing;
+    void ReadValues();
 };
 
 extern char str_ButtonText[];
@@ -127,23 +128,23 @@ unsigned __int64 BSGFxObject_GetMemberString(ButtonHintData*, void*);
 unsigned __int64 BSFixedStringCS_operator_shl(void*, unsigned __int64);
 unsigned char BSGFxObject_GetMemberBool(ButtonHintData*, void*);
 
-void ButtonHintData_ReadValues(ButtonHintData* apThis)
+void ButtonHintData::ReadValues()
 {
-	unsigned __int64 memberString = BSGFxObject_GetMemberString(apThis, str_ButtonText);
-	unsigned __int64 r1 = BSFixedStringCS_operator_shl(&apThis->ButtonText, memberString);
+	unsigned __int64 memberString = BSGFxObject_GetMemberString(this, str_ButtonText);
+	unsigned __int64 r1 = BSFixedStringCS_operator_shl(&ButtonText, memberString);
 	unsigned __int64 v0 = r1;
-	unsigned char memberBool = BSGFxObject_GetMemberBool(apThis, str_ButtonDisabled);
-	apThis->bButtonDisabled = (unsigned char)memberBool;
+	unsigned char memberBool = BSGFxObject_GetMemberBool(this, str_ButtonDisabled);
+	bButtonDisabled = (unsigned char)memberBool;
 	unsigned __int64 v1 = memberBool;
-	unsigned char memberBool2 = BSGFxObject_GetMemberBool(apThis, str_SecondaryButtonDisabled);
-	apThis->bSecondaryButtonDisabled = (unsigned char)memberBool2;
+	unsigned char memberBool2 = BSGFxObject_GetMemberBool(this, str_SecondaryButtonDisabled);
+	bSecondaryButtonDisabled = (unsigned char)memberBool2;
 	unsigned __int64 v2 = memberBool2;
-	unsigned char memberBool3 = BSGFxObject_GetMemberBool(apThis, str_ButtonVisible);
-	apThis->bButtonVisible = (unsigned char)memberBool3;
+	unsigned char memberBool3 = BSGFxObject_GetMemberBool(this, str_ButtonVisible);
+	bButtonVisible = (unsigned char)memberBool3;
 	unsigned __int64 v3 = memberBool3;
-	unsigned char memberBool4 = BSGFxObject_GetMemberBool(apThis, str_ButtonFlashing);
+	unsigned char memberBool4 = BSGFxObject_GetMemberBool(this, str_ButtonFlashing);
 	unsigned __int64 v4 = memberBool4;
-	apThis->bButtonFlashing = (unsigned char)v4;
+	bButtonFlashing = (unsigned char)v4;
 }
 }   // namespace ns_ButtonHintData_ReadValues
 
@@ -220,6 +221,7 @@ struct ButtonHintData {
     uint8_t bSecondaryButtonDisabled;
     uint8_t bButtonVisible;
     uint8_t bButtonFlashing;
+    void ImportValues(ButtonHintData* source);
 };
 
 void BSFixedStringCS_operator_assign(void** dest, void** source);
@@ -227,18 +229,18 @@ const char* BSFixedStringCS_QString(void** text);
 void BSGFxObject_SetMemberString(ButtonHintData* info, const char* name, const char* value);
 void BSGFxObject_SetMemberBool(ButtonHintData* info, const char* name, uint8_t value);
 
-void ButtonHintData_ImportValues(ButtonHintData* dest, ButtonHintData* source)
+void ButtonHintData::ImportValues(ButtonHintData* source)
 {
-    BSFixedStringCS_operator_assign(&dest->ButtonText, &source->ButtonText);
-    BSGFxObject_SetMemberString(dest, "ButtonText", BSFixedStringCS_QString(&dest->ButtonText));
-    dest->bButtonDisabled = source->bButtonDisabled;
-    BSGFxObject_SetMemberBool(dest, "ButtonDisabled", dest->bButtonDisabled);
-    dest->bSecondaryButtonDisabled = source->bSecondaryButtonDisabled;
-    BSGFxObject_SetMemberBool(dest, "SecondaryButtonDisabled", dest->bSecondaryButtonDisabled);
-    dest->bButtonVisible = source->bButtonVisible;
-    BSGFxObject_SetMemberBool(dest, "ButtonVisible", dest->bButtonVisible);
-    dest->bButtonFlashing = source->bButtonFlashing;
-    BSGFxObject_SetMemberBool(dest, "ButtonFlashing", dest->bButtonFlashing);
+    BSFixedStringCS_operator_assign(&ButtonText, &source->ButtonText);
+    BSGFxObject_SetMemberString(this, "ButtonText", BSFixedStringCS_QString(&ButtonText));
+    bButtonDisabled = source->bButtonDisabled;
+    BSGFxObject_SetMemberBool(this, "ButtonDisabled", bButtonDisabled);
+    bSecondaryButtonDisabled = source->bSecondaryButtonDisabled;
+    BSGFxObject_SetMemberBool(this, "SecondaryButtonDisabled", bSecondaryButtonDisabled);
+    bButtonVisible = source->bButtonVisible;
+    BSGFxObject_SetMemberBool(this, "ButtonVisible", bButtonVisible);
+    bButtonFlashing = source->bButtonFlashing;
+    BSGFxObject_SetMemberBool(this, "ButtonFlashing", bButtonFlashing);
 }
 }   // namespace ns_ButtonHintData_ImportValues
 

@@ -419,9 +419,10 @@ struct BSLight {
   char state[0xb8];
   NiLight *observer;
   void BSLight_ParseObjectAddRadiusRec(SceneObject *, void *, bool);
+    void ParseObjectAddRadius(SceneObject *object, BSCullingProcess* context, bool filter);
 };
 
-void BSLight_ParseObjectAddRadius(BSLight *traversal, SceneObject *object, BSCullingProcess* context,
+void BSLight::ParseObjectAddRadius(SceneObject *object, BSCullingProcess* context,
                    bool filter) {
   if (!object)
     return;
@@ -430,8 +431,8 @@ void BSLight_ParseObjectAddRadius(BSLight *traversal, SceneObject *object, BSCul
     return;
   if (root->parent && root->parent->GetRTTI() == &ShadowSceneNode_ms_RTTI) {
     NiBound sphere;
-    sphere.center = NiPoint3(traversal->observer->m_kWorld_m_Translate);
-    sphere.radius = traversal->observer->radius;
+    sphere.center = NiPoint3(observer->m_kWorld_m_Translate);
+    sphere.radius = observer->radius;
     for (unsigned i = 0; i < root->extent; ++i) {
       SceneObject *item = root->children[i];
       SceneObject *node = item ? item->AsNode() : 0;
@@ -446,11 +447,11 @@ void BSLight_ParseObjectAddRadius(BSLight *traversal, SceneObject *object, BSCul
       for (unsigned j = 0; j < node->extent; ++j) {
         SceneObject *child = node->children[j];
         if (child && (!filter || child->visible()))
-          traversal->BSLight_ParseObjectAddRadiusRec(child, context, filter);
+          BSLight_ParseObjectAddRadiusRec(child, context, filter);
       }
     }
   } else {
-    traversal->BSLight_ParseObjectAddRadiusRec(root, context, filter);
+    BSLight_ParseObjectAddRadiusRec(root, context, filter);
   }
 }
 }   // namespace ns_BSLight_ParseObjectAddRadius

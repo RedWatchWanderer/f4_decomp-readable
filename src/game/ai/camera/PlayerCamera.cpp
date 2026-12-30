@@ -623,28 +623,29 @@ struct PlayerCamera {
     uint32_t unk64;
     uint8_t unk68[0x78];
     void* unkE0;
+    void Set1stPerson();
 };
 
-void PlayerCamera_Set1stPerson(PlayerCamera* self)
+void PlayerCamera::Set1stPerson()
 {
     if (Actor_IsOnMount(pPlayer_2))
     {
         uint32_t value;
         uint32_t* result = Actor_GetMountHandle(pPlayer_2, &value);
-        if (self->unk64 == *result)
-            self->unk64 = hPlayer_2;
+        if (unk64 == *result)
+            unk64 = hPlayer_2;
     }
 
-    if (self->unk64 == hPlayer_2)
+    if (unk64 == hPlayer_2)
     {
-        void* p = self->unk28;
-        if (p == 0 || p != self->unkE0)
+        void* p = unk28;
+        if (p == 0 || p != unkE0)
         {
             if (PlayerControls_QAllowChangePOV(BSTSingletonSDMBase_pinstanceS_PlayerControls))
             {
                 if (!PlayerCharacter_TryDialogueCamera(pPlayer_2, 1, 0))
                 {
-                    TESCamera_SetState(self, self->unkE0);
+                    TESCamera_SetState(this, unkE0);
                 }
             }
         }
@@ -1158,7 +1159,6 @@ public:
 namespace InterfaceStrings { const BSFixedString& QPipboyMenu(); }
 
 
-
 class Actor {
 public:
     bool IsOnMount() const;
@@ -1390,9 +1390,7 @@ public:
 };
 
 
-
 struct IdleInputEvent {};
-
 
 
 struct BSPointerHandle
@@ -1567,7 +1565,6 @@ public:
     bool bPipboyMode;            // 0x1ab
     bool bSavedFadeOutCloseActors;   // 0x1ac
 };
-
 
 
 class PlayerCharacter : public Actor {
@@ -4759,7 +4756,6 @@ private:
     TESCameraState* currentState;
     bool enabled;
 };
-
 
 
 // src: RTTI; reference count is inferred from intrusive release

@@ -6393,33 +6393,34 @@ struct MemoryManager
     Node* listB;
     uint64_t unk48;
     uint64_t unk50;
+    void shutdown();
 };
 
 void hkbInternal_hks_MemoryManager_SweepChunk(MemoryManager* self, Node* node);
 
-void hkbInternal_hks_MemoryManager_shutdown(MemoryManager* self)
+void MemoryManager::shutdown()
 {
-    self->unk50 = 0;
+    unk50 = 0;
 
-    Node* node = self->listA;
+    Node* node = listA;
     while (node != 0)
     {
         Node* current = node;
         node = node->next;
-        hkbInternal_hks_MemoryManager_SweepChunk(self, current);
+        hkbInternal_hks_MemoryManager_SweepChunk(this, current);
     }
 
-    node = self->listB;
+    node = listB;
     while (node != 0)
     {
         Node* current = node;
         node = node->next;
-        hkbInternal_hks_MemoryManager_SweepChunk(self, current);
+        hkbInternal_hks_MemoryManager_SweepChunk(this, current);
     }
 
-    self->listA = 0;
-    self->listB = 0;
-    self->unk48 = 0;
+    listA = 0;
+    listB = 0;
+    unk48 = 0;
 }
 }   // namespace ns_hkbInternal_hks_MemoryManager_shutdown
 
@@ -6476,18 +6477,19 @@ struct MemoryManager
     uint64_t unk10;
     uint64_t position;
     uint64_t maxPosition;
+    void allocateNoHeader(uint64_t size);
 };
 
-void hkbInternal_hks_MemoryManager_allocateNoHeader(MemoryManager* stream, uint64_t size)
+void MemoryManager::allocateNoHeader(uint64_t size)
 {
-    void* result = stream->read(stream->context, 0, 0, size);
+    void* result = read(context, 0, 0, size);
     if (result != nullptr)
     {
-        stream->position += size;
-        uint64_t pos = stream->position;
-        if (stream->maxPosition > pos)
-            pos = stream->maxPosition;
-        stream->maxPosition = pos;
+        position += size;
+        uint64_t pos = position;
+        if (maxPosition > pos)
+            pos = maxPosition;
+        maxPosition = pos;
     }
 }
 }   // namespace ns_hkbInternal_hks_MemoryManager_allocateNoHeader
@@ -9137,19 +9139,20 @@ struct CallStack
     void* begin;
     void* unk08;
     void* end;
+    bool containsAnyLua(void* item);
 };
 
 bool hkbInternal_hks_CallStack_isLua(CallStack* container, void* item, uint32_t index);
 
-bool hkbInternal_hks_CallStack_containsAnyLua(CallStack* container, void* item)
+bool CallStack::containsAnyLua(void* item)
 {
-    int64_t count = ((char*)container->end - (char*)container->begin) / 24;
+    int64_t count = ((char*)end - (char*)begin) / 24;
     int index = (int)count;
     if (index >= 0)
     {
         do
         {
-            if (hkbInternal_hks_CallStack_isLua(container, item, (uint32_t)index))
+            if (hkbInternal_hks_CallStack_isLua(this, item, (uint32_t)index))
                 return true;
             --index;
         } while (index >= 0);
@@ -12663,11 +12666,12 @@ struct GarbageCollector
 {
     uint8_t unk000[0xe8];
     uint32_t unk0e8;
+    void clearValue();
 };
 
-void hkbInternal_hks_GarbageCollector_clearValue(GarbageCollector* object)
+void GarbageCollector::clearValue()
 {
-    object->unk0e8 = 0;
+    unk0e8 = 0;
 }
 }   // namespace ns_hkbInternal_hks_GarbageCollector_clearValue
 

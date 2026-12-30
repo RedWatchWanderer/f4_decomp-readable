@@ -1823,8 +1823,6 @@ public:
 };
 
 
-
-
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -3826,30 +3824,31 @@ struct PlayerCharacter {
 	uint8_t kQueuedTargetLoc_bPreventLoadMenu;
 	uint8_t kQueuedTargetLoc_bSkyTransition;
 	uint8_t kQueuedTargetLoc_bIsValid;
+    void RequestPositionPlayer(const PLAYER_TARGET_LOC& settings);
 };
 
-void PlayerCharacter_RequestPositionPlayer(PlayerCharacter* holder, const PLAYER_TARGET_LOC& settings)
+void PlayerCharacter::RequestPositionPlayer(const PLAYER_TARGET_LOC& settings)
 {
-	holder->kQueuedTargetLoc_pWorld = settings.pWorld;
-	holder->kQueuedTargetLoc_pInterior = settings.pInterior;
-	holder->kQueuedTargetLoc_pTransitionTel = settings.pTransitionTel;
-	holder->kQueuedTargetLoc_Location_x = settings.Location_x;
-	holder->kQueuedTargetLoc_Location_y = settings.Location_y;
-	holder->kQueuedTargetLoc_Location_z = settings.Location_z;
-	holder->kQueuedTargetLoc_Angle_x = settings.Angle_x;
-	holder->kQueuedTargetLoc_Angle_y = settings.Angle_y;
-	holder->kQueuedTargetLoc_Angle_z = settings.Angle_z;
-	holder->kQueuedTargetLoc_pWalkThroughDoor = settings.pWalkThroughDoor;
-	holder->kQueuedTargetLoc_pfnArrivalFunc = settings.pfnArrivalFunc;
-	holder->kQueuedTargetLoc_iArrivalFuncData = settings.iArrivalFuncData;
-	holder->kQueuedTargetLoc_hFurnitureRef = settings.hFurnitureRef;
-	holder->kQueuedTargetLoc_hFastTravelMarker = settings.hFastTravelMarker;
-	holder->kQueuedTargetLoc_fFastTravelDist = settings.fFastTravelDist;
-	holder->kQueuedTargetLoc_bResetWeather = settings.bResetWeather;
-	holder->kQueuedTargetLoc_bAllowAutoSave = settings.bAllowAutoSave;
-	holder->kQueuedTargetLoc_bPreventLoadMenu = settings.bPreventLoadMenu;
-	holder->kQueuedTargetLoc_bSkyTransition = settings.bSkyTransition;
-	holder->kQueuedTargetLoc_bIsValid = settings.bIsValid;
+	kQueuedTargetLoc_pWorld = settings.pWorld;
+	kQueuedTargetLoc_pInterior = settings.pInterior;
+	kQueuedTargetLoc_pTransitionTel = settings.pTransitionTel;
+	kQueuedTargetLoc_Location_x = settings.Location_x;
+	kQueuedTargetLoc_Location_y = settings.Location_y;
+	kQueuedTargetLoc_Location_z = settings.Location_z;
+	kQueuedTargetLoc_Angle_x = settings.Angle_x;
+	kQueuedTargetLoc_Angle_y = settings.Angle_y;
+	kQueuedTargetLoc_Angle_z = settings.Angle_z;
+	kQueuedTargetLoc_pWalkThroughDoor = settings.pWalkThroughDoor;
+	kQueuedTargetLoc_pfnArrivalFunc = settings.pfnArrivalFunc;
+	kQueuedTargetLoc_iArrivalFuncData = settings.iArrivalFuncData;
+	kQueuedTargetLoc_hFurnitureRef = settings.hFurnitureRef;
+	kQueuedTargetLoc_hFastTravelMarker = settings.hFastTravelMarker;
+	kQueuedTargetLoc_fFastTravelDist = settings.fFastTravelDist;
+	kQueuedTargetLoc_bResetWeather = settings.bResetWeather;
+	kQueuedTargetLoc_bAllowAutoSave = settings.bAllowAutoSave;
+	kQueuedTargetLoc_bPreventLoadMenu = settings.bPreventLoadMenu;
+	kQueuedTargetLoc_bSkyTransition = settings.bSkyTransition;
+	kQueuedTargetLoc_bIsValid = settings.bIsValid;
 }
 }   // namespace ns_PlayerCharacter_RequestPositionPlayer
 
@@ -8720,7 +8719,6 @@ void PlayerControls::PlayerCharacter_StopDialogueCamera(bool enable, bool silent
 namespace ns_PlayerCharacter_StartDialogueCameraOrCenterOnTarget {
 
 class TESFileArray;
-
 
 
 template <unsigned int IndexBits, unsigned int GenerationBits> class BSUntypedPointerHandle {
@@ -20611,7 +20609,6 @@ public:
 };
 
 
-
 class Actor;
 
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
@@ -20868,7 +20865,6 @@ class MagicItem {
 public:
     virtual ~MagicItem();
 };
-
 
 
 class AlchemyItem : public MagicItem {
@@ -23510,6 +23506,7 @@ struct PlayerCharacter {
     virtual void UpdateAnimation() = 0;
     virtual void CollectPickNodes() = 0;
     virtual Container* unk508(bool flag) = 0;
+    void UpdatePipboyRadNeedle();
 };
 
 struct Object {
@@ -23528,9 +23525,9 @@ float nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal();
 void IAnimationGraphManagerHolder_SetGraphVariable_float(void* target, void* name, float value);
 }
 
-void PlayerCharacter_UpdatePipboyRadNeedle(PlayerCharacter* object)
+void PlayerCharacter::UpdatePipboyRadNeedle()
 {
-    int index = TESObjectREFR_GetPipboyObject(object);
+    int index = TESObjectREFR_GetPipboyObject(this);
     uint32_t flags = S116;
     if ((flags & 1) == 0) {
         flags |= 1;
@@ -23539,15 +23536,15 @@ void PlayerCharacter_UpdatePipboyRadNeedle(PlayerCharacter* object)
         atexit_atonexit(&atexit_PlayerCharacter_UpdatePipboyRadNeedle_strRadLevelVar);
     }
     float radLevel = nsStatsMenuUtils_CalculateRadiationDamagePercentOfLethal();
-    Container* first = object->unk508(true);
+    Container* first = unk508(true);
     if (first->data != 0) {
-        Container* second = object->unk508(true);
+        Container* second = unk508(true);
         Element* element = second->data->element + index;
         if (element != 0 && element->unk40 != 0) {
             IAnimationGraphManagerHolder_SetGraphVariable_float(element->unk40, &strRadLevelVar, radLevel);
         }
     }
-    Container* third = object->unk508(false);
+    Container* third = unk508(false);
     if (third->data != 0) {
         Element* element = third->data->element + index;
         if (element != 0 && element->unk40 != 0) {
@@ -24145,8 +24142,6 @@ class BGSEquipSlot;
 class TESBoundObject : public TESForm {};
 
 
-
-
 enum COMMAND_TYPE { kNoCommand = 0 };
 
 class AIProcess {
@@ -24550,7 +24545,6 @@ public:
     unsigned int uiInstanceID;
     QUEST_OBJECTIVE_STATE eInstanceState;
 };
-
 
 
 // src: PDB 1.10.155 (class template, members; a private stand-in because the kit's BSTEventSource.h pulls in the kit's empty BSTArray)

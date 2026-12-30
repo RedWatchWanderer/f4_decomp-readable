@@ -1796,7 +1796,9 @@ struct Variable {
 };
 struct Instance { void* type; void* owner; FixedString state; char scriptData[0x18]; Variable fields[1]; };
 struct Frame { void* stack; char activation[0x20]; Variable self; };
-struct CodeTasklet { char context[0x10]; void* trace; void* owner; void* logger; void* script; Frame* frame; unsigned page; };
+    struct CodeTasklet { char context[0x10]; void* trace; void* owner; void* logger; void* script; Frame* frame; unsigned page;
+    bool ConvertArgument(Argument* argument,Variable* result);
+};
 extern Variable* BSScript_Variable_QNoneValue();
 extern void BSFixedString_ctor(FixedString*);
 extern void BSFixedString_dtor(FixedString*);
@@ -1872,7 +1874,7 @@ static inline void assign(Variable* destination,Variable&& source) {
     destination->exchange(source);
     BSScript_Variable_Cleanup(&source);
 }
-bool BSScript_Internal_CodeTasklet_ConvertArgument(CodeTasklet* resolver,Argument* argument,Variable* result) {
+bool CodeTasklet::ConvertArgument(Argument* argument,Variable* result) {
     bool success=true;
     // Resolve literal operands and references in the current script frame.
     switch(argument->kind) {
@@ -1883,7 +1885,7 @@ bool BSScript_Internal_CodeTasklet_ConvertArgument(CodeTasklet* resolver,Argumen
         BSScript_ByteCode_Argument_GetVarName(argument,&name);
         char message[1024],trace[1024];
         FormatTextBuffer(message,sizeof(message),"Argument variable \"%s\" was not successfully looked up",BSFixedString_QString(&name));
-        report(resolver,message,trace);
+        report(this,message,trace);
         success=false;
         BSFixedString_dtor(&name);
         break;
@@ -1917,28 +1919,28 @@ bool BSScript_Internal_CodeTasklet_ConvertArgument(CodeTasklet* resolver,Argumen
     case 6: {
         unsigned index=0;
         BSScript_ByteCode_Argument_GetLocalVarIndex(argument,&index);
-        Frame* frame=resolver->frame;
-        BSScript_Variable_Assign(result,BSScript_Stack_GetStackFrameVariable(frame->stack,frame,index,resolver->page));
+        Frame* frame=this->frame;
+        BSScript_Variable_Assign(result,BSScript_Stack_GetStackFrameVariable(frame->stack,frame,index,page));
         break;
     }
     case 7: {
         unsigned index=0;
         BSScript_ByteCode_Argument_GetMemberVarIndex(argument,&index);
         switch(index) {
-        case 0: BSScript_Variable_Assign(result,&resolver->frame->self); break;
+        case 0: BSScript_Variable_Assign(result,&this->frame->self); break;
         case 1: {
-            Instance* object=*BSScript_Variable_AsObjectReference(&resolver->frame->self);
+            Instance* object=*BSScript_Variable_AsObjectReference(&this->frame->self);
             if(object) assign(result,asValue(&object->state));
             else {
                 char trace[1024];
-                report(resolver,"Static functions cannot retrieve object state",trace);
+                report(this,"Static functions cannot retrieve object state",trace);
                 success=false;
             }
             break;
         }
         default: {
-            Variable* receiver=&resolver->frame->self;
-            if(BSScript_TypeTraits_TypeMatches(receiver,resolver->owner) && !BSScript_Variable_IsNone(receiver)) {
+            Variable* receiver=&this->frame->self;
+            if(BSScript_TypeTraits_TypeMatches(receiver,owner) && !BSScript_Variable_IsNone(receiver)) {
                 Instance* instance=*BSScript_Variable_AsObjectReference(receiver);
                 BSScript_Variable_Assign(result,&instance->fields[index-2]);
             } else success=false;

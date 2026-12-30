@@ -509,7 +509,6 @@ namespace ns_hknpActionManagerEx_unsubscribeFromWorld {
 // src: PC_PDB_2019 0x1414d5830
 
 
-
 struct WorldDestroyedSignal : hkSignal {};
 struct hkSignal2 : hkSignal {};
 
@@ -526,7 +525,6 @@ struct hknpWorld {
     char pad_000[0x4b0];
     hknpWorldSignals m_signals;   // +0x4b0
 };
-
 
 
 struct hknpActionManager : hkReferencedObject {
@@ -645,6 +643,7 @@ struct hknpActionManagerEx {
     uint64_t m_world;
     ChildVisitor** m_actions_m_data;
     int m_actions_m_size;
+    void onWorldShifted(uint64_t unused, void* arg);
 };
 
 struct ChildOwner {
@@ -654,10 +653,10 @@ struct ChildOwner {
     hknpActionManagerEx* node;
 };
 
-void hknpActionManagerEx_onWorldShifted(hknpActionManagerEx* node, uint64_t unused, void* arg)
+void hknpActionManagerEx::onWorldShifted(uint64_t unused, void* arg)
 {
-    for (int i = 0; i < node->m_actions_m_size; ++i) {
-        ChildVisitor* child = node->m_actions_m_data[i];
+    for (int i = 0; i < m_actions_m_size; ++i) {
+        ChildVisitor* child = m_actions_m_data[i];
         child->unk48(arg);
     }
 }
@@ -673,7 +672,6 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hknpAction {
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
-
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
@@ -1114,11 +1112,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1142,11 +1136,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1170,11 +1160,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1198,11 +1184,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1226,11 +1208,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1257,11 +1235,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1288,11 +1262,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1319,11 +1289,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1350,11 +1316,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1381,11 +1343,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1412,11 +1370,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -1500,11 +1454,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // a Havok base class with an inline virtual destructor (only its vtable matters here)
@@ -1540,11 +1490,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // a Havok base class with an inline virtual destructor (only its vtable matters here)
@@ -1580,11 +1526,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // a Havok base class with an inline virtual destructor (only its vtable matters here)
@@ -1745,16 +1687,12 @@ hknpActionManager* hknpActionManager_scalar_deleting_dtor(hknpActionManager* obj
 namespace ns_hkArrayBase_hkRefPtr_hknpAction_clearAndDeallocate {
 
 
-
-
-
 // Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
 namespace hkTrait {
 template <int VALUE>
 struct TraitBool {
 };
 }
-
 
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
@@ -1851,7 +1789,6 @@ void NodeList::hkSignal1_hknpAction_fire_hknpActionManager(void* argument)
 
 // @f4 0x1414d6ac0
 namespace ns_hkArrayBase_hkRefPtr_hknpAction_pushBack {
-
 
 
 template <typename T>
@@ -1958,8 +1895,6 @@ namespace ns_hkSignal2_MemberSlot_call_hknpBodyId_hknpActionManagerEx {
 // this slot's vtable.
 
 
-
-
 // src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)
 template <typename P0, typename P1>
 struct hkSignal2 : hkSignal
@@ -1995,16 +1930,12 @@ template void hkSignal2<hknpWorld*, hknpBodyId>::MemberSlot<hknpActionManagerEx,
 namespace ns_hkArrayBase_hkRefPtr_hknpAction_clear {
 
 
-
-
-
 // Type traits Havok's array code selects on.  src: modding community (Buffout 4 PDB)
 namespace hkTrait {
 template <int VALUE>
 struct TraitBool {
 };
 }
-
 
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
@@ -2342,11 +2273,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-
-
-
-
-
 class hkArrayUtil
 {
 public:
@@ -2451,11 +2377,6 @@ public:
     int m_size;
     int m_capacityAndFlags;
 };
-
-
-
-
-
 
 
 template void hkArrayBase<hkRefPtr<hknpAction> >::removeAt(int index);

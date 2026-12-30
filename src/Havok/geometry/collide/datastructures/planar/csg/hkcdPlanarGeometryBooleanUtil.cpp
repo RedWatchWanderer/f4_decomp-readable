@@ -134,6 +134,7 @@ struct hkcdBspBooleanImpl
     hkcdConvexCellsTree3D* m_regions; // +0x8
     uint8_t pad10[0x10];
     Object2* m20; // +0x20
+    void finalizeInPlaceMerge(void* apArg2, bool apArg3);
 };
 
 struct Object2
@@ -167,9 +168,9 @@ static inline void HkRemoveReference(void* p)
     }
 }
 
-void hkcdBspBooleanImpl_finalizeInPlaceMerge(hkcdBspBooleanImpl* apArg1, void* apArg2, bool apArg3)
+void hkcdBspBooleanImpl::finalizeInPlaceMerge(void* apArg2, bool apArg3)
 {
-    void* value5 = apArg1->m20->m20;
+    void* value5 = m20->m20;
     if (apArg3 != 0)
     {
         void* value = value5;
@@ -178,13 +179,13 @@ void hkcdBspBooleanImpl_finalizeInPlaceMerge(hkcdBspBooleanImpl* apArg1, void* a
         hkcdPlanarSolid_optimizeStorage(value);
         value5 = value;
     }
-    if (apArg1->m_regions != 0)
+    if (m_regions != 0)
     {
-        hkcdConvexCellsTree3D_removeCellsOfType(apArg1->m_regions, 0);
-        HkRemoveReference(apArg1->m_regions);
-        apArg1->m_regions = 0;
+        hkcdConvexCellsTree3D_removeCellsOfType(m_regions, 0);
+        HkRemoveReference(m_regions);
+        m_regions = 0;
     }
-    hkcdPlanarCsgOperand_operator_assign(apArg2, apArg1->m20);
+    hkcdPlanarCsgOperand_operator_assign(apArg2, m20);
 }
 }   // namespace ns_hkcdBspBooleanImpl_finalizeInPlaceMerge
 
@@ -1022,7 +1023,6 @@ struct ContainerHeap
 };
 
 
-
 class hkcdConvexCellsTree3D : public hkReferencedObject
 {
 };
@@ -1120,8 +1120,6 @@ void target(hkArrayBase* self, hkMemoryAllocator* alloc) {
 
 // @f4 0x141fee170
 namespace ns_hkArrayBase_hkcdBspBooleanImpl_StackEntry_expandBy {
-
-
 
 
 template<typename T>
@@ -1283,10 +1281,6 @@ typedef uint32_t hkUint32;
 typedef uint64_t hkUint64;
 
 
-
-
-
-
 template<typename T>
 class hkArrayBase
 {
@@ -1324,10 +1318,6 @@ template void hkArrayBase<hkcdPlanarCsgOperand::GeomSource>::copy(hkcdPlanarCsgO
 
 // @f4 0x141fee3e0
 namespace ns_hkArrayBase_hkcdPlanarCsgOperand_GeomSource_copyFromArray {
-
-
-
-
 
 
 namespace hkTrait {

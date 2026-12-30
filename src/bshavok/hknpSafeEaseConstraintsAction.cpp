@@ -99,6 +99,7 @@ struct hknpSafeEaseConstraintsAction
     int m_constraintIds_m_size;
     uint8_t pad3c[0x14];
     hknpBSWorld* pWorld;
+    void onConstraintDestroyedSignal(hknpWorld* apArg2, int apArg3);
 };
 
 struct Object2
@@ -110,7 +111,7 @@ void* hknpActionManager_removeAction(void*, void*, hknpSafeEaseConstraintsAction
 void* hknpEaseConstraintsAction_restoreConstraints(hknpSafeEaseConstraintsAction*, void*, float, int);
 void* hknpBSWorld_getActionManager(void*);
 
-void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal(hknpSafeEaseConstraintsAction* apArg1, hknpWorld* apArg2, int apArg3)
+void hknpSafeEaseConstraintsAction::onConstraintDestroyedSignal(hknpWorld* apArg2, int apArg3)
 {
     __int64 tmp;
     __int64 value;
@@ -121,12 +122,12 @@ void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal(hknpSafeEaseConst
     void* result;
     void* result2;
     void* result3;
-    value = (__int64)apArg1->m_constraintIds_m_size;
+    value = (__int64)m_constraintIds_m_size;
     cur = 0;
     cur3 = cur;
     if (value > 0)
     {
-        value2 = apArg1->m_constraintIds_m_data;
+        value2 = m_constraintIds_m_data;
         cur2 = (Object2*)value2;
         do
         {
@@ -142,9 +143,9 @@ void hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal(hknpSafeEaseConst
         L_3a: ;
         if (cur != -1)
         {
-            result = hknpEaseConstraintsAction_restoreConstraints(apArg1, apArg1->pWorld, 0.0f, cur);
-            result2 = hknpBSWorld_getActionManager(apArg1->pWorld);
-            result3 = hknpActionManager_removeAction(result2, &tmp, apArg1);
+            result = hknpEaseConstraintsAction_restoreConstraints(this, pWorld, 0.0f, cur);
+            result2 = hknpBSWorld_getActionManager(pWorld);
+            result3 = hknpActionManager_removeAction(result2, &tmp, this);
         }
     }
 }
@@ -159,7 +160,6 @@ namespace ns_hkSignal2_subscribe_hknpSafeEaseConstraintsAction {
 // of those classes until include/ has them. The thread-local slot of the memory router is a placeholder global.
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Memory/Router/hkMemoryRouter.h
@@ -283,11 +283,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator new of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -311,11 +307,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // operator delete of a Havok class with a fixed size (HK_DECLARE_NONVIRTUAL_CLASS_ALLOCATOR), out of line
@@ -342,11 +334,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter::s_memoryRouter (TLS slot)
-
-
 
 
 // hkReferencedObject::operator delete (HK_DECLARE_CLASS_ALLOCATOR, hkMemoryRouter.h), out of line
@@ -434,8 +422,6 @@ namespace ns_hkSignal2_MemberSlot_call_hknpSafeEaseConstraintsAction {
 // Written after the Havok 2014.1.0 SDK headers (hkSignalSlots.h and .hxx, hkPtrAndInt.h); private stand-ins of
 // those classes until include/ has them. The signal, slot, subscriber and argument types are named by the RTTI of
 // this slot's vtable.
-
-
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Types/hkSignalSlots.hxx (the two-argument signal)

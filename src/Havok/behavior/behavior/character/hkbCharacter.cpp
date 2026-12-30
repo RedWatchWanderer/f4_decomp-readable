@@ -706,7 +706,6 @@ typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
 
 
-
 class hkbAnimationBindingSet : public hkReferencedObject
 {
 };
@@ -1193,14 +1192,15 @@ class hkbGeneratorOutput;
 struct hkbCharacter {
     char pad00[0x30];
     hkbGeneratorOutput* m_generatorOutput;
+    void refreshOutput();
 };
 
 void hkbCharacter_allocateOutput(hkbCharacter* object);
 
-void hkbCharacter_refreshOutput(hkbCharacter* object)
+void hkbCharacter::refreshOutput()
 {
-    if (object->m_generatorOutput != 0)
-        hkbCharacter_allocateOutput(object);
+    if (m_generatorOutput != 0)
+        hkbCharacter_allocateOutput(this);
 }
 }   // namespace ns_hkbCharacter_refreshOutput
 
@@ -2038,9 +2038,7 @@ extern "C" __declspec(dllimport) void* TlsGetValue(uint32_t);
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 
-
 class hkbDockingTarget;
-
 
 
 class hkbDockingDriver : public hkReferencedObject {
@@ -2271,7 +2269,6 @@ void hkbDockingDriver_operator_delete(GameObject* object, uint64_t index)
 // @f4 0x1418806a0
 namespace ns_hkbEventQueue_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
-
 
 
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;

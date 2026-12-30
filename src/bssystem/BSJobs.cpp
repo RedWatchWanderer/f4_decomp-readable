@@ -534,6 +534,7 @@ struct JobListLocal
     unsigned int mc0;
     unsigned int mc4;
     unsigned int mc8;
+    void Submit(JobListLocal* apWaitForJobList, bool abSingleThreaded);
 };
 
 void BSJobs_JobListLocal_AddTerminator(JobListLocal*);
@@ -542,49 +543,49 @@ void BSJobs_JobThread_OnSubmit(JobListLocal*);
 
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void* hEvent);
 
-void BSJobs_JobListLocal_Submit(JobListLocal* self, JobListLocal* apWaitForJobList, bool abSingleThreaded)
+void JobListLocal::Submit(JobListLocal* apWaitForJobList, bool abSingleThreaded)
 {
-    self->m90 = 0;
-    unsigned int& usedThreads = self->mc4;
+    m90 = 0;
+    unsigned int& usedThreads = mc4;
     bool empty = (usedThreads == 0);
     abSingleThreaded = abSingleThreaded | empty;
-    self->mc8 &= 0xfffffffd;
+    mc8 &= 0xfffffffd;
 
-    if (self->m10 != 0)
+    if (m10 != 0)
     {
-        BSJobs_JobListLocal_AddTerminator(self);
+        BSJobs_JobListLocal_AddTerminator(this);
         if (apWaitForJobList != 0)
         {
             unsigned int c = apWaitForJobList->mc0;
-            self->ma8 = (void*)((uint8_t*)apWaitForJobList + ((uint64_t)c + 0xe) * 8);
+            ma8 = (void*)((uint8_t*)apWaitForJobList + ((uint64_t)c + 0xe) * 8);
         }
         else
         {
-            self->ma8 = 0;
+            ma8 = 0;
         }
-        unsigned int idx = (self->mc0 + 1) & 3;
-        self->mc0 = idx;
-        *((__int64*)((uint8_t*)self + 0x70) + idx) = 1;
+        unsigned int idx = (mc0 + 1) & 3;
+        mc0 = idx;
+        *((__int64*)((uint8_t*)this + 0x70) + idx) = 1;
 
         if (abSingleThreaded)
         {
             ThreadJobListState state;
             state.p0 = 0;
             *(__int64*)&state.vc = 0;
-            state.v8 = self->ma0;
+            state.v8 = ma0;
             state.v14 = 0;
             state.v18 = abSingleThreaded;
             state.v19 = 0;
-            BSJobs_JobListLocal_RunJobsInternal(self, 0, state, false);
+            BSJobs_JobListLocal_RunJobsInternal(this, 0, state, false);
         }
         else
         {
-            BSJobs_JobThread_OnSubmit(self);
+            BSJobs_JobThread_OnSubmit(this);
         }
     }
     else
     {
-        void* eventFlag = self->mb0;
+        void* eventFlag = mb0;
         if (eventFlag != 0)
         {
             SetEvent(*((void**)eventFlag));

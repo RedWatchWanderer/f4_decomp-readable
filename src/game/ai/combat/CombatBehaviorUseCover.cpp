@@ -1230,8 +1230,6 @@ public:
 };
 
 
-
-
 // src: PC_PDB_2019 (BSPointerHandleManagerInterface<Actor, HandleManager>::GetSmartPointer)
 template <class T, class Manager>
 class BSPointerHandleManagerInterface
@@ -2698,8 +2696,6 @@ public:
 };
 
 
-
-
 class CombatBehaviorThread : public CombatBehaviorStack {
 public:
     void* pUnknown120;
@@ -4124,19 +4120,20 @@ struct CombatPathingGoalPolicyFindFlankCover {
     char pad08[0x08];
     CombatCoverSearch* spCoverSearch;  // +0x08
     float fThreatHeading;          // +0x10
+    bool CheckAngle(const NiPoint3& point) const;
 };
 
 // True when the point lies outside the tested object's angular limit.
-bool CombatPathingGoalPolicyFindFlankCover_CheckAngle(const CombatPathingGoalPolicyFindFlankCover* self, const NiPoint3& point)
+bool CombatPathingGoalPolicyFindFlankCover::CheckAngle(const NiPoint3& point) const
 {
-    CombatCoverSearch* object = self->spCoverSearch;
+    CombatCoverSearch* object = spCoverSearch;
 
     NiPoint3 delta(point.x - object->x,
                      point.y - object->y,
                      point.z - object->z);
 
     float direction = NiPoint3_GetZAngleFromVector(&delta.x);
-    float difference = GetAngleDelta_BGSProcedureActivate(direction, self->fThreatHeading);
+    float difference = GetAngleDelta_BGSProcedureActivate(direction, fThreatHeading);
     float magnitude = difference < 0.0f ? -difference : difference;
 
     return magnitude > DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimAngle_uValue_str;

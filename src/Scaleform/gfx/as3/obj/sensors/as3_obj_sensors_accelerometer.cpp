@@ -780,6 +780,7 @@ struct Accelerometer
 {
 	char pad00[0x40];
 	Type1_40* VMRef;
+    void mutedGet(Arg1* apArg1);
 };
 
 struct Type1_40
@@ -801,10 +802,10 @@ struct Arg1
 
 unsigned char Scaleform_GFx_MovieImpl_IsAccelerometerMuted(unsigned __int64);
 
-void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_mutedGet(Accelerometer* apThis, Arg1* apArg1)
+void Accelerometer::mutedGet(Arg1* apArg1)
 {
-	Type1_40* p402 = apThis->VMRef;
-	unsigned char u102 = Scaleform_GFx_MovieImpl_IsAccelerometerMuted(apThis->VMRef->p2d0->u10);
+	Type1_40* p402 = VMRef;
+	unsigned char u102 = Scaleform_GFx_MovieImpl_IsAccelerometerMuted(VMRef->p2d0->u10);
 	unsigned __int64 v1 = u102;
 	apArg1->u0 = (unsigned char)v1;
 }
@@ -836,10 +837,11 @@ struct Accelerometer {
     void* VMRef;   // +0x40
     char pad48[0x10];
     int32_t AccelerometerId; // +0x58
+    void setRequestedUpdateInterval(double unused, double number);
 };
 
 // Converts a double to the owner's number slot and forwards it.  src: reasoned name
-void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInterval(Accelerometer* self, double unused, double number)
+void Accelerometer::setRequestedUpdateInterval(double unused, double number)
 {
     Value value;
     value.value_VNumber = number;
@@ -860,9 +862,9 @@ void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInte
     }
 
     if (ok) {
-        void* manager = *reinterpret_cast<void**>(static_cast<char*>(self->VMRef) + 0x2d0);
+        void* manager = *reinterpret_cast<void**>(static_cast<char*>(VMRef) + 0x2d0);
         void* sink = *reinterpret_cast<void**>(static_cast<char*>(manager) + 0x10);
-        Scaleform_GFx_MovieImpl_SetAccelerometerInterval(sink, self->AccelerometerId, result);
+        Scaleform_GFx_MovieImpl_SetAccelerometerInterval(sink, AccelerometerId, result);
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_setRequestedUpdateInterval

@@ -213,6 +213,7 @@ struct DisguiseEffect
 	unsigned __int64 u50;
 	char pad58[0x40];
 	unsigned int u98;
+    void InitiateDetectionCheck();
 };
 
 class Result2
@@ -253,10 +254,10 @@ void DetectionCollector_Start(Result2*);
 Actor* PlayerCharacter_GetAssumedIdentity(unsigned __int64);
 void MagicTarget_Dispel_EffectItem(void*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned char);
 
-void DisguiseEffect_InitiateDetectionCheck(DisguiseEffect* apThis)
+void DisguiseEffect::InitiateDetectionCheck()
 {
 	Local8 kLocal8;
-	apThis->u98 = 0;
+	u98 = 0;
 	if (MemoryManager_Instance_uiinitFence != 2)
 	{
 	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -265,7 +266,7 @@ void DisguiseEffect_InitiateDetectionCheck(DisguiseEffect* apThis)
 	Result2* v0;
 	if (r1)
 	{
-	Result2* r2 = DisguiseEffect_DetectionChecker_ctor(r1, apThis);
+	Result2* r2 = DisguiseEffect_DetectionChecker_ctor(r1, this);
 	if (r2)
 	{
 	_InterlockedIncrement(&r2->u8);
@@ -284,11 +285,11 @@ void DisguiseEffect_InitiateDetectionCheck(DisguiseEffect* apThis)
 	Actor* assumedIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer_2);
 	if (assumedIdentity)
 	{
-	MagicTarget_Dispel_EffectItem(&assumedIdentity->k110, apThis->u50, apThis->u48, pPlayer_2, 0);
+	MagicTarget_Dispel_EffectItem(&assumedIdentity->k110, u50, u48, pPlayer_2, 0);
 	}
-	if (!apThis->u98)
+	if (!u98)
 	{
-	apThis->u98 = 1;
+	u98 = 1;
 	}
 	if (!_InterlockedDecrement(&v0->u8))
 	{

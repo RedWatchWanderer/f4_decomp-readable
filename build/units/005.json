@@ -9418,7 +9418,7 @@
 },
 {
 "address":"0x140f435a0",
-"symbol":"?PlayerControls_SetupHeldStatesForForceRelease@ns_PlayerControls_SetupHeldStatesForForceRelease@@YAXPEAUPlayerControls@1@@Z",
+"symbol":"?SetupHeldStatesForForceRelease@PlayerControls@ns_PlayerControls_SetupHeldStatesForForceRelease@@QEAAXXZ",
 "size":119
 },
 {
@@ -18093,7 +18093,7 @@
 },
 {
 "address":"0x140e9c100",
-"symbol":"?PlayerCharacter_RequestPositionPlayer@ns_PlayerCharacter_RequestPositionPlayer@@YAXPEAUPlayerCharacter@1@AEBUPLAYER_TARGET_LOC@1@@Z",
+"symbol":"?RequestPositionPlayer@PlayerCharacter@ns_PlayerCharacter_RequestPositionPlayer@@QEAAXAEBUPLAYER_TARGET_LOC@2@@Z",
 "size":197
 },
 {
@@ -19168,7 +19168,7 @@
 },
 {
 "address":"0x140eb98b0",
-"symbol":"?PlayerCharacter_UpdatePipboyRadNeedle@ns_PlayerCharacter_UpdatePipboyRadNeedle@@YAXPEAUPlayerCharacter@1@@Z",
+"symbol":"?UpdatePipboyRadNeedle@PlayerCharacter@ns_PlayerCharacter_UpdatePipboyRadNeedle@@QEAAXXZ",
 "size":240
 },
 {
@@ -45913,7 +45913,7 @@
 },
 {
 "address":"0x140f03950",
-"symbol":"?ProcessLists_RemoveReference@ns_ProcessLists_RemoveReference@@YAXPEAUProcessLists@1@PEBHH@Z",
+"symbol":"?RemoveReference@ProcessLists@ns_ProcessLists_RemoveReference@@QEAAXPEBHH@Z",
 "size":187
 },
 {
@@ -47233,7 +47233,7 @@
 },
 {
 "address":"0x140f1b0e0",
-"symbol":"?ProcessListJobs_ActorProcessData_Process@ns_ProcessListJobs_ActorProcessData_Process@@YAPEAVActor@1@PEAUActorProcessData@1@I@Z",
+"symbol":"?Process@ActorProcessData@ns_ProcessListJobs_ActorProcessData_Process@@QEAAPEAVActor@2@I@Z",
 "size":124
 },
 {
@@ -53177,7 +53177,7 @@
 },
 {
 "address":"0x1409de140",
-"symbol":"?ViewCasterBase_GetViewCasterDataRef@ns_ViewCasterBase_GetViewCasterDataRef@@YAPEAXPEAUViewCasterBase@1@@Z",
+"symbol":"?GetViewCasterDataRef@ViewCasterBase@ns_ViewCasterBase_GetViewCasterDataRef@@QEAAPEAXXZ",
 "size":169
 },
 {
@@ -64890,7 +64890,7 @@
 },
 {
 "address":"0x1409e8490",
-"symbol":"?BuildABot_ModTreeNode_SetSelectedMod@ns_BuildABot_ModTreeNode_SetSelectedMod@@YAXPEAUModTreeNode@1@PEAX@Z",
+"symbol":"?SetSelectedMod@ModTreeNode@ns_BuildABot_ModTreeNode_SetSelectedMod@@QEAAXPEAX@Z",
 "size":118
 },
 {
@@ -82678,7 +82678,7 @@
 },
 {
 "address":"0x141277260",
-"symbol":"?HelpMessageManager_ShowHelpMessage@ns_HelpMessageManager_ShowHelpMessage@@YAXPEAUHelpMessageManager@1@I@Z",
+"symbol":"?ShowHelpMessage@HelpMessageManager@ns_HelpMessageManager_ShowHelpMessage@@QEAAXI@Z",
 "size":174
 },
 {
@@ -98176,7 +98176,7 @@
 },
 {
 "address":"0x140a51b60",
-"symbol":"?HUDDataModel_UpdateHUDModels@ns_HUDDataModel_UpdateHUDModels@@YAXPEAUHUDDataModel@1@@Z",
+"symbol":"?UpdateHUDModels@HUDDataModel@ns_HUDDataModel_UpdateHUDModels@@QEAAXXZ",
 "size":158
 },
 {
@@ -124965,7 +124965,7 @@
 },
 {
 "address":"0x140a65a80",
-"symbol":"?HUDNotificationsModel_UpdateObjectivesVignette@ns_HUDNotificationsModel_UpdateObjectivesVignette@@YAXPEAUHUDNotificationsModel@1@@Z",
+"symbol":"?UpdateObjectivesVignette@HUDNotificationsModel@ns_HUDNotificationsModel_UpdateObjectivesVignette@@QEAAXXZ",
 "size":262
 },
 {
@@ -137449,7 +137449,7 @@
 },
 {
 "address":"0x140a932e0",
-"symbol":"?HUDQuickContainerDataModel_GetPipboyActive@ns_HUDQuickContainerDataModel_GetPipboyActive@@YA_NPEAUHUDQuickContainerDataModel@1@@Z",
+"symbol":"?GetPipboyActive@HUDQuickContainerDataModel@ns_HUDQuickContainerDataModel_GetPipboyActive@@QEAA_NXZ",
 "size":107
 },
 {
@@ -159259,7 +159259,7 @@
 },
 {
 "address":"0x140ae5c10",
-"symbol":"?Interface3D_Renderer_Disable@ns_Interface3D_Renderer_Disable@@YAXPEAURenderer@1@@Z",
+"symbol":"?Disable@Renderer@ns_Interface3D_Renderer_Disable@@QEAAXXZ",
 "size":126
 },
 {
@@ -159299,7 +159299,7 @@
 },
 {
 "address":"0x140ae6290",
-"symbol":"?Interface3D_Renderer_MainScreen_ClearLights@ns_Interface3D_Renderer_MainScreen_ClearLights@@YAXPEAURenderer@1@@Z",
+"symbol":"?MainScreen_ClearLights@Renderer@ns_Interface3D_Renderer_MainScreen_ClearLights@@QEAAXXZ",
 "size":180
 },
 {
@@ -159349,7 +159349,7 @@
 },
 {
 "address":"0x140ae6960",
-"symbol":"?Interface3D_Renderer_Offscreen_ClearLights@ns_Interface3D_Renderer_Offscreen_ClearLights@@YAXPEAURenderer@1@@Z",
+"symbol":"?Offscreen_ClearLights@Renderer@ns_Interface3D_Renderer_Offscreen_ClearLights@@QEAAXXZ",
 "size":180
 },
 {
@@ -159424,7 +159424,7 @@
 },
 {
 "address":"0x140ae7d20",
-"symbol":"?Interface3D_Renderer_Reset@ns_Interface3D_Renderer_Reset@@YAXPEAURenderer@1@@Z",
+"symbol":"?Reset@Renderer@ns_Interface3D_Renderer_Reset@@QEAAXXZ",
 "size":650
 },
 {
@@ -159474,7 +159474,7 @@
 },
 {
 "address":"0x140ae9e10",
-"symbol":"?Interface3D_Renderer_DisableDisplays@ns_Interface3D_Renderer_DisableDisplays@@YAXPEAURenderer@1@@Z",
+"symbol":"?DisableDisplays@Renderer@ns_Interface3D_Renderer_DisableDisplays@@QEAAXXZ",
 "size":188
 },
 {
@@ -167852,7 +167852,7 @@
 },
 {
 "address":"0x1412a8010",
-"symbol":"?MenuControls_UnregisterHandler@ns_MenuControls_UnregisterHandler@@YAXPEAUMenuControls@1@_K@Z",
+"symbol":"?UnregisterHandler@MenuControls@ns_MenuControls_UnregisterHandler@@QEAAX_K@Z",
 "size":136
 },
 {
@@ -170007,7 +170007,7 @@
 },
 {
 "address":"0x140af9fc0",
-"symbol":"?BarterMenu_ClearTradingData@ns_BarterMenu_ClearTradingData@@YAXPEAUBarterMenu@1@@Z",
+"symbol":"?ClearTradingData@BarterMenu@ns_BarterMenu_ClearTradingData@@QEAAXXZ",
 "size":590
 },
 {
@@ -170047,7 +170047,7 @@
 },
 {
 "address":"0x140afc3c0",
-"symbol":"?BarterMenu_GetCapsOwedByPlayer@ns_BarterMenu_GetCapsOwedByPlayer@@YAIPEBUBarterMenu@1@@Z",
+"symbol":"?GetCapsOwedByPlayer@BarterMenu@ns_BarterMenu_GetCapsOwedByPlayer@@QEBAIXZ",
 "size":137
 },
 {
@@ -174163,7 +174163,7 @@
 },
 {
 "address":"0x140b04d90",
-"symbol":"?ButtonHintData_ReadValues@ns_ButtonHintData_ReadValues@@YAXPEAUButtonHintData@1@@Z",
+"symbol":"?ReadValues@ButtonHintData@ns_ButtonHintData_ReadValues@@QEAAXXZ",
 "size":123
 },
 {
@@ -174173,7 +174173,7 @@
 },
 {
 "address":"0x140b04fb0",
-"symbol":"?ButtonHintData_ImportValues@ns_ButtonHintData_ImportValues@@YAXPEAUButtonHintData@1@0@Z",
+"symbol":"?ImportValues@ButtonHintData@ns_ButtonHintData_ImportValues@@QEAAXPEAU12@@Z",
 "size":196
 },
 {
@@ -189817,7 +189817,7 @@
 },
 {
 "address":"0x14126a560",
-"symbol":"?CreditsMenu_SendCreditsText@ns_CreditsMenu_SendCreditsText@@YAXPEAUCreditsMenu@1@PEAX@Z",
+"symbol":"?SendCreditsText@CreditsMenu@ns_CreditsMenu_SendCreditsText@@QEAAXPEAX@Z",
 "size":356
 },
 {
@@ -199190,7 +199190,7 @@
 },
 {
 "address":"0x14126f660",
-"symbol":"?FavoritesManager_RegisterPlayer@ns_FavoritesManager_RegisterPlayer@@YAXPEAUFavoritesManager@1@@Z",
+"symbol":"?RegisterPlayer@FavoritesManager@ns_FavoritesManager_RegisterPlayer@@QEAAXXZ",
 "size":35
 },
 {
@@ -215274,7 +215274,7 @@
 },
 {
 "address":"0x14129d2b0",
-"symbol":"?LockpickingMenu_CleanupMenu@ns_LockpickingMenu_CleanupMenu@@YAXPEAULockpickingMenu@1@@Z",
+"symbol":"?CleanupMenu@LockpickingMenu@ns_LockpickingMenu_CleanupMenu@@QEAAXXZ",
 "size":174
 },
 {
@@ -215294,7 +215294,7 @@
 },
 {
 "address":"0x14129db60",
-"symbol":"?LockpickingMenu_PlayAnimation@ns_LockpickingMenu_PlayAnimation@@YAXPEAULockpickingMenu@1@PEAVNiControllerManager@1@PEAVNiControllerSequence@1@@Z",
+"symbol":"?PlayAnimation@LockpickingMenu@ns_LockpickingMenu_PlayAnimation@@QEAAXPEAVNiControllerManager@2@PEAVNiControllerSequence@2@@Z",
 "size":151
 },
 {
@@ -218939,7 +218939,7 @@
 },
 {
 "address":"0x140b42890",
-"symbol":"?LooksMenu_MoveHead@@YAXPEAVLooksMenu@@MM@Z",
+"symbol":"?MoveHead@LooksMenu@@QEAAXMM@Z",
 "size":113
 }
 ],
@@ -244517,7 +244517,7 @@
 },
 {
 "address":"0x140b9ee10",
-"symbol":"?PipboyStatsMenu_UpdateActiveEffects@ns_PipboyStatsMenu_UpdateActiveEffects@@YAXPEAUPipboyStatsMenu@1@@Z",
+"symbol":"?UpdateActiveEffects@PipboyStatsMenu@ns_PipboyStatsMenu_UpdateActiveEffects@@QEAAXXZ",
 "size":2726
 },
 {
@@ -254222,7 +254222,7 @@
 },
 {
 "address":"0x140bb78a0",
-"symbol":"?ScopeMenu_OnEnteringFade@ns_ScopeMenu_OnEnteringFade@@YAXPEAUScopeMenu@1@@Z",
+"symbol":"?OnEnteringFade@ScopeMenu@ns_ScopeMenu_OnEnteringFade@@QEAAXXZ",
 "size":280
 },
 {
@@ -254312,7 +254312,7 @@
 },
 {
 "address":"0x140bb8130",
-"symbol":"?ScopeMenuUtil_FadeCallback_Disable@ns_ScopeMenuUtil_FadeCallback_Disable@@YAXPEAUFadeCallback@1@@Z",
+"symbol":"?Disable@FadeCallback@ns_ScopeMenuUtil_FadeCallback_Disable@@QEAAXXZ",
 "size":44
 },
 {
@@ -254327,7 +254327,7 @@
 },
 {
 "address":"0x140bb8340",
-"symbol":"?ScopeMenuUtil_FadeCallback_Transition@ns_ScopeMenuUtil_FadeCallback_Transition@@YAXPEAUFadeCallback@1@H@Z",
+"symbol":"?Transition@FadeCallback@ns_ScopeMenuUtil_FadeCallback_Transition@@QEAAXH@Z",
 "size":493
 },
 {
@@ -263259,7 +263259,7 @@
 },
 {
 "address":"0x140bca1e0",
-"symbol":"?TerminalMenu_SetResponseText@ns_TerminalMenu_SetResponseText@@YAXPEAUTerminalMenu@1@PEBDI@Z",
+"symbol":"?SetResponseText@TerminalMenu@ns_TerminalMenu_SetResponseText@@QEAAXPEBDI@Z",
 "size":207
 },
 {

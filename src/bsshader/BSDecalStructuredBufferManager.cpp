@@ -92,11 +92,12 @@ void BSGraphics_Renderer_DecRef_StructuredBuffer(void* manager, void* handle);
 struct BSDecalStructuredBufferManager {
     void* handles[2];
     void* pOutputBuffer;
+    void InvalidateBuffers();
 };
 
-void BSDecalStructuredBufferManager_InvalidateBuffers(BSDecalStructuredBufferManager* owner)
+void BSDecalStructuredBufferManager::InvalidateBuffers()
 {
-    void** slot = owner->handles;
+    void** slot = handles;
     uint64_t remaining = 2;
     while (remaining != 0)
     {
@@ -110,11 +111,11 @@ void BSDecalStructuredBufferManager_InvalidateBuffers(BSDecalStructuredBufferMan
         --remaining;
     }
 
-    void* extra = owner->pOutputBuffer;
+    void* extra = pOutputBuffer;
     if (extra != 0)
     {
         BSGraphics_Renderer_DecRef_StructuredBuffer(&BSGraphics_gRenderer, extra);
-        owner->pOutputBuffer = 0;
+        pOutputBuffer = 0;
     }
 }
 }   // namespace ns_BSDecalStructuredBufferManager_InvalidateBuffers

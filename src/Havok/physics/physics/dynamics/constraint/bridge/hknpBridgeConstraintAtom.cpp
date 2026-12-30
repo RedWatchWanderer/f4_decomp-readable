@@ -67,14 +67,15 @@ struct hknpBridgeConstraintAtom {
     uint32_t unk00;
     uint32_t m_numSolverResults;
     hkpConstraintData* m_constraintData;
+    void init(hkpConstraintData* target, bool flag);
 };
 
-void hknpBridgeConstraintAtom_init(hknpBridgeConstraintAtom* holder, hkpConstraintData* target, bool flag)
+void hknpBridgeConstraintAtom::init(hkpConstraintData* target, bool flag)
 {
-    holder->m_constraintData = target;
+    m_constraintData = target;
     uint32_t out[2];
     target->getRuntimeInfo(flag, out);
-    holder->m_numSolverResults = out[1];
+    m_numSolverResults = out[1];
 }
 }   // namespace ns_hknpBridgeConstraintAtom_init
 
@@ -169,8 +170,10 @@ void* hknpMalleableConstraintData_dtor(hknpMalleableConstraintData* apArg1)
 
 // @f4 0x141f93510
 namespace ns_hknpMalleableConstraintData_setStrength {
-struct hknpMalleableConstraintData { unsigned int prefix[15]; float value; };
-void hknpMalleableConstraintData_setStrength(hknpMalleableConstraintData* record, float value) { record->value = value; }
+    struct hknpMalleableConstraintData { unsigned int prefix[15]; float value;
+    void setStrength(float value);
+};
+void hknpMalleableConstraintData::setStrength(float value) { this->value = value; }
 }   // namespace ns_hknpMalleableConstraintData_setStrength
 
 // @f4 0x141f93520
@@ -458,12 +461,6 @@ void hknpMalleableConstraintData::buildJacobian(const hkpConstraintQueryIn& in, 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;     // hkMemoryRouter TLS index
-
-
-
-
-
-
 
 
 namespace hkpConstraintDataUtils

@@ -158,7 +158,6 @@ struct BSFadeNode_FlattenedGeometryDataArray {
 };
 
 
-
 // NiNode as its subclasses' destructors see it; the destructor itself is out of line.  src: modding community (layout)
 class NiTimeController;
 class NiExtraDataContainer;
@@ -913,26 +912,27 @@ struct BSFadeNode {
     uint64_t flags;
     uint8_t unk110[0x58];
     Array array;
+    void ComputeGeomArray();
 };
 
 void BSFadeNode_ClearGeomArray(BSFadeNode* object);
 void DoBuildGeomArray_Recurse(Object2* iter, BSFadeNode* object, uint32_t arg);
 void BSFadeNode_MergeWorldBounds(BSFadeNode* object);
 
-void BSFadeNode_ComputeGeomArray(BSFadeNode* object)
+void BSFadeNode::ComputeGeomArray()
 {
-    BSFadeNode_ClearGeomArray(object);
-    object->flags |= 0x4000;
+    BSFadeNode_ClearGeomArray(this);
+    flags |= 0x4000;
 
     Object2 iter;
-    iter.owner = object;
-    iter.array = &object->array;
+    iter.owner = this;
+    iter.array = &this->array;
     iter.index = 0;
     iter.unk14 = 0;
     iter.unk15 = 0;
     iter.unk16 = 0;
 
-    DoBuildGeomArray_Recurse(&iter, object, 0);
+    DoBuildGeomArray_Recurse(&iter, this, 0);
 
     if (iter.unk14 != 0)
     {
@@ -942,8 +942,8 @@ void BSFadeNode_ComputeGeomArray(BSFadeNode* object)
         element->flags |= 8;
     }
 
-    object->flags &= 0xFFFFFFFFDFFFFFFF;
-    BSFadeNode_MergeWorldBounds(object);
+    flags &= 0xFFFFFFFFDFFFFFFF;
+    BSFadeNode_MergeWorldBounds(this);
 }
 }   // namespace ns_BSFadeNode_ComputeGeomArray
 
@@ -1670,8 +1670,6 @@ template void BSTArray<BSFadeNode::FlattenedGeometryData, BSTArrayHeapAllocator>
 // @f4 0x1427d31f0
 namespace ns_BSTArray_DestructItems_BSFadeNode {
 extern "C" long _InterlockedDecrement(long volatile* value);
-
-
 
 
 class BSFadeNode {

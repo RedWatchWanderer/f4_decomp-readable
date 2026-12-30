@@ -315,18 +315,19 @@ struct hkThreadMemory
     uint8_t pad0[0x8];
     void* m8; // +0x8
     int m10; // +0x10
+    void setMemory(hkMemoryAllocator* apArg2, int apArg3);
 };
 
 
-void hkThreadMemory_setMemory(hkThreadMemory* apArg1, hkMemoryAllocator* apArg2, int apArg3)
+void hkThreadMemory::setMemory(hkMemoryAllocator* apArg2, int apArg3)
 {
     if (apArg2 != 0)
     {
-        apArg1->m8 = apArg2;
-        apArg1->m10 = apArg3;
+        m8 = apArg2;
+        m10 = apArg3;
         return;
     }
-    apArg1->m8 = 0;
+    m8 = 0;
 }
 }   // namespace ns_hkThreadMemory_setMemory
 

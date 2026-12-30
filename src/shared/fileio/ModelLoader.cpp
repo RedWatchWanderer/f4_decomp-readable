@@ -2076,6 +2076,7 @@ struct ModelLoader
     void* QueuedReferences_pTable; // +0x30
     uint8_t pad38[0x30];
     unsigned char m68; // +0x68
+    void RemoveReferenceFromMap(Object2* ahRef);
 };
 
 struct Object2
@@ -2089,18 +2090,18 @@ void BSCRC32_GenerateCRC_2(void*, int, int);
 void BSReadWriteLock_LockForWrite(void*);
 void BSReadWriteLock_UnlockWrite(void*);
 
-void ModelLoader_RemoveReferenceFromMap(ModelLoader* apThis, Object2* ahRef)
+void ModelLoader::RemoveReferenceFromMap(Object2* ahRef)
 {
     int tmp;
     char tmp2;
     if (ModelLoader_bRemoveReferencesFromMap != 0)
     {
-        BSReadWriteLock_LockForWrite(&apThis->m68);
+        BSReadWriteLock_LockForWrite(&m68);
         BSCRC32_GenerateCRC_2(&tmp, ahRef->m0, 0);
-        BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader_2(&apThis->m10, apThis->QueuedReferences_pTable, tmp, ahRef, &tmp2);
-        if (&apThis->m68 != 0)
+        BSTScatterTableKernel_ConditionalRemoveAt_ModelLoader_2(&m10, QueuedReferences_pTable, tmp, ahRef, &tmp2);
+        if (&m68 != 0)
         {
-            BSReadWriteLock_UnlockWrite(&apThis->m68);
+            BSReadWriteLock_UnlockWrite(&m68);
         }
     }
 }

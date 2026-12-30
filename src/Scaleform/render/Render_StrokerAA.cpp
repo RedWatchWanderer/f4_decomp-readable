@@ -2338,14 +2338,15 @@ struct StrokerAA
 {
     uint8_t pad000[0x90];
     Table   table;   // +0x90
+    void addTriangle(uint32_t v1, uint32_t v2, uint32_t v3);
 };
 
 extern "C" void Scaleform_Render_ArrayPaged_allocPage_StrokerAA_TriangleType(Table* table, uint64_t index);
 
 // Appends one 12-byte record to the chunked store.  src: reasoned name
-void Scaleform_Render_StrokerAA_addTriangle(StrokerAA* self, uint32_t v1, uint32_t v2, uint32_t v3)
+void StrokerAA::addTriangle(uint32_t v1, uint32_t v2, uint32_t v3)
 {
-    Table* table = &self->table;
+    Table* table = &this->table;
 
     uint64_t index = table->count >> 4;
     if (index >= table->capacity)
@@ -2484,6 +2485,7 @@ struct JoinParamType {
 struct StrokerAA {
     void* pathState[3]; unsigned style[2]; float strokeState[4]; float tolerance;
     unsigned char tessellationState[0x84]; unsigned solidVertex[2], fringeVertex[2];
+    void calcBevelJoin(const StrokeVertex* vertex, const WidthsType* widths, const JoinParamType* join, int mode);
 };
 unsigned Scaleform_Render_StrokerAA_addVertex(StrokerAA*, float, float, unsigned, unsigned);
 void Scaleform_Render_StrokerAA_addTriangle(StrokerAA*, unsigned, unsigned, unsigned);
@@ -2496,7 +2498,7 @@ static inline float Span(float end, float start) {
 }
 // Builds the solid and antialiased triangles of a stroke join.
 // src: reasoned from mirrored edge offsets and triangle winding
-void Scaleform_Render_StrokerAA_calcBevelJoin(StrokerAA* stroker, const StrokeVertex* vertex, const WidthsType* widths, const JoinParamType* join, int mode) {
+void StrokerAA::calcBevelJoin(const StrokeVertex* vertex, const WidthsType* widths, const JoinParamType* join, int mode) {
     float coreFactor = 0.0f, fringeFactor = 0.0f;
     bool split = join->splitStart | join->splitEnd;
     if (join->leftTurn) {
@@ -2524,13 +2526,13 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(StrokerAA* stroker, const StrokeVe
                 (widths->aaLimit[0] - fringe)) / (2 * fringeSpan);
             float startX = (vertex->x - join->side[0].solid.x);
             float startY = (vertex->y - join->side[0].solid.y);
-            core = Scaleform_Render_StrokerAA_addVertex(stroker,
+            core = Scaleform_Render_StrokerAA_addVertex(this,
                 Interpolate(startX, join->solidPoint[0].x, coreFactor),
-                Interpolate(startY, join->solidPoint[0].y, coreFactor), stroker->style[0], 1);
+                Interpolate(startY, join->solidPoint[0].y, coreFactor), style[0], 1);
         } else {
-            core = Scaleform_Render_StrokerAA_addVertex(stroker,
+            core = Scaleform_Render_StrokerAA_addVertex(this,
                 (vertex->x - join->side[0].solid.x),
-                (vertex->y - join->side[0].solid.y), stroker->style[0], 1);
+                (vertex->y - join->side[0].solid.y), style[0], 1);
             float fringe = join->solidDistance[1];
             float fringeSpan = join->fringeLength[0] - fringe;
             if (fringeSpan == 0.0f) fringeSpan = 1.0f;
@@ -2541,66 +2543,66 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(StrokerAA* stroker, const StrokeVe
         if (widths->fringe[0]) {
             float startX = (vertex->x - join->side[0].fringe.x);
             float startY = (vertex->y - join->side[0].fringe.y);
-            fringe = Scaleform_Render_StrokerAA_addVertex(stroker,
+            fringe = Scaleform_Render_StrokerAA_addVertex(this,
                 Interpolate(startX, join->fringePoint[0].x, fringeFactor),
-                Interpolate(startY, join->fringePoint[0].y, fringeFactor), stroker->style[0], 0);
+                Interpolate(startY, join->fringePoint[0].y, fringeFactor), style[0], 0);
         } else {
             fringe = core;
         }
-        unsigned opposite = widths->separateStyles ? Scaleform_Render_StrokerAA_addVertex(stroker, solidX, solidY, stroker->style[1], 1) : core;
-        unsigned oppositeFringe = widths->fringe[1] ? Scaleform_Render_StrokerAA_addVertex(stroker,
-            edgeX, edgeY, stroker->style[1], 0) : opposite;
+        unsigned opposite = widths->separateStyles ? Scaleform_Render_StrokerAA_addVertex(this, solidX, solidY, style[1], 1) : core;
+        unsigned oppositeFringe = widths->fringe[1] ? Scaleform_Render_StrokerAA_addVertex(this,
+            edgeX, edgeY, style[1], 0) : opposite;
         if (widths->solid[0] || widths->solid[1]) {
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[0], opposite, core);
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[0], stroker->solidVertex[1], opposite);
+            Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[0], opposite, core);
+            Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[0], solidVertex[1], opposite);
         }
         if (widths->fringe[0]) {
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->fringeVertex[0], stroker->solidVertex[0], core);
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->fringeVertex[0], core, fringe);
+            Scaleform_Render_StrokerAA_addTriangle(this, fringeVertex[0], solidVertex[0], core);
+            Scaleform_Render_StrokerAA_addTriangle(this, fringeVertex[0], core, fringe);
         }
         if (widths->fringe[1]) {
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[1], oppositeFringe, opposite);
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[1], stroker->fringeVertex[1], oppositeFringe);
+            Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[1], oppositeFringe, opposite);
+            Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[1], fringeVertex[1], oppositeFringe);
         }
-        stroker->solidVertex[0] = core;
-        stroker->solidVertex[1] = opposite;
-        stroker->fringeVertex[1] = oppositeFringe;
-        stroker->fringeVertex[0] = fringe;
+        solidVertex[0] = core;
+        solidVertex[1] = opposite;
+        fringeVertex[1] = oppositeFringe;
+        fringeVertex[0] = fringe;
         if (split) {
-            stroker->solidVertex[1] = Scaleform_Render_StrokerAA_addVertex(stroker,
-                (join->side[1].nextSolid.x + vertex->x), (join->side[1].nextSolid.y + vertex->y), stroker->style[1], 1);
-            stroker->fringeVertex[1] = widths->fringe[1] ? Scaleform_Render_StrokerAA_addVertex(stroker,
-                (join->side[1].nextFringe.x + vertex->x), (join->side[1].nextFringe.y + vertex->y), stroker->style[1], 0) : opposite;
+            solidVertex[1] = Scaleform_Render_StrokerAA_addVertex(this,
+                (join->side[1].nextSolid.x + vertex->x), (join->side[1].nextSolid.y + vertex->y), style[1], 1);
+            fringeVertex[1] = widths->fringe[1] ? Scaleform_Render_StrokerAA_addVertex(this,
+                (join->side[1].nextFringe.x + vertex->x), (join->side[1].nextFringe.y + vertex->y), style[1], 0) : opposite;
         }
-        if (widths->aaWidth[0] - join->solidDistance[1] > stroker->tolerance * 0.25f * 0.25f) {
+        if (widths->aaWidth[0] - join->solidDistance[1] > tolerance * 0.25f * 0.25f) {
             if (widths->separateStyles) {
                 if (mode == 0) {
                     float startX = (vertex->x - join->side[0].nextSolid.x);
                     float startY = (vertex->y - join->side[0].nextSolid.y);
-                    core = Scaleform_Render_StrokerAA_addVertex(stroker,
+                    core = Scaleform_Render_StrokerAA_addVertex(this,
                         Interpolate(startX, join->solidPoint[0].x, coreFactor),
-                        Interpolate(startY, join->solidPoint[0].y, coreFactor), stroker->style[0], 1);
+                        Interpolate(startY, join->solidPoint[0].y, coreFactor), style[0], 1);
                 } else {
-                    core = Scaleform_Render_StrokerAA_addVertex(stroker,
-                        (vertex->x - join->side[0].nextSolid.x), (vertex->y - join->side[0].nextSolid.y), stroker->style[0], 1);
+                    core = Scaleform_Render_StrokerAA_addVertex(this,
+                        (vertex->x - join->side[0].nextSolid.x), (vertex->y - join->side[0].nextSolid.y), style[0], 1);
                 }
             }
             if (widths->fringe[0]) {
                 float startX = (vertex->x - join->side[0].nextFringe.x);
                 float startY = (vertex->y - join->side[0].nextFringe.y);
-                fringe = Scaleform_Render_StrokerAA_addVertex(stroker,
+                fringe = Scaleform_Render_StrokerAA_addVertex(this,
                     Interpolate(startX, join->fringePoint[0].x, fringeFactor),
-                    Interpolate(startY, join->fringePoint[0].y, fringeFactor), stroker->style[0], 0);
+                    Interpolate(startY, join->fringePoint[0].y, fringeFactor), style[0], 0);
             } else {
                 fringe = core;
             }
-            if (widths->solid[0]) Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[1], core, stroker->solidVertex[0]);
+            if (widths->solid[0]) Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[1], core, solidVertex[0]);
             if (widths->fringe[0]) {
-                Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[0], core, stroker->fringeVertex[0]);
-                Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->fringeVertex[0], core, fringe);
+                Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[0], core, fringeVertex[0]);
+                Scaleform_Render_StrokerAA_addTriangle(this, fringeVertex[0], core, fringe);
             }
-            stroker->solidVertex[0] = core;
-            stroker->fringeVertex[0] = fringe;
+            solidVertex[0] = core;
+            fringeVertex[0] = fringe;
         }
     } else {
         float edgeX, edgeY;
@@ -2627,13 +2629,13 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(StrokerAA* stroker, const StrokeVe
                 (widths->aaLimit[1] - fringe)) / (2 * fringeSpan);
             float startX = (join->side[1].solid.x + vertex->x);
             float startY = (join->side[1].solid.y + vertex->y);
-            core = Scaleform_Render_StrokerAA_addVertex(stroker,
+            core = Scaleform_Render_StrokerAA_addVertex(this,
                 Interpolate(startX, join->solidPoint[1].x, coreFactor),
-                Interpolate(startY, join->solidPoint[1].y, coreFactor), stroker->style[1], 1);
+                Interpolate(startY, join->solidPoint[1].y, coreFactor), style[1], 1);
         } else {
-            core = Scaleform_Render_StrokerAA_addVertex(stroker,
+            core = Scaleform_Render_StrokerAA_addVertex(this,
                 (join->side[1].solid.x + vertex->x),
-                (join->side[1].solid.y + vertex->y), stroker->style[1], 1);
+                (join->side[1].solid.y + vertex->y), style[1], 1);
             float fringe = join->solidDistance[3];
             float fringeSpan = join->fringeLength[1] - fringe;
             if (fringeSpan == 0.0f) fringeSpan = 1.0f;
@@ -2644,66 +2646,66 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(StrokerAA* stroker, const StrokeVe
         if (widths->fringe[1]) {
             float startX = (join->side[1].fringe.x + vertex->x);
             float startY = (join->side[1].fringe.y + vertex->y);
-            fringe = Scaleform_Render_StrokerAA_addVertex(stroker,
+            fringe = Scaleform_Render_StrokerAA_addVertex(this,
                 Interpolate(startX, join->fringePoint[1].x, fringeFactor),
-                Interpolate(startY, join->fringePoint[1].y, fringeFactor), stroker->style[1], 0);
+                Interpolate(startY, join->fringePoint[1].y, fringeFactor), style[1], 0);
         } else {
             fringe = core;
         }
-        unsigned opposite = widths->separateStyles ? Scaleform_Render_StrokerAA_addVertex(stroker, solidX, solidY, stroker->style[0], 1) : core;
-        unsigned oppositeFringe = widths->fringe[0] ? Scaleform_Render_StrokerAA_addVertex(stroker,
-            edgeX, edgeY, stroker->style[0], 0) : opposite;
+        unsigned opposite = widths->separateStyles ? Scaleform_Render_StrokerAA_addVertex(this, solidX, solidY, style[0], 1) : core;
+        unsigned oppositeFringe = widths->fringe[0] ? Scaleform_Render_StrokerAA_addVertex(this,
+            edgeX, edgeY, style[0], 0) : opposite;
         if (widths->solid[0] || widths->solid[1]) {
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[1], core, opposite);
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[1], opposite, stroker->solidVertex[0]);
+            Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[1], core, opposite);
+            Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[1], opposite, solidVertex[0]);
         }
         if (widths->fringe[1]) {
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->fringeVertex[1], core, stroker->solidVertex[1]);
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->fringeVertex[1], fringe, core);
+            Scaleform_Render_StrokerAA_addTriangle(this, fringeVertex[1], core, solidVertex[1]);
+            Scaleform_Render_StrokerAA_addTriangle(this, fringeVertex[1], fringe, core);
         }
         if (widths->fringe[0]) {
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[0], opposite, oppositeFringe);
-            Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[0], oppositeFringe, stroker->fringeVertex[0]);
+            Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[0], opposite, oppositeFringe);
+            Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[0], oppositeFringe, fringeVertex[0]);
         }
-        stroker->solidVertex[0] = opposite;
-        stroker->fringeVertex[0] = oppositeFringe;
-        stroker->solidVertex[1] = core;
-        stroker->fringeVertex[1] = fringe;
+        solidVertex[0] = opposite;
+        fringeVertex[0] = oppositeFringe;
+        solidVertex[1] = core;
+        fringeVertex[1] = fringe;
         if (split) {
-            stroker->solidVertex[0] = Scaleform_Render_StrokerAA_addVertex(stroker,
-                (vertex->x - join->side[0].nextSolid.x), (vertex->y - join->side[0].nextSolid.y), stroker->style[0], 1);
-            stroker->fringeVertex[0] = widths->fringe[0] ? Scaleform_Render_StrokerAA_addVertex(stroker,
-                (vertex->x - join->side[0].nextFringe.x), (vertex->y - join->side[0].nextFringe.y), stroker->style[0], 0) : opposite;
+            solidVertex[0] = Scaleform_Render_StrokerAA_addVertex(this,
+                (vertex->x - join->side[0].nextSolid.x), (vertex->y - join->side[0].nextSolid.y), style[0], 1);
+            fringeVertex[0] = widths->fringe[0] ? Scaleform_Render_StrokerAA_addVertex(this,
+                (vertex->x - join->side[0].nextFringe.x), (vertex->y - join->side[0].nextFringe.y), style[0], 0) : opposite;
         }
-        if (widths->aaWidth[1] - join->solidDistance[3] > stroker->tolerance * 0.25f * 0.25f) {
+        if (widths->aaWidth[1] - join->solidDistance[3] > tolerance * 0.25f * 0.25f) {
             if (widths->separateStyles) {
                 if (mode == 0) {
                     float startX = (join->side[1].nextSolid.x + vertex->x);
                     float startY = (join->side[1].nextSolid.y + vertex->y);
-                    core = Scaleform_Render_StrokerAA_addVertex(stroker,
+                    core = Scaleform_Render_StrokerAA_addVertex(this,
                         Interpolate(startX, join->solidPoint[1].x, coreFactor),
-                        Interpolate(startY, join->solidPoint[1].y, coreFactor), stroker->style[1], 1);
+                        Interpolate(startY, join->solidPoint[1].y, coreFactor), style[1], 1);
                 } else {
-                    core = Scaleform_Render_StrokerAA_addVertex(stroker,
-                        (join->side[1].nextSolid.x + vertex->x), (join->side[1].nextSolid.y + vertex->y), stroker->style[1], 1);
+                    core = Scaleform_Render_StrokerAA_addVertex(this,
+                        (join->side[1].nextSolid.x + vertex->x), (join->side[1].nextSolid.y + vertex->y), style[1], 1);
                 }
             }
             if (widths->fringe[1]) {
                 float startX = (join->side[1].nextFringe.x + vertex->x);
                 float startY = (join->side[1].nextFringe.y + vertex->y);
-                fringe = Scaleform_Render_StrokerAA_addVertex(stroker,
+                fringe = Scaleform_Render_StrokerAA_addVertex(this,
                     Interpolate(startX, join->fringePoint[1].x, fringeFactor),
-                    Interpolate(startY, join->fringePoint[1].y, fringeFactor), stroker->style[1], 0);
+                    Interpolate(startY, join->fringePoint[1].y, fringeFactor), style[1], 0);
             } else {
                 fringe = core;
             }
-            if (widths->solid[1]) Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[0], stroker->solidVertex[1], core);
+            if (widths->solid[1]) Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[0], solidVertex[1], core);
             if (widths->fringe[1]) {
-                Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->solidVertex[1], stroker->fringeVertex[1], core);
-                Scaleform_Render_StrokerAA_addTriangle(stroker, stroker->fringeVertex[1], fringe, core);
+                Scaleform_Render_StrokerAA_addTriangle(this, solidVertex[1], fringeVertex[1], core);
+                Scaleform_Render_StrokerAA_addTriangle(this, fringeVertex[1], fringe, core);
             }
-            stroker->solidVertex[1] = core;
-            stroker->fringeVertex[1] = fringe;
+            solidVertex[1] = core;
+            fringeVertex[1] = fringe;
         }
     }
 }
@@ -2984,6 +2986,7 @@ struct StrokerAA
 {
 	char pad00[0x8];
 	unsigned int u8;
+    void calcJoin(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5);
 };
 
 void Scaleform_Render_StrokerAA_calcJoinParam(StrokerAA*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64);
@@ -2991,10 +2994,10 @@ void Scaleform_Render_StrokerAA_calcBevelJoin(StrokerAA*, unsigned __int64, unsi
 unsigned __int64 Scaleform_Render_StrokerAA_calcRoundJoin(StrokerAA*, unsigned __int64, unsigned __int64, unsigned __int64);
 unsigned __int64 Scaleform_Render_StrokerAA_calcMiterJoin(StrokerAA*, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
 
-void Scaleform_Render_StrokerAA_calcJoin(StrokerAA* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
+void StrokerAA::calcJoin(unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned __int64 auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5)
 {
-	Scaleform_Render_StrokerAA_calcJoinParam(apThis, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
-	unsigned int v0 = apThis->u8;
+	Scaleform_Render_StrokerAA_calcJoinParam(this, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5);
+	unsigned int v0 = u8;
 	if ((int)v0 >= 0)
 	{
 	unsigned __int64 v1;
@@ -3004,16 +3007,16 @@ void Scaleform_Render_StrokerAA_calcJoin(StrokerAA* apThis, unsigned __int64 aui
 	{
 	if (v0 == 3)
 	{
-	Scaleform_Render_StrokerAA_calcBevelJoin(apThis, auiArg1, auiArg4, auiArg5, v0);
+	Scaleform_Render_StrokerAA_calcBevelJoin(this, auiArg1, auiArg4, auiArg5, v0);
 	}
 	return;
 	}
-	unsigned __int64 calcRoundJoin = Scaleform_Render_StrokerAA_calcRoundJoin(apThis, auiArg1, auiArg4, auiArg5);
+	unsigned __int64 calcRoundJoin = Scaleform_Render_StrokerAA_calcRoundJoin(this, auiArg1, auiArg4, auiArg5);
 	v1 = calcRoundJoin;
 	}
 	else
 	{
-	unsigned __int64 calcMiterJoin = Scaleform_Render_StrokerAA_calcMiterJoin(apThis, auiArg1, auiArg4, auiArg5, v0);
+	unsigned __int64 calcMiterJoin = Scaleform_Render_StrokerAA_calcMiterJoin(this, auiArg1, auiArg4, auiArg5, v0);
 	v1 = calcMiterJoin;
 	}
 	}

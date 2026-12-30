@@ -2220,8 +2220,6 @@ enum IO_TASK_PRIORITY { kPriorityDefault = 0 };
 enum Role { kRoleFurniture = 2 };
 
 
-
-
 class TESObjectREFR {
 public:
     char pad00[0x20];
@@ -4922,6 +4920,7 @@ struct AIProcess
 {
     uint8_t pad0[0x10];
     HighProcessData* pHigh; // +0x10
+    void ClearSubtitleItem();
 };
 
 struct HighProcessData
@@ -4938,9 +4937,9 @@ void BSFixedStringCS_operator_assign(void*, void*);
 void* atexit_atonexit(void (*)());
 void atexit_BSFixedStringCS_QEmptyString_empty();
 
-void AIProcess_ClearSubtitleItem(AIProcess* apArg1)
+void AIProcess::ClearSubtitleItem()
 {
-    if (apArg1->pHigh != 0)
+    if (pHigh != 0)
     {
         if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
         {
@@ -4948,7 +4947,7 @@ void AIProcess_ClearSubtitleItem(AIProcess* apArg1)
             BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, str_empty);
             atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
         }
-        BSFixedStringCS_operator_assign(&apArg1->pHigh->m2e0, BSFixedStringCS_QEmptyString_empty);
+        BSFixedStringCS_operator_assign(&pHigh->m2e0, BSFixedStringCS_QEmptyString_empty);
         return;
     }
 }
@@ -7467,7 +7466,6 @@ public:
 protected:
     uint16_t DoGetMoveMode() const;
 };
-
 
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
@@ -19234,7 +19232,6 @@ public:
     unsigned int QLength() const;
     void* pData;
 };
-
 
 
 // One line of dialogue: its text, the face animation it uses and its voice file.

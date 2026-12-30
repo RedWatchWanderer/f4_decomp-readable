@@ -957,17 +957,18 @@ struct MemoryManager
     uint16_t count;                     // 0x04
     char pad06[0x412];
     IMemoryHeap** items;             // 0x418
+    IMemoryHeap* GetHeapForPhysicalPointer(void* key) const;
 };
 
-IMemoryHeap* MemoryManager_GetHeapForPhysicalPointer(const MemoryManager* self, void* key)
+IMemoryHeap*MemoryManager::GetHeapForPhysicalPointer(void* key) const
 {
     IMemoryHeap* result = 0;
-    for (uint16_t i = 0; i < self->count; ++i)
+    for (uint16_t i = 0; i < count; ++i)
     {
         if (result)
             break;
-        if (self->items[i]->Matches(key))
-            result = self->items[i];
+        if (items[i]->Matches(key))
+            result = items[i];
     }
     return result;
 }

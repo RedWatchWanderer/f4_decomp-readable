@@ -689,7 +689,6 @@ public:
 };
 
 
-
 template <class T, class Alloc>
 unsigned int AddUnique(BSTArray<T, Alloc>& arr, const T& item);
 extern "C" BSSpinLock ProcessArraysLock;
@@ -730,7 +729,6 @@ public:
     bool operator==(const BSUntypedPointerHandle& r) const { return uiHandle == r.uiHandle; }
     uint32_t uiHandle;
 };
-
 
 
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
@@ -804,16 +802,17 @@ struct IntArray {
 struct ProcessLists {
     char pad00[0xa0];
     IntArray* arrays[1];              // +0xa0
+    void RemoveReference(const int32_t* value, int index);
 };
 
 // Removes the first occurrence of a value from one of the owner's indexed
 // arrays, under the global lock.  src: reasoned name
-void ProcessLists_RemoveReference(ProcessLists* self, const int32_t* value, int index)
+void ProcessLists::RemoveReference(const int32_t* value, int index)
 {
     BSSpinLock_Lock(&ProcessArraysLock, 0);
 
     if (index < 4 && index != -1) {
-        IntArray* array = self->arrays[index];
+        IntArray* array = arrays[index];
 
         int found = -1;
         for (uint32_t i = 0; i < array->base.size; ++i) {
@@ -1066,7 +1065,6 @@ void BSPointerHandle<T, Handle>::GetSmartPointer(NiPointer<T>& result) const {
     BSPointerHandle copy(*this);
     BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(copy, result);
 }
-
 
 
 enum BUMP_TYPE { BUMP_NONE = -1 };
@@ -5116,7 +5114,6 @@ namespace ns_ProcessLists_SaveTempEffects {
 class BSTempEffect;
 
 
-
 class BGSSaveGameBuffer
 {
 public:
@@ -6534,7 +6531,6 @@ extern "C" const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vf
 extern "C" const unsigned char BSTArrayBase_IAllocatorFunctor_vftable[];
 
 
-
 // BSHandleRefObject embedded at TESObjectREFR+0x20.  // src: CommonLibF4
 struct BSHandleRefObject
 {
@@ -6970,7 +6966,6 @@ bool ProcessLists_lambda_6a25d20a_operator_call(uint64_t self, uint64_t apClothE
 
 // @f4 0x140f12ee0
 namespace ns_ProcessLists_lambda_bd804c1c_operator_call {
-
 
 
 struct bhkNPCollisionObject;
@@ -10483,7 +10478,6 @@ int BSTArray_ForEach_FinishLoadTempEffectVisitor(Array* apArg1, FinishLoadTempEf
 namespace ns_BSTArray_ForEach_SaveTempEffectVisitor {
 
 
-
 namespace BSContainer {
     enum ForEachResult {
         Stop = 0,
@@ -13084,7 +13078,6 @@ uint32_t BSTArray_Add_SyncQueueObj(CountedArray* array, Counted** value) {
 namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_Add {
 
 
-
 // BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>
 struct BSTempEffectNiPtrArray : BSTArrayHeapAllocator, BSTArrayBase {
     uint32_t Add(const NiPointer<BSTempEffect>& item);  // BSTArray::Add  // src: modding community (Buffout 4 PDB)
@@ -14435,6 +14428,7 @@ struct ActorProcessData
 	Actor* spActor;
 	float fDelta;
 	unsigned char bRunMovement;
+    Actor* Process(unsigned int auiArg1);
 };
 
 class Actor
@@ -14612,23 +14606,23 @@ void Actor_UpdatePickNodes(Actor*);
 void ProcessLists_RunActorUpdate(unsigned __int64, Actor*, unsigned int, float);
 Actor* Actor_UpdateMagic(Actor*, float);
 
-Actor* ProcessListJobs_ActorProcessData_Process(ActorProcessData* apThis, unsigned int auiArg1)
+Actor*ActorProcessData::Process(unsigned int auiArg1)
 {
-	Actor* v0 = apThis->spActor;
+	Actor* v0 = spActor;
 	if (v0)
 	{
 	unsigned __int64 u3002 = v0->pCurrentProcess;
 	if (u3002)
 	{
-	if (apThis->bRunMovement)
+	if (bRunMovement)
 	{
 	AIProcess_SetBumped(u3002, (unsigned int)auiArg1 | 0xffffffff);
-	Actor_UpdateMovement(apThis->spActor, apThis->fDelta);
+	Actor_UpdateMovement(spActor, fDelta);
 	}
-	apThis->spActor->V159(apThis->fDelta);
-	Actor_UpdatePickNodes(apThis->spActor);
-	ProcessLists_RunActorUpdate(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis->spActor, 0, 0.0f);
-	return Actor_UpdateMagic(apThis->spActor, 0.0f);
+	spActor->V159(fDelta);
+	Actor_UpdatePickNodes(spActor);
+	ProcessLists_RunActorUpdate(BSTSingletonSDMBase_pinstanceS_ProcessLists, spActor, 0, 0.0f);
+	return Actor_UpdateMagic(spActor, 0.0f);
 
 	}
 	}
@@ -15569,8 +15563,6 @@ namespace ns_BSTArray_NiPointer_BSTempEffect_BSTArrayHeapAllocator_SetSize {
 bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* allocator, uint32_t count, uint32_t itemSize);
 // src: PC_PDB_2019 0x141b11070 (BSTArrayHeapAllocator::Reallocate; the shared header does not declare it yet)
 bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
-
-
 
 
 // The engine's dynamic array: the allocator's block followed by the element count.  src: PC_PDB_2019 (class name)

@@ -4355,15 +4355,16 @@ struct ContextMenu
 {
     char pad0[0x28];
     Movie* pTraits;       // 0x28
+    void builtInItemsGet(void* out);
 };
 
 void Scaleform_GFx_AS3_VM_constructBuiltinObject(Holder* holder, Dummy* result, void* out, const char* name, uint32_t a, void* b);
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_SPtr(ContextMenu* self, void* out)
+void ContextMenu::builtInItemsGet(void* out)
 {
-    self->pTraits->holder->target->Slot1(2, str_The_method_instance_ContextMenu_builtInI);
+    pTraits->holder->target->Slot1(2, str_The_method_instance_ContextMenu_builtInI);
     Dummy result;
-    Scaleform_GFx_AS3_VM_constructBuiltinObject(self->pTraits->holder, &result, out, "flash.ui.ContextMenuBuiltInItems", 0, 0);
+    Scaleform_GFx_AS3_VM_constructBuiltinObject(pTraits->holder, &result, out, "flash.ui.ContextMenuBuiltInItems", 0, 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsGet_SPtr
 
@@ -4376,12 +4377,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime;
+    void builtInItemsSet() const;
+};
 extern const char str_The_method_instance_ContextMenu_builtInI_2[];
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsSet(const ContextMenu* binding)
+void ContextMenu::builtInItemsSet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_instance_ContextMenu_builtInI_2);
+    runtime->services->log->Write(2, str_The_method_instance_ContextMenu_builtInI_2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_builtInItemsSet
 
@@ -4410,12 +4413,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime;
+    void clone() const;
+};
 extern const char str_The_method_instance_ContextMenu_clone_is[];
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_clone(const ContextMenu* binding)
+void ContextMenu::clone() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_instance_ContextMenu_clone_is);
+    runtime->services->log->Write(2, str_The_method_instance_ContextMenu_clone_is);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_clone
 
@@ -4431,6 +4436,7 @@ struct Mouse
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
+    void cursorGet(void* apArg2);
 };
 
 struct Traits
@@ -4447,9 +4453,9 @@ struct Object3
 
 void Scaleform_GFx_AS3_MovieRoot_GetMouseCursorType(void*, void*, int);
 
-void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorGet(Mouse* apArg1, void* apArg2)
+void Mouse::cursorGet(void* apArg2)
 {
-    Scaleform_GFx_AS3_MovieRoot_GetMouseCursorType(apArg1->pTraits->pVM->m2d0, apArg2, 0);
+    Scaleform_GFx_AS3_MovieRoot_GetMouseCursorType(pTraits->pVM->m2d0, apArg2, 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorGet
 
@@ -4465,6 +4471,7 @@ struct Mouse
 {
     uint8_t pad0[0x28];
     Traits* pTraits; // +0x28
+    void cursorSet(void* apArg2, void* apArg3);
 };
 
 struct Traits
@@ -4481,9 +4488,9 @@ struct Object3
 
 void Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(void*, void*, int);
 
-void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorSet(Mouse* apArg1, void* apArg2, void* apArg3)
+void Mouse::cursorSet(void* apArg2, void* apArg3)
 {
-    Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(apArg1->pTraits->pVM->m2d0, apArg3, 0);
+    Scaleform_GFx_AS3_MovieRoot_SetMouseCursorType(pTraits->pVM->m2d0, apArg3, 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_ui_Mouse_cursorSet
 
@@ -4516,6 +4523,7 @@ struct ContextMenu
 {
     uint8_t pad0[0x28];
     Traits* m28;
+    void customItemsGet(Object3* apArg2);
 };
 
 struct Traits
@@ -4557,9 +4565,9 @@ void* Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
 extern char str_The_method_instance_ContextMenu_customIt[];
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr(ContextMenu* apArg1, Object3* apArg2)
+void ContextMenu::customItemsGet(Object3* apArg2)
 {
-    Traits* first28 = apArg1->m28;
+    Traits* first28 = m28;
     VM* first80 = first28->m80;
     Object4* result;
     {
@@ -4597,7 +4605,7 @@ void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr(ContextMe
         apArg2->m0 = (Array*)value9;
         value10 = value9;
     }
-    apArg1->m28->m80->UI->unk8(2, str_The_method_instance_ContextMenu_customIt);
+    m28->m80->UI->unk8(2, str_The_method_instance_ContextMenu_customIt);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsGet_SPtr
 
@@ -4610,12 +4618,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime;
+    void customItemsSet() const;
+};
 extern const char str_The_method_instance_ContextMenu_customIt_2[];
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsSet(const ContextMenu* binding)
+void ContextMenu::customItemsSet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_instance_ContextMenu_customIt_2);
+    runtime->services->log->Write(2, str_The_method_instance_ContextMenu_customIt_2);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_customItemsSet
 
@@ -4850,6 +4860,7 @@ struct Mouse {
     uint64_t pPrev;
     uint64_t state04;
     Traits* pTraits;
+    void hide();
 };
 
 extern Reference* Scaleform_GFx_StateBag_GetLogState(void* source, Reference* result);
@@ -4858,8 +4869,8 @@ extern void Scaleform_GFx_LogBase_Scaleform_GFx_LogState_LogScriptWarning(void* 
 extern const uint64_t str_No_user_event_handler_interface_is_insta;
 
 // src: reasoned name retained as an address placeholder pending identification.
-void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_hide(Mouse* action) {
-    Owner* owner = action->pTraits->pVM->link->owner;
+void Mouse::hide() {
+    Owner* owner = pTraits->pVM->link->owner;
     if (owner->sink) {
         Event event(22);
         owner->sink->Dispatch(owner, &event);
@@ -4892,12 +4903,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct ContextMenu { unsigned char unknown[0x28]; Runtime* runtime;
+    void hideBuiltInItems() const;
+};
 extern const char str_The_method_instance_ContextMenu_hideBuil[];
 
-void Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_hideBuiltInItems(const ContextMenu* binding)
+void ContextMenu::hideBuiltInItems() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_instance_ContextMenu_hideBuil);
+    runtime->services->log->Write(2, str_The_method_instance_ContextMenu_hideBuil);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_ui_ContextMenu_hideBuiltInItems
 
@@ -4977,12 +4990,13 @@ struct Traits {
 struct Multitouch {
     uint8_t field_0[0x28];
     Traits* pTraits;
+    void maxTouchPointsGet(int32_t* result);
 };
 
 int32_t Scaleform_GFx_MovieImpl_GetMaxTouchPoints(void* node);
 
-void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_maxTouchPointsGet(Multitouch* object, int32_t* result) {
-    Node2* second = object->pTraits->pVM;
+void Multitouch::maxTouchPointsGet(int32_t* result) {
+    Node2* second = pTraits->pVM;
     Node3* third = second->field_2d0;
     void* node = third->field_10;
     *result = Scaleform_GFx_MovieImpl_GetMaxTouchPoints(node);
@@ -5026,6 +5040,7 @@ struct WatchedHandler {
 struct Mouse {
     char pad00[0x28];   // 0x000
     void* pTraits;       // 0x028
+    void show();
 };
 
 struct OwnerA {
@@ -5057,9 +5072,9 @@ extern "C" char str_No_user_event_handler_interface_is_insta[];
 
 // Reports an unavailable watched object, or records the failure when no handler
 // is installed.  src: reasoned name
-void Scaleform_GFx_AS3_Classes_fl_ui_Mouse_show(Mouse* self)
+void Mouse::show()
 {
-    OwnerC* c = (OwnerC*)((OwnerB*)((OwnerA*)self->pTraits)->ownerB)->ownerC;
+    OwnerC* c = (OwnerC*)((OwnerB*)((OwnerA*)pTraits)->ownerB)->ownerC;
     Watched* watched = c->watched;
 
     if (watched->handler != NULL) {
@@ -5112,14 +5127,15 @@ struct Traits {
 struct Multitouch {
     uint8_t reserved[0x28];
     Traits* pTraits;        // +0x28
+    void supportsGestureEventsGet(bool* out);
 };
 
 extern "C" int Scaleform_GFx_MovieImpl_GetSupportedGesturesMask(void* state);
 
 // Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsGestureEventsGet: asks the state query whether the owner's current state is active.
-void Scaleform_GFx_AS3_Classes_fl_ui_Multitouch_supportsGestureEventsGet(Multitouch* self, bool* out)
+void Multitouch::supportsGestureEventsGet(bool* out)
 {
-    Traits* holder = self->pTraits;
+    Traits* holder = pTraits;
     QueryRecord* record = holder->pVM;
     QueryTarget* target = record->target;
     void* state = target->state;

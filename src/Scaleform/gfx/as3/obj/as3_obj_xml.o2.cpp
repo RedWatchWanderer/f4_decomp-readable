@@ -12638,6 +12638,7 @@ struct XML {
     void** vtbl;
     uint8_t unk08[0x20];
     Traits* unk28;
+    void AS3addNamespace(void* context, Value* variant);
 };
 
 typedef void (*ProcessFn)(XML* self, uint64_t value);
@@ -12663,12 +12664,12 @@ inline void Value::Release()
     }
 }
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(XML* self, void* context, Value* variant)
+void XML::AS3addNamespace(void* context, Value* variant)
 {
     uint32_t type = (uint32_t)variant->bits & 0x1f;
     if (type != 0) {
         if (!(((type - 0xc) <= 3 || type == 0xa) && variant->extra == 0)) {
-            Traits* outer = self->unk28;
+            Traits* outer = unk28;
             VM* sub = outer->unk80;
             Value local;
             local.bits = 0;
@@ -12680,11 +12681,11 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace(XML* self, void* context
                 local.Release();
                 return;
             }
-            ((ProcessFn)self->vtbl[0x15])(self, local.extra);
+            ((ProcessFn)vtbl[0x15])(this, local.extra);
             local.Release();
         }
     }
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(context, self);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(context, this);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3addNamespace
 
@@ -13153,11 +13154,12 @@ struct XML
     virtual void unk150();
     virtual void unk158();
     virtual void unk160(void* arg);
+    void AS3attributes(Holder* holder);
 };
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3attributes_SPtr(XML* self, Holder* holder)
+void XML::AS3attributes(Holder* holder)
 {
-    Owner* owner = (Owner*)self;
+    Owner* owner = (Owner*)this;
     Outer* outer = owner->unk28;
     Inner* inner = outer->unk80;
     void* unk38 = inner->unk38;
@@ -13207,8 +13209,8 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3attributes_SPtr(XML* self, Holder* ho
         holder->ptr = created;
     }
 
-    void* selfVtable = *(void**)self;
-    ((void (*)(void*, void*))(*((void***)selfVtable + 44)))(self, created);
+    void* selfVtable = *(void**)this;
+    ((void (*)(void*, void*))(*((void***)selfVtable + 44)))(this, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3attributes_SPtr
 
@@ -13757,6 +13759,7 @@ struct XMLBase {
 
 struct XML : XMLBase {
     virtual void GetChildren(XMLList* list, int kind, const ASString* name); // slot 0x120
+    void AS3comments(SPtr<XMLList>& result);
 };
 
 struct Namespace {};
@@ -13835,15 +13838,15 @@ __forceinline ASString CreateNullString(VM* pVM)
 }
 
 // Scaleform::GFx::AS3::Instances::fl::XML::AS3comments  // src: PC_PDB_2019 0x1421728a0
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3comments_SPtr(XML* thisPtr, SPtr<XMLList>& result)
+void XML::AS3comments(SPtr<XMLList>& result)
 {
-    Traits* ownTraits = (Traits*)thisPtr->pTraits.pObject;
+    Traits* ownTraits = (Traits*)pTraits.pObject;
     VM* pVM = (VM*)ownTraits->pVM;
     Namespace* pObject = pVM->PublicNamespace.pObject;
     ASString nullString = CreateNullString(pVM);
     ASStringNode* pNullStringNode = nullString.pNode;
 
-    XMLSupport* xmlSupport = (XMLSupport*)((VM*)((Traits*)thisPtr->pTraits.pObject)->pVM)->XMLSupport_;
+    XMLSupport* xmlSupport = (XMLSupport*)((VM*)((Traits*)pTraits.pObject)->pVM)->XMLSupport_;
     Traits* traits = xmlSupport->GetClassTraitsXMLList()->ITraits.pObject;
     XMLList* list = (XMLList*)Scaleform_GFx_AS3_Traits_Alloc((__int64)traits);
     if (list != nullptr)
@@ -13862,7 +13865,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3comments_SPtr(XML* thisPtr, SPtr<XMLL
         list = nullptr;
     }
 
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr((__int64)&list->TargetObject, (__int64)thisPtr);
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr((__int64)&list->TargetObject, (__int64)this);
 
     ASStringNode* oldProperty = list->TargetProperty;
     if (oldProperty != nullptr)
@@ -13899,7 +13902,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3comments_SPtr(XML* thisPtr, SPtr<XMLL
         result.pObject = list;
     }
 
-    thisPtr->GetChildren(list, 3, nullptr);
+    GetChildren(list, 3, nullptr);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3comments_SPtr
 
@@ -16566,14 +16569,15 @@ struct XML {
     virtual int unkc0();
     virtual int unkc8();
     virtual int unkd0();
+    void AS3nodeKind(void* out);
 };
 
 void Scaleform_GFx_ASString_operator_assign_char(void* out, const char* name);
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3nodeKind(XML* node, void* out)
+void XML::AS3nodeKind(void* out)
 {
     const char* name = 0;
-    switch (node->unkd0())
+    switch (unkd0())
     {
     case 1: name = "element"; break;
     case 2: name = "text"; break;
@@ -19077,18 +19081,19 @@ struct XMLList {
     uint8_t unk30[0x28];
     Inner** unk58;
     uint64_t unk60;
+    void AS3setChildren(void* target, void* context);
 };
 void* Scaleform_GFx_AS3_VM_Error_ctor(void*,uint32_t,void*);
 void Scaleform_GFx_AS3_VM_ThrowTypeError(void* inner, void* result);
 void Scaleform_GFx_ASStringNode_ReleaseNode(RefCounted*);
 void Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(void*,void*);
 
-void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr(XMLList* obj, void* target, void* context)
+void XMLList::AS3setChildren(void* target, void* context)
 {
-    if (obj->unk60 != 1)
+    if (unk60 != 1)
     {
         Local local;
-        void* inner = obj->unk28->inner;
+        void* inner = unk28->inner;
         void* result = Scaleform_GFx_AS3_VM_Error_ctor((void*)&local, 0x43e, inner);
         Scaleform_GFx_AS3_VM_ThrowTypeError(inner, result);
         LocalRefCounted* refTarget = local.refTarget;
@@ -19097,7 +19102,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_AS3setChildren_SPtr(XMLList* obj, vo
         return;
     }
 
-    Inner* inner = *obj->unk58;
+    Inner* inner = *unk58;
     inner->unk1a8(context);
     Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_XML_SetPtr(target, inner);
 }
@@ -20323,6 +20328,7 @@ struct XML
     virtual void vf36(Object6*, int, int);
     uint8_t pad8[0x20];
     Object2* m28;
+    void AS3text(Object7* apArg2);
 };
 
 struct Object2
@@ -20388,9 +20394,9 @@ void Scaleform_GFx_AS3_Instance_ctor_InstanceTraits(void*, void*);
 void* Scaleform_GFx_AS3_Traits_Alloc(void*);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void*);
 
-void Scaleform_GFx_AS3_Instances_fl_XML_AS3text_SPtr(XML* apArg1, Object7* apArg2)
+void XML::AS3text(Object7* apArg2)
 {
-    Object5* result = (Object5*)(apArg1->m28->m80->m38->vf12(apArg2, apArg1->m28->m80));
+    Object5* result = (Object5*)(m28->m80->m38->vf12(apArg2, m28->m80));
     void* value2 = result->mc8;
     Object6* result2;
     Object6* created = (Object6*)Scaleform_GFx_AS3_Traits_Alloc(value2);
@@ -20430,7 +20436,7 @@ void Scaleform_GFx_AS3_Instances_fl_XML_AS3text_SPtr(XML* apArg1, Object7* apArg
         }
         apArg2->m0 = (XMLList*)result2;
     }
-    apArg1->vf36(result2, 0 + 2, 0);
+    vf36(result2, 0 + 2, 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_XML_AS3text_SPtr
 

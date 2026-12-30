@@ -802,6 +802,7 @@ struct NiAVObject {
 struct TESEffectShader {
     uint8_t unk00[0xe8];
     uint32_t flags;
+    uint32_t StartEffectShader(NiAVObject* object, BSEffectShaderData* effectData, bool useAll);
 };
 
 extern BSFixedString screenGeomName;
@@ -819,7 +820,7 @@ static inline bool ReadFlag(const bool* flag)
     return *flag;
 }
 
-uint32_t TESEffectShader_StartEffectShader(TESEffectShader* shader, NiAVObject* object,
+uint32_t TESEffectShader::StartEffectShader(NiAVObject* object,
                        BSEffectShaderData* effectData, bool useAll)
 {
     BSShaderProperty* target;
@@ -853,7 +854,7 @@ uint32_t TESEffectShader_StartEffectShader(TESEffectShader* shader, NiAVObject* 
         if (object->name.pData == screenDustGeomName_TESEffectShader.pData)
             goto done;
 
-        unsigned char flagByte = static_cast<unsigned char>(shader->flags >> 5);
+        unsigned char flagByte = static_cast<unsigned char>(this->flags >> 5);
         if ((flagByte & 1) != 0)
         {
             uint64_t value = target->ulFlags;
@@ -889,7 +890,7 @@ checkFlag:
         for (uint32_t index = 0; index < children->count; ++index)
         {
             NiAVObject* child = children->items[index];
-            result += TESEffectShader_StartEffectShader(shader, child, effectData, ReadFlag(&useAll));
+            result += StartEffectShader(child, effectData, ReadFlag(&useAll));
         }
     }
 
@@ -950,12 +951,14 @@ struct NiNode {
 };
 
 // TESEffectShader  // src: PDB 1.10.155
-struct TESEffectShader {};
+struct TESEffectShader {
+    void StopEffectShader(NiAVObject* apObject, BSEffectShaderData* apEffectShaderData);
+};
 
 extern "C" long _InterlockedDecrement(volatile long* value);
 
 // TESEffectShader::StopEffectShader  // src: PDB 1.10.155
-void TESEffectShader_StopEffectShader(TESEffectShader* apEffectShader, NiAVObject* apObject,
+void TESEffectShader::StopEffectShader(NiAVObject* apObject,
                    BSEffectShaderData* apEffectShaderData)
 {
     if (apObject == nullptr)
@@ -986,7 +989,7 @@ void TESEffectShader_StopEffectShader(TESEffectShader* apEffectShader, NiAVObjec
                 return;
         }
         for (unsigned int i = 0; i < pNode->m_usSize;
-             TESEffectShader_StopEffectShader(apEffectShader, pNode->m_pChildren[i++], apEffectShaderData))
+             StopEffectShader(pNode->m_pChildren[i++], apEffectShaderData))
         {
         }
     }

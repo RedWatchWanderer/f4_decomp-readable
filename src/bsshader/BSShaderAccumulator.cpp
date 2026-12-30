@@ -2735,12 +2735,14 @@ public:
     uint8_t unknown000[0x420];
     BSBatchRenderer::GeometryGroup* groups[13];
     void RenderBatches(int pass, bool flag, int index);
+public:
+    void RenderGeometryGroup(unsigned int groupIndex, bool flag);
 };
 
-void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator* object, unsigned int groupIndex, bool flag)
+void BSShaderAccumulator::RenderGeometryGroup(unsigned int groupIndex, bool flag)
 {
     int index = static_cast<int>(groupIndex);
-    BSBatchRenderer::GeometryGroup* group = object->groups[index];
+    BSBatchRenderer::GeometryGroup* group = groups[index];
     if (group)
     {
         if ((group->unknown020 & 1u) > 0u)
@@ -2750,7 +2752,7 @@ void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator* object, unsign
         else
         {
             for (uint32_t pass = 0; pass < 13; ++pass)
-                object->RenderBatches(static_cast<int>(pass), flag, index);
+                RenderBatches(static_cast<int>(pass), flag, index);
         }
     }
 }

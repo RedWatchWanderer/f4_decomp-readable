@@ -489,9 +489,10 @@ struct ViewCasterBase
     uint8_t ViewCasterEvent_OptionalValue_hasValue;
     uint8_t unk41[0x07];
     BSSpinLock lock;
+    void* GetViewCasterDataRef();
 };
 
-void* ViewCasterBase_GetViewCasterDataRef(ViewCasterBase* object)
+void*ViewCasterBase::GetViewCasterDataRef()
 {
     if ((S3_ViewCaster & 1) == 0)
     {
@@ -506,10 +507,10 @@ void* ViewCasterBase_GetViewCasterDataRef(ViewCasterBase* object)
         emptyDataSC_hDialoguePickRef_iBits = value;
     }
 
-    BSSpinLock* lock = &object->lock;
+    BSSpinLock* lock = &this->lock;
     BSSpinLock_Lock(lock, 0);
 
-    uint8_t flag = object->ViewCasterEvent_OptionalValue_hasValue;
+    uint8_t flag = ViewCasterEvent_OptionalValue_hasValue;
 
     if (lock != 0)
     {
@@ -529,7 +530,7 @@ void* ViewCasterBase_GetViewCasterDataRef(ViewCasterBase* object)
 
     void* result;
     if (flag != 0)
-        result = object->unk08;
+        result = unk08;
     else
         result = &emptyDataSC;
 

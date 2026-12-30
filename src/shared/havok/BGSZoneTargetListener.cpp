@@ -690,11 +690,12 @@ struct ZoneEntry {
 struct BGSZoneTargetListener {
     uint64_t field00;
     ZoneEntry* pZones;
+    void RemoveTargetFromZone(ZoneEntry* node, uint32_t* value);
 };
 
 void ZoneEntry_RemoveTarget(ZoneEntry* node, uint32_t* value);
 
-void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(BGSZoneTargetListener* list, ZoneEntry* node, uint32_t* value)
+void BGSZoneTargetListener::RemoveTargetFromZone(ZoneEntry* node, uint32_t* value)
 {
     uint32_t v = *value;
     if (v == 0)
@@ -709,7 +710,7 @@ void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(BGSZoneTargetListener*
     if (node->pTargets != 0)
         return;
 
-    ZoneEntry* head = list->pZones;
+    ZoneEntry* head = pZones;
     ZoneEntry* replacement;
 
     if (node == head)
@@ -732,7 +733,7 @@ void BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry(BGSZoneTargetListener*
         }
     }
 
-    list->pZones = replacement;
+    pZones = replacement;
     node->unk00(1);
 }
 }   // namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry

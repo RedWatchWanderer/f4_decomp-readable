@@ -1328,6 +1328,7 @@ struct TESObjectCELL
     uint64_t unk50[15];
     void* pWorldSpace;
     LOADED_CELL_DATA* pLoadedData;
+    void* GetLocation();
 };
 
 extern void* BGSEncounterZone_pNoZone;
@@ -1336,16 +1337,16 @@ BGSEncounterZone* TESObjectCELL_CalculateEncounterZone(TESObjectCELL* owner);
 void* ExtraDataList_GetLocation(void* arg);
 void* TESWorldSpace_GetLocation(void* arg);
 
-void* TESObjectCELL_GetLocation(TESObjectCELL* owner)
+void*TESObjectCELL::GetLocation()
 {
-    BGSEncounterZone* target = owner->pLoadedData ? owner->pLoadedData->pEncounterZone : TESObjectCELL_CalculateEncounterZone(owner);
+    BGSEncounterZone* target = pLoadedData ? pLoadedData->pEncounterZone : TESObjectCELL_CalculateEncounterZone(this);
 
     if (target != 0 && target != BGSEncounterZone_pNoZone && target->Data_pLocation != 0)
         return target->Data_pLocation;
 
-    void* result = ExtraDataList_GetLocation(owner->spExtraList);
-    if (result == 0 && (owner->flag40 & 1) == 0) {
-        void* other = owner->pWorldSpace;
+    void* result = ExtraDataList_GetLocation(spExtraList);
+    if (result == 0 && (flag40 & 1) == 0) {
+        void* other = pWorldSpace;
         if (other != 0)
             return TESWorldSpace_GetLocation(other);
     }
@@ -6008,7 +6009,6 @@ class NiNode : public NiRefObject
 public:
     BSFixedString m_name;   // +0x10 (NiObjectNET)
 };
-
 
 
 template <class T, class Allocator>
@@ -22164,8 +22164,6 @@ int BSTArray_NiPointer_NiNode_BSTArrayHeapAllocator_ForEach_lambda_5848695d(Entr
 // @f4 0x1403ce8d0
 namespace ns_BSTArray_ForEach_lambda_6544b12f {
 // TESObjectCELL::CullChildrenOfMultibounds  // src: PDB 1.10.155
-
-
 
 
 // TESObjectREFR  // src: PDB 1.10.155

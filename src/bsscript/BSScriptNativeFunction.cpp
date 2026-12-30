@@ -672,6 +672,7 @@ struct VDescTable
 {
     Element* pEntries;
     uint16_t usParamCount;
+    uint64_t GetParam(uint32_t index, void* context, uint64_t* out);
 };
 
 union InitData
@@ -689,12 +690,12 @@ void BSFixedString_ctor(Element* element);
 void BSFixedString_operator_assign(void* context, Element* element);
 void atexit_atonexit(void* data);
 
-uint64_t BSScript_Internal_VDescTable_GetParam(VDescTable* container, uint32_t index, void* context, uint64_t* out)
+uint64_t VDescTable::GetParam(uint32_t index, void* context, uint64_t* out)
 {
     Element* element;
-    if (index < container->usParamCount)
+    if (index < usParamCount)
     {
-        element = &container->pEntries[index];
+        element = &pEntries[index];
     }
     else
     {

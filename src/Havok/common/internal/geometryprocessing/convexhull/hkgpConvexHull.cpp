@@ -784,6 +784,7 @@ struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
     hkgpConvexHullImpl* m_data; // +0x10
+    int getDimensions() const;
 };
 
 struct hkgpConvexHullImpl
@@ -793,9 +794,9 @@ struct hkgpConvexHullImpl
 };
 
 
-int hkgpConvexHull_getDimensions(const hkgpConvexHull* apArg1)
+int hkgpConvexHull::getDimensions() const
 {
-    return apArg1->m_data->m_dimensions;
+    return m_data->m_dimensions;
 }
 }   // namespace ns_hkgpConvexHull_getDimensions
 
@@ -808,13 +809,14 @@ struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
     hkgpConvexHullImpl* m_data; // +0x10
+    void getOrientedBoundingBox();
 };
 
 void hkgpConvexHullImpl_getOrientedBoundingBox(void*);
 
-void hkgpConvexHull_getOrientedBoundingBox(hkgpConvexHull* apArg1)
+void hkgpConvexHull::getOrientedBoundingBox()
 {
-    hkgpConvexHullImpl_getOrientedBoundingBox(apArg1->m_data);
+    hkgpConvexHullImpl_getOrientedBoundingBox(m_data);
 }
 }   // namespace ns_hkgpConvexHull_getOrientedBoundingBox
 
@@ -943,6 +945,7 @@ struct hkgpConvexHull
 {
     uint8_t unk000[0x10];
     hkgpConvexHullImpl* m_data;
+    hkVector4f* getPlane(int index) const;
 };
 
 struct StringBuilder
@@ -958,9 +961,9 @@ void* hkOstream_operator_shl_uint(void*, uint32_t);
 uint32_t hkError_messageError(uint32_t, void*, const void*, uint32_t);
 void hkErrStream_dtor(void*);
 
-hkVector4f* hkgpConvexHull_getPlane(const hkgpConvexHull* outer, int index)
+hkVector4f*hkgpConvexHull::getPlane(int index) const
 {
-    hkgpConvexHullImpl* inner = outer->m_data;
+    hkgpConvexHullImpl* inner = m_data;
     if (!inner->m_hasIndexing)
     {
         StringBuilder builder;
@@ -973,7 +976,7 @@ hkVector4f* hkgpConvexHull_getPlane(const hkgpConvexHull* outer, int index)
             __debugbreak();
         hkErrStream_dtor(&builder);
     }
-    return &outer->m_data->m_planes_m_data[index];
+    return &m_data->m_planes_m_data[index];
 }
 }   // namespace ns_hkgpConvexHull_getPlane
 
@@ -1279,6 +1282,7 @@ struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
     hkgpConvexHullImpl* m_data;
+    int getPlaneIndex(Object3* apArg2) const;
 };
 
 struct hkgpConvexHullImpl
@@ -1303,14 +1307,14 @@ extern "C" void hkErrStream_dtor(void*);
 extern "C" void* hkOstream_operator_shl_char_2(void*, const char*);
 extern "C" void* hkOstream_operator_shl_uint(void*, int);
 
-int hkgpConvexHull_getPlaneIndex(const hkgpConvexHull* apArg1, Object3* apArg2)
+int hkgpConvexHull::getPlaneIndex(Object3* apArg2) const
 {
     unsigned char tmp[512];
     unsigned char tmp2[32];
 
-    if (apArg1->m_data->m_hasIndexing == 0)
+    if (m_data->m_hasIndexing == 0)
     {
-        hkgpConvexHullImpl* value = apArg1->m_data;
+        hkgpConvexHullImpl* value = m_data;
         hkErrStream_ctor(tmp2, tmp, 0x200);
         void* result2 = hkOstream_operator_shl_char_2(tmp2, "No index available (");
         void* result3 = hkOstream_operator_shl_uint(result2, value->m_uid);
@@ -1426,7 +1430,6 @@ inline void hkVector4f::zeroComponent<3>()
 {
     m_quad = _mm_castsi128_ps(_mm_srli_si128(_mm_slli_si128(_mm_castps_si128(m_quad), 4), 4));
 }
-
 
 
 class hkgpConvexHull : public hkReferencedObject
@@ -1549,7 +1552,6 @@ void hkgpConvexHull_getWidthBounds(Obj* obj, __m128* minOut, __m128* maxOut)
 
 // @f4 0x141819ab0
 namespace ns_hkgpConvexHull_getMinimumDistanceFromPlane {
-
 
 
 class hkgpConvexHullImpl;
@@ -2609,7 +2611,6 @@ hkVector4f hkgpConvexHull::getBestProjectionPlane() const
 
 // @f4 0x14181a990
 namespace ns_hkgpConvexHull_computeLocalTransform {
-
 
 
 class hkgpConvexHullImpl {
@@ -3964,7 +3965,6 @@ template void hkArrayUtil::destruct<CellLike>(CellLike* p, int n, hkTrait::Trait
 namespace ns_hkArrayUtil_destruct_hkArray_hkVector4f_hkContainerHeapAllocator {
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
 
 
 namespace hkTrait
@@ -7373,9 +7373,7 @@ namespace ns_hkArrayBase_hkVector4f_operator_delete {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
 
 
 class hkReferencedObject : public hkBaseObject
@@ -9723,7 +9721,6 @@ namespace ns_hkArrayBase_hkArray_hkVector4f_hkContainerHeapAllocator_clear {
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
 
 
-
 template <typename T>
 class hkArrayBase
 {
@@ -11252,8 +11249,6 @@ class hkArrayUtil
 public:
     static void _reserveMore(hkMemoryAllocator& allocator, void* array, int elementSize);
 };
-
-
 
 
 template <class Element, class Allocator>

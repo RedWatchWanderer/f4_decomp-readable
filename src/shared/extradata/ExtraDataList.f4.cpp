@@ -200,8 +200,6 @@ private:
 };
 
 
-
-
 // src: PDB 1.10.155 (members, ClearHasExtra and its parameter; the size, 0x18). ClearHasExtra as the game's own copy
 // shows it (0x14007fea0): the type's bit in the flag bytes is cleared.
 class BaseExtraList
@@ -1609,9 +1607,6 @@ private:
 };
 
 
-
-
-
 // src: PDB 1.10.155 (members; the size, 0x18)
 class BaseExtraList
 {
@@ -1831,8 +1826,6 @@ enum EXTRA_FLAGS_ENUM
 };
 
 
-
-
 // src: PDB 1.10.155 (member, QFlag and SetFlag with their parameters; the size, 0x20). QFlag and SetFlag as the game's
 // own copies show them (0x1400b3ab0, 0x1400b5e30).
 class ExtraFlags : public BSExtraData
@@ -1944,7 +1937,6 @@ public:
 	uint8_t type;			// +0x12
 	uint8_t ucPad;			// +0x13
 };
-
 
 
 class BSAutoReadLock
@@ -2892,7 +2884,6 @@ extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
 
-
 class TESWorldSpace;
 class TESObjectCELL;
 
@@ -3179,8 +3170,6 @@ public:
 };
 
 
-
-
 class BaseExtraList {
 public:
     BSExtraData* UnlinkExtra(uint8_t aeType) throw();
@@ -3347,8 +3336,6 @@ void ExtraDataList::AddKeywordOverride(const BGSKeyword& arKeyword, bool aKeywor
 namespace ns_ExtraDataList_RemoveKeywordOverride {
 
 
-
-
 // src: RTTI
 class BSExtraData {
 public:
@@ -3513,8 +3500,6 @@ bool ExtraDataList::GetKeywordOverride(const BGSKeyword& arKeyword, bool& arKeyw
 // @f4 0x140089c70
 namespace ns_ExtraDataList_ApplyKeywordOverrides_bool {
 class BGSKeyword;
-
-
 
 
 // One entry of an extra data list: a singly linked list node with a type byte.
@@ -3767,7 +3752,6 @@ inline MemoryManager& MemoryManager::Instance()
     }
     return MemoryManager_Instance_cbuffer;
 }
-
 
 
 // Reference-count policy of BSTSmartPointer.  src: PC_PDB_2019
@@ -4037,7 +4021,6 @@ public:
 
     uint32_t uiHandle;
 };
-
 
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
@@ -4319,7 +4302,6 @@ public:
 };
 
 
-
 class NiTransform {
 public:
     NiTransform() : m_fScale(1.0f) {}
@@ -4390,7 +4372,6 @@ void ExtraDataList::SetAttachNodeInitialTransform(const NiTransform& arTrans)
 // @f4 0x14008cdf0
 namespace ns_ExtraDataList_RemoveDroppedItem {
 extern __declspec(thread) uint32_t etMemContextS;
-
 
 
 struct BSHandleRefObject {
@@ -4537,7 +4518,6 @@ public:
     bool operator==(const BSPointerHandle& arOther) const { return kHandle.uiHandle == arOther.kHandle.uiHandle; }
     Handle kHandle;
 };
-
 
 
 template<class T, class Manager>
@@ -5228,7 +5208,6 @@ class BSMultiBound : public NiObject
 };
 
 
-
 // src: PDB 1.10.155 (member)
 class ExtraMultiBound : public BSExtraData
 {
@@ -5268,7 +5247,6 @@ class BSOcclusionPlane : public BSOcclusionShape
 class BSPortal : public BSOcclusionPlane
 {
 };
-
 
 
 // src: PDB 1.10.155 (member)
@@ -5375,7 +5353,6 @@ class BSPointerHandle
 public:
     Handle kHandle;
 };
-
 
 
 class TESObjectREFR;
@@ -6189,9 +6166,6 @@ enum EXTRA_DATA_TYPE
 };
 
 
-
-
-
 // src: PDB 1.10.155 (member, GetCanBeUsedBy; the size, 0x20)
 class ExtraPatrolRefInUseData : public BSExtraData
 {
@@ -6332,9 +6306,6 @@ void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
 namespace ns_ExtraDataList_GetCell3D {
 
 
-
-
-
 // src: PDB 1.10.155 (member)
 class ExtraCell3D : public BSExtraData
 {
@@ -6457,7 +6428,6 @@ class CellHfCollision : public NiRefObject
 };
 
 
-
 // src: PDB 1.10.155 (members)
 class ExtraHavok : public BSExtraData
 {
@@ -6493,7 +6463,6 @@ class bhkWorld : public NiObject
 class CellHfCollision : public NiRefObject
 {
 };
-
 
 
 // src: PDB 1.10.155 (members)
@@ -7552,9 +7521,6 @@ enum EXTRA_DATA_TYPE
 {
     EXTRA_GUARDED_REF_DATA = 0x78
 };
-
-
-
 
 
 // src: PDB 1.10.155 (methods; the guard array's bytes stand unread here; the size, 0x30)
@@ -8683,6 +8649,7 @@ struct ExtraDataList {
     uint8_t field_00[8];
     uint8_t table[0x18];
     uint8_t lock[0x10];
+    void SetBendableSplineInfo(const float* scale, const float* radius, const float* position, const uint8_t* mode);
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -8711,9 +8678,9 @@ struct ProbeData {
     ~ProbeData() { data.vtable = &BSExtraData_vftable; }
 };
 
-void ExtraDataList_SetBendableSplineInfo(ExtraDataList* owner, const float* scale, const float* radius, const float* position, const uint8_t* mode)
+void ExtraDataList::SetBendableSplineInfo(const float* scale, const float* radius, const float* position, const uint8_t* mode)
 {
-    ExtraBendableSplineParams* data = ExtraDataList_GetExtraData(owner, 0xB4);
+    ExtraBendableSplineParams* data = ExtraDataList_GetExtraData(this, 0xB4);
     if (!data) {
         ProbeData probe;
         if (scale) probe.data.Data_fThickness = *scale;
@@ -8728,7 +8695,7 @@ void ExtraDataList_SetBendableSplineInfo(ExtraDataList* owner, const float* scal
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
             data = memory ? ExtraBendableSplineParams_ctor(memory) : 0;
-            ExtraDataList_AddExtra(owner, data);
+            ExtraDataList_AddExtra(this, data);
         }
     }
     if (data) {
@@ -8741,9 +8708,9 @@ void ExtraDataList_SetBendableSplineInfo(ExtraDataList* owner, const float* scal
         }
         if (mode) data->Data_bEndDetached = *mode;
         if (ExtraBendableSplineParams_IsDefault(data)) {
-            AutoLock guard(owner->lock);
+            AutoLock guard(lock);
             if (data) {
-                Notified* notified = BaseExtraList_UnlinkExtra(owner->table, data->cEtype);
+                Notified* notified = BaseExtraList_UnlinkExtra(table, data->cEtype);
                 if (notified) notified->Notify(1);
             }
         }
@@ -9214,10 +9181,6 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
 };
-
-
-
-
 
 
 class BSActiveGraphIfInactiveEvent;
@@ -9973,7 +9936,6 @@ class BSPointerHandle
 public:
     Handle m_handle;
 };
-
 
 
 // src: PC_PDB_2019 (NiPointer<TESObjectREFR>)

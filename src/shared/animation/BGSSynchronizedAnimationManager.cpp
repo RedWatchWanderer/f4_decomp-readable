@@ -752,7 +752,6 @@ struct CharacterData
 };
 
 
-
 // src: PDB 1.10.155 (class, bases, members, size 0xc0, SwitchPlayerPerspective)
 class BGSSynchronizedAnimationInstance : public BSIntrusiveRefCounted, public BSTEventSink<BSTransformDeltaEvent>
 {
@@ -907,16 +906,17 @@ struct BGSSynchronizedAnimationInstance {
     uint32_t CurSceneCharactersA_iAllocSize;
     char pad1c[4];
     uint32_t CurSceneCharactersA_iSize;
+    bool IsActorFlaggedforEarlyExit(LocalTESObjectREFR* arActor);
 };
 
 // Finds the record of arActor and returns its early-exit flag; false if absent.
-bool BGSSynchronizedAnimationInstance_IsActorFlaggedforEarlyExit(BGSSynchronizedAnimationInstance* self, LocalTESObjectREFR* arActor)
+bool BGSSynchronizedAnimationInstance::IsActorFlaggedforEarlyExit(LocalTESObjectREFR* arActor)
 {
     SyncActor* last = 0;
     SyncActor* it = 0;
-    uint32_t count = self->CurSceneCharactersA_iSize;
+    uint32_t count = CurSceneCharactersA_iSize;
     if (count) {
-        it = self->CurSceneCharactersA_pBuffer;
+        it = CurSceneCharactersA_pBuffer;
         last = it + count;
     }
     bool result = false;
@@ -1185,8 +1185,6 @@ class AnimationDataSetupEvent;
 class AnimationDataCleanupEvent;
 
 
-
-
 // src: PC_PDB_2019, manager layout
 class BGSSynchronizedAnimationManager :
     public BSTEventSink<AnimationDataSetupEvent>,
@@ -1413,8 +1411,6 @@ void BGSSynchronizedAnimationManager::Revert()
 // @f4 0x1408123b0
 namespace ns_BGSSynchronizedAnimationManager_SceneEventData_ctor_NiTransform {
 void BSFixedString_ctor_2(BSFixedString* result, const BSFixedString& source);
-
-
 
 
 namespace BGSSynchronizedAnimationManager

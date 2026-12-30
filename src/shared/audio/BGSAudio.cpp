@@ -670,7 +670,6 @@ template <class Key>
 struct BSTScatterTableDefaultHashPolicy {};
 
 
-
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int Shift>
 struct BSTScatterTableTraits {
     typedef Key key_type;
@@ -3186,6 +3185,7 @@ struct KeywordStringSearchNode {
     BSTArrayBase base;                // 10
     char unk14[0xc];
     void* cursor;                     // 20
+    void ClearAllChildren();
 };
 
 // src: reasoned name. What the item destructor is told (an empty functor).
@@ -3197,13 +3197,13 @@ void BSTArray_ForEach_KeywordStringSearchNode(KeywordStringSearchNode* array, De
 
 // src: reasoned name (BSTArray<T>::clear with the block freed, one instance of the template). Destroys the items and
 // frees the block, emptying the array.
-void KeywordStringSearchNode_ClearAllChildren(KeywordStringSearchNode* array)
+void KeywordStringSearchNode::ClearAllChildren()
 {
     DestroyItemsTag tag;
-    BSTArray_ForEach_KeywordStringSearchNode(array, &tag);
-    if (array->allocator.data) {
-        array->allocator.Deallocate();
-        array->base.size = 0;
+    BSTArray_ForEach_KeywordStringSearchNode(this, &tag);
+    if (allocator.data) {
+        allocator.Deallocate();
+        base.size = 0;
     }
 }
 }   // namespace ns_KeywordStringSearchNode_ClearAllChildren

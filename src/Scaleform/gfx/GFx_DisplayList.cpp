@@ -694,13 +694,14 @@ struct DisplayList
     uint8_t pad0[0x28];
     unsigned short m28; // +0x28
     unsigned char m2a; // +0x2a
+    void AddEntryAtIndex(void* apArg2, void* apArg3, DisplayObjectBase* apArg4);
 };
 
 void Scaleform_RefCountNTSImpl_Release(void*);
 void Scaleform_ArrayBase_InsertAt_DisplayList(DisplayList*, void*, void*, DisplayObjectBase*);
 void Scaleform_GFx_DisplayList_InsertIntoRenderTree(void*, void*, void*);
 
-void Scaleform_GFx_DisplayList_AddEntryAtIndex(DisplayList* apArg1, void* apArg2, void* apArg3, DisplayObjectBase* apArg4)
+void DisplayList::AddEntryAtIndex(void* apArg2, void* apArg3, DisplayObjectBase* apArg4)
 {
     StackObj20 tmp;
     tmp.m8 = -1;
@@ -709,12 +710,12 @@ void Scaleform_GFx_DisplayList_AddEntryAtIndex(DisplayList* apArg1, void* apArg2
     {
         ++apArg4->m8;
     }
-    ++apArg1->m28;
-    Scaleform_ArrayBase_InsertAt_DisplayList(apArg1, apArg3, &tmp, apArg4);
-    Scaleform_GFx_DisplayList_InsertIntoRenderTree(apArg1, apArg2, apArg3);
-    if ((apArg1->m2a & 2) != 0)
+    ++m28;
+    Scaleform_ArrayBase_InsertAt_DisplayList(this, apArg3, &tmp, apArg4);
+    Scaleform_GFx_DisplayList_InsertIntoRenderTree(this, apArg2, apArg3);
+    if ((m2a & 2) != 0)
     {
-        apArg1->m2a = apArg1->m2a | 1;
+        m2a = m2a | 1;
     }
     if (apArg4 != 0)
     {

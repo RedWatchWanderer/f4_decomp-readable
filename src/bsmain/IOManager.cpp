@@ -1975,12 +1975,13 @@ struct EntryArray_IOManager_OnTaskLoopExit : BSTArrayHeapAllocator, BSTArrayBase
 struct IOManager {
     uint8_t unk0000[0x1380];
     EntryArray_IOManager_OnTaskLoopExit ResourceDBA;  // +0x1380
+    void OnTaskLoopExit();
 };
 
-void IOManager_OnTaskLoopExit(IOManager* owner)
+void IOManager::OnTaskLoopExit()
 {
-    EntryIterator_IOManager_OnTaskLoopExit it = owner->ResourceDBA.begin();
-    EntryIterator_IOManager_OnTaskLoopExit last = owner->ResourceDBA.end();
+    EntryIterator_IOManager_OnTaskLoopExit it = ResourceDBA.begin();
+    EntryIterator_IOManager_OnTaskLoopExit last = ResourceDBA.end();
     for (; it != last; ++it) {
         void* target = it->target;
         for (uint32_t i = 0; i < 8; ++i) {

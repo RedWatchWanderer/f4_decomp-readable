@@ -208,12 +208,13 @@ struct SortData
     unsigned short* usRenderOrderA_pBuffer;      // 0x18
     char pad0020[0x18];           // 0x20
     float* fDepthA_pBuffer;                // 0x38
+    void QuickSort(int begin, int end);
 };
 
 // One partition of [begin, end] around the value of the first index, then the same again on the
 // nearer half; the further half is left to this function's own loop, so only the smaller side is
 // ever short of a stack frame.
-void NiParticlesData_SortData_QuickSort(SortData* sorter, int begin, int end)
+void SortData::QuickSort(int begin, int end)
 {
     int left = begin;
     int right = end;
@@ -222,14 +223,14 @@ void NiParticlesData_SortData_QuickSort(SortData* sorter, int begin, int end)
     {
         int lo = left;
         int hi = right;
-        unsigned short pivot = sorter->usRenderOrderA_pBuffer[(unsigned int)left];
-        float pivotValue = sorter->fDepthA_pBuffer[pivot];
+        unsigned short pivot = usRenderOrderA_pBuffer[(unsigned int)left];
+        float pivotValue = fDepthA_pBuffer[pivot];
 
         while (left < right)
         {
             // Everything from here to the end of the step works through the index array as one
             // value: the scan that finds the element to move, and the placement it makes.
-            while (pivotValue >= sorter->fDepthA_pBuffer[sorter->usRenderOrderA_pBuffer[(unsigned int)right]] &&
+            while (pivotValue >= fDepthA_pBuffer[usRenderOrderA_pBuffer[(unsigned int)right]] &&
                    left < right)
             {
                 --right;
@@ -237,14 +238,14 @@ void NiParticlesData_SortData_QuickSort(SortData* sorter, int begin, int end)
 
             if (left != right)
             {
-                unsigned short* slots = sorter->usRenderOrderA_pBuffer;
+                unsigned short* slots = usRenderOrderA_pBuffer;
                 slots[(unsigned int)left] = slots[(unsigned int)right];
                 ++left;
             }
 
-            unsigned short* slots = sorter->usRenderOrderA_pBuffer;
+            unsigned short* slots = usRenderOrderA_pBuffer;
 
-            while (pivotValue <= sorter->fDepthA_pBuffer[slots[(unsigned int)left]] && left < right)
+            while (pivotValue <= fDepthA_pBuffer[slots[(unsigned int)left]] && left < right)
             {
                 ++left;
             }
@@ -257,11 +258,11 @@ void NiParticlesData_SortData_QuickSort(SortData* sorter, int begin, int end)
         }
 
         right = hi;
-        sorter->usRenderOrderA_pBuffer[(unsigned int)left] = pivot;
+        usRenderOrderA_pBuffer[(unsigned int)left] = pivot;
 
         if (lo < left)
         {
-            NiParticlesData_SortData_QuickSort(sorter, lo, left - 1);
+            QuickSort(lo, left - 1);
         }
 
         if (hi <= left)

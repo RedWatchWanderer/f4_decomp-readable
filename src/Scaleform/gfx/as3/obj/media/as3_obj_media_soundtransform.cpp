@@ -4829,12 +4829,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
+    void bytesLoadedGet() const;
+};
 extern const char str_The_method_Sound_bytesLoadedGet_is_not_i[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet(const Sound* binding)
+void Sound::bytesLoadedGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_Sound_bytesLoadedGet_is_not_i);
+    runtime->services->log->Write(2, str_The_method_Sound_bytesLoadedGet_is_not_i);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesLoadedGet
 
@@ -4847,12 +4849,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
+    void bytesTotalGet() const;
+};
 extern const char str_The_method_Sound_bytesTotalGet_is_not_im[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet(const Sound* binding)
+void Sound::bytesTotalGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_Sound_bytesTotalGet_is_not_im);
+    runtime->services->log->Write(2, str_The_method_Sound_bytesTotalGet_is_not_im);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_bytesTotalGet
 
@@ -4865,12 +4869,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
+    void close() const;
+};
 extern const char str_The_method_Sound_close_is_not_implemente[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_close(const Sound* binding)
+void Sound::close() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_Sound_close_is_not_implemente);
+    runtime->services->log->Write(2, str_The_method_Sound_close_is_not_implemente);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_close
 
@@ -4883,12 +4889,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
+    void id3Get() const;
+};
 extern const char str_The_method_Sound_id3Get_is_not_implement[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr(const Sound* binding)
+void Sound::id3Get() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_Sound_id3Get_is_not_implement);
+    runtime->services->log->Write(2, str_The_method_Sound_id3Get_is_not_implement);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_id3Get_SPtr
 
@@ -4901,12 +4909,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
+    void isBufferingGet() const;
+};
 extern const char str_The_method_Sound_isBufferingGet_is_not_i[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet(const Sound* binding)
+void Sound::isBufferingGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_Sound_isBufferingGet_is_not_i);
+    runtime->services->log->Write(2, str_The_method_Sound_isBufferingGet_is_not_i);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_isBufferingGet
 
@@ -4919,12 +4929,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
+    void leftPeakGet() const;
+};
 extern const char str_The_method_SoundChannel_leftPeakGet_is_n[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet(const SoundChannel* binding)
+void SoundChannel::leftPeakGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundChannel_leftPeakGet_is_n);
+    runtime->services->log->Write(2, str_The_method_SoundChannel_leftPeakGet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_leftPeakGet
 
@@ -4937,12 +4949,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void leftToLeftGet() const;
+};
 extern const char str_The_method_SoundTransform_leftToLeftGet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet(const SoundTransform* binding)
+void SoundTransform::leftToLeftGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_leftToLeftGet);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_leftToLeftGet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftGet
 
@@ -4955,12 +4969,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void leftToLeftSet() const;
+};
 extern const char str_The_method_SoundTransform_leftToLeftSet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet(const SoundTransform* binding)
+void SoundTransform::leftToLeftSet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_leftToLeftSet);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_leftToLeftSet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToLeftSet
 
@@ -4973,12 +4989,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void leftToRightGet() const;
+};
 extern const char str_The_method_SoundTransform_leftToRightGet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet(const SoundTransform* binding)
+void SoundTransform::leftToRightGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_leftToRightGet);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_leftToRightGet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightGet
 
@@ -4991,12 +5009,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void leftToRightSet() const;
+};
 extern const char str_The_method_SoundTransform_leftToRightSet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet(const SoundTransform* binding)
+void SoundTransform::leftToRightSet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_leftToRightSet);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_leftToRightSet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_leftToRightSet
 
@@ -5009,12 +5029,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
+    void lengthGet() const;
+};
 extern const char str_The_method_Sound_lengthGet_is_not_implem[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet(const Sound* binding)
+void Sound::lengthGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_Sound_lengthGet_is_not_implem);
+    runtime->services->log->Write(2, str_The_method_Sound_lengthGet_is_not_implem);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_lengthGet
 
@@ -5027,12 +5049,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
+    void load() const;
+};
 extern const char str_The_method_Sound_load_is_not_implemented[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_load(const Sound* binding)
+void Sound::load() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_Sound_load_is_not_implemented);
+    runtime->services->log->Write(2, str_The_method_Sound_load_is_not_implemented);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_load
 
@@ -5045,12 +5069,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void panGet() const;
+};
 extern const char str_The_method_SoundTransform_panGet_is_not[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet(const SoundTransform* binding)
+void SoundTransform::panGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_panGet_is_not);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_panGet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panGet
 
@@ -5063,12 +5089,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void panSet() const;
+};
 extern const char str_The_method_SoundTransform_panSet_is_not[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet(const SoundTransform* binding)
+void SoundTransform::panSet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_panSet_is_not);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_panSet_is_not);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_panSet
 
@@ -5081,12 +5109,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
+    void play() const;
+};
 extern const char str_The_method_Sound_play_is_not_implemented[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_play(const Sound* binding)
+void Sound::play() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_Sound_play_is_not_implemented);
+    runtime->services->log->Write(2, str_The_method_Sound_play_is_not_implemented);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_play
 
@@ -5099,12 +5129,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
+    void positionGet() const;
+};
 extern const char str_The_method_SoundChannel_positionGet_is_n[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet(const SoundChannel* binding)
+void SoundChannel::positionGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundChannel_positionGet_is_n);
+    runtime->services->log->Write(2, str_The_method_SoundChannel_positionGet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_positionGet
 
@@ -5117,12 +5149,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
+    void rightPeakGet() const;
+};
 extern const char str_The_method_SoundChannel_rightPeakGet_is[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet(const SoundChannel* binding)
+void SoundChannel::rightPeakGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundChannel_rightPeakGet_is);
+    runtime->services->log->Write(2, str_The_method_SoundChannel_rightPeakGet_is);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_rightPeakGet
 
@@ -5135,12 +5169,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void rightToLeftGet() const;
+};
 extern const char str_The_method_SoundTransform_rightToLeftGet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet(const SoundTransform* binding)
+void SoundTransform::rightToLeftGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_rightToLeftGet);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_rightToLeftGet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftGet
 
@@ -5153,12 +5189,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void rightToLeftSet() const;
+};
 extern const char str_The_method_SoundTransform_rightToLeftSet[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet(const SoundTransform* binding)
+void SoundTransform::rightToLeftSet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_rightToLeftSet);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_rightToLeftSet);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToLeftSet
 
@@ -5171,12 +5209,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void rightToRightGet() const;
+};
 extern const char str_The_method_SoundTransform_rightToRightGe[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet(const SoundTransform* binding)
+void SoundTransform::rightToRightGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_rightToRightGe);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_rightToRightGe);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightGet
 
@@ -5189,12 +5229,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void rightToRightSet() const;
+};
 extern const char str_The_method_SoundTransform_rightToRightSe[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet(const SoundTransform* binding)
+void SoundTransform::rightToRightSet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_rightToRightSe);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_rightToRightSe);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_rightToRightSet
 
@@ -5255,12 +5297,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
+    void soundTransformGet() const;
+};
 extern const char str_The_method_SoundChannel_soundTransformGe[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_SPtr(const SoundChannel* binding)
+void SoundChannel::soundTransformGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundChannel_soundTransformGe);
+    runtime->services->log->Write(2, str_The_method_SoundChannel_soundTransformGe);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformGet_SPtr
 
@@ -5273,12 +5317,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
+    void soundTransformSet() const;
+};
 extern const char str_The_method_SoundChannel_soundTransformSe[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet(const SoundChannel* binding)
+void SoundChannel::soundTransformSet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundChannel_soundTransformSe);
+    runtime->services->log->Write(2, str_The_method_SoundChannel_soundTransformSe);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_soundTransformSet
 
@@ -5291,12 +5337,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundChannel { unsigned char unknown[0x28]; Runtime* runtime;
+    void stop() const;
+};
 extern const char str_The_method_SoundChannel_stop_is_not_impl[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop(const SoundChannel* binding)
+void SoundChannel::stop() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundChannel_stop_is_not_impl);
+    runtime->services->log->Write(2, str_The_method_SoundChannel_stop_is_not_impl);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundChannel_stop
 
@@ -5309,12 +5357,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct Sound { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct Sound { unsigned char unknown[0x28]; Runtime* runtime;
+    void urlGet() const;
+};
 extern const char str_The_method_Sound_urlGet_is_not_implement[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet(const Sound* binding)
+void Sound::urlGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_Sound_urlGet_is_not_implement);
+    runtime->services->log->Write(2, str_The_method_Sound_urlGet_is_not_implement);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_Sound_urlGet
 
@@ -5327,12 +5377,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void volumeGet() const;
+};
 extern const char str_The_method_SoundTransform_volumeGet_is_n[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet(const SoundTransform* binding)
+void SoundTransform::volumeGet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_volumeGet_is_n);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_volumeGet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeGet
 
@@ -5345,12 +5397,14 @@ struct Log
 };
 struct Services { unsigned char unknown[0x20]; Log* log; };
 struct Runtime { unsigned char unknown[0x80]; Services* services; };
-struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime; };
+    struct SoundTransform { unsigned char unknown[0x28]; Runtime* runtime;
+    void volumeSet() const;
+};
 extern const char str_The_method_SoundTransform_volumeSet_is_n[];
 
-void Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet(const SoundTransform* binding)
+void SoundTransform::volumeSet() const
 {
-    binding->runtime->services->log->Write(2, str_The_method_SoundTransform_volumeSet_is_n);
+    runtime->services->log->Write(2, str_The_method_SoundTransform_volumeSet_is_n);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_media_SoundTransform_volumeSet
 

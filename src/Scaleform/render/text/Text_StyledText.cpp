@@ -6683,6 +6683,8 @@ public:
 
 class StyledText {
     char reserved[72];
+public:
+    StyledText* CopyStyledText(uint64_t startPos, uint64_t endPos) const;
 };
 
 extern "C" {
@@ -6691,12 +6693,12 @@ void* Scaleform_Render_Text_StyledText_ctor(void* memory, Allocator* allocator);
 void Scaleform_Render_Text_StyledText_CopyStyledText_2(const StyledText* self, StyledText* copy, uint64_t startPos, uint64_t endPos);
 }
 
-StyledText* Scaleform_Render_Text_StyledText_CopyStyledText(const StyledText* self, uint64_t startPos, uint64_t endPos)
+StyledText*StyledText::CopyStyledText(uint64_t startPos, uint64_t endPos) const
 {
-    Allocator* allocator = Scaleform_Render_Text_StyledText_GetAllocator(self);
+    Allocator* allocator = Scaleform_Render_Text_StyledText_GetAllocator(this);
     void* memory = allocator->heap->Alloc(0x48, 0);
     StyledText* copy = memory ? static_cast<StyledText*>(Scaleform_Render_Text_StyledText_ctor(memory, allocator)) : 0;
-    Scaleform_Render_Text_StyledText_CopyStyledText_2(self, copy, startPos, endPos);
+    Scaleform_Render_Text_StyledText_CopyStyledText_2(this, copy, startPos, endPos);
     return copy;
 }
 }   // namespace ns_Scaleform_Render_Text_StyledText_CopyStyledText
@@ -7084,32 +7086,33 @@ struct TextBuffer {
     wchar_t* pText;              // src: PDB 1.10.155
     unsigned __int64 Size;       // src: PDB 1.10.155
     unsigned __int64 Allocated;  // src: PDB 1.10.155
+    wchar_t* CreatePosition(Allocator* allocator, unsigned __int64 pos, unsigned __int64 length);
 };
 
 extern unsigned __int64 Scaleform_Memory_pGlobalHeap;
 void memmove_2(unsigned __int64, unsigned __int64, unsigned __int64);
 
 // Scaleform::Render::Text::Paragraph::TextBuffer::CreatePosition  // src: PC_PDB_2019 0x14227a350
-wchar_t* Scaleform_Render_Text_Paragraph_TextBuffer_CreatePosition(TextBuffer* buffer, Allocator* allocator, unsigned __int64 pos, unsigned __int64 length)
+wchar_t*TextBuffer::CreatePosition(Allocator* allocator, unsigned __int64 pos, unsigned __int64 length)
 {
-    unsigned __int64 size = buffer->Size;
+    unsigned __int64 size = Size;
     unsigned __int64 newEnd = size + length;
-    if (buffer->Allocated < newEnd)
+    if (Allocated < newEnd)
     {
-        wchar_t* oldText = buffer->pText;
+        wchar_t* oldText = pText;
         void* newText;
         if (oldText == nullptr)
             newText = allocator->pHeap->Alloc(newEnd * 2, 0);
         else
             newText = ((Heap*)Scaleform_Memory_pGlobalHeap)->Realloc(oldText, newEnd * 2);
-        buffer->pText = (wchar_t*)newText;
-        buffer->Allocated = buffer->Size + length;
+        pText = (wchar_t*)newText;
+        Allocated = Size + length;
     }
-    unsigned __int64 remaining = buffer->Size - pos;
+    unsigned __int64 remaining = Size - pos;
     if (remaining != 0)
-        memmove_2((unsigned __int64)(buffer->pText + pos + length), (unsigned __int64)(buffer->pText + pos), remaining * 2);
-    wchar_t* text = buffer->pText;
-    buffer->Size += length;
+        memmove_2((unsigned __int64)(pText + pos + length), (unsigned __int64)(pText + pos), remaining * 2);
+    wchar_t* text = pText;
+    Size += length;
     return text + pos;
 }
 }   // namespace ns_Scaleform_Render_Text_Paragraph_TextBuffer_CreatePosition
@@ -7825,12 +7828,13 @@ struct StyledText
 {
     uint8_t unknown000[0x18];
     Scaleform_Render_Text_StyledText_GetLastParagraph_Array array;
+    uint64_t GetLastParagraph();
 };
 
-uint64_t Scaleform_Render_Text_StyledText_GetLastParagraph(StyledText* object)
+uint64_t StyledText::GetLastParagraph()
 {
-    int64_t index = object->array.count - 1;
-    Scaleform_Render_Text_StyledText_GetLastParagraph_Array* array = &object->array;
+    int64_t index = this->array.count - 1;
+    Scaleform_Render_Text_StyledText_GetLastParagraph_Array* array = &this->array;
     if (array != nullptr && index >= 0 && index < (int32_t)array->count)
         return array->entries[index].value;
     return 0;

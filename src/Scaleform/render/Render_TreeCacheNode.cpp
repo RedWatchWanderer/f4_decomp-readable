@@ -2883,40 +2883,41 @@ struct TreeCacheNode
     uint64_t unk40;
     uint16_t unk48;
     uint16_t flags;
+    void RemoveFromParent();
 };
 
-void Scaleform_Render_TreeCacheNode_RemoveFromParent(TreeCacheNode* node)
+void TreeCacheNode::RemoveFromParent()
 {
-    TreeCacheNode* prev = node->prev;
+    TreeCacheNode* prev = this->prev;
     if (prev != 0)
     {
-        prev->pNext = node->pNext;
-        node->pNext->prev = node->prev;
-        node->prev = (TreeCacheNode*)-1;
-        node->pNext = (TreeCacheNode*)-1;
+        prev->pNext = pNext;
+        pNext->prev = this->prev;
+        this->prev = (TreeCacheNode*)-1;
+        pNext = (TreeCacheNode*)-1;
     }
     else
     {
-        TreeCacheNode* owner = node->owner;
+        TreeCacheNode* owner = this->owner;
         if (owner != 0)
         {
             owner->unk40 = 0;
             owner->flags &= 0xffef;
-            node->flags &= 0xffdf;
+            flags &= 0xffdf;
         }
     }
 
-    node->prev = 0;
-    node->pNext = 0;
-    node->owner = 0;
-    node->unk48 = 0;
+    this->prev = 0;
+    pNext = 0;
+    this->owner = 0;
+    unk48 = 0;
 
-    if (node->flags & 0x40)
-        node->unk28(0);
-    if (node->flags & 0x80)
-        node->unk30(0);
+    if (flags & 0x40)
+        unk28(0);
+    if (flags & 0x80)
+        unk30(0);
 
-    node->unk18();
+    unk18();
 }
 }   // namespace ns_Scaleform_Render_TreeCacheNode_RemoveFromParent
 

@@ -374,6 +374,7 @@ struct BSPathSmootherPOVSearch
     BSPathSmootherPOV* pStartPov; // +0x2e8
     uint8_t pad2f0[0x8];
     IPathSmootherTracker* pTracker; // +0x2f8
+    void AddStartPOV();
 };
 
 struct BSPathSmootherPOV
@@ -400,7 +401,7 @@ void* MemoryManager_GetThreadScrapHeap(void*);
 void* MemoryManager_UpdateInitState(void*, void*);
 Object* ScrapHeap_Allocate(void*, int, int);
 
-void BSPathSmootherPOVSearch_AddStartPOV(BSPathSmootherPOVSearch* apArg1)
+void BSPathSmootherPOVSearch::AddStartPOV()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -424,16 +425,16 @@ void BSPathSmootherPOVSearch_AddStartPOV(BSPathSmootherPOVSearch* apArg1)
     {
         value4 = 0;
     }
-    apArg1->pStartPov = (BSPathSmootherPOV*)value4;
+    pStartPov = (BSPathSmootherPOV*)value4;
     value4->m0 = 2;
-    BSPathSmootherPOV* value5 = apArg1->pStartPov;
-    apArg1->pStartPov->SphereData_Center_x = apArg1->StartTriLocation_Location_x;
-    value5->SphereData_Center_y = apArg1->StartTriLocation_Location_y;
-    value5->SphereData_Center_z = apArg1->StartTriLocation_Location_z;
-    apArg1->pStartPov->SphereData_fRadius = 0;
-    if (apArg1->pTracker != 0)
+    BSPathSmootherPOV* value5 = pStartPov;
+    pStartPov->SphereData_Center_x = StartTriLocation_Location_x;
+    value5->SphereData_Center_y = StartTriLocation_Location_y;
+    value5->SphereData_Center_z = StartTriLocation_Location_z;
+    pStartPov->SphereData_fRadius = 0;
+    if (pTracker != 0)
     {
-        apArg1->pTracker->AddPOV(&apArg1->pStartPov->SphereData_Center_x); return;
+        pTracker->AddPOV(&pStartPov->SphereData_Center_x); return;
     }
 }
 }   // namespace ns_BSPathSmootherPOVSearch_AddStartPOV
@@ -2277,7 +2278,6 @@ namespace BSPathManagerUtils
 }
 
 
-
 template <class Node, class Link, int N> class AStarSearch
 {
 public:
@@ -3971,7 +3971,6 @@ BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjec
 namespace ns_AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_BuildNodePath {
 
 
-
 template <class N, class L>
 class AStarQueue
 {
@@ -4425,9 +4424,6 @@ struct BSPathSmootherPOVNode
     {
     }
 };
-
-
-
 
 
 template <class TNode, class TLink>

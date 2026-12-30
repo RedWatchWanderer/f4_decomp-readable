@@ -2046,6 +2046,7 @@ struct DynamicIdleDataSingletonHelper
     void* unk38;
     void* DirectoryToFileLookup_pTable;
     void* DataLock;
+    void AddFilesToLookup(ChunkedArray* array);
 };
 
 
@@ -2067,13 +2068,13 @@ struct LockScope
 };
 
 // Passes every entry of the array to the owner while the owner's lock is held.
-void DynamicIdleDataSingletonHelper_AddFilesToLookup(DynamicIdleDataSingletonHelper* owner, ChunkedArray* array)
+void DynamicIdleDataSingletonHelper::AddFilesToLookup(ChunkedArray* array)
 {
     LockScope scope;
-    scope.Enter(&owner->DataLock);
+    scope.Enter(&DataLock);
     for (Cursor it = array->Begin(), end = array->End(); it != end; ++it)
     {
-        DynamicIdleDataSingletonHelper_AddFileToLookup(owner, it.entry);
+        DynamicIdleDataSingletonHelper_AddFileToLookup(this, it.entry);
     }
     scope.Leave();
 }

@@ -152,28 +152,29 @@ struct BSListenSocket
     uint8_t pad10[0x10];
     int SendTimeoutMs;
     int ReceiveTimeoutMs;
+    void Initialize();
 };
 
 extern "C" __declspec(dllimport) void* __stdcall socket(int, int, int);
 extern "C" __declspec(dllimport) void* __stdcall setsockopt(void*, int, int, void*, int);
 extern "C" __declspec(dllimport) void* __stdcall listen(void*, int) throw();
 void BSListenSocket_Bind(BSListenSocket*) throw();
-void BSListenSocket_Initialize(BSListenSocket* apArg1)
+void BSListenSocket::Initialize()
 {
     void* result = socket(1 + 1, 1, 5 + 1);
     {
       int value = 1;
-      apArg1->m8 = result;
+      m8 = result;
       setsockopt(result, 0xffff, 4, &value, 4);
       {
-        value = (&apArg1->ReceiveTimeoutMs)[0];
-        setsockopt((apArg1->m8), 0xffff, 0x1006, &value, 4);
+        value = (&ReceiveTimeoutMs)[0];
+        setsockopt((m8), 0xffff, 0x1006, &value, 4);
       }
-      value = apArg1->SendTimeoutMs;
-      setsockopt(apArg1->m8, 0xffff, 0x1005, &value, 4);
+      value = SendTimeoutMs;
+      setsockopt(m8, 0xffff, 0x1005, &value, 4);
     }
-    BSListenSocket_Bind(apArg1);
-    listen((&apArg1->m8)[0], 1);
+    BSListenSocket_Bind(this);
+    listen((&m8)[0], 1);
 }
 }   // namespace ns_BSListenSocket_Initialize
 

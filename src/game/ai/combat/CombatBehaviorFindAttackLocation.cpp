@@ -366,17 +366,18 @@ struct CombatBehaviorFindLateralAttackLocation {
     NiPointer<NiRefObject> m_first;
     NiPointer<NiRefObject> m_second;
     uint64_t CheckLOSTimer;
+    void LoadGame(BGSLoadFormBuffer* object);
 };
 
 extern NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* object);
 extern void AITimer_LoadGame(void* dest, void* object);
 
 // src: none; placeholder name.
-void CombatBehaviorFindLateralAttackLocation_LoadGame(CombatBehaviorFindLateralAttackLocation* self, BGSLoadFormBuffer* object)
+void CombatBehaviorFindLateralAttackLocation::LoadGame(BGSLoadFormBuffer* object)
 {
-    self->m_first = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
-    self->m_second = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
-    AITimer_LoadGame(&self->CheckLOSTimer, object);
+    m_first = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
+    m_second = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
+    AITimer_LoadGame(&CheckLOSTimer, object);
 }
 }   // namespace ns_CombatBehaviorFindLateralAttackLocation_LoadGame
 
@@ -730,17 +731,18 @@ struct CombatBehaviorFindAttackLocation {
     NiPointer<NiRefObject> m_first;
     NiPointer<NiRefObject> m_second;
     uint64_t CheckLOSTimer;
+    void LoadGame(BGSLoadFormBuffer* object);
 };
 
 extern NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* object);
 extern void AITimer_LoadGame(void* dest, void* object);
 
 // src: none; placeholder name.
-void CombatBehaviorFindAttackLocation_LoadGame(CombatBehaviorFindAttackLocation* self, BGSLoadFormBuffer* object)
+void CombatBehaviorFindAttackLocation::LoadGame(BGSLoadFormBuffer* object)
 {
-    self->m_first = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
-    self->m_second = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
-    AITimer_LoadGame(&self->CheckLOSTimer, object);
+    m_first = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
+    m_second = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(object);
+    AITimer_LoadGame(&CheckLOSTimer, object);
 }
 }   // namespace ns_CombatBehaviorFindAttackLocation_LoadGame
 
@@ -769,6 +771,7 @@ struct CombatBehaviorFindAllyAttackLocation
     CombatPath* spPath;
     float CheckLOSTimer_fStartTime;
     float CheckLOSTimer_fTargetTime;
+    void Update();
 };
 
 extern __declspec(thread) CombatController* CombatBehaviorController_pCurrentThread;
@@ -779,30 +782,30 @@ void CombatBehaviorThread_SetFailed(CombatController* controller, bool enabled);
 void CombatBehaviorThread_Ascend(CombatController* controller);
 bool CombatBehaviorContextFindAttackLocation_CheckTargetVisible();
 
-void CombatBehaviorFindAllyAttackLocation_Update(CombatBehaviorFindAllyAttackLocation* update)
+void CombatBehaviorFindAllyAttackLocation::Update()
 {
-    update->spPath->Update();
-    if (update->spPath->eState == 6)
+    spPath->Update();
+    if (spPath->eState == 6)
     {
         CombatController* controller = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(controller, true);
         return CombatBehaviorThread_Ascend(controller);
     }
 
-    if (update->spPath->ReadState() - 1 > 3)
+    if (spPath->ReadState() - 1 > 3)
     {
         return CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
     }
 
-    if (AITimer_fTimer - update->CheckLOSTimer_fStartTime >= update->CheckLOSTimer_fTargetTime)
+    if (AITimer_fTimer - CheckLOSTimer_fStartTime >= CheckLOSTimer_fTargetTime)
     {
         if (CombatBehaviorContextFindAttackLocation_CheckTargetVisible())
         {
             CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
         }
         const float interval = fCombatFindAttackLocationCheckLOSUpdateTime_uValue_str;
-        update->CheckLOSTimer_fStartTime = AITimer_fTimer;
-        update->CheckLOSTimer_fTargetTime = interval;
+        CheckLOSTimer_fStartTime = AITimer_fTimer;
+        CheckLOSTimer_fTargetTime = interval;
     }
 }
 }   // namespace ns_CombatBehaviorFindAllyAttackLocation_Update
@@ -881,6 +884,7 @@ struct CombatBehaviorFindHoldPositionAttackLocation
     CombatPath* spPath;
     float CheckLOSTimer_fStartTime;
     float CheckLOSTimer_fTargetTime;
+    void Update();
 };
 
 extern __declspec(thread) CombatController* CombatBehaviorController_pCurrentThread;
@@ -892,30 +896,30 @@ void CombatBehaviorThread_Ascend(CombatController* controller);
 bool CombatBehaviorContextFindAttackLocation_CheckTargetVisible();
 
 // CombatBehaviorFindHoldPositionAttackLocation::Update in the 2019 PC symbols; placeholder name kept (this parameter type CombatUpdate* is not a stand-in)
-void CombatBehaviorFindHoldPositionAttackLocation_Update(CombatBehaviorFindHoldPositionAttackLocation* update)
+void CombatBehaviorFindHoldPositionAttackLocation::Update()
 {
-    update->spPath->Update();
-    if (update->spPath->eState == 6)
+    spPath->Update();
+    if (spPath->eState == 6)
     {
         CombatController* controller = CombatBehaviorController_pCurrentThread;
         CombatBehaviorThread_SetFailed(controller, true);
         return CombatBehaviorThread_Ascend(controller);
     }
 
-    if (update->spPath->ReadState() - 1 > 3)
+    if (spPath->ReadState() - 1 > 3)
     {
         return CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
     }
 
-    if (AITimer_fTimer - update->CheckLOSTimer_fStartTime >= update->CheckLOSTimer_fTargetTime)
+    if (AITimer_fTimer - CheckLOSTimer_fStartTime >= CheckLOSTimer_fTargetTime)
     {
         if (CombatBehaviorContextFindAttackLocation_CheckTargetVisible())
         {
             CombatBehaviorThread_Ascend(CombatBehaviorController_pCurrentThread);
         }
         const float interval = fCombatFindAttackLocationCheckLOSUpdateTime_uValue_str;
-        update->CheckLOSTimer_fStartTime = AITimer_fTimer;
-        update->CheckLOSTimer_fTargetTime = interval;
+        CheckLOSTimer_fStartTime = AITimer_fTimer;
+        CheckLOSTimer_fTargetTime = interval;
     }
 }
 }   // namespace ns_CombatBehaviorFindHoldPositionAttackLocation_Update
@@ -10125,14 +10129,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 
-
-
-
-
-
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorFindAttackLocation_2(void* memory);  // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>'s constructor; returns the new object
 
@@ -10163,12 +10159,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class CombatPath;
 
 
-
-
-
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorFindAttackLocation_4(void* memory);  // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>'s constructor; returns the new object
 
@@ -10194,13 +10184,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
-
-
-
-
-
 
 
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
@@ -10233,11 +10216,6 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 class CombatPath;
 
 
-
-
-
-
-
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatPathT_ctor_CombatBehaviorFindAttackLocation_8(void* memory);  // CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindAttackLocation, CombatPathingSearchPolicyStandard>, CombatPathDestinationLocation>'s constructor; returns the new object
 
@@ -10263,9 +10241,6 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // 
 
 extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
-
 
 
 template <class T0, class T1> class CombatPathingRequestGeneric;

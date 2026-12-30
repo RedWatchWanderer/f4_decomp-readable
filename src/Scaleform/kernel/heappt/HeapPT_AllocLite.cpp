@@ -2155,21 +2155,23 @@ public:
 class AllocLite {
 public:
     unsigned long long MinShift;  // 0x00
+public:
+    void visitTree(DualTNode const* root, HeapSegment* seg, MemVisitor* visitor, MemVisitor::Category cat) const;
 };
 
-void Scaleform_HeapPT_AllocLite_visitTree(AllocLite const* self, DualTNode const* root, HeapSegment* seg, MemVisitor* visitor, MemVisitor::Category cat)
+void AllocLite::visitTree(DualTNode const* root, HeapSegment* seg, MemVisitor* visitor, MemVisitor::Category cat) const
 {
     if (!root)
         return;
 
     do {
-        Scaleform_HeapPT_AllocLite_visitTree(self, root->Child[0], seg, visitor, cat);
+        visitTree(root->Child[0], seg, visitor, cat);
 
         DualTNode const* pNode = root;
         do {
             seg->DataSize = pNode->ParentSeg->m_used;
             seg->pData = (unsigned char*)pNode->ParentSeg->m_data;
-            visitor->visit(seg, pNode, pNode->Size << self->MinShift, cat);
+            visitor->visit(seg, pNode, pNode->Size << MinShift, cat);
             pNode = (DualTNode const*)pNode->m_pNext;
         } while (pNode != root);
 

@@ -26843,7 +26843,7 @@
 },
 {
 "address":"0x1412c92d0",
-"symbol":"?GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog@ns_GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog@@YAXPEAUAnimationEventCallback@1@PEAX111@Z",
+"symbol":"?DumpEventInformationToLog@AnimationEventCallback@ns_GameScript_Internal_AnimationEventCallback_DumpEventInformationToLog@@QEAAXPEAX000@Z",
 "size":197
 },
 {
@@ -26863,7 +26863,7 @@
 },
 {
 "address":"0x1412ca670",
-"symbol":"?GameScript_Internal_AnimationCallbacks_RemoveAllEvents@ns_GameScript_Internal_AnimationCallbacks_RemoveAllEvents@@YAXPEAUAnimationCallbacks@1@PEBUObjectSmartPointer@1@@Z",
+"symbol":"?RemoveAllEvents@AnimationCallbacks@ns_GameScript_Internal_AnimationCallbacks_RemoveAllEvents@@QEAAXPEBUObjectSmartPointer@2@@Z",
 "size":130
 },
 {
@@ -29365,7 +29365,7 @@
 },
 {
 "address":"0x1412c9510",
-"symbol":"?GameScript_Internal_CallbackList_ReceivedGraphDead@ns_GameScript_Internal_CallbackList_ReceivedGraphDead@@YAXPEAUCallbackList@1@@Z",
+"symbol":"?ReceivedGraphDead@CallbackList@ns_GameScript_Internal_CallbackList_ReceivedGraphDead@@QEAAXXZ",
 "size":596
 },
 {
@@ -40118,12 +40118,12 @@
 },
 {
 "address":"0x1412ec830",
-"symbol":"?GameScript_HitFilter_PassesFilter@ns_GameScript_HitFilter_PassesFilter@@YA_NPEAUHitFilter@1@PEAX11_N2221@Z",
+"symbol":"?PassesFilter@HitFilter@ns_GameScript_HitFilter_PassesFilter@@QEAA_NPEAX00_N1110@Z",
 "size":425
 },
 {
 "address":"0x1412ec9e0",
-"symbol":"?GameScript_HitFilter_Save@ns_GameScript_HitFilter_Save@@YA_NPEBUHitFilter@1@PEAPEAUSaveContext@1@AEAUBSStorage@1@@Z",
+"symbol":"?Save@HitFilter@ns_GameScript_HitFilter_Save@@QEBA_NPEAPEAUSaveContext@2@AEAUBSStorage@2@@Z",
 "size":556
 },
 {
@@ -40208,7 +40208,7 @@
 },
 {
 "address":"0x1412ee0c0",
-"symbol":"?GameScript_MagicEffectApplyFilterSet_ForceReleaseObject@ns_GameScript_MagicEffectApplyFilterSet_ForceReleaseObject@@YAHPEAUMagicEffectApplyFilterSet@1@_K@Z",
+"symbol":"?ForceReleaseObject@MagicEffectApplyFilterSet@ns_GameScript_MagicEffectApplyFilterSet_ForceReleaseObject@@QEAAH_K@Z",
 "size":230
 },
 {
@@ -46539,7 +46539,7 @@
 },
 {
 "address":"0x141314120",
-"symbol":"?GameScript_Internal_CustomEventRelay_PreSave@ns_GameScript_Internal_CustomEventRelay_PreSave@@YAXPEBUCustomEventRelay@1@PEAUIVMSaveLoadInterface@1@@Z",
+"symbol":"?PreSave@CustomEventRelay@ns_GameScript_Internal_CustomEventRelay_PreSave@@QEBAXPEAUIVMSaveLoadInterface@2@@Z",
 "size":162
 },
 {
@@ -67028,7 +67028,7 @@
 },
 {
 "address":"0x14134c840",
-"symbol":"?GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_Save@ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_Save@@YA_NPEAUWaitingOnQuestStageScripts@1@PEAUBSStorage@1@@Z",
+"symbol":"?Save@WaitingOnQuestStageScripts@ns_GameScript_QuestMgrInternal_WaitingOnQuestStageScripts_Save@@QEAA_NPEAUBSStorage@2@@Z",
 "size":147
 },
 {
@@ -73854,7 +73854,7 @@
 },
 {
 "address":"0x14146ca80",
-"symbol":"?GameScript_TimerEventHandler_Update@ns_GameScript_TimerEventHandler_Update@@YAXPEAUTimerEventHandler@1@PEAI@Z",
+"symbol":"?Update@TimerEventHandler@ns_GameScript_TimerEventHandler_Update@@QEAAXPEAI@Z",
 "size":292
 },
 {
@@ -76696,7 +76696,7 @@
 },
 {
 "address":"0x141475890",
-"symbol":"?GameScript_Internal_StatsEventList_DumpEventInformationToLog@ns_GameScript_Internal_StatsEventList_DumpEventInformationToLog@@YAXPEAUStatsEventList@1@PEAX1111@Z",
+"symbol":"?DumpEventInformationToLog@StatsEventList@ns_GameScript_Internal_StatsEventList_DumpEventInformationToLog@@QEAAXPEAX0000@Z",
 "size":303
 },
 {
@@ -103734,7 +103734,7 @@
 },
 {
 "address":"0x141c0c150",
-"symbol":"?NiControllerManager_CopyMembers@ns_NiControllerManager_CopyMembers@@YAXPEAUNiControllerManager@1@PEAUObject2@1@PEAX@Z",
+"symbol":"?CopyMembers@NiControllerManager@ns_NiControllerManager_CopyMembers@@QEAAXPEAUObject2@2@PEAX@Z",
 "size":274
 },
 {
@@ -105559,7 +105559,7 @@
 },
 {
 "address":"0x141c17690",
-"symbol":"?NiControllerSequence_AttachInterpolators@ns_NiControllerSequence_AttachInterpolators@@YAXPEAUNiControllerSequence@1@D@Z",
+"symbol":"?AttachInterpolators@NiControllerSequence@ns_NiControllerSequence_AttachInterpolators@@QEAAXD@Z",
 "size":153
 },
 {
@@ -105574,7 +105574,7 @@
 },
 {
 "address":"0x141c17d30",
-"symbol":"?NiControllerSequence_VerifyDependencies@ns_NiControllerSequence_VerifyDependencies@@YA_NPEAVNiControllerSequence@1@0@Z",
+"symbol":"?VerifyDependencies@NiControllerSequence@ns_NiControllerSequence_VerifyDependencies@@QEAA_NPEAV12@@Z",
 "size":39
 },
 {
@@ -105769,7 +105769,7 @@
 },
 {
 "address":"0x141c19eb0",
-"symbol":"?NiControllerSequence_IDTag_ClearValues@ns_NiControllerSequence_IDTag_ClearValues@@YAXPEAUIDTag@1@@Z",
+"symbol":"?ClearValues@IDTag@ns_NiControllerSequence_IDTag_ClearValues@@QEAAXXZ",
 "size":184
 },
 {
@@ -105814,12 +105814,12 @@
 },
 {
 "address":"0x141c1a200",
-"symbol":"?NiControllerSequence_IDTag_IsTreadController@ns_NiControllerSequence_IDTag_IsTreadController@@YA_NPEAUIDTag@1@@Z",
+"symbol":"?IsTreadController@IDTag@ns_NiControllerSequence_IDTag_IsTreadController@@QEAA_NXZ",
 "size":79
 },
 {
 "address":"0x141c1a250",
-"symbol":"?NiControllerManager_NotifySequenceActivate@ns_NiControllerManager_NotifySequenceActivate@@YAXPEAUNiControllerManager@1@PEAVNiControllerSequence@1@@Z",
+"symbol":"?NotifySequenceActivate@NiControllerManager@ns_NiControllerManager_NotifySequenceActivate@@QEAAXPEAVNiControllerSequence@2@@Z",
 "size":104
 },
 {
@@ -133276,7 +133276,7 @@
 },
 {
 "address":"0x141c53cb0",
-"symbol":"?NiTCBPosKey_CalculateDVals@ns_NiTCBPosKey_CalculateDVals@@YAXPEAUNiTCBPosKey@1@AEBUNiPoint3@1@1MM@Z",
+"symbol":"?CalculateDVals@NiTCBPosKey@ns_NiTCBPosKey_CalculateDVals@@QEAAXAEBUNiPoint3@2@0MM@Z",
 "size":561
 },
 {
@@ -144384,12 +144384,12 @@
 },
 {
 "address":"0x141bf9a20",
-"symbol":"?NiTriIntersect_PEdgeQFaceIntersect@ns_NiTriIntersect_PEdgeQFaceIntersect@@YAXPEAUNiTriIntersect@1@AEBUNiPoint3@1@1@Z",
+"symbol":"?PEdgeQFaceIntersect@NiTriIntersect@ns_NiTriIntersect_PEdgeQFaceIntersect@@QEAAXAEBUNiPoint3@2@0@Z",
 "size":1574
 },
 {
 "address":"0x141bfa050",
-"symbol":"?NiTriIntersect_PFaceQEdgeIntersect@ns_NiTriIntersect_PFaceQEdgeIntersect@@YAXPEAUNiTriIntersect@1@AEBUNiPoint3@1@1@Z",
+"symbol":"?PFaceQEdgeIntersect@NiTriIntersect@ns_NiTriIntersect_PFaceQEdgeIntersect@@QEAAXAEBUNiPoint3@2@0@Z",
 "size":1580
 },
 {

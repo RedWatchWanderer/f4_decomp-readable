@@ -144,21 +144,22 @@ struct FunctionMessage
     uint8_t unk01[7];
     MemberObject* member;
     QueryObject* query;
+    bool WriteMessage(BSStorage& storage, const Interface& interface) const;
 };
 
-bool BSScript_Internal_FunctionMessage_WriteMessage(const FunctionMessage* function, BSStorage& storage, const Interface& interface)
+bool FunctionMessage::WriteMessage(BSStorage& storage, const Interface& interface) const
 {
-    bool ok = writeValue(&storage, function->firstByte)
-           && writeValue(&storage, function->member->value);
+    bool ok = writeValue(&storage, firstByte)
+           && writeValue(&storage, member->value);
 
-    bool hasQuery = function->query != 0;
+    bool hasQuery = query != 0;
     bool result;
     if (ok)
         result = writeValue(&storage, hasQuery);
     else
         result = false;
     if (hasQuery && result)
-        result = BSScript_Internal_IFuncCallQuery_WriteQuery(function->query, storage, interface);
+        result = BSScript_Internal_IFuncCallQuery_WriteQuery(query, storage, interface);
     return result;
 }
 }   // namespace ns_BSScript_Internal_FunctionMessage_WriteMessage
@@ -2534,7 +2535,6 @@ public:
 private:
     BSSpinLock* lock;
 };
-
 
 
 // src: PC_PDB_2019 0x14024c670

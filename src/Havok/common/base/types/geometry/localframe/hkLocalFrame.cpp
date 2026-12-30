@@ -31,24 +31,25 @@ struct hkLocalFrame {
     virtual void getNearbyFrames();
     virtual void getName();
     virtual hkLocalFrame* getParentFrame();
+    void getTransformToRoot(void* dest);
 };
 
 void hkTransformf_setMul(void* dest, hkTransformf* a, hkTransformf* b);
 
-void hkLocalFrame_getTransformToRoot(hkLocalFrame* object, void* dest)
+void hkLocalFrame::getTransformToRoot(void* dest)
 {
-    if (object->getParentFrame() != 0)
+    if (getParentFrame() != 0)
     {
         __declspec(align(16)) hkTransformf local60;
         __declspec(align(16)) hkTransformf local20;
-        hkLocalFrame* node = object->getParentFrame();
-        hkLocalFrame_getTransformToRoot(node, &local60);
-        object->getLocalTransform(&local20);
+        hkLocalFrame* node = getParentFrame();
+        node->getTransformToRoot(&local60);
+        getLocalTransform(&local20);
         hkTransformf_setMul(dest, &local60, &local20);
     }
     else
     {
-        object->getLocalTransform((hkTransformf*)dest);
+        getLocalTransform((hkTransformf*)dest);
     }
 }
 }   // namespace ns_hkLocalFrame_getTransformToRoot
@@ -109,10 +110,6 @@ void hkLocalFrame::getLocalPosition(hkVector4f& position) const
 // @f4 0x14198b6c0
 namespace ns_hkLocalFrame_getDescendants {
 typedef float hkReal;
-
-
-
-
 
 
 class hkLocalFrameCollector;

@@ -468,13 +468,14 @@ struct MenuControls {
     uint32_t HandlersA_iAllocSize;
     uint32_t unk24;
     BSTArrayBase base;
+    void UnregisterHandler(uint64_t val);
 };
 
-void MenuControls_UnregisterHandler(MenuControls* obj, uint64_t val) {
-    uint32_t size = obj->base.size;
+void MenuControls::UnregisterHandler(uint64_t val) {
+    uint32_t size = base.size;
     int32_t idx = -1;
     for (uint32_t i = 0; i < size && idx == -1; ++i) {
-        if (obj->HandlersA_pBuffer[i] == val) {
+        if (HandlersA_pBuffer[i] == val) {
             idx = (int32_t)i;
         }
     }
@@ -484,8 +485,8 @@ void MenuControls_UnregisterHandler(MenuControls* obj, uint64_t val) {
         if (rem < count) {
             count = rem;
         }
-        obj->base.MoveItems(obj->HandlersA_pBuffer, (uint32_t)idx, size - count, count, sizeof(uint64_t));
-        obj->base.size--;
+        base.MoveItems(HandlersA_pBuffer, (uint32_t)idx, size - count, count, sizeof(uint64_t));
+        base.size--;
     }
 }
 }   // namespace ns_MenuControls_UnregisterHandler

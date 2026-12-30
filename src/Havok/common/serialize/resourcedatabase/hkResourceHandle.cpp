@@ -154,6 +154,7 @@ struct hkResourceContainer
     virtual void getNumResources();
     virtual void findResourceByName();
     virtual hkResourceContainer* getParent();
+    void getPath(void* target);
 };
 
 struct VTable
@@ -175,11 +176,11 @@ extern Dispatch hkContainerTempAllocator_s_alloc;
 
 void hkStringBuf_operator_add_assign(void* target, void* value);
 
-void hkResourceContainer_getPath(hkResourceContainer* node, void* target)
+void hkResourceContainer::getPath(void* target)
 {
-    hkResourceContainer* child = node->getParent();
+    hkResourceContainer* child = getParent();
     if (child != 0)
-        hkResourceContainer_getPath(child, target);
+        child->getPath(target);
 
     Request request;
     request.buffer = &request.data;
@@ -187,7 +188,7 @@ void hkResourceContainer_getPath(hkResourceContainer* node, void* target)
     request.count = 1;
     request.data.unk00[0] = 0;
 
-    void* result = node->getName(&request);
+    void* result = getName(&request);
 
     hkStringBuf_operator_add_assign(target, &str_empty_39);
     hkStringBuf_operator_add_assign(target, result);
@@ -549,7 +550,6 @@ namespace ns_hkMemoryResourceContainer_findContainerByName {
 namespace hkString { int strCmp(const char* string1, const char* string2); }
 
 
-
 class hkResourceContainer
 {
 public:
@@ -654,7 +654,6 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceContainer {
 class hkClass;
 
 
-
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
 struct hkArrayUtil
 {
@@ -679,7 +678,6 @@ namespace ns_hkArrayUtil_destruct_hkRefPtr_hkMemoryResourceHandle {
 
 // src: Havok 2014.1.0 SDK, Common/Base/Object/hkReferencedObject.h and .inl
 class hkClass;
-
 
 
 // src: Havok 2014.1.0 SDK, Common/Base/Container/Array/hkArrayUtil.h and .inl (the class-type overload)
@@ -3002,7 +3000,6 @@ template class hkArray<hkRefPtr<hkMemoryResourceHandle>, hkContainerHeapAllocato
 #pragma push_macro("HK_FORCE_INLINE")
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceContainer_removeAt {
 #define HK_FORCE_INLINE __forceinline
-
 
 
 // src: PC_PDB_2019 (hkMemoryResourceContainer)

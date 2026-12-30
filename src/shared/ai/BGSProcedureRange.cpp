@@ -1042,8 +1042,6 @@ public:
 };
 
 
-
-
 class MovementParameters
 {
 public:
@@ -1612,7 +1610,6 @@ class BSNavmeshWaypoint {
     unsigned int navMeshID;
     unsigned short triangle;
 };
-
 
 
 class BGSProcedureRangeExecState : public IProcedureTreeExecState,
@@ -4500,7 +4497,6 @@ Sea60* BSPointerHandleSmartPointer_ctor_Actor_BGSProcedureRange_2(Sea60* self, v
 
 // @f4 0x14001eac0
 namespace ns_BSTArray_ctor_BGSProcedureRangeExecState_WaypointRecord_uint {
-
 
 
 extern "C" void BSTArrayHeapAllocator_ctor(void*);
@@ -9847,13 +9843,14 @@ struct Actor
     uint32_t flags;
 
     bool SkipExtraDataCheck() const { return (flags >> 1) & 1; }
+    bool IsOnMount() const;
 };
 
-bool Actor_IsOnMount(const Actor* actor)
+bool Actor::IsOnMount() const
 {
-    if (!actor->SkipExtraDataCheck())
+    if (!SkipExtraDataCheck())
     {
-        ExtraDataList* extraData = actor->extraData;
+        ExtraDataList* extraData = this->extraData;
         ExtraDataReadScope scope;
         scope.Enter(reinterpret_cast<BSReadWriteLock*>(
             reinterpret_cast<uintptr_t>(extraData) + offsetof(ExtraDataList, lock)));

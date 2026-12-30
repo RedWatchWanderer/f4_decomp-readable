@@ -228,9 +228,6 @@ namespace ns_hkAlgorithm_quickSortRecursive_hknpNarrowPhaseTask {
 // src: PC_PDB_2019 0x1418fb370
 
 
-
-
-
 struct hknpLinkUniqueId {};
 class hkBlockStreamBase { public: class __declspec(align(16)) Range { public: __m128i m_vec; }; };
 class hknpNarrowPhaseTask { public: struct __declspec(align(16)) ExistingPairsSubTask {
@@ -794,6 +791,7 @@ struct hknpNarrowPhaseWriters
     unsigned char m150; // +0x150
     uint8_t pad151[0x27];
     unsigned char m178; // +0x178
+    void init(const hknpSimulationThreadContext& apArg2, ThreadData* apArg3, ThreadOutput* apArg4, int apArg5);
 };
 
 struct ThreadData
@@ -822,20 +820,20 @@ struct ThreadOutput
 
 void* hkBlockStreamBase_Writer_setToEndOfStream(void*, void*, void*);
 
-void hknpNarrowPhaseWriters_init(hknpNarrowPhaseWriters* apArg1, const hknpSimulationThreadContext& apArg2, ThreadData* apArg3, ThreadOutput* apArg4, int apArg5)
+void hknpNarrowPhaseWriters::init(const hknpSimulationThreadContext& apArg2, ThreadData* apArg3, ThreadOutput* apArg4, int apArg5)
 {
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m100, apArg2.m_tempAllocator, apArg3);
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->ma0, apArg2.m_jacobianAllocator, &apArg3->m100);
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->md0, apArg2.m_jacobianAllocator, &apArg3->m200);
-    hkBlockStreamBase_Writer_setToEndOfStream(apArg1, apArg2.m_heapAllocator, apArg4);
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m28, apArg2.m_heapAllocator, &apArg4->m100);
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m50, apArg2.m_heapAllocator, &apArg4->m200);
-    hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m78, apArg2.m_heapAllocator, &apArg4->m300);
+    hkBlockStreamBase_Writer_setToEndOfStream(&m100, apArg2.m_tempAllocator, apArg3);
+    hkBlockStreamBase_Writer_setToEndOfStream(&ma0, apArg2.m_jacobianAllocator, &apArg3->m100);
+    hkBlockStreamBase_Writer_setToEndOfStream(&md0, apArg2.m_jacobianAllocator, &apArg3->m200);
+    hkBlockStreamBase_Writer_setToEndOfStream(this, apArg2.m_heapAllocator, apArg4);
+    hkBlockStreamBase_Writer_setToEndOfStream(&m28, apArg2.m_heapAllocator, &apArg4->m100);
+    hkBlockStreamBase_Writer_setToEndOfStream(&m50, apArg2.m_heapAllocator, &apArg4->m200);
+    hkBlockStreamBase_Writer_setToEndOfStream(&m78, apArg2.m_heapAllocator, &apArg4->m300);
     if (apArg5 == 1)
     {
-        hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m178, apArg2.m_jacobianAllocator, &apArg4->m600);
-        hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m128, apArg2.m_heapAllocator, &apArg4->m400);
-        hkBlockStreamBase_Writer_setToEndOfStream(&apArg1->m150, apArg2.m_heapAllocator, &apArg4->m500);
+        hkBlockStreamBase_Writer_setToEndOfStream(&m178, apArg2.m_jacobianAllocator, &apArg4->m600);
+        hkBlockStreamBase_Writer_setToEndOfStream(&m128, apArg2.m_heapAllocator, &apArg4->m400);
+        hkBlockStreamBase_Writer_setToEndOfStream(&m150, apArg2.m_heapAllocator, &apArg4->m500);
     }
 }
 }   // namespace ns_hknpNarrowPhaseWriters_init

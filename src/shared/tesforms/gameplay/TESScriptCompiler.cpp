@@ -183,7 +183,6 @@ public:
 };
 
 
-
 // src: PC_PDB_2019 0x1404e74a0
 class ScriptCompileData
 {
@@ -455,14 +454,15 @@ struct ScriptCompileData {
     uint64_t unk40;
     uint64_t unk48;
     NodeList listVariables;
+    void ClearAllVariables();
 };
 
 bool BSSimpleList_ScriptVariable_IsEmpty(NodeList* list);
 void BSSimpleList_ScriptVariable_RemoveAll(Node* node, int a, int b);
 
-void ScriptCompileData_ClearAllVariables(ScriptCompileData* owner)
+void ScriptCompileData::ClearAllVariables()
 {
-    NodeList* list = &owner->listVariables;
+    NodeList* list = &listVariables;
     {
         while (list && !BSSimpleList_ScriptVariable_IsEmpty(list)) {
             ScriptVariable* cur = list->current;
@@ -715,11 +715,6 @@ class TESActorBase : public TESObject
 };
 
 
-
-
-
-
-
 class BGSNote : public TESForm
 {
 };
@@ -728,7 +723,6 @@ class BGSNote : public TESForm
 class TESIdleForm : public TESForm
 {
 };
-
 
 
 class BGSBaseAlias
@@ -2933,6 +2927,7 @@ struct ScriptLineNode {
 struct ScriptCompiler {
     uint8_t pad00[0x78];
     ScriptLineNode lines;
+    int CountIfLines(ScriptCompiler* compiler, const uint32_t* line);
 };
 
 extern const char str_Mismatched_if_else_endif_block_starting[];
@@ -2942,7 +2937,7 @@ void ScriptCompiler_ScriptError(ScriptCompiler* compiler, const char* format, ..
 // Counts the lines after the given one up to the else/elseif/endif that closes its block, skipping nested
 // if blocks (at most 10 deep) and lines of types 0x12-0x14. Reports an error and returns -1 when the block
 // is never closed, nests too deep or meets a mismatched if/else/endif.
-int ScriptCompiler_CountIfLines(ScriptCompiler* unused, ScriptCompiler* compiler, const uint32_t* line)
+int ScriptCompiler::CountIfLines(ScriptCompiler* compiler, const uint32_t* line)
 {
     int count = 0;
     int depth = 0;

@@ -450,12 +450,13 @@ struct FavoritesManager
 {
     uint8_t            unk00[0x20];
     FavoritesManager_RegisterPlayer_Part part; // 0x20
+    void RegisterPlayer();
 };
 
 // Reasoned: hands the object's part (0x20), or none, to the manager.
-void FavoritesManager_RegisterPlayer(FavoritesManager* object)
+void FavoritesManager::RegisterPlayer()
 {
-    TESObjectREFR_RegisterInventoryEventSink(pPlayer_2, object ? &object->part : NULL);
+    TESObjectREFR_RegisterInventoryEventSink(pPlayer_2, this ? &part : NULL);
 }
 }   // namespace ns_FavoritesManager_RegisterPlayer
 
@@ -2110,7 +2111,6 @@ public:
 extern FavoritesManager* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 
-
 // The base of the game's menus.  src: PC_PDB_2019 (class name)
 class GameMenuBase : public IMenu {
 };
@@ -3682,8 +3682,6 @@ struct ArrayElementDeleter {
 // A form.  src: RTTI
 
 // A recipe for crafting.  src: RTTI
-
-
 
 
 // A hash table: a set of recipes.  src: modding community (Buffout 4 PDB, name); layout src: reasoned (capacity at +4,

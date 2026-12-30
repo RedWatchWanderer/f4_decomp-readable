@@ -2071,6 +2071,7 @@ struct EnhanceWeaponEffect
     void* pWhichActorValue; // +0x98
     uint8_t pada0[0x20];
     void* pSecondaryActorValue; // +0xc0
+    uint8_t SetWeaponEnchantment();
 };
 
 struct Object4
@@ -2099,7 +2100,7 @@ Object* ActiveEffect_QEffectSetting(void*);
 Object4* MagicTarget_GetTargetAsActor(void*);
 void* AIProcess_ForEachEquippedItem_lambda_46c95da9(void*, unsigned char, void*);
 
-uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(EnhanceWeaponEffect* apArg1)
+uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
 {
     void* tmp;
     void* tmp2;
@@ -2107,19 +2108,19 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(EnhanceWeaponEffect* apArg1)
     void* tmp4;
     StackObj20 tmp5;
     void* value5 = 0;
-    Object* result = ActiveEffect_QEffectSetting(apArg1);
+    Object* result = ActiveEffect_QEffectSetting(this);
     if ((&result->m78)[0] != 0)
     {
-        Object* result2 = ActiveEffect_QEffectSetting(apArg1);
+        Object* result2 = ActiveEffect_QEffectSetting(this);
         void* value4 = 0;
         if (result2->m78->m1a == 0x18)
         {
-            Object* result3 = ActiveEffect_QEffectSetting(apArg1);
+            Object* result3 = ActiveEffect_QEffectSetting(this);
             value4 = result3->m78;
             value5 = value4;
         }
     }
-    void* value6 = apArg1->pTarget;
+    void* value6 = pTarget;
     tmp = value5;
     if (value6 != 0 && value5)
     {
@@ -2139,8 +2140,8 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(EnhanceWeaponEffect* apArg1)
                 {
                     Object5* result6 = BSTSingletonImplicit_ActorValue_QInstance();
                     void* value10 = (&result6->m130)[0];
-                    (&apArg1->pSecondaryActorValue)[0] = 0;
-                    apArg1->pWhichActorValue = value10;
+                    (&pSecondaryActorValue)[0] = 0;
+                    pWhichActorValue = value10;
                     return true;
                 }
             }
@@ -2148,16 +2149,16 @@ uint8_t EnhanceWeaponEffect_SetWeaponEnchantment(EnhanceWeaponEffect* apArg1)
             {
                 Object5* result7 = BSTSingletonImplicit_ActorValue_QInstance();
                 void* value12 = result7->m290;
-                apArg1->pSecondaryActorValue = 0;
-                apArg1->pWhichActorValue = value12;
+                pSecondaryActorValue = 0;
+                pWhichActorValue = value12;
                 return true;
             }
             Object5* result8 = BSTSingletonImplicit_ActorValue_QInstance();
             void* value14 = (&result8->m130)[0];
             Object5* result9 = BSTSingletonImplicit_ActorValue_QInstance();
             void* value16 = result9->m290;
-            apArg1->pSecondaryActorValue = value14;
-            (&apArg1->pWhichActorValue)[0] = value16;
+            pSecondaryActorValue = value14;
+            (&pWhichActorValue)[0] = value16;
             return true;
         }
     }

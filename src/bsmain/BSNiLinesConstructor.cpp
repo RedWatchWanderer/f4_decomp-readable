@@ -187,7 +187,6 @@ void BSNiLinesConstructor_AddLine(BSNiLinesConstructor* aThis, const NiPoint3* a
 // @f4 0x141d03800
 
 
-
 // src: PC_PDB_2019 0x141d03800
 void BSNiLinesConstructor::AddLines(unsigned int auiVertexCount, const NiPoint3* apVertexArray, const NiColorA* apColorArray, const unsigned char* apBoolArray) {
     if (uiVertexCount + auiVertexCount > 0xffff)
@@ -277,6 +276,7 @@ struct BSNiLinesConstructor
     NiColorA* pColorArray;
     void* pBoolArray;
     NiNode* spParentNode;
+    void Flush();
 };
 
 struct Object2
@@ -458,36 +458,36 @@ void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Allocate(void*, unsigned __int64, int);
 void* ScrapHeap_Deallocate(void*, void*);
 
-void BSNiLinesConstructor_Flush(BSNiLinesConstructor* apArg1)
+void BSNiLinesConstructor::Flush()
 {
-    if (apArg1->uiVertexCount > 0)
+    if (uiVertexCount > 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* heap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-        void* vertices = ScrapHeap_Allocate(heap, (((unsigned __int64)(unsigned int)apArg1->uiVertexCount) * 3) << 2, 8);
-        void* normals = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)apArg1->uiVertexCount) << 4, 8);
-        void* indices = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)(apArg1->uiVertexCount * 2 - 2)) + ((unsigned __int64)(unsigned int)(apArg1->uiVertexCount * 2 - 2)), 8);
+        void* vertices = ScrapHeap_Allocate(heap, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2, 8);
+        void* normals = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)uiVertexCount) << 4, 8);
+        void* indices = ScrapHeap_Allocate(heap, ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)) + ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)), 8);
         int indexCount = 0;
         int srcIndex = 0;
-        if (apArg1->uiVertexCount > 0)
+        if (uiVertexCount > 0)
         {
             do
             {
-                if (((unsigned char*)apArg1->pBoolArray)[(unsigned int)srcIndex] != 0)
+                if (((unsigned char*)pBoolArray)[(unsigned int)srcIndex] != 0)
                 {
                     ((unsigned short*)indices)[(unsigned int)indexCount] = srcIndex;
                     ((unsigned short*)indices)[(unsigned int)(indexCount + 1)] = srcIndex + 1;
                     indexCount += 2;
                 }
                 srcIndex++;
-            } while (((unsigned int)srcIndex) < apArg1->uiVertexCount);
+            } while (((unsigned int)srcIndex) < uiVertexCount);
         }
-        memcpy(vertices, apArg1->pVertexArray, (((unsigned __int64)(unsigned int)apArg1->uiVertexCount) * 3) << 2);
-        memcpy(normals, apArg1->pColorArray, ((unsigned __int64)(unsigned int)apArg1->uiVertexCount) << 4);
-        Object4* meshData = (Object4*)IRendererResourceManager_pInstance->vf18((unsigned int)indexCount >> 1, indices, apArg1->uiVertexCount, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
+        memcpy(vertices, pVertexArray, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2);
+        memcpy(normals, pColorArray, ((unsigned __int64)(unsigned int)uiVertexCount) << 4);
+        Object4* meshData = (Object4*)IRendererResourceManager_pInstance->vf18((unsigned int)indexCount >> 1, indices, uiVertexCount, vertices, 0, 0, 0, 0, 0, normals, 0, 0, 0, 0, 0);
         Object3* mesh = (Object3*)(IRendererResourceManager_pInstance->vf42(1, 0));
         if (mesh != 0)
         {
@@ -511,8 +511,8 @@ void BSNiLinesConstructor_Flush(BSNiLinesConstructor* apArg1)
                 }
             }
         }
-        apArg1->spParentNode->AttachChild(meshData, 1);
-        apArg1->uiVertexCount = 0;
+        spParentNode->AttachChild(meshData, 1);
+        uiVertexCount = 0;
         ScrapHeap_Deallocate(heap, normals);
         ScrapHeap_Deallocate(heap, vertices);
         ScrapHeap_Deallocate(heap, indices);

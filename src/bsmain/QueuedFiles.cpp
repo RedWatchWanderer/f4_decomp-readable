@@ -391,6 +391,7 @@ struct QueuedFile
 {
     uint8_t pad0[0x50];
     QueuedChildren* pChildren;
+    void AddChild(Object3* apArg2);
 };
 
 struct Object2
@@ -422,10 +423,10 @@ void MemoryManager_UpdateInitState(void*, void*);
 void BSTArrayBase_ctor(void*);
 void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void*, void*);
 
-void QueuedFile_AddChild(QueuedFile* apArg1, Object3* apArg2)
+void QueuedFile::AddChild(Object3* apArg2)
 {
     void* tmp;
-    if (apArg1->pChildren == 0)
+    if (pChildren == 0)
     {
         if (MemoryManager_Instance_uiinitFence != 2)
         {
@@ -444,13 +445,13 @@ void QueuedFile_AddChild(QueuedFile* apArg1, Object3* apArg2)
         {
             value5 = 0;
         }
-        apArg1->pChildren = (QueuedChildren*)value5;
+        pChildren = (QueuedChildren*)value5;
     }
     tmp = apArg2;
     if (apArg2 != 0)
     {
         _InterlockedIncrement((long*)&apArg2->m30);
-        BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(&apArg1->pChildren->m8, &tmp);
+        BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(&pChildren->m8, &tmp);
         if (_InterlockedDecrement((long*)&apArg2->m30) == 0)
         {
             apArg2->vf0(1);

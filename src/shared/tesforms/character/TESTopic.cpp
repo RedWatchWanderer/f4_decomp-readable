@@ -1122,8 +1122,6 @@ namespace ns_TESTopic_CompareTopics {
 struct TESFile; 
 
 
-
-
 bool TESTopic_CompareTopics(TESTopic* apTopic1, TESTopic* apTopic2, bool abUsePriority)
 {
     bool bRetVal = false;
@@ -1564,6 +1562,7 @@ struct TESTopic {
     char unk58[0x08];          // 58
     uint32_t uiNumTopicInfos;             // 60
     uint32_t uiTopicInfoAllocSize;         // 64
+    void InsertTopicInfoAt(uint32_t index, TESTopicInfo* item);
 };
 
 void TESTopic_Compact(TESTopic* owner, void* unk);   // prepares the list
@@ -1571,34 +1570,34 @@ void TESTopic_Compact(TESTopic* owner, void* unk);   // prepares the list
 // src: reasoned name (inserts into the owner's list; the real name is not known yet).
 // Inserts the item at the index (at most the end), moving the later items up; a full list is regrown to twice its
 // capacity (at least 2) first.
-void TESTopic_InsertTopicInfoAt(TESTopic* owner, uint32_t index, TESTopicInfo* item)
+void TESTopic::InsertTopicInfoAt(uint32_t index, TESTopicInfo* item)
 {
-    TESTopic_Compact(owner, NULL);
-    const uint32_t size = owner->uiNumTopicInfos;
+    TESTopic_Compact(this, NULL);
+    const uint32_t size = uiNumTopicInfos;
     if (index > size) {
         index = size;
     }
-    if (size < owner->uiTopicInfoAllocSize) {
+    if (size < uiTopicInfoAllocSize) {
         for (uint32_t i = size; i > index; --i) {
-            owner->pTopicInfosA[i] = owner->pTopicInfosA[i - 1];
+            pTopicInfosA[i] = pTopicInfosA[i - 1];
         }
-        owner->pTopicInfosA[index].item = item;
-        ++owner->uiNumTopicInfos;
+        pTopicInfosA[index].item = item;
+        ++uiNumTopicInfos;
         return;
     }
-    const uint32_t doubled = owner->uiTopicInfoAllocSize * 2;
-    owner->uiTopicInfoAllocSize = doubled > 2 ? doubled : 2;
-    C0D0Slot* slots = new C0D0Slot[owner->uiTopicInfoAllocSize];
+    const uint32_t doubled = uiTopicInfoAllocSize * 2;
+    uiTopicInfoAllocSize = doubled > 2 ? doubled : 2;
+    C0D0Slot* slots = new C0D0Slot[uiTopicInfoAllocSize];
     for (uint32_t i = 0; i < index; ++i) {
-        slots[i] = owner->pTopicInfosA[i];
+        slots[i] = pTopicInfosA[i];
     }
     slots[index].item = item;
-    for (uint32_t i = index; i < owner->uiNumTopicInfos; ++i) {
-        slots[i + 1] = owner->pTopicInfosA[i];
+    for (uint32_t i = index; i < uiNumTopicInfos; ++i) {
+        slots[i + 1] = pTopicInfosA[i];
     }
-    delete[] owner->pTopicInfosA;
-    ++owner->uiNumTopicInfos;
-    owner->pTopicInfosA = slots;
+    delete[] pTopicInfosA;
+    ++uiNumTopicInfos;
+    pTopicInfosA = slots;
 }
 }   // namespace ns_TESTopic_InsertTopicInfoAt
 

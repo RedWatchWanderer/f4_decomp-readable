@@ -361,7 +361,6 @@ namespace ns_hkServerProcessHandler_deleteProcess {
 // src: PC_PDB_2019 0x141a77a40
 
 
-
 #define HK_FORCE_INLINE __forceinline
 
 typedef unsigned long long hkUint64;
@@ -375,10 +374,6 @@ namespace hkMemUtil {
         }
     }
 }
-
-
-
-
 
 
 class hkDisplaySerializeIStream;
@@ -624,7 +619,6 @@ struct hkResult
 };
 
 
-
 class hkProcess
 {
 public:
@@ -679,16 +673,17 @@ struct hkServerProcessHandler {
     uint8_t unk00[0x70];
     hkProcess** items;
     int32_t count;
+    int findProcessByTag(int id);
 };
 
-int hkServerProcessHandler_findProcessByTag(hkServerProcessHandler* list, int id)
+int hkServerProcessHandler::findProcessByTag(int id)
 {
-    int64_t count = list->count;
+    int64_t count = this->count;
     int32_t index = 0;
     int64_t i = 0;
     if (count > 0) {
         do {
-            hkProcess* item = list->items[i];
+            hkProcess* item = items[i];
             if (item->getProcessTag() == id)
                 return index;
             ++i;
@@ -773,7 +768,6 @@ void* hkCommandRouter_dtor(hkCommandRouter* apArg1)
 // @f4 0x141a77eb0
 namespace ns_hkDisplaySerializeIStream_operator_new {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
-
 
 
 // src: PC_PDB_2019 (class)
@@ -924,9 +918,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern unsigned long hkMemoryRouter_s_memoryRouter;   // memory router TLS slot
 
 
-
-
-
 class hkMultiMap_dtor_hkMultiMapOperations_
 {
 public:
@@ -979,7 +970,6 @@ namespace ns_hkServerProcessHandler_scalar_deleting_dtor {
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsSlot);
 extern unsigned int hkMemoryRouter_s_memoryRouter;   // hkMemoryRouter's thread-local slot index
-
 
 
 class hkServerProcessHandler;

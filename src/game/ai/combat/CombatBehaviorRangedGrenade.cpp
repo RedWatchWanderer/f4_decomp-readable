@@ -344,11 +344,6 @@ extern SettingT<GameSettingCollection> fCombatRangedGrenadeThrowGroupDelay;
 extern SettingT<GameSettingCollection> fCombatRangedGrenadeThrowUnreachableDelay;
 
 
-
-
-
-
-
 // src: PC_PDB_2019 0x1408874f0
 class CombatBehaviorContextGrenade
     : public CombatBehaviorContext<CombatBehaviorContextGrenade>,
@@ -569,9 +564,6 @@ extern "C" void CombatBehaviorContextGrenade_SaveGame(CombatBehaviorContextGrena
 namespace ns_CombatBehaviorContextGrenade_LoadGame {
 
 
-
-
-
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
 };
@@ -594,17 +586,14 @@ class CombatProjectileAimController : public CombatObject {
 };
 
 
-
 // An object instance of one form type.  src: PC_PDB_2019 BGSObjectInstanceT
 template <class T>
 class BGSObjectInstanceT : public BGSObjectInstance {
 };
 
 
-
 // Reads a four-byte value from a save game.  src: f4decomp_symbols.json (LoadFourByteField)
 void LoadFourByteField(uint32_t& arValue, BGSLoadGameBuffer* apLoadGameBuffer);
-
 
 
 // A blackboard of static members.  src: PC_PDB_2019 CombatStaticBlackboard
@@ -3850,7 +3839,6 @@ CombatBehaviorTreeGrenade* ConstructCombatBehaviorTreeGrenade(CombatBehaviorTree
 namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_dtor {
 
 
-
 // A two-member value type, as the array stores it.
 // src: PC_PDB_2019 0x14088b390
 template <class First, class Second>
@@ -4925,7 +4913,6 @@ void* BSTScatterTableHeapAllocator_Allocate_CombatBlackboardMemberBase_BSTScatte
 
 // @f4 0x14088c460
 namespace ns_BSTArray_BSTTuple_NiPointer_Actor_NiPoint3_BSScrapArrayAllocator_Clear {
-
 
 
 // A two-member value type, as the array stores it.
@@ -6613,7 +6600,6 @@ public:
 };
 
 
-
 template <class T>
 class CombatBehaviorTreeCreateContextNode : public CombatBehaviorTreeCreateContextNodeBase
 {
@@ -6953,12 +6939,13 @@ namespace ns_CombatBehaviorEquipContext_QEquippedItem {
 struct CombatBehaviorEquipContext {
     char unk00[0x8];
     char member[1];  // 8
+    void* QEquippedItem();
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatBehaviorEquipContext_QEquippedItem(CombatBehaviorEquipContext* owner)
+void*CombatBehaviorEquipContext::QEquippedItem()
 {
-    return owner->member;
+    return member;
 }
 }   // namespace ns_CombatBehaviorEquipContext_QEquippedItem
 

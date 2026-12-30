@@ -316,21 +316,22 @@ struct Renderer
     bool hasNodes;
     uint8_t pad4f[0x41];
     NodeArray nodes;
+    void Disable();
 };
 
 void Interface3D_Renderer_DisableDisplays(Renderer* self);
 
-void Interface3D_Renderer_Disable(Renderer* self)
+void Renderer::Disable()
 {
-    self->enabled = false;
-    if (self->hasNodes) {
-        NiAVObject** it = self->nodes.Edge(0);
-        NiAVObject** last = self->nodes.Edge(self->nodes.size);
+    enabled = false;
+    if (hasNodes) {
+        NiAVObject** it = nodes.Edge(0);
+        NiAVObject** last = nodes.Edge(nodes.size);
         for (; it != last; ++it) {
             (*it)->SetAppCulled(true);
         }
     }
-    Interface3D_Renderer_DisableDisplays(self);
+    Interface3D_Renderer_DisableDisplays(this);
 }
 }   // namespace ns_Interface3D_Renderer_Disable
 
@@ -676,6 +677,7 @@ struct Renderer
     int m1d8; // +0x1d8
     int8_t pad1dc[0x5c];
     void* __restrict m238; // +0x238
+    void MainScreen_ClearLights();
 };
 
 struct Object2
@@ -709,19 +711,19 @@ void BSTArrayHeapAllocator_Deallocate(void*);
 void ShadowSceneNode_ProcessQueuedLights(void*, uint64_t);
 void ShadowSceneNode_RemoveAllLights(void*);
 
-void Interface3D_Renderer_MainScreen_ClearLights(Renderer* apArg1)
+void Renderer::MainScreen_ClearLights()
 {
     Object3* value11;
-    value11 = (Object3*)apArg1->MainLightsA_pBuffer;
-    if (apArg1->MainLightsA_pBuffer)
+    value11 = (Object3*)MainLightsA_pBuffer;
+    if (MainLightsA_pBuffer)
     {
-        Object3* value9 = (Object3*)apArg1->MainLightsA_pBuffer;
-        if (apArg1->m1d8 != 0)
+        Object3* value9 = (Object3*)MainLightsA_pBuffer;
+        if (m1d8 != 0)
         {
             void* value;
             Object3* cur;
-            value = &apArg1->MainLightsA_pBuffer->m18;
-            auto t2 = apArg1->m1d8;
+            value = &MainLightsA_pBuffer->m18;
+            auto t2 = m1d8;
             unsigned __int64 cur2 = (unsigned int)(t2);
             cur = (Object3*)value;
             do
@@ -750,16 +752,16 @@ void Interface3D_Renderer_MainScreen_ClearLights(Renderer* apArg1)
             value9 = cur;
             value11 = value9;
         }
-        BSTArrayHeapAllocator_Deallocate(&apArg1->MainLightsA_pBuffer);
-        apArg1->m1d8 = 0;
+        BSTArrayHeapAllocator_Deallocate(&MainLightsA_pBuffer);
+        m1d8 = 0;
     }
-    if (apArg1->m238)
+    if (m238)
     {
-        auto t3 = apArg1->m238;
+        auto t3 = m238;
         ShadowSceneNode_RemoveAllLights(t3);
-        ShadowSceneNode_ProcessQueuedLights((&apArg1->m238)[0], 0);
+        ShadowSceneNode_ProcessQueuedLights((&m238)[0], 0);
     }
-    apArg1->m59 = 1;
+    m59 = 1;
 }
 }   // namespace ns_Interface3D_Renderer_MainScreen_ClearLights
 
@@ -1071,6 +1073,7 @@ struct Renderer
     int m1f0; // +0x1f0
     int8_t pad1f4[0x4c];
     void* m240; // +0x240
+    void Offscreen_ClearLights();
 };
 
 struct Object2
@@ -1104,16 +1107,16 @@ void BSTArrayHeapAllocator_Deallocate(void*);
 void ShadowSceneNode_ProcessQueuedLights(void*, int);
 void ShadowSceneNode_RemoveAllLights(void*);
 
-void Interface3D_Renderer_Offscreen_ClearLights(Renderer* apArg1)
+void Renderer::Offscreen_ClearLights()
 {
-    Object3* value11 = (Object3*)apArg1->m1e0;
-    if (apArg1->m1e0 != 0)
+    Object3* value11 = (Object3*)m1e0;
+    if (m1e0 != 0)
     {
-        Object3* value9 = (Object3*)apArg1->m1e0;
-        if (apArg1->m1f0 != 0)
+        Object3* value9 = (Object3*)m1e0;
+        if (m1f0 != 0)
         {
-            int value2 = apArg1->m1f0;
-            Object3* cur = (Object3*)(&apArg1->m1e0->m18);
+            int value2 = m1f0;
+            Object3* cur = (Object3*)(&m1e0->m18);
             unsigned __int64 cur2 = (unsigned int)value2;
             do
             {
@@ -1139,16 +1142,16 @@ void Interface3D_Renderer_Offscreen_ClearLights(Renderer* apArg1)
             } while ((cur2) != 0);
             value9 = cur;
         }
-        BSTArrayHeapAllocator_Deallocate(&apArg1->m1e0);
-        apArg1->m1f0 = 0;
+        BSTArrayHeapAllocator_Deallocate(&m1e0);
+        m1f0 = 0;
         value11 = value9;
     }
-    if (apArg1->m240 != 0)
+    if (m240 != 0)
     {
-        ShadowSceneNode_RemoveAllLights((&apArg1->m240)[0]);
-        ShadowSceneNode_ProcessQueuedLights(apArg1->m240, 0);
+        ShadowSceneNode_RemoveAllLights((&m240)[0]);
+        ShadowSceneNode_ProcessQueuedLights(m240, 0);
     }
-    apArg1->m5a = 1;
+    m5a = 1;
 }
 }   // namespace ns_Interface3D_Renderer_Offscreen_ClearLights
 
@@ -1253,8 +1256,6 @@ bool Interface3D_Renderer_Offscreen_QDebugMode()
 
 // @f4 0x140ae6b70
 namespace ns_Interface3D_Renderer_Offscreen_SetDebugMode {
-
-
 
 
 namespace BSGraphics
@@ -1659,7 +1660,6 @@ struct NiPick
 };
 
 
-
 void NiPick_ctor(NiPick* pick, uint32_t a, uint32_t b);
 void NiPick_dtor(NiPick* pick);
 void NiPick_PickObjects(NiPick* pick, Vector3* origin, Vector3* direction, bool append);
@@ -1928,6 +1928,7 @@ struct Renderer
     unsigned char m228;
     uint8_t pad229[0x7];
     void* m230;
+    void Reset();
 };
 
 struct NiAVObject
@@ -1977,9 +1978,9 @@ extern "C" void BSFixedString_operator_assign(void*, void*);
 extern "C" void BSGraphics_RenderTargetManager_SetRenderTargetPersistency(void*, int, int);
 extern "C" int atexit(void (*)());
 
-void Interface3D_Renderer_Reset(Renderer* apArg1)
+void Renderer::Reset()
 {
-    Renderer* thisPtr = apArg1;
+    Renderer* thisPtr = this;
     Interface3D_Renderer_DisableDisplays(thisPtr);
     if (thisPtr->m64 == 1)
         VatsEffectControl_Disable(1);
@@ -2251,7 +2252,6 @@ namespace BSStringPool
 {
     struct Entry;
 }
-
 
 
 template <class T, class Allocator>
@@ -3136,6 +3136,7 @@ struct Renderer
     void* m90;
     uint8_t pad98[0x8];
     unsigned int ma0;
+    void DisableDisplays();
 };
 
 struct Object2
@@ -3167,24 +3168,24 @@ void BSTArrayHeapAllocator_Deallocate(Object3*);
 void BSShaderProperty_SetFlag(void*, int, int);
 void BSShaderProperty_ClearRenderPasses(void*);
 
-void Interface3D_Renderer_DisableDisplays(Renderer* apThis)
+void Renderer::DisableDisplays()
 {
     unsigned int i = 0;
-    while (i < apThis->ma0)
+    while (i < ma0)
     {
-        Object2* sub = (Object2*)((void**)apThis->m90)[i];
+        Object2* sub = (Object2*)((void**)m90)[i];
         void* value3 = sub->m138;
         BSShaderProperty_SetFlag(sub->m138, 0 + 0x3c, 0);
         BSShaderProperty_SetFlag(value3, 0 + 0x37, 0);
         BSShaderProperty_ClearRenderPasses(value3);
         i = i + 1;
     }
-    Object3* sub2 = (Object3*)&apThis->m90;
-    unsigned __int64 value13 = (unsigned __int64)apThis;
+    Object3* sub2 = (Object3*)&m90;
+    unsigned __int64 value13 = (unsigned __int64)this;
     Object4* value14 = (Object4*)sub2->m0;
     if (sub2->m0 != 0)
     {
-        unsigned __int64 value11 = (unsigned __int64)apThis;
+        unsigned __int64 value11 = (unsigned __int64)this;
         Object4* value12 = (Object4*)sub2->m0;
         if (sub2->m10 != 0)
         {
@@ -5156,8 +5157,6 @@ uint32_t AlignedArray::BSTArray_UIShaderFXInfo_BSTAlignedHeapArrayAllocator_16_A
 // @f4 0x140aebdb0
 namespace ns_BSTArray_NiPointer_BSGeometry_BSTArrayHeapAllocator_Add {
 // The same machine code as BSTArray<NiPointer<NiAVObject>,BSTArrayHeapAllocator>::Add(NiPointer<NiAVObject>&) (0x140174a10); the declarations below are named after that copy's types.
-
-
 
 
 // BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>

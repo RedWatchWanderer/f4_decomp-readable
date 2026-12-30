@@ -306,22 +306,23 @@ struct ScriptLocals {
     Script* m_pMasterScript;
     void* registrationData;
     RegistrationNode* m_pActionList;
+    void AddActionObject(TESForm* object);
 };
 
 // src: reasoned name from the duplicate-key check and insertion at the list head.
-void ScriptLocals_AddActionObject(ScriptLocals* owner, TESForm* object)
+void ScriptLocals::AddActionObject(TESForm* object)
 {
     ScopedAllocationContext context(20);
 
-    if (!owner->m_pActionList) {
+    if (!m_pActionList) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        owner->m_pActionList = new (MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(RegistrationNode), 0, false))
+        m_pActionList = new (MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(RegistrationNode), 0, false))
             RegistrationNode();
     }
 
-    for (RegistrationNode* node = owner->m_pActionList; node && node->registration; node = node->next) {
+    for (RegistrationNode* node = m_pActionList; node && node->registration; node = node->next) {
         if (node->registration->pForm == object) {
             return;
         }
@@ -335,7 +336,7 @@ void ScriptLocals_AddActionObject(ScriptLocals* owner, TESForm* object)
     registration->pForm = object;
     registration->iFlags = 0;
 
-    RegistrationNode* head = owner->m_pActionList;
+    RegistrationNode* head = m_pActionList;
     if (head->registration) {
         if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -387,7 +388,6 @@ fail:
 // @f4 0x1404e0bb0
 namespace ns_ScriptLocals_ClearVariableList {
 // Script local variable storage used by a running script instance.
-
 
 
 // Per-instance script variable and action storage.  // src: PDB 1.10.155
@@ -764,9 +764,6 @@ __forceinline MemoryManager& GetMemoryManager()
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return MemoryManager_Instance_cbuffer;
 }
-
-
-
 
 
 // src: PC_PDB_2019 (ACTION_OBJECT)
@@ -1286,28 +1283,30 @@ public:
     char unk48[0x18];
     SimpleList<Keyword> keywords;      // 0x60
     SimpleList<Condition> conditions;  // 0x70
+public:
+    bool NeedsUpdate(ScriptCompileData* description);
 };
 
 // Returns true when the description differs from the record.
-bool Script_NeedsUpdate(Script* record, ScriptCompileData* description)
+bool Script::NeedsUpdate(ScriptCompileData* description)
 {
-    if (record->HasName() && description->cScriptName.GetLength()) {
+    if (HasName() && description->cScriptName.GetLength()) {
         const char* name = description->cScriptName.c_str();
-        if (_stricmp(record->GetName(), name) != 0)
+        if (_stricmp(GetName(), name) != 0)
             return true;
     }
-    if (record->byteCount != description->byteCount)
+    if (byteCount != description->byteCount)
         return true;
-    if (record->m_header_refObjectCount != description->header_refObjectCount)
+    if (m_header_refObjectCount != description->header_refObjectCount)
         return true;
     const uint8_t* theirBytes = description->pOutput;
-    for (uint32_t i = 0; i < record->byteCount; ++i, ++theirBytes) {
-        if (record->m_data[i] != *theirBytes)
+    for (uint32_t i = 0; i < byteCount; ++i, ++theirBytes) {
+        if (m_data[i] != *theirBytes)
             return true;
     }
 
     const SimpleList<Condition>* theirConditions = &description->conditions;
-    const SimpleList<Condition>* ourConditions = &record->conditions;
+    const SimpleList<Condition>* ourConditions = &conditions;
     if (theirConditions->ItemCount() != ourConditions->ItemCount())
         return true;
     for (; theirConditions && ourConditions; theirConditions = theirConditions->next, ourConditions = ourConditions->next) {
@@ -1318,7 +1317,7 @@ bool Script_NeedsUpdate(Script* record, ScriptCompileData* description)
     }
 
     const SimpleList<Keyword>* theirKeywords = &description->keywords;
-    const SimpleList<Keyword>* ourKeywords = &record->keywords;
+    const SimpleList<Keyword>* ourKeywords = &keywords;
     if (theirKeywords->ItemCount() != ourKeywords->ItemCount())
         return true;
     for (; theirKeywords && ourKeywords; theirKeywords = theirKeywords->next, ourKeywords = ourKeywords->next) {
@@ -1430,16 +1429,17 @@ struct Script {
     uint32_t m_header_m_uiLastID;
     uint64_t unk30, unk38;
     void* m_data;
+    void SetCompileData(uint32_t n, const void* src);
 };
 
-void Script_SetCompileData(Script* self, uint32_t n, const void* src)
+void Script::SetCompileData(uint32_t n, const void* src)
 {
-    auto old = self->m_data;
+    auto old = m_data;
     if (MemoryManager_Instance_uiinitFence.owningThread != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, old, false);
-    self->m_data = nullptr;
-    self->m_header_dataSize = n;
+    m_data = nullptr;
+    m_header_dataSize = n;
     if (n == 0)
         return;
     size_t size = n;
@@ -1447,8 +1447,8 @@ void Script_SetCompileData(Script* self, uint32_t n, const void* src)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
     memset(block, 0, size);
-    self->m_data = block;
-    memcpy(block, src, self->m_header_dataSize);
+    m_data = block;
+    memcpy(block, src, m_header_dataSize);
 }
 }   // namespace ns_Script_SetCompileData
 
@@ -1862,6 +1862,7 @@ struct ScriptVariable {
 struct Script {
     char _pad[0x70];
     BSSimpleList<ScriptVariable*> listVariables;  // src: PDB 1.10.155
+    BSSimpleList<SCRIPT_LOCAL*>* CreateLocalList();
 };
 
 extern __declspec(thread) int etMemContextS;   // per-thread marker at .tls + 0x9c0
@@ -1884,7 +1885,7 @@ struct Marker {
 };
 
 // Script::CreateLocalList  // src: PDB 1.10.155
-BSSimpleList<SCRIPT_LOCAL*>* Script_CreateLocalList(Script* thisPtr)
+BSSimpleList<SCRIPT_LOCAL*>*Script::CreateLocalList()
 {
     Marker marker;
 
@@ -1900,7 +1901,7 @@ BSSimpleList<SCRIPT_LOCAL*>* Script_CreateLocalList(Script* thisPtr)
         pList = nullptr;
     }
 
-    BSSimpleList<ScriptVariable*>* pVariables = &thisPtr->listVariables;
+    BSSimpleList<ScriptVariable*>* pVariables = &listVariables;
     if (pVariables != nullptr) {
         do {
             ScriptVariable* pVariable = pVariables->m_item;
@@ -4411,7 +4412,6 @@ public:
     template <class F>
     BSContainer::ForEachResult ForEach(F& functor);
 };
-
 
 
 // The game's form tables.  src: RTTI; layout src: reasoned (one array of forms per form type at +0x68)

@@ -849,6 +849,7 @@ struct BGSStoryTeller
 {
 	char pad00[0xd8];
 	HashTable0 QuestStageWaitMap;
+    unsigned char IsQuestWaitingOnStage(const TESQuest& apArg1);
 };
 #pragma pack(pop)
 
@@ -858,11 +859,11 @@ struct Value2
 	unsigned int u10;
 };
 
-unsigned char BGSStoryTeller_IsQuestWaitingOnStage(BGSStoryTeller* apThis, const TESQuest& apArg1)
+unsigned char BGSStoryTeller::IsQuestWaitingOnStage(const TESQuest& apArg1)
 {
 	unsigned int u142 = apArg1.iFormID;
 	Value2* hv0;
-	bool r0 = Get(apThis->QuestStageWaitMap, u142, hv0);
+	bool r0 = Get(QuestStageWaitMap, u142, hv0);
 	if (r0)
 	{
 	if (hv0)

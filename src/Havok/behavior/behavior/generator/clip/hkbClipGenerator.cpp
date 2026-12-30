@@ -2205,18 +2205,12 @@ typedef uint32_t hkUint32;
 typedef uint64_t hkUlong;
 
 
-
-
-
-
-
 template<typename T>
 class hkRefPtr
 {
 public:
     T* m_pntr;
 };
-
 
 
 class hkbNodeInfo;
@@ -2359,19 +2353,20 @@ struct hkbClipGenerator
     uint8_t m_mode;
     uint8_t unkBF[0x152 - 0xbf];
     uint8_t m_pingPongBackward;
+    float computeSpeed();
 };
 
-float hkbClipGenerator_computeSpeed(hkbClipGenerator* self)
+float hkbClipGenerator::computeSpeed()
 {
-    float ratio = hkbClipGenerator_getDurationLocalTime(self);
-    if (ratio > 0.0f && self->m_enforcedDuration > 0.0f)
-        ratio /= self->m_enforcedDuration;
+    float ratio = hkbClipGenerator_getDurationLocalTime(this);
+    if (ratio > 0.0f && m_enforcedDuration > 0.0f)
+        ratio /= m_enforcedDuration;
     else
         ratio = real_3f800000;
 
-    float result = ratio * self->m_playbackSpeed;
+    float result = ratio * m_playbackSpeed;
 
-    if (self->m_mode == 3 && self->m_pingPongBackward != 0)
+    if (m_mode == 3 && m_pingPongBackward != 0)
         result = -result;
 
     return result;
@@ -3038,8 +3033,6 @@ public:
 };
 
 extern hkContainerHeapAllocator hkContainerHeapAllocator_s_alloc;
-
-
 
 
 namespace hkTrait
@@ -3755,8 +3748,6 @@ namespace ns_hkaAnimationBinding_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long tlsIndex);
 
 
-
-
 // The reference-counted base of Havok objects; the allocated size lives in the top half of the count word.
 class hkReferencedObject : public hkBaseObject {
 public:
@@ -3908,11 +3899,7 @@ typedef unsigned long long hk_size_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 
 
-
-
 extern hkThreadLocalData<hkMemoryRouter*> hkMemoryRouter_s_memoryRouter;
-
-
 
 
 extern void hkbClipTriggerArray_dtor(hkReferencedObject* self);
@@ -3988,8 +3975,6 @@ void hkArrayBase_hkbClipGenerator_Echo_clearAndDeallocate(PooledPairArray* array
 namespace ns_hkArrayBase_hkbClipTrigger_clearAndDeallocate {
 
 
-
-
 // class key unknown (no RTTI)
 class hkbClipTrigger {
 public:
@@ -4004,7 +3989,6 @@ template <int VALUE>
 struct TraitBool {
 };
 }
-
 
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)
@@ -4215,8 +4199,6 @@ public:
 };
 
 
-
-
 // class key unknown (no RTTI)
 class hkbClipTrigger {
 public:
@@ -4231,7 +4213,6 @@ template <int VALUE>
 struct TraitBool {
 };
 }
-
 
 
 // The storage of Havok's dynamic array.  src: modding community (Buffout 4 PDB)

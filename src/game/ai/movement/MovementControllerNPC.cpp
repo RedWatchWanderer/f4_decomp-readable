@@ -2487,13 +2487,14 @@ struct MovementControllerNPC
 {
     uint8_t m_auGap000[0x198];
     int32_t eMovementType;  // 0x198
+    void DoSetNodeFollowing();
 };
 
 // src: reasoned name — enters the movement state when the update succeeds.
-void MovementControllerNPC_DoSetNodeFollowing(MovementControllerNPC* self)
+void MovementControllerNPC::DoSetNodeFollowing()
 {
-    if (MovementControllerAI_ActivateSet(self, BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription))
-        self->eMovementType = 6;
+    if (MovementControllerAI_ActivateSet(this, BSTSingletonExplicit_pInstanceS_ActiveSetForNodeFollowingActorDescription))
+        eMovementType = 6;
 }
 }   // namespace ns_MovementControllerNPC_DoSetNodeFollowing
 
@@ -8330,7 +8331,6 @@ struct BSPathingStreamRead  // src: PDB 1.10.155
 };
 
 
-
 // BSPathingLocation::Read  // src: PDB 1.10.155
 extern void BSPathingLocation_Read(BSPathingLocation* aLoc, BSPathingStreamRead* arStream);
 
@@ -8939,7 +8939,6 @@ bool __fastcall BSScrapArrayAllocator_Allocate(void*, uint32_t, uint32_t);
 bool __fastcall BSScrapArrayAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
 void __fastcall BSTArray_DestructItems_BSTSmartPointer_MovementMessage_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(void*, uint32_t, uint32_t);
 }
-
 
 
 struct SmartPtrScrapAlloc {
