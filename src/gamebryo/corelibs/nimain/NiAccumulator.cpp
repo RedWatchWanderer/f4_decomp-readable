@@ -98,12 +98,13 @@ void NiAccumulator_FinishAccumulating(void* rcx)
 
 // @f4 0x141bda660
 namespace ns_NiAccumulator_IsAccumulating {
+class NiCamera;
 struct NiAccumulator
 {
     bool NiAccumulator_IsAccumulating() const;
 
     uint8_t unk00[0x10];
-    void* m_pkCamera; // 0x10
+    NiCamera* m_pkCamera; // 0x10
 };
 
 // Whether the field is set.

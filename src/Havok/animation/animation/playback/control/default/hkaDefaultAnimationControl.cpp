@@ -16,6 +16,7 @@ namespace ns_hkaDefaultAnimationControl_dtor {
 struct hkaDefaultAnimationControl;
 struct Object2;
 
+class hkaDefaultAnimationControlMapperData;
 struct hkaDefaultAnimationControl
 {
     void* m0; // +0x0
@@ -23,7 +24,7 @@ struct hkaDefaultAnimationControl
     void* m_defaultListeners_m_data; // +0xa8
     int m_defaultListeners_m_size; // +0xb0
     int m_defaultListeners_m_capacityAndFlags; // +0xb4
-    void* m_mapper; // +0xb8
+    hkaDefaultAnimationControlMapperData* m_mapper; // +0xb8
 };
 
 struct Object2

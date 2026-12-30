@@ -1280,16 +1280,17 @@ bool TESObjectREFR_BelongsInGroup(TESObjectREFR* object, FORM* request, uint8_t 
 
 // @f4 0x1403edab0
 namespace ns_TESObjectREFR_CreateGroupData {
+class TESFileArray;
 struct TESObjectCELL {
     void* field00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
 };
 
 struct TESObjectREFR {
     void** vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
 };
 
@@ -1513,9 +1514,10 @@ struct Settings {
     uint32_t flags;
 };
 
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk000[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     void* SetLastFinishedSequence(void* arg);
 };
 
@@ -1598,9 +1600,10 @@ bool TESObjectREFR_IsTalking(TESObjectREFR* self)
 
 // @f4 0x1403ee070
 namespace ns_TESObjectREFR_ForceEditorLocation {
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unknown000[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 void ExtraDataList_SetEditorLocation(void* object);
@@ -1959,11 +1962,13 @@ namespace ns_TESObjectREFR_GetVoiceType {
 extern "C" void* ExtraDataList_GetForcedVoiceType(void* self);
 extern "C" void* ExtraDataList_GetOverrideVoiceType(void* self);
 
+class TESBoundObject;
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint8_t unkE8[0x18];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" void TESObjectREFR_GetVoiceType(TESObjectREFR* self)
@@ -2589,13 +2594,14 @@ struct TESObjectREFR
 
 struct ReferenceHandle { uint32_t id; ReferenceHandle() {} ReferenceHandle(uint32_t value) : id(value) {} };
 
+class TESTopic;
 struct TESTopicInfo
 {
     void* dispatch;
     uint64_t SourceFiles;
     uint64_t formIdentity;
     uint64_t targetState;
-    const void* pParentTopic;
+    const TESTopic* pParentTopic;
 };
 
 struct PlayerCharacter
@@ -2704,10 +2710,11 @@ void TESObjectREFR_DamageObject(void* self, float value, uint8_t flag)
 
 // @f4 0x1403ef2d0
 namespace ns_TESObjectREFR_DamageObject_BGSDamageType {
+class ActorValueInfo;
 struct BGSDamageType
 {
     unsigned __int64 field00, field08, field10, field18;
-    void* kData_pResistance;
+    ActorValueInfo* kData_pResistance;
 };
 
 extern void TESObjectREFR_DamageObject_ActorValueInfo(void* context, void* object, float amount, bool enabled);
@@ -2720,11 +2727,12 @@ void TESObjectREFR_DamageObject_BGSDamageType(void* context, const BGSDamageType
 
 // @f4 0x1403ef2e0
 namespace ns_TESObjectREFR_DamageObject_ActorValueInfo {
+class TESBoundObject;
 struct TESObjectREFR {
     uint8_t unk00[0x10];
     uint32_t iFormFlags;
     uint8_t unk14[0xcc];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 void* BGSDestructibleObjectForm_GetDestructionForm(void* handle);
@@ -3879,10 +3887,11 @@ bool TESObjectREFR::GetEditorDead()
 // @f4 0x1403f3b00
 namespace ns_TESObjectREFR_SetEditorDead {
 // A form: flags at +0x10, form type at +0x1A.
+class TESFileArray;
 struct TESObjectREFR
 {
 	void* m_vtable;              // 00
-	void* SourceFiles;                  // 08
+	TESFileArray* SourceFiles;                  // 08
 	unsigned int iFormFlags;        // 10
 	unsigned int iFormID;           // 14
 	unsigned short sInGameFormFlags;         // 18
@@ -3907,10 +3916,11 @@ void TESObjectREFR::TESObjectREFR_SetEditorDead(bool a_set)
 
 // @f4 0x1403f3b30
 namespace ns_TESObjectREFR_GetEditorUnconscious {
+class TESFileArray;
 struct TESObjectREFR
 {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -4543,10 +4553,11 @@ bool TESObjectREFR::IsWater() const
 
 // @f4 0x1403f4070
 namespace ns_TESObjectREFR_IsSpline {
+class TESBoundObject;
 struct TESObjectREFR
 {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 struct SubTargetStruct
@@ -4878,10 +4889,11 @@ extern "C" void BGSDecalGroup_RemoveAllDecals(void* self);
 extern "C" void ExtraDataList_SetDecalGroup(void* self, int value);
 extern "C" void TESObjectREFR_ApplyDecal(void* self);
 
+class ExtraDataList;
 struct TESObjectREFR {
     void** vtable;
     uint8_t unk08[0xf8];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" void TESObjectREFR_UpdateDecal(TESObjectREFR* self)
@@ -4905,10 +4917,11 @@ struct Vtbl_1403f4210 {
     void* (__fastcall* fn618)(void* self);
 };
 
+class ExtraDataList;
 struct TESObjectREFR {
     Vtbl_1403f4210* vtable;
     uint8_t unk08[0xF8];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" void TESObjectREFR_RemoveDecal(TESObjectREFR* self)
@@ -6211,12 +6224,13 @@ bool TESObjectREFR_IsSelectableRef(const TESObjectREFR* ref, void* target)
 namespace ns_TESObjectREFR_IsSelectableJailRef {
 extern void* pJailMarker;
 
+class TESBoundObject;
 struct TESObjectREFR
 {
     uint8_t  unk00[0x10];
     uint32_t iFormFlags; // 0x10
     uint8_t  unk14[0xcc];
-    void*    data_pObjectReference; // 0xe0
+    TESBoundObject*    data_pObjectReference; // 0xe0
 };
 
 // True for a live reference (flag bits 5 and 14 clear) whose 0xe0 field is pJailMarker.
@@ -6796,6 +6810,7 @@ struct TESBoundObject
 };
 
 // Stand-in for a placed reference: parent at +0xb8, base form at +0xe0.
+class TESObjectCELL;
 struct TESObjectREFR
 {
 	void* vtbl;
@@ -6805,7 +6820,7 @@ struct TESObjectREFR
 	int iFormID;
 	bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
 	void* unk18; void* unk20; void* unk28; void* unk30; void* unk38; void* unk40; void* unk48; void* unk50; void* unk58; void* unk60; void* unk68; void* unk70; void* unk78; void* unk80; void* unk88; void* unk90; void* unk98; void* unka0; void* unka8; void* unkb0;
-	void* pParentCell;
+	TESObjectCELL* pParentCell;
 	void* unkc0; void* unkc8; void* unkd0; void* unkd8;
 	TESBoundObject* data_pObjectReference;
 };
@@ -8605,9 +8620,10 @@ extern "C" void* pSaveLoadGame;
 extern "C" bool BGSSaveLoadGame_GetChange(void* a, void* b, uint32_t c);
 extern "C" bool ExtraDataList_GetAction(void* self, uint32_t flags);
 
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" bool TESObjectREFR_GetOriginalOpenByDefaultState(TESObjectREFR* self)
@@ -9123,9 +9139,10 @@ extern "C" {
 }
 
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t unk00[0xe0 / 8];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 extern "C" bool TESObjectREFR_IsFlightAvoidanceArea(TESObjectREFR* self) {
@@ -9193,8 +9210,9 @@ struct ReadLockGuard {
 };
 
 struct ExtraData;
+class BSExtraData;
 struct BaseExtraList {
-    void* pHead;
+    BSExtraData* pHead;
 };
 // Find the entry of a type.
 ExtraData* BaseExtraList_GetExtraData(BaseExtraList* entries, uint8_t type) throw();
@@ -9304,10 +9322,11 @@ struct VTable {
     void* (*func460)(void* self);
 };
 
+class ExtraDataList;
 struct TESObjectREFR {
     VTable* vtable;
     uint64_t unk_field_2[31];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" void TESObjectREFR_SaveRagDollData(TESObjectREFR* self)
@@ -9322,9 +9341,12 @@ extern "C" void TESObjectREFR_SaveRagDollData(TESObjectREFR* self)
 // @f4 0x1403f7790
 namespace ns_TESObjectREFR_RestoreRagDollData {
 struct LOADED_REF_DATA { void* f00; void* target; };
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
 struct TESObjectREFR {
     void* f00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* f10;
     void* f18;
     void* f20;
@@ -9346,12 +9368,12 @@ struct TESObjectREFR {
     void* fA0;
     void* fA8;
     void* fB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* fC0;
     void* fC8;
     void* fD0;
     void* fD8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* fE8;
     LOADED_REF_DATA* pLoadedData; void* fF8; void* component;
     void RestoreRagDollData(void* target);
@@ -9908,6 +9930,7 @@ public:
     uint8_t pad28[8];
     BSSoundHandle sound;
 };
+class QueuedPromoteQuestTask;
 struct TESQuest
 {
     uint8_t pad0[0xf4];
@@ -9916,7 +9939,7 @@ struct TESQuest
         volatile uint8_t vflagsF4;
     };
     uint8_t padF5[0x1db];
-    void* spPromoteTask;
+    QueuedPromoteQuestTask* spPromoteTask;
 };
 class DialogueItem
 {
@@ -11643,6 +11666,7 @@ bool ExtraDataList_GetAction(void* p, int id);
 void ExtraDataList_SetAction(void* p, int id);
 extern void* pSaveLoadGame;
 
+class ExtraDataList;
 class TESObjectREFR {
 public:
     virtual void v0();
@@ -11661,7 +11685,7 @@ public:
     virtual void v13(uint32_t m);
     virtual void v14(uint32_t m);
     char pad[0x100 - 8];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 
     void TESObjectREFR_SetAction(int id);
 };
@@ -11688,6 +11712,7 @@ void TESObjectREFR::TESObjectREFR_SetAction(int id)
 namespace ns_TESObjectREFR_ClearAction {
 extern void* pSaveLoadGame;
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     virtual void unk00();
@@ -11706,7 +11731,7 @@ struct TESObjectREFR
     virtual void unk68(uint32_t arg);
     virtual void unk70(uint32_t arg);
     uint8_t data08[0xf8];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     void ClearAction(uint32_t type);
 };
 
@@ -12124,13 +12149,14 @@ struct TESBoundObject {
     uint32_t iFormID;
 };
 
+class ExtraDataList;
 struct TESObjectREFR {
     char padding00[0x14];
     uint32_t iFormID;
     char padding18[0xc8];
     TESBoundObject* data_pObjectReference;
     char paddingE8[0x18];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 class Handler {
@@ -12905,9 +12931,10 @@ void TESObjectREFR::TESObjectREFR_GetInventoryDisplayFullName()
 
 // @f4 0x1403fb430
 namespace ns_TESObjectREFR_FindAndWriteStackDataForInventoryItem_TESBoundObject {
+class BGSInventoryList;
 struct TESObjectREFR {
     uint8_t pad0[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
     void FindAndWriteStackDataForInventoryItem(void* a, void* b, void* c, void* d, uint8_t flag);
 };
 
@@ -12924,10 +12951,11 @@ void TESObjectREFR::FindAndWriteStackDataForInventoryItem(void* a, void* b, void
 // @f4 0x1403fb460
 namespace ns_TESObjectREFR_FindAndWriteStackDataForInventoryItem {
 // The object holding the wrapped component.  src: reasoned name
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t m_auGap00[0xf8];  // 0x00
-    void* pInventoryList;       // 0xf8
+    BGSInventoryList* pInventoryList;       // 0xf8
     void FindAndWriteStackDataForInventoryItem(void* arCompareFunc, void* arWriteFunc, bool abAlwaysContinue);
 };
 
@@ -12945,11 +12973,13 @@ void TESObjectREFR::FindAndWriteStackDataForInventoryItem(void* arCompareFunc, v
 // @f4 0x1403fb480
 namespace ns_TESObjectREFR_GetInventoryObjectCount {
 // The owner searched for a conversion target.  src: reasoned name
+class TESBoundObject;
+class BGSInventoryList;
 struct TESObjectREFR {
     char pad00[0xe0];
-    void* data_pObjectReference;     // +0xe0
+    TESBoundObject* data_pObjectReference;     // +0xe0
     char padE8[0x10];
-    void* pInventoryList;        // +0xf8
+    BGSInventoryList* pInventoryList;        // +0xf8
     void* GetInventoryObjectCount(void* arg);
 };
 
@@ -13083,11 +13113,13 @@ struct SubObj10 {
 };
 
 // Stand-in for the enclosing object with member pointers at 0xe0 and 0xf8.
+class TESBoundObject;
+class BGSInventoryList;
 struct TESObjectREFR {
     char pad0[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     char pad1[0x10];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
     int GetInventoryItemCount();
 };
 
@@ -13607,10 +13639,11 @@ struct OBJ_REFR
     BaseForm* pObjectReference;
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     const void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -13968,11 +14001,13 @@ extern "C" void* TESForm_GetFormComponent_2(void* self, uint32_t type);
 extern "C" void BGSInventoryList_Clear(void* self);
 extern "C" void TESObjectREFR_CopyInventoryList_BGSInventoryList(void* self, void* a, uint8_t b);
 
+class TESBoundObject;
+class BGSInventoryList;
 struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint8_t unk_e8[0x10];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" void TESObjectREFR_CopyInventoryList(void* self, TESObjectREFR* obj, uint8_t a, uint8_t b)
@@ -14007,6 +14042,7 @@ namespace BSContainer
     };
 }
 
+class TESForm;
 struct AddCalcedObjectToInventoryFunctor
 {
     BSContainer::ForEachResult operator()(const CALCED_OBJECT& object);
@@ -14130,10 +14166,11 @@ struct ComponentContext
 	EntryVisitor* visitor;
 };
 
+class TESBoundObject;
 struct TESObjectREFR
 {
 	uint8_t unk00[0xe0];
-	void* data_pObjectReference;
+	TESBoundObject* data_pObjectReference;
 	uint8_t unk08[0x10];
 	BGSInventoryList* pInventoryList;
     void InitFavorites(void* target, uint32_t flags);
@@ -14470,6 +14507,7 @@ namespace ns_TESObjectREFR_GetInventoryItemStack {
 extern "C" int BGSInventoryList_FindItemIndex(void* self, void* arg);
 extern "C" int BGSInventoryItem_GetInstanceDataStack(void* self, void* arg);
 
+class BGSInventoryList;
 struct TESObjectREFR {
     uint8_t unk00[0xf8];
     void* pInventoryList;
@@ -14785,11 +14823,12 @@ struct OwnerVtbl
 };
 
 // The object handling the event.  src: reasoned name
+class LOADED_REF_DATA;
 struct TESObjectREFR
 {
     OwnerVtbl* m_pVtbl;    // 0x00
     uint8_t m_auGap08[0xe8];
-    void* pLoadedData;      // 0xf0
+    LOADED_REF_DATA* pLoadedData;      // 0xf0
     void NotifyInventoryItemAdded(Arg* arg);
 };
 
@@ -14818,9 +14857,10 @@ struct Cls_arg2 {
     void* p2e0;
 };
 
+class LOADED_REF_DATA;
 struct TESObjectREFR {
     uint8_t unk00[0xf0];
-    void* pLoadedData;
+    LOADED_REF_DATA* pLoadedData;
 };
 
 extern "C" void TESObjectREFR_NotifyInventoryItemRemoved(TESObjectREFR* self, Cls_arg2* arg)
@@ -15419,13 +15459,14 @@ struct Component
 Component* TESForm_GetFormComponent_2(void* form, uint32_t type);    // finds a component by type
 void* BGSInventoryItem_GetScratchItem();
 
+class TESBoundObject;
 class TESObjectREFR
 {
 public:
     void TESObjectREFR_GetComponentItems(void* first, void* second);
 
     char pad00[0xE0];
-    void* data_pObjectReference;                     // 0xE0
+    TESBoundObject* data_pObjectReference;                     // 0xE0
     char padE8[0xF8 - 0xE8];
     BGSInventoryList* pInventoryList;     // 0xF8
 };
@@ -16104,10 +16145,11 @@ void TESObjectREFR_TESAudioAcousticSpaceAutoLocker_dtor()
 
 // @f4 0x1404011f0
 namespace ns_TESObjectREFR_HasContainer {
+class TESBoundObject;
 struct TESObjectREFR
 {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 extern "C" void* TESForm_GetFormComponent_2(void* rcx, int32_t edx);
@@ -16183,11 +16225,12 @@ struct BGSInventoryList
     uint32_t pendingCount;
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     typedef void (*StateFinished)(TESObjectREFR*);
     StateFinished* virtualFunctions;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -18315,9 +18358,10 @@ NiAVObject* TESObjectREFR::Get3D() const
 // @f4 0x140405ea0
 namespace ns_TESObjectREFR_GetFullyLoaded3D {
 // The part's value at +0x8.  src: reasoned name
+class NiAVObject;
 struct LOADED_REF_DATA {
     char unknown000[0x8];
-    void* value;
+    NiAVObject* value;
 };
 
 // An object with an optional part at +0xf0.  src: reasoned name
@@ -18508,6 +18552,7 @@ void TESObjectREFR::UpdateReference3DStencilRef()
 namespace ns_TESObjectREFR_ReplaceModel {
 extern "C" void TESNPC_ReplaceRefModel(void* a, void* b);
 
+class TESBoundObject;
 struct TESObjectREFR {
     void** vtable;
     uint8_t unk08[0xd8];
@@ -18963,9 +19008,10 @@ extern "C" {
     extern float real_3f800000;
 }
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 extern "C" float TESObjectREFR_GetModelBoundSize(TESObjectREFR* self)
@@ -18987,9 +19033,10 @@ extern "C" {
     extern float real_3f800000;
 }
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 extern "C" float TESObjectREFR_GetModelBoundXYSize(TESObjectREFR* self)
@@ -21040,10 +21087,11 @@ struct Object2
     Object4* m58; // +0x58
 };
 
+class NiAVObject;
 struct LOADED_REF_DATA
 {
     uint8_t pad0[0x8];
-    void* m_spData3D; // +0x8
+    NiAVObject* m_spData3D; // +0x8
 };
 
 struct Object4
@@ -21729,6 +21777,7 @@ void BSTEventSource_BGSInventoryListEvent_Event_RegisterSink(void*, void*);
 
 struct TESObjectREFR;
 
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t pad0[0x40];
@@ -22487,6 +22536,7 @@ public:
 TESBoundObject* ExtraDataList_GetLevCreaOriginalBase(void* baseForm); // the base form as a named form
 
 // Reasoned: a reference; virtual 0x1c8 reports whether it is deleted/disabled.
+class ExtraDataList;
 class TESObjectREFR
 {
 public:
@@ -22554,7 +22604,7 @@ public:
     uint8_t              unk08[0xd8];
     TESBoundObject* extraName; // 0xe0
     uint8_t              unkE8[0x18];
-    void*                spExtraList;  // 0x100
+    ExtraDataList*                spExtraList;  // 0x100
 };
 
 // The display name: the reference's own name, or its base form's, or "".
@@ -22864,6 +22914,7 @@ extern "C" {
     void ExtraDataList_SetTextData(void* param1);
 }
 
+class ExtraDataList;
 struct TESObjectREFR {
     void* vtable;
     uint64_t SourceFiles;
@@ -22897,7 +22948,7 @@ struct TESObjectREFR {
     uint64_t unk_field_29;
     uint64_t pLoadedData;
     uint16_t unk_field_31;
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     void SetTextData();
 };
 
@@ -24413,11 +24464,12 @@ extern "C" void TESObjectCELL_AddReference_BSPointerHandle(void* self, void* han
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
+class TESObjectCELL;
 struct TESObjectREFR {
     uint8_t unk00[0x28];
     uint32_t m_uiRefCount;
     uint8_t unk2c[0x8c];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     uint8_t unk_c0[0x10];
     float data_Location_x;
     float data_Location_y;
@@ -25939,9 +25991,10 @@ struct hknpBodyId {
     uint32_t m_value;
 };
 
+class hknpBSWorld;
 struct bhkWorld {
     char unk00[0x60];
-    void* spWorldNP;
+    hknpBSWorld* spWorldNP;
 };
 
 struct TESObjectREFR {
@@ -26217,9 +26270,10 @@ void TESObjectREFR::TESObjectREFR_GetDecalGroup()
 namespace ns_TESObjectREFR_IsSkyStaticRef {
 extern "C" bool TESObjectSTAT_QIsSkyObject(void* self);
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint8_t unk00[0xE0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 extern "C" bool TESObjectREFR_IsSkyStaticRef(TESObjectREFR* self)
@@ -26523,11 +26577,13 @@ extern "C" void* ExtraDataList_GetInstanceData(void* self);
 extern "C" void* BGSKeywordForm_GetFormAsKeywordForm(void* self);
 extern "C" void ExtraDataList_HasKeyWordOnAlias(void* self, void* a);
 
+class TESBoundObject;
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint8_t unk_e8[0x18];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" void TESObjectREFR_HasKeywordHelper(TESObjectREFR* self, void* a, void* b)
@@ -27734,18 +27790,23 @@ struct hknpShapeKeyPath
 };
 
 // The query being run (0x38 bytes).
+class hknpCollisionFilter;
+class hknpShape;
+class hknpBody;
 struct hknpClosestPointsQuery
 {
-    void* unk00;                // 0x00
+    hknpCollisionFilter* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
     void* unk18;                // 0x18
     void* shape;                // 0x20
     void* unk28;                // 0x28
-    void* unk30;                // 0x30
+    hknpBody* unk30;                // 0x30
 };
 
 // The per-shape context of the query (0x60 bytes).
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -27756,12 +27817,12 @@ struct hknpShapeQueryInfo
         unk30 = other.unk30;
     }
 
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    hknpBody* unk00;                // 0x00
+    hknpShape* unk08;                // 0x08
+    hknpShape* unk10;                // 0x10
     hknpShapeKeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
+    hkTransformf* unk20;                // 0x20
+    hknpShapeKeyMask* unk28;                // 0x28
     int unk30;                  // 0x30
     int unk34;                  // 0x34
     int unk38;                  // 0x38

@@ -2485,6 +2485,7 @@ public:
     volatile long refCount;
 };
 
+class TESIdleForm;
 struct SandboxFurnitureInfo
 {
     SandboxFurnitureInfo* SandboxFurnitureInfo_ctor_BGSProcedureSandbox_2(const SandboxFurnitureInfo& a_other);
@@ -2494,7 +2495,7 @@ struct SandboxFurnitureInfo
     unsigned int CurrentPathToEntry_Position_x;
     unsigned int CurrentPathToEntry_Position_y;
     unsigned int CurrentPathToEntry_Position_z;
-    void* CurrentPathToEntry_pIdle;
+    TESIdleForm* CurrentPathToEntry_pIdle;
     void* CurrentPathToEntry_SubGraphID;
     unsigned int CurrentPathToEntry_fRotation;
     unsigned int CurrentPathToEntry_fLeftFootAnimTime;
@@ -3597,9 +3598,10 @@ void SandboxFurnitureInfo::GetPathToData(EntryPoint* apArg1, Arg2* apArg2)
 
 // @f4 0x1406fd190
 namespace ns_SandBoxRefEvalFilter_GetQuest {
+class TESQuest;
 struct SandBoxRefEvalFilter {
     uint64_t rActor;
-    void* pQuest;
+    TESQuest* pQuest;
     void* GetQuest();
 };
 
@@ -3625,10 +3627,11 @@ float SandBoxRefEvalFilter::GetRadius()
 
 // @f4 0x1406fd1b0
 namespace ns_SandBoxRefEvalFilter_GetSandBoxActorPackageData {
+class BGSProcedureSandboxExecState;
 struct SandBoxRefEvalFilter {
     uint64_t rActor;
     uint64_t pQuest;
-    void* pPackData;
+    BGSProcedureSandboxExecState* pPackData;
     void* GetSandBoxActorPackageData();
 };
 
@@ -4213,12 +4216,14 @@ float BSPathingStart_QTangent(float* fields)
 
 // @f4 0x1406fd7c0
 namespace ns_BSPathingStart_QTangentType {
+class BSNavmeshInfo;
+class BSPathingCell;
 struct BSPathingStart {
     void* unk00;
     void* unk08;
-    void* Location_pNavMesh;
+    BSNavmeshInfo* Location_pNavMesh;
     void* Location_pNavMeshes;
-    void* Location_spCell;
+    BSPathingCell* Location_spCell;
     uint8_t b28;
     uint8_t b29;
     uint8_t Location_uiFlags;

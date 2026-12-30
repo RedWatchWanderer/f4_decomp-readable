@@ -674,10 +674,11 @@ bool CombatEventHandler::ValidHitSourceFilter(const TESForm* source)
 // @f4 0x1412eb040
 namespace ns_GameScript_CombatEventHandler_ValidHitProjectileFilter {
 // A form: form type at +0x1A.
+class TESFileArray;
 struct TESForm
 {
 	void* m_vtable;              // 00
-	void* SourceFiles;                  // 08
+	TESFileArray* SourceFiles;                  // 08
 	unsigned int iFormFlags;        // 10
 	unsigned int iFormID;           // 14
 	unsigned short sInGameFormFlags;         // 18
@@ -1056,10 +1057,11 @@ bool CombatEventHandler::GameScript_CombatEventHandler_ValidMagicEffectApplyCast
 // @f4 0x1412eb480
 namespace ns_GameScript_CombatEventHandler_ValidMagicEffectApplyEffectFilter {
 // A form: form type at +0x1A.
+class TESFileArray;
 struct TESForm
 {
 	void* m_vtable;              // 00
-	void* SourceFiles;                  // 08
+	TESFileArray* SourceFiles;                  // 08
 	unsigned int iFormFlags;        // 10
 	unsigned int iFormID;           // 14
 	unsigned short sInGameFormFlags;         // 18

@@ -90,11 +90,12 @@ namespace ns_hknpVehicleDefaultSteering_dtor {
 struct hknpVehicleDefaultSteering;
 struct Object2;
 
+class hkBool;
 struct hknpVehicleDefaultSteering
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m_doesWheelSteer_m_data; // +0x18
+    hkBool* m_doesWheelSteer_m_data; // +0x18
     int m_doesWheelSteer_m_size; // +0x20
     int m_doesWheelSteer_m_capacityAndFlags; // +0x24
 };

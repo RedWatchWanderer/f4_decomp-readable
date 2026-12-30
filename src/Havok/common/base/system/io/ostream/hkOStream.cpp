@@ -154,6 +154,7 @@ struct hkOstream;
 struct Object2;
 struct Object3;
 
+class hkStreamWriter;
 struct hkOstream
 {
     void* m0;
@@ -224,11 +225,12 @@ hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* apArg2)
 namespace ns_hkOstream_dtor {
 struct hkOstream;
 
+class hkStreamWriter;
 struct hkOstream
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_writer; // +0x10
+    hkStreamWriter* m_writer; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];

@@ -566,7 +566,7 @@ public:
 struct hknpModifierManager
 {
     uint8_t unknown000[0x5e8];
-    const void* m_collisionFilter;  // 5e8
+    const hknpCollisionFilter* m_collisionFilter;  // 5e8
 };
 class hknpWorld
 {

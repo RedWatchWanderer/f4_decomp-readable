@@ -27,6 +27,7 @@ struct hknpShape
     unsigned char m_dispatchType; // +0x13
 };
 
+class hkRefCountedProperties;
 struct hknpDecoratorShape
 {
     void* m0; // +0x0
@@ -37,9 +38,9 @@ struct hknpDecoratorShape
     unsigned char m_dispatchType; // +0x13
     int m_convexRadius; // +0x14
     void* m_userData; // +0x18
-    void* m_properties; // +0x20
+    hkRefCountedProperties* m_properties; // +0x20
     uint8_t pad28[0x8];
-    void* m_coreShape; // +0x30
+    hknpShape* m_coreShape; // +0x30
 };
 
 extern unsigned char hknpDecoratorShape_vftable[];

@@ -63,12 +63,13 @@ struct hkArray {
     CapacityAndFlags capacityAndFlags;
 };
 
+class hkaSkeleton;
 struct hkaQuantizedAnimation {
     const unsigned char* volatile vftable;
     unsigned char reserved[0x30];
     hkArray m_data;
     unsigned int m_endian;
-    const void* m_skeleton;
+    const hkaSkeleton* m_skeleton;
 };
 
 void hkaQuantizedAnimation_dtor(hkaQuantizedAnimation* object)

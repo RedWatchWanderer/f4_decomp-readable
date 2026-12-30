@@ -154,6 +154,7 @@ public:
 extern Allocator hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
+class hkVector4f;
 struct hkaDefaultAnimatedReferenceFrame {
     const void* const* vtable;
     uint64_t unk08;
@@ -164,7 +165,7 @@ struct hkaDefaultAnimatedReferenceFrame {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* m_referenceFrameSamples_m_data;
+    hkVector4f* m_referenceFrameSamples_m_data;
     uint32_t m_referenceFrameSamples_m_size;
     int32_t m_referenceFrameSamples_m_capacityAndFlags;
 };

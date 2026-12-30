@@ -3078,10 +3078,12 @@ public:
 	T* m_object;
 };
 // Two reference-counted pointers at +0x28 and +0x30; CombatPathingGoalPolicyCharge_dtor releases them last to first.
+class CombatNavmeshSearch;
+class BSNavmesh;
 struct CombatPathingGoalPolicyCharge
 {
-	void*                  pSearch;     // 00
-	void*                  Goal_pNavMesh;     // 08
+	CombatNavmeshSearch*                  pSearch;     // 00
+	BSNavmesh*                  Goal_pNavMesh;     // 08
 	void*                  unk10;     // 10
 	void*                  unk18;     // 18
 	void*                  unk20;     // 20
@@ -3123,10 +3125,12 @@ struct MemberAt30
 void BSTScatterTableBase_dtor_BSTTuple_uchar(MemberAt30* a_member);
 
 // Tears down the member at +0x30 through BSTScatterTableBase_dtor_BSTTuple_uchar, then releases the pointers at +0x20 and +0x18.
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyCharge
 {
-	void*                  pSearch;     // 00
-	void*                  pRequest;     // 08
+	CombatNavmeshSearch*                  pSearch;     // 00
+	CombatPathingRequest*                  pRequest;     // 08
 	void*                  unk10;     // 10
 	NiPointer<NiRefObject> m_first;   // 18
 	NiPointer<NiRefObject> m_second;  // 20
@@ -8365,9 +8369,10 @@ struct Ctx {
     uint32_t flags;
 };
 
+class CombatBehaviorTreeNode;
 struct CombatBehaviorThread {
     char pad[0x138];
-    void* pCurrentNode;
+    CombatBehaviorTreeNode* pCurrentNode;
 };
 
 struct Obj {

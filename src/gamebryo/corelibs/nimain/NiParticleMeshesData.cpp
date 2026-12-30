@@ -141,9 +141,10 @@ public:
     virtual void WriteMeshesData(const void* data);
 };
 
+class NiNode;
 struct NiParticleMeshesData {
     char base[0x90];
-    const void* m_spParticleMeshes;
+    const NiNode* m_spParticleMeshes;
 };
 
 extern void NiParticlesData_SaveBinary(NiParticleMeshesData* particles, NiStream* stream);

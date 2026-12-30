@@ -75,13 +75,14 @@ bool ReferenceEffect_lambda_4b841932_operator_call(const void*, Asset* const& en
 
 // @f4 0x140c7ba00
 namespace ns_ReferenceEffect_ctor {
+class ReferenceEffectController;
 struct ReferenceEffect
 {
     void* m0;
     uint8_t pad8[0x8];
     uint32_t fLifetime;
     uint8_t pad14[0x1c];
-    void* pController;
+    ReferenceEffectController* pController;
     uint32_t hTarget;
     uint32_t hAimAtTarget;
     bool bFinished;

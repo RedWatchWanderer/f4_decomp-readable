@@ -5347,13 +5347,15 @@ bool Cmd_GetInFaction_Eval(ConditionCheckParams& params, TESForm* form, void* pa
 namespace ns_Script_GetIsIDConditionFunction {
 extern "C" __declspec(thread) char Script_m_bSystemOutput;
 
+class TESBoundObject;
+class ExtraDataList;
 struct TESObjectREFR {
     char pad00[0x10];   // +0x00
     uint32_t iFormFlags;       // +0x10
     char pad14[0xcc];   // +0x14 .. +0xdf
-    void* data_pObjectReference;         // +0xe0
+    TESBoundObject* data_pObjectReference;         // +0xe0
     char pade8[0x18];   // +0xe8 .. +0xff
-    void* spExtraList_pPtr;         // +0x100
+    ExtraDataList* spExtraList_pPtr;         // +0x100
 };
 
 class ObjW50 {
@@ -6385,10 +6387,11 @@ public:
     virtual const BipedPtr_cbd20& GetBiped() const;
 };
 
+class TESFileArray;
 class TESObjectREFR {
 public:
     void* vtbl;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     unsigned short sInGameFormFlags;
     unsigned char cFormType;   // 0x1a
@@ -7674,10 +7677,11 @@ bool Cmd_GetTrespassWarningLevel_Eval(ConditionCheckParams& params, void* param1
 
 // @f4 0x1404cce40
 namespace ns_Script_IsTrespassingConditionFunction {
+class TESFileArray;
 struct TESObjectREFR
 {
     const void* dispatch;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -8189,8 +8193,9 @@ bool Script_HasFlamesConditionFunction(Subject** subject, void* parameter1, void
 // @f4 0x1404cd130
 namespace ns_Script_GetOpenStateConditionFunction {
 // src: reasoned
+class TESObjectREFR;
 struct ConditionCheckParams {
-    void* pActionRef;
+    TESObjectREFR* pActionRef;
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -8511,8 +8516,9 @@ struct TESFormVtable {
 };
 
 // The object that owns the inventory the form is looked up in.
+class TESObjectREFR;
 struct ConditionCheckParams {
-    void* pActionRef;        // 0x000
+    TESObjectREFR* pActionRef;        // 0x000
 };
 
 // The thread-local debug flag that gates the log message.
@@ -11679,7 +11685,7 @@ bool Script_IsLimbGoneConditionFunction(const Form* const* subject, uint32_t fla
 namespace ns_Script_GetKillingBlowLimbConditionFunction {
 // Stand-in for the object whose +0x00 field points at a limb holder.
 struct ConditionCheckParams {
-    void* pActionRef;   // +0x00: limb-holder pointer
+    TESObjectREFR* pActionRef;   // +0x00: limb-holder pointer
 };
 
 // Stand-in for the limb holder.  Only the tag byte is read in this function.
@@ -17301,10 +17307,11 @@ struct PackageData
     const PackageDataDispatch* dispatch;
 };
 
+class TESQuest;
 struct BGSPackageDataValidationContext
 {
     TESObjectREFR* rUser;
-    void* pQuest;
+    TESQuest* pQuest;
 };
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
@@ -19329,12 +19336,13 @@ bool Cmd_IsAttackType_Eval(ConditionCheckParams& params, void* param1, void* par
 
 // @f4 0x1404d6de0
 namespace ns_Script_GetIsWarningAboutConditionFunction {
+class AIProcess;
 struct Actor
 {
     char pad00[0x1a];
     uint8_t cFormType;               // 0x1a
     char pad1b[0x300 - 0x1b];
-    void* pCurrentProcess;              // 0x300
+    AIProcess* pCurrentProcess;              // 0x300
 };
 
 struct ConditionCheckParams

@@ -117,11 +117,12 @@ hkbRigidBodyRagdollControlsModifier::hkbRigidBodyRagdollControlsModifier()
 namespace ns_hkbRigidBodyRagdollControlsModifier_dtor {
 struct hkbRigidBodyRagdollControlsModifier;
 
+class hkbBoneIndexArray;
 struct hkbRigidBodyRagdollControlsModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x98];
-    void* m_bones; // +0xa0
+    hkbBoneIndexArray* m_bones; // +0xa0
 };
 
 extern unsigned char hkbRigidBodyRagdollControlsModifier_vftable[];

@@ -994,10 +994,11 @@ namespace ns_ActorSounds_StopAllLoopingFireSounds {
 extern "C" void AIProcess_ForEachEquippedItem_lambda_bc7914cb(void* aObject, unsigned char aMode, void** aFlag);
 
 // The object that owns the sub-object.  src: reasoned name
+class AIProcess;
 struct Actor
 {
     char pad000[0x300];
-    void* pCurrentProcess;  // 0x300
+    AIProcess* pCurrentProcess;  // 0x300
 };
 
 // Applies the update to the owned object.
@@ -2786,6 +2787,7 @@ struct BoneScaleMap {
     uint8_t unk00;
 };
 
+class TESRace;
 struct Actor {
     Vtable* vtable;
     uint8_t unk08[0xd8];
@@ -3420,9 +3422,10 @@ void Actor_FadeSkins(void* target, NiAVObject* source, float amount)
 
 // @f4 0x140d702a0
 namespace ns_Actor_GetActorBase {
+class TESBoundObject;
 struct Actor {
     char m_pad_0x0[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* GetActorBase();
 };
 
@@ -5318,11 +5321,13 @@ namespace ns_Actor_ClearWaterEffects {
 extern "C" void* TESObjectCELL_GetWaterType(void* self);
 extern "C" void Actor_RemoveSpell(void* self, void* arg);
 
+class TESObjectCELL;
+class LOADED_REF_DATA;
 struct Actor {
     uint8_t unk00[0xb8];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     uint8_t unk0c0[0x30];
-    void* pLoadedData;
+    LOADED_REF_DATA* pLoadedData;
 };
 
 extern "C" void Actor_ClearWaterEffects(Actor* self)
@@ -6035,11 +6040,13 @@ extern "C" void* ExtraDataList_GetLevCreaOriginalBase(void* self);
 extern "C" bool ExtraDataList_IsEssentialFromAlias(const void* self);
 extern "C" bool ExtraDataList_IsProtectedFromAlias(const void* self);
 
+class TESBoundObject;
+class ExtraDataList;
 struct Actor {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint8_t unk_e8[0x18];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     uint8_t unk_108[0x28];
     uint32_t unk_130;
     uint8_t unk_134[0x308];
@@ -6246,11 +6253,12 @@ extern "C" void Actor_ModHeading(Actor* self, float delta)
 
 // @f4 0x140d72240
 namespace ns_Actor_QDoubleGravity {
+class AIProcess;
 struct Actor
 {
     char pad[0x128];
     char sub[0x1d8];
-    void* pCurrentProcess;               // 0x300
+    AIProcess* pCurrentProcess;               // 0x300
     bool QDoubleGravity();
 };
 
@@ -7015,12 +7023,13 @@ struct AIProcess
 bool TESPackage_IsInterruptPackage(TESPackage* object);
 TESPackage* ExtraDataList_GetPackageExtra(void* source);
 
+class ExtraDataList;
 struct Actor
 {
     bool Actor_IsAllowedToFall();
 
     char unk000[0x100];
-    void* spExtraList;          // 100
+    ExtraDataList* spExtraList;          // 100
     char unk108[0x300 - 0x108];
     AIProcess* pCurrentProcess;     // 300
 };
@@ -7231,10 +7240,11 @@ bool Actor::IsJumping()
 
 // @f4 0x140d72a90
 namespace ns_Actor_IsSurfacing {
+class AIProcess;
 struct Actor
 {
     char unk000[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     bool IsSurfacing();
 };
 
@@ -7683,6 +7693,7 @@ struct Delegate {
     virtual int unk120();
 };
 
+class AIProcess;
 struct Actor {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -7780,7 +7791,7 @@ struct Actor {
     uint64_t unk2e8;
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     void DisableCollision();
 };
 
@@ -10309,6 +10320,7 @@ char* Actor_GetRaceFullName(char* self)
 
 // @f4 0x140d75460
 namespace ns_Actor_ForceEditorLocation {
+class BGSLocation;
 struct Actor {
     char m_pad_0x0[0x2f8];
     void* pEditorLocation;
@@ -10449,12 +10461,13 @@ void* Actor_SetEditorLocationForm(void* self, void* p)
 
 // @f4 0x140d755f0
 namespace ns_Actor_HasEditorLocation {
+class TESForm;
 struct Actor
 {
     bool Actor_HasEditorLocation() const;
 
     uint8_t unk00[0x2F0];
-    void* pEditorLocForm; // 0x2F0
+    TESForm* pEditorLocForm; // 0x2F0
 };
 
 // Whether the field is set.
@@ -10546,9 +10559,10 @@ namespace ns_Actor_GetLinearVelocity {
 extern "C" void* AIProcess_GetCharController(void* self);
 extern "C" void TESObjectREFR_GetLinearVelocity(void* self, void* out);
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct Sub {
@@ -10634,9 +10648,11 @@ struct TBO_InstanceData
     long uiRefCount;
 };
 
+class TESForm;
+class BGSEquipSlot;
 struct EquippedWeapon
 {
-    void* Item_pObject;
+    TESForm* Item_pObject;
     TBO_InstanceData* Item_spInstanceData;
     void* pEquipSlot;
     uint32_t EquipIndex;
@@ -11031,9 +11047,10 @@ extern "C" bool TESObjectCELL_PlayerFollowersCantWarpHere(void* self);
 extern "C" void* TESObjectREFR_GetWorldSpace(void* self);
 extern "C" bool TESWorldSpace_PlayerFollowersCantWarpHere(void* self);
 
+class TESObjectCELL;
 struct Actor {
     uint8_t unk00[0xb8];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
 };
 
 extern "C" bool Actor_IsInPlayerFollowerWarpRestrictedArea(Actor* self)
@@ -11351,10 +11368,11 @@ void Actor::Kill(Actor* apAttacker, float afDamage, bool abSendEvent, bool abRag
 
 // @f4 0x140d78770
 namespace ns_Actor_GetKillQueued {
+class AIProcess;
 struct Actor
 {
     uint8_t unknown000[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     bool GetKillQueued();
 };
 
@@ -12666,9 +12684,10 @@ extern "C" void TESObjectREFR_Events_SendOnPlayerFallLongDistance(float value);
 extern "C" float real_3e800000;
 extern "C" void* TESObjectREFR_pPlayerRefr;
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" void Actor_TakeRagdollFallDamage(Actor* self)
@@ -13726,12 +13745,13 @@ extern "C" bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* self
 extern "C" void AIProcess_GetLastGraphMotionVariables(void* self, void* a, void* b);
 extern "C" void* pSaveLoadGame;
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x48];
     uint8_t unk48[0xc2];
     uint8_t eModelState;
     uint8_t unk10b[0x1f5];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" bool Actor_IsGraphSetGraphDriven(Actor* self)
@@ -14006,6 +14026,7 @@ struct ActorStateStub
     unsigned int stanceBits;       // +0x0c
 };
 
+class AIProcess;
 struct Actor
 {
     char pad000[0x128];
@@ -14013,7 +14034,7 @@ struct Actor
     char pad138[0x2d0 - 0x138];
     unsigned int m_uFlags;                 // +0x2d0
     char pad2d4[0x300 - 0x2d4];
-    void* pCurrentProcess;              // +0x300
+    AIProcess* pCurrentProcess;              // +0x300
     char pad308[0x43c - 0x308];
     unsigned int uiFlags;               // +0x43c
     void ClearAnimationStates();
@@ -15682,11 +15703,13 @@ namespace ns_Actor_GetCurrentEditorPackage {
 extern "C" bool TESPackage_IsInterruptPackage(void* self);
 extern "C" void* ExtraDataList_GetPackageExtra(void* self);
 
+class ExtraDataList;
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     uint8_t unk108[0x1f8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" void* Actor_GetCurrentEditorPackage(Actor* self)
@@ -15810,6 +15833,8 @@ bool TESPackage_GetUnlockDoorsAtStart(void* q);
 void TESDataHandler_EnumReferencesCloseToPoint_TESObjectCELL(void* manager, void* r, void* d0, float f, void* d0b, float f2, void (*callback)(), void* self);
 void AIProcessUtils_UnLockDoorsatLocation();
 
+class TESObjectCELL;
+class AIProcess;
 class Actor
 {
 public:
@@ -16008,11 +16033,11 @@ public:
     virtual bool IsDead(void* arg);
 
     char pad08[0xb8 - 8];
-    void* pParentCell;                    // 0xb8
+    TESObjectCELL* pParentCell;                    // 0xb8
     char padc0[0xd0 - 0xc0];
     char d0[0x30];              // 0xd0
     char pad100[0x300 - 0x100];
-    void* p;                    // 0x300
+    AIProcess* p;                    // 0x300
 
     void Actor_UnlockLockDoorsProcedure();
 };
@@ -16521,6 +16546,7 @@ extern "C" void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void* self);
 extern "C" void TESPackage_SetIsCreated(void* self, bool flag);
 extern "C" void Actor_EndInterruptPackage(void* self, uint32_t flag);
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
     void* pCurrentProcess;
@@ -17070,9 +17096,10 @@ float Actor::GetPathingRadius() const
 namespace ns_Actor_GetFlightRadius {
 extern "C" float TESObjectREFR_GetScale(void* self);
 
+class TESRace;
 struct Actor {
     uint8_t unk00[0x418];
-    void* pRace;
+    TESRace* pRace;
 };
 
 extern "C" float Actor_GetFlightRadius(Actor* self)
@@ -17334,10 +17361,11 @@ float Actor_GetFloatHeight(const Actor* self)
 namespace ns_Actor_CanSneak {
 struct Actor;
 
+class AIProcess;
 struct Actor
 {
     uint8_t pad0[0x300];
-    void* pCurrentProcess; // +0x300
+    AIProcess* pCurrentProcess; // +0x300
     bool CanSneak();
 };
 
@@ -18067,7 +18095,7 @@ struct BaseExtraList
 {
     BSExtraData* BaseExtraList_GetExtraData(uint8_t type) const throw();   // GetByType
 
-    void* pHead;   // 00
+    BSExtraData* pHead;   // 00
 };
 
 // src: modding community (ExtraDataList)
@@ -18644,18 +18672,21 @@ void Actor_InitPackageLocations(void* apArg1, void* apArg2)
 namespace ns_Actor_FinalizeInitPackageLocationsFromPathing {
 struct Actor;
 
+class TESObjectCELL;
+class ExtraDataList;
+class AIProcess;
 struct Actor
 {
     uint8_t pad0[0xb8];
-    void* pParentCell; // +0xb8
+    TESObjectCELL* pParentCell; // +0xb8
     uint8_t padc0[0x8];
     float data_Angle_z; // +0xc8
     uint8_t padcc[0x4];
     unsigned char md0; // +0xd0
     uint8_t padd1[0x2f];
-    void* spExtraList; // +0x100
+    ExtraDataList* spExtraList; // +0x100
     uint8_t pad108[0x1f8];
-    void* pCurrentProcess; // +0x300
+    AIProcess* pCurrentProcess; // +0x300
     void FinalizeInitPackageLocationsFromPathing(void* apArg2, float apArg3, void* apArg4, void* apArg5);
 };
 
@@ -20794,9 +20825,10 @@ extern "C" void Actor_DoReset3D(void* self, uint8_t arg2, uint32_t arg3, uint32_
 extern "C" void* TaskQueueInterface_pInstance;
 
 // The object; only the sub-object pointer at +0x300 is read.  src: reasoned name
+class AIProcess;
 struct Actor {
     uint8_t m_pad000[0x300];
-    void* pCurrentProcess;  // +0x300
+    AIProcess* pCurrentProcess;  // +0x300
     void Reset3D(uint8_t abReloadAll, uint32_t auiAdditionalFlags, uint8_t abQueueReset, uint32_t auiExcludeFlags);
 };
 
@@ -21163,10 +21195,11 @@ extern "C" float fAIMinRangeOverrideMod_uValue_str;
 extern "C" float TESObjectREFR_GetDistanceFromReference(void* self, void* obj, int a3, int a4);
 extern "C" void ExtraDataList_AddOverrideRangeExtra(void* self, float a2, float a3);
 
+class ExtraDataList;
 struct Actor {
     void* vtable;
     uint8_t unk08[0xf8];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" void Actor_ComputenewRangeDistance(Actor* self)
@@ -23891,6 +23924,7 @@ struct BGSScene {
     uint32_t m_uFlags;
 };
 
+class AIProcess;
 struct Actor {
     virtual void unk00();
     virtual void GetFormComponentType();
@@ -23989,7 +24023,7 @@ struct Actor {
     uint8_t unused08[0x2c8];
     uint32_t m_uFlags;
     uint8_t unused2d4[0x2c];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     void HeavyBreath(uint32_t arg, bool flag);
 };
 
@@ -25381,11 +25415,12 @@ void Actor::PutCreatedPackage(TESPackage *apPack, bool abTempPack, bool abIsaCre
 namespace ns_Actor_CalculateOffersServices {
 extern "C" void Actor_CalculateCurrentVendorFaction(void* self);
 
+class BGSListForm;
 struct TESFaction {
     uint8_t unk00[0xB1];
     uint8_t VendorData_VendorValues_bNotBuySell;
     uint8_t unkB2[0x16];
-    void* VendorData_pVendorSellBuyList;
+    BGSListForm* VendorData_pVendorSellBuyList;
 };
 
 struct Actor {
@@ -26567,13 +26602,14 @@ struct TargetObject {
     float value;
 };
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0xc0];
     float data_Angle_x;
     uint8_t unkC4[0x6c];
     uint32_t flags;
     uint8_t unk134[0x1cc];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     uint8_t unk308[0x110];
     TESRace* pRace;
     float GetLooking();
@@ -28451,6 +28487,7 @@ struct ActorVTable_140d9ea70
     void* (*unk488)(Actor* actor);
 };
 
+class AIProcess;
 struct Actor
 {
     ActorVTable_140d9ea70* vtable;
@@ -28459,7 +28496,7 @@ struct Actor
     uint8_t unk49[0xb7];
     ExtraDataList_140d9ea70* spExtraList;
     uint8_t unk108[0x1f8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct LimbData_140d9ea70
@@ -28624,6 +28661,7 @@ struct LOADED_REF_DATA {
     uint8_t flags;
 };
 
+class AIProcess;
 class Actor {
 public:
     bool Actor_RemoveDismemberedLimb(uint32_t id, bool notify);
@@ -28634,7 +28672,7 @@ public:
     char unknownC0[0x30];
     LOADED_REF_DATA* options;
     char unknownF8[0x208];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 void TESObjectREFR_SetLimbRemoved(void* owner, uint32_t id, bool flag);
@@ -29651,9 +29689,10 @@ extern "C" void* AIProcess_GetActorKnowledge(void* self);
 extern "C" void AIProcess_ForceDetectionUpdate(void* self);
 extern "C" float real_ff7fffff;
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" void Actor_ClearCachedFactionFightReaction(Actor* self)
@@ -30108,17 +30147,19 @@ int Actor::GetActorConfidence()
 
 // @f4 0x140da39b0
 namespace ns_Actor_RemoveEnemyFlagFromAllFactions {
+class ExtraDataList;
 struct Actor {
     uint8_t unk00[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     uint8_t unk108[0x334];
     uint32_t uiFlags;
     void RemoveEnemyFlagFromAllFactions();
 };
 
+class TESFaction;
 struct Crime {
     uint8_t unk00[0x60];
-    void* pCrimeFaction;
+    TESFaction* pCrimeFaction;
 };
 
 struct Node {
@@ -30265,9 +30306,10 @@ extern "C" bool Actor_HasFactionThatCaresAboutCrime(void* self, void* other)
 
 // @f4 0x140da4320
 namespace ns_Actor_GetNPC {
+class TESBoundObject;
 struct Actor {
     char m_pad_0x0[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* GetNPC();
 };
 

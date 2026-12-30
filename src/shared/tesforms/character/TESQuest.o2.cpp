@@ -302,12 +302,13 @@ struct RefHolder
     volatile long refCount;
 };
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t pad[0x20];
     RefHolder holder;     // 0x20
     uint8_t pad2[0xd0];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 struct Held2
@@ -1937,9 +1938,10 @@ struct NiPointer {
 };
 
 // src: reasoned layout of the process record consulted by the scene check
+class TESTopicInfo;
 struct DialogueItem {
     uint64_t : 64, : 64, : 64;
-    const void* pInfo;
+    const TESTopicInfo* pInfo;
     uint64_t : 64;
     const BGSScene* pQuest;
 };
@@ -6336,9 +6338,10 @@ namespace ns_QueuedPromoteQuestTask_GetDescription {
 extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* format, ...);
 extern "C" char str_QueuedPromoteQuestTask_for_s_08X;
 
+class TESQuest;
 struct QueuedPromoteQuestTask {
     uint8_t unk00[0x78];
-    void* pQuest;
+    TESQuest* pQuest;
 };
 
 extern "C" bool QueuedPromoteQuestTask_GetDescription(QueuedPromoteQuestTask* self, char* buffer, uint32_t size, uint32_t id)
@@ -7941,6 +7944,7 @@ uint32_t TESQuest::TESQuest_QAddIdleToHello() const
 
 // @f4 0x1405f5670
 namespace ns_BGSRefAlias_QAliasConditions {
+class TESCondition;
 struct BGSRefAlias {
     uint64_t unk00;
     uint64_t AliasName;
@@ -7950,7 +7954,7 @@ struct BGSRefAlias {
     uint64_t FillData_iData1;
     uint64_t FillData_iData2;
     uint64_t FillData_iData3;
-    void* pConditions;
+    TESCondition* pConditions;
     void* QAliasConditions();
 };
 
@@ -8138,6 +8142,7 @@ uint16_t* GetOffset28IfWordAt20Equals0_1405f5750(uint16_t* fields) {
 
 // @f4 0x1405f5760
 namespace ns_BGSLocAlias_QConditions {
+class TESCondition;
 struct BGSLocAlias {
     uint64_t unk00;
     uint64_t AliasName;
@@ -8147,7 +8152,7 @@ struct BGSLocAlias {
     uint64_t pForcedLoc;
     uint64_t pForcedFromAliasFilter;
     uint64_t pExternalQuest;
-    void* pConditions;
+    TESCondition* pConditions;
     void* QConditions();
 };
 
@@ -10387,6 +10392,7 @@ void CheckRefAgainstConditionsFunc::SetOutputArray(void* value) {
 
 // @f4 0x1405f7d30
 namespace ns_BGSQuestObjective_SetOwner {
+class TESQuest;
 struct BGSQuestObjective {
     uint64_t strDisplayText;
     void* pOwnerQuest;

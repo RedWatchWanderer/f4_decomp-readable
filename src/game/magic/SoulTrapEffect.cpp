@@ -182,12 +182,13 @@ struct Object3;
 struct Object4;
 struct Object5;
 
+class MagicTarget;
 struct SoulTrapEffect
 {
     uint8_t pad0[0x38];
     int hCaster;
     uint8_t pad3c[0x1c];
-    void* pTarget;
+    MagicTarget* pTarget;
 };
 
 struct Object2
@@ -668,12 +669,13 @@ struct SoulTrapEffect;
 struct Object2;
 struct Object3;
 
+class MagicTarget;
 struct SoulTrapEffect
 {
     uint8_t pad0[0x38];
     int hCaster; // +0x38
     uint8_t pad3c[0x1c];
-    void* pTarget; // +0x58
+    MagicTarget* pTarget; // +0x58
 };
 
 struct Object2

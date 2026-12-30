@@ -421,7 +421,7 @@ struct hknpModifierManager {
     uint64_t unk5d0;
     uint64_t unk5d8;
     uint64_t unk5e0;
-    const void* m_collisionFilter;
+    const hknpCollisionFilter* m_collisionFilter;
 };
 class hknpWorld
 {

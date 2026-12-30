@@ -101,9 +101,10 @@ public:
   BSPathingSolution *pSolution;
 };
 
+class TESQuest;
 struct BGSProcessParams {
   Actor *rProcessingActor;
-  void *pQuest;
+  TESQuest* pQuest;
   void *PackageData;
   char pad18[0x28 - 0x18];
   float fSeconds;

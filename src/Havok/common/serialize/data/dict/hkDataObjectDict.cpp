@@ -34,6 +34,7 @@ struct hkDataWorldDict;
 struct Object2;
 struct Object3;
 
+class hkMemoryAllocator;
 struct hkDataWorldDict
 {
     void* m0; // +0x0
@@ -919,9 +920,10 @@ struct ObjectTracker;
 struct Object4;
 struct Object5;
 
+class hkDataClassImpl;
 struct hkDataClass
 {
-    void* m_impl; // +0x0
+    hkDataClassImpl* m_impl; // +0x0
 };
 
 struct hkDataWorldDict
@@ -1016,14 +1018,16 @@ struct hkDataClass;
 struct hkDataObject;
 struct hkDataWorldDict;
 
+class hkDataClassImpl;
 struct hkDataClass
 {
-    void* m_impl; // +0x0
+    hkDataClassImpl* m_impl; // +0x0
 };
 
+class hkDataObjectImpl;
 struct hkDataObject
 {
-    void* m_impl; // +0x0
+    hkDataObjectImpl* m_impl; // +0x0
 };
 
 struct hkDataWorldDict
@@ -1831,6 +1835,7 @@ ArrayOfTuplesImplementation::ArrayOfTuplesImplementation(hkDataWorldDict* world,
 namespace ns_ByteArrayImplementation_ctor {
 struct ByteArrayImplementation;
 
+class hkDataWorldDict;
 struct ByteArrayImplementation
 {
     void* m0; // +0x0
@@ -2020,12 +2025,12 @@ struct hkDataClassDict
     void* m0; // +0x0
     unsigned int m_memSizeAndExternalCount; // +0x8
     int m_count; // +0xc
-    void* m_world; // +0x10
+    hkDataWorldDict* m_world; // +0x10
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
     int m_version; // +0x20
     uint8_t pad24[0x4];
-    void* m_parent; // +0x28
+    hkDataClassDict* m_parent; // +0x28
     void* m_enums_m_data; // +0x30
     int m_enums_m_size; // +0x38
     int m_enums_m_capacityAndFlags; // +0x3c
@@ -7300,11 +7305,12 @@ extern "C" void* (__stdcall *imp_TlsGetValue)(uint32_t);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" uint8_t RealArrayView_vftable[];
 
+class hkDataWorldDict;
 struct VecArrayImplementation {
     uint8_t unk00[0x10];
     void* m_data_m_data;
     uint8_t unk18[8];
-    void* m_world;
+    hkDataWorldDict* m_world;
     void* m_type;
 };
 
@@ -8094,10 +8100,11 @@ float RealArrayImplementation_asReal(const RealArrayImplementation* array, int i
 // @f4 0x1417d2180
 namespace ns_RealArrayView_asReal {
 // src: reasoned layout: an element array at +0x18
+class hkDataWorldDict;
 struct RealArrayView {
     void* unk00;  // 00
     void* unk08;  // 08
-    void* m_world;  // 10
+    hkDataWorldDict* m_world;  // 10
     float* m_data;  // 18
 };
 
@@ -12039,9 +12046,10 @@ void* BasicArrayImplementation_unsigned_char_getAllocator(void* self)
 
 // @f4 0x1417d3d90
 namespace ns_BasicArrayImplementation_float_getAllocator {
+class hkMemoryAllocator;
 struct hkDataWorldDict {
     uint8_t unk00[0x18];
-    void *m_allocator;             // 0x18
+    hkMemoryAllocator* m_allocator;             // 0x18
 };
 
 struct Self {
@@ -12059,11 +12067,12 @@ void *BasicArrayImplementation_float_getAllocator(Self *self)
 namespace ns_BasicArrayImplementation_char_getAllocator {
 // BasicArrayImplementation_char_getAllocator: returns the pointer at +0x18 of the object held at +0x20.
 // src: reasoned (name unknown)
+class hkMemoryAllocator;
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t m_tracker;  // 10
-    void*    m_allocator;  // 18
+    hkMemoryAllocator*    m_allocator;  // 18
 };
 
 struct Object {
@@ -12086,11 +12095,12 @@ void* Object::BasicArrayImplementation_char_getAllocator()
 namespace ns_BasicArrayImplementation_hkDataArrayImpl_getAllocator {
 // BasicArrayImplementation_hkDataArrayImpl_getAllocator: returns the pointer at +0x18 of the object held at +0x20.
 // src: reasoned (name unknown)
+class hkMemoryAllocator;
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t m_tracker;  // 10
-    void*    m_allocator;  // 18
+    hkMemoryAllocator*    m_allocator;  // 18
 };
 
 struct Object {
@@ -12113,11 +12123,12 @@ void* Object::BasicArrayImplementation_hkDataArrayImpl_getAllocator()
 namespace ns_BasicArrayImplementation_hkDataObjectImpl_getAllocator {
 // BasicArrayImplementation_hkDataObjectImpl_getAllocator: returns the pointer at +0x18 of the object held at +0x20.
 // src: reasoned (name unknown)
+class hkMemoryAllocator;
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t m_tracker;  // 10
-    void*    m_allocator;  // 18
+    hkMemoryAllocator*    m_allocator;  // 18
 };
 
 struct Object {
@@ -12140,11 +12151,12 @@ void* Object::BasicArrayImplementation_hkDataObjectImpl_getAllocator()
 namespace ns_StructArrayImplementation_getAllocator {
 // StructArrayImplementation_getAllocator: returns the pointer at +0x18 of the object held at +0x38.
 // src: reasoned (name unknown)
+class hkMemoryAllocator;
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t m_tracker;  // 10
-    void*    value;  // 18
+    hkMemoryAllocator*    value;  // 18
 };
 
 struct StructArrayImplementation {
@@ -12170,11 +12182,12 @@ void* StructArrayImplementation::StructArrayImplementation_getAllocator()
 namespace ns_VecArrayImplementation_getAllocator {
 // VecArrayImplementation_getAllocator: returns the pointer at +0x18 of the object held at +0x20.
 // src: reasoned (name unknown)
+class hkMemoryAllocator;
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t m_tracker;  // 10
-    void*    value;  // 18
+    hkMemoryAllocator*    value;  // 18
 };
 
 struct VecArrayImplementation {
@@ -12197,11 +12210,12 @@ void* VecArrayImplementation::VecArrayImplementation_getAllocator()
 namespace ns_hkDataClassDict_getAllocator {
 // hkDataClassDict_getAllocator: returns the pointer at +0x18 of the object held at +0x10.
 // src: reasoned (name unknown)
+class hkMemoryAllocator;
 struct hkDataWorldDict {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
     uint64_t m_tracker;  // 10
-    void*    value;  // 18
+    hkMemoryAllocator*    value;  // 18
 };
 
 struct hkDataClassDict {
@@ -12544,12 +12558,13 @@ int RealArrayView_getClass(const RealArrayView*)
 
 // @f4 0x1417d3fb0
 namespace ns_StructArrayImplementation_getClass {
+class hkDataClassDict;
 struct StructArrayImplementation {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_memberData_m_data;
     uint64_t unk18;
-    void* m_class;
+    hkDataClassDict* m_class;
 };
 
 void* StructArrayImplementation_getClass(StructArrayImplementation* self) {
@@ -13077,10 +13092,11 @@ __int64 hkDataObject_getImplementation(const __int64* value)
 
 // @f4 0x1417d42a0
 namespace ns_hkDataObjectDict_getInnerWorld {
+class hkDataWorldDict;
 struct hkDataClassDict
 {
     uint8_t unk00[0x10];
-    void* value; // 0x10
+    hkDataWorldDict* value; // 0x10
 };
 
 struct hkDataObjectDict
@@ -14219,10 +14235,11 @@ public:
 };
 
 // src: reasoned layout from this function
+class hkDataWorldDict;
 struct ArrayOfTuplesImplementation {
     void* unk00;               // 00
     void* unk08;               // 08
-    void* m_world;               // 10
+    hkDataWorldDict* m_world;               // 10
     hkDataArrayImpl* m_impl;  // 18
     int m_tupleCount;                // 20
 };
@@ -14310,11 +14327,12 @@ namespace ns_VecArrayImplementation_getSize {
 int hkTypeManager_Type_getTupleSize(void* format);
 
 // src: reasoned layout from this function
+class hkDataWorldDict;
 struct VecArrayImplementation {
     char unk00[0x18];
     int m_data_m_size;         // 18
     int m_data_m_capacityAndFlags;        // 1c
-    void* m_world;      // 20
+    hkDataWorldDict* m_world;      // 20
     void* m_type;     // 28
 };
 

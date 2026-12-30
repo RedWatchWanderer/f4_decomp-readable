@@ -136,9 +136,10 @@ struct BGSAIWorldLocationInteriorCell {
     void* ptr8;
 };
 
+class TESObjectCELL;
 struct TESObjectREFR {
     char pad00[0xb8];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
 };
 
 float BGSAIWorldLocationInteriorCell_GetRefDistanceSqFrom(BGSAIWorldLocationInteriorCell* self, TESObjectREFR* other)

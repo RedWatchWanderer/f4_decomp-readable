@@ -4556,9 +4556,10 @@ EventResult MysteriousStrangerToMiscStatHandler_ProcessEvent(MysteriousStrangerT
 // @f4 0x140d69190
 namespace ns_ObjectiveStateToMiscStatHandler_ProcessEvent {
 // The subject the objective refers to.  src: reasoned name
+class TESQuest;
 struct BGSQuestObjective {
     char pad00[0x08];
-    void* pOwnerQuest;     // +0x08
+    TESQuest* pOwnerQuest;     // +0x08
     char pad10[0x10];
     uint8_t flags;  // +0x20
 };

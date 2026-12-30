@@ -225,6 +225,7 @@ struct hkCriticalSectionLock
     void*& m_section;
 };
 
+class hkCriticalSection;
 class hkbAttachmentManager
 {
 public:

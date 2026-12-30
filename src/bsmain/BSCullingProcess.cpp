@@ -698,13 +698,14 @@ struct WorkQueue {
   BatchPool pool;
   CullingWork *current;
 };
+class BSCompoundFrustum;
 struct BSCullingGroup {
   XMFLOAT4A planes;
   unsigned char state[0x38];
   WorkQueue objects;
   unsigned char queueState[0x40];
   WorkQueue geometry;
-  void *context;
+  BSCompoundFrustum* context;
   unsigned char options[10];
   bool skipOverride;
     void Add(NiAVObject *object, const NiBound &bound, unsigned flags);
@@ -5787,9 +5788,10 @@ unsigned char BSCullingGroup_QCallFadeNodeOnVisible(void* self, void* a2)
 
 // @f4 0x141cd2bc0
 namespace ns_BSCullingGroup_QCamera {
+class NiCamera;
 struct BSCullingGroup {
     char m_pad_0x0[0x160];
-    void* pCamera;
+    NiCamera* pCamera;
     void* QCamera();
 };
 

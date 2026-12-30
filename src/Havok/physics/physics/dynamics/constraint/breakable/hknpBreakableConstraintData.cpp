@@ -106,11 +106,12 @@ int Obj::hknpBreakableConstraintData_getType()
 namespace ns_hknpBreakableConstraintData_dtor {
 struct hknpBreakableConstraintData;
 
+class hkpConstraintData;
 struct hknpBreakableConstraintData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m_constraintData; // +0x18
+    hkpConstraintData* m_constraintData; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];

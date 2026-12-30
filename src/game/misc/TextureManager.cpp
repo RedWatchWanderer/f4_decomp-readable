@@ -71,6 +71,7 @@ extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* ProcessObjectsLocal_vftable_TextureUpdateStage[];
 extern "C" void* ProcessObjectsLocal_vftable_BSShaderProperty[];
 
+class NiAVObject;
 struct ProcessObjectsLocal {
     void* vtable0;
     void* vtable1;
@@ -729,11 +730,12 @@ struct Backoff {
     }
 };
 
+class NiAVObject;
 struct ProcessObjectsLocal {
     virtual void Slot0();
     virtual void Run();
     uint8_t pad[0x28];
-    void* pRoot;
+    NiAVObject* pRoot;
 };
 
 struct ProcessObjectsCheck {
@@ -3006,6 +3008,7 @@ public:
     virtual void* GetHand(bool left);
 };
 
+class NiAVObject;
 struct ProcessObjects {
     char unknown0[0x10];
     void* pPlayer3d;
@@ -3781,6 +3784,7 @@ extern Player* pPlayer_2;
 extern uint32_t TextureUpdateStage_uiUpdateStageS;
 extern uint32_t TextureUpdateStage_uiFuncCountS;
 
+class NiAVObject;
 class ProcessObjects {
 public:
     virtual void Unk00();

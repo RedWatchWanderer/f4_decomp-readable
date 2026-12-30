@@ -782,9 +782,10 @@ void HUDQuickContainerDataModel::PopulateItemList(BSTSmallArray<InventoryItemDis
 // @f4 0x140a92300
 namespace ns_HUDQuickContainerDataModel_AddTempDroppedItems {
 // src: reasoned name. An object with a list at +0x100.
+class ExtraDataList;
 struct TESObjectREFR {
     char unk000[0x100];
-    void* spExtraList;  // 100
+    ExtraDataList* spExtraList;  // 100
 };
 
 // src: reasoned name. What the walk is given: the owner and where to record a find.
@@ -6376,15 +6377,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -6895,8 +6897,9 @@ struct Lambda {
 	const ItemFunctor& functor;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-	void* pObject;
+	TESBoundObject* pObject;
 	Stack* spStackData;
 };
 
@@ -6966,8 +6969,9 @@ struct Lambda {
 	const ItemFunctor& functor;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-	void* pObject;
+	TESBoundObject* pObject;
 	Stack* spStackData;
 };
 

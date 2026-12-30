@@ -285,6 +285,7 @@ void CopyDword48To0And4CTo4And50To8(const uint32_t* src, uint32_t* dest) {
 
 // @f4 0x141251d00
 namespace ns_ThirdPersonState_Init3D {
+class NiNode;
 struct ThirdPersonState
 {
     uint8_t unk000[0xd0];

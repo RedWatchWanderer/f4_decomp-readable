@@ -983,12 +983,13 @@ namespace ns_Projectile_Manager_DeleteProjectile {
 struct Mgr;
 struct Tmp { void* p; };
 
+class TESObjectCELL;
 struct Projectile
 {
     char pad00[0x14];
     uint32_t iFormID;            // 0x14
     char pad18[0xb8 - 0x18];
-    void* pParentCell;            // 0xb8
+    TESObjectCELL* pParentCell;            // 0xb8
 };
 
 extern Mgr* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -3976,9 +3977,10 @@ namespace ns_Projectile_GetPosition {
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 extern "C" __m128 vHk2BSScaleSC_Projectile;
 
+class bhkNPCollisionObject;
 struct Projectile {
     uint8_t unk00[0x170];
-    void* spCollisionObject;
+    bhkNPCollisionObject* spCollisionObject;
 };
 
 extern "C" void Projectile_GetPosition(Projectile* self, __m128* out)
@@ -4117,12 +4119,13 @@ unsigned char Projectile_GetAllowMovement(Projectile* apThis)
 
 // @f4 0x140fd0cd0
 namespace ns_Projectile_ShouldBeRemoved {
+class TESObjectCELL;
 struct Projectile
 {
     bool Projectile_ShouldBeRemoved();
 
     uint8_t  unk000[0xb8];
-    void*    pParentCell; // 0xb8
+    TESObjectCELL*    pParentCell; // 0xb8
     uint8_t  unkC0[0x60];
     uint32_t ImpactsA_iSize; // 0x120
     uint8_t  unk124[0x13c];
@@ -4415,9 +4418,10 @@ BGSMaterialType* Projectile::GetMaterialAtImpact(TESObjectREFR* apTargetRef, con
 namespace ns_Projectile_GetCollisionFilter {
 extern "C" uint32_t BGSProjectile_GetCollisionLayer(void* self);
 
+class TESBoundObject;
 struct Projectile {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 extern "C" void Projectile_GetCollisionFilter(Projectile* self, uint32_t* out)
@@ -5858,11 +5862,12 @@ extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocati
 extern "C" bool Actor_IsKnockedOut(void* self);
 extern "C" void MuzzleFlash_SpawnMuzzleFlash(void* self, void* owner);
 
+class NiNode;
 struct Projectile {
     uint8_t unk00[0x1a8];
     uint32_t hShooter;
     uint8_t unk_1ac[0x44];
-    void* spMuzzleFlashArt;
+    NiNode* spMuzzleFlashArt;
 };
 
 extern "C" void Projectile_SpawnMuzzleFlash(Projectile* self)
@@ -5917,15 +5922,18 @@ extern "C" void* tes_2;
 extern "C" void* TaskQueueInterface_pInstance;
 
 // The object that owns the sound state.  src: reasoned name
+class TESObjectCELL;
+class TESBoundObject;
+class BSMagicShaderParticles;
 struct Projectile {
     uint8_t m_pad00[0x10];
     uint32_t iFormFlags;        // +0x10
     uint8_t m_pad14[0xa4];
-    void* pParentCell;           // +0xb8
+    TESObjectCELL* pParentCell;           // +0xb8
     uint8_t m_padC0[0x20];
-    void* data_pObjectReference;           // +0xe0
+    TESBoundObject* data_pObjectReference;           // +0xe0
     uint8_t m_padE8[0x110];
-    void* pParticles;          // +0x1f8
+    BSMagicShaderParticles* pParticles;          // +0x1f8
     uint8_t m_pad200[0x60];
     uint64_t uiFlags;       // +0x260
     bool Check3DLoaded();
@@ -6747,18 +6755,23 @@ struct hknpShapeKeyPath
 };
 
 // The query being run (0x38 bytes).
+class hknpCollisionFilter;
+class hknpShape;
+class hknpBody;
 struct hknpClosestPointsQuery
 {
-    void* unk00;                // 0x00
+    hknpCollisionFilter* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
     void* unk18;                // 0x18
     void* shape;                // 0x20
     void* unk28;                // 0x28
-    void* unk30;                // 0x30
+    hknpBody* unk30;                // 0x30
 };
 
 // The per-shape context of the query (0x60 bytes).
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -6769,12 +6782,12 @@ struct hknpShapeQueryInfo
         unk30 = other.unk30;
     }
 
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    hknpBody* unk00;                // 0x00
+    hknpShape* unk08;                // 0x08
+    hknpShape* unk10;                // 0x10
     hknpShapeKeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
+    hkTransformf* unk20;                // 0x20
+    hknpShapeKeyMask* unk28;                // 0x28
     int unk30;                  // 0x30
     int unk34;                  // 0x34
     int unk38;                  // 0x38

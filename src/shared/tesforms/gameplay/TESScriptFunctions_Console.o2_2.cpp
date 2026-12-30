@@ -4318,10 +4318,11 @@ uint32_t BSPointerHandleActorBSUntypedPointerHandle215ArrayScrap::Add(const BSPo
 
 // @f4 0x14054da10
 namespace ns_BSTArray_Add_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager {
+class TESFileArray;
 struct Actor
 {
     void* dispatch;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* parent;
     void* properties;
     void* controller;
@@ -5879,7 +5880,7 @@ struct NiTexture {
     uint64_t m_kName;
     uint64_t unk18;
     uint64_t m_pkPrev;
-    void* m_pkNext;
+    NiTexture* m_pkNext;
     void* GetListNext();
 };
 
@@ -6085,11 +6086,12 @@ Node* BSTScatterTableKernel_GetOccupied_uint64_BSFixedString(Node* cur, Node* en
 
 // @f4 0x14054f190
 namespace ns_TESQuestStageItem_GetOwner {
+class TESQuest;
 struct TESQuestStageItem {
     uint64_t objConditions;
     uint64_t m_pNextQuest;
     uint64_t unk10;
-    void* m_pOwner;
+    TESQuest* m_pOwner;
     void* GetOwner();
 };
 

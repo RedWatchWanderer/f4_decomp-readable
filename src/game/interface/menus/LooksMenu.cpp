@@ -2186,6 +2186,7 @@ char* ButtonEvent_ctor_LooksMenu(char* self)
 namespace ns_IDEvent_ctor {
 struct IDEvent;
 
+class InputEvent;
 struct IDEvent
 {
     void* m0; // +0x0
@@ -2193,7 +2194,7 @@ struct IDEvent
     int _DeviceID; // +0xc
     int eEventType; // +0x10
     uint8_t pad14[0x4];
-    void* pNext; // +0x18
+    InputEvent* pNext; // +0x18
     unsigned int uiTimeCode; // +0x20
     int eHandled; // +0x24
     unsigned char m28; // +0x28

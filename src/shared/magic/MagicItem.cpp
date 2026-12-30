@@ -1432,11 +1432,12 @@ struct ReferenceEffect {
   char form[0x20];
   BGSArtObject *art;
 };
+class TESEffectShader;
 struct BGSDualCastData {
   char form[0x68];
   BoundModel *Data_pProjectile;
   BoundModel *explosion;
-  void *Data_pEffectShader;
+  TESEffectShader* Data_pEffectShader;
   BGSArtObject *hitArt;
 };
 class ActorValueInfo;
@@ -4524,9 +4525,10 @@ void* Cls::BSTSmallArrayHeapAllocator_48_QBuffer()
 
 // @f4 0x14007b4f0
 namespace ns_EffectSetting_QCastingArt {
+class BGSArtObject;
 struct EffectSetting {
     char m_pad_0x0[0x100];
-    void* data_pCastingArt;
+    BGSArtObject* data_pCastingArt;
     void* QCastingArt();
 };
 
@@ -4662,13 +4664,14 @@ int MagicItemTraversalFunctor::QUIntResult() { return result_i; }
 // @f4 0x14007b590
 namespace ns_BSTSmartPointerGamebryoRefCount_QueuedFile_Release {
 // A reference-counted object with a virtual destructor; the count is at +0x30.
+class IOTask;
 struct QueuedFile
 {
 	virtual ~QueuedFile();
 
 	void* iKey;
-	void* pLeft;
-	void* pRight;
+	IOTask* pLeft;
+	IOTask* pRight;
 	void* ppRoot;
 	void* uiParentAndBlack;
 	volatile long m_refCount;

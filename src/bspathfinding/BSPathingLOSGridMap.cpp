@@ -333,14 +333,16 @@ struct Entry
 	void* next;
 };
 
+class BSNavmeshInfo;
+class BSPathingCell;
 struct BSPathingLocation
 {
 	uint32_t Location_x;
 	uint32_t Location_y;
 	void* unk08;
-	void* pNavMesh;
+	BSNavmeshInfo* pNavMesh;
 	void* pNavMeshes;
-	void* spCell;
+	BSPathingCell* spCell;
 	void* unk28;
 };
 
@@ -732,6 +734,7 @@ struct AddToCollectionFunctor
     BSPathingLOSGrid* target;
 };
 
+class BSNavmeshInfo;
 struct BSPathingLOSGrid
 {
     void CopyTo(BSPathingLOSGrid* target);
@@ -745,7 +748,7 @@ struct BSPathingLOSGrid
     uint32_t unk14;       // 14
     uint32_t size;        // 18
     uint32_t unk1c;       // 1c
-    void* pNavMeshInfo;          // 20
+    BSNavmeshInfo* pNavMeshInfo;          // 20
 };
 
 void BSPathingLOSGrid::CopyTo(BSPathingLOSGrid* target)
@@ -832,6 +835,7 @@ struct EntryResolver {
 };
 
 // The list the entries are collected into.
+class BSNavmeshInfo;
 struct BSPathingLOSGrid {
     BSTArrayBase base;
     BSTArrayHeapAllocator allocator;
@@ -947,12 +951,14 @@ struct IdTable {
 };
 
 struct Source;
+class BSNavmeshInfo;
+class BSPathingCell;
 struct BSPathingLocation {
     void* unk00;
     void* unk08;
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     uint16_t usTriangle;
 };
 

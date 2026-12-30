@@ -1864,9 +1864,10 @@ void* BSTScatterTableEntry_QValue_BSSoundHandle(UnkObject* self) {
 
 // @f4 0x1407d5e40
 namespace ns_TESWaterForm_QWaterSound {
+class BGSSoundDescriptorForm;
 struct TESWaterForm {
     char m_pad_0x0[0xa8];
-    void* pWaterSound;
+    BGSSoundDescriptorForm* pWaterSound;
     void* QWaterSound();
 };
 

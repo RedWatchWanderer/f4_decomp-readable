@@ -3271,7 +3271,7 @@ struct CombatNavmeshSearch
     void* m0; // +0x0
     uint8_t pad8[0x160];
     void* pBuilder; // +0x168
-    void* spRequest_pPtr; // +0x170
+    CombatPathingRequest* spRequest_pPtr; // +0x170
     unsigned char m178; // +0x178
     uint8_t pad179[0x17];
     unsigned char m190; // +0x190
@@ -5599,9 +5599,10 @@ struct BSFastNavmeshTriLocation;
 struct Object2;
 struct Object3;
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation
 {
-    void* pNavMesh;
+    BSNavmesh* pNavMesh;
     unsigned short usTriangle;
     uint8_t pada[0x6];
     float Location_x;
@@ -6461,6 +6462,8 @@ namespace ns_CheckNavmeshPathFilter_ctor {
 extern void* CheckNavmeshPathFilter_vftable[]; // ??_7CheckNavmeshPathFilter@?A0xdc4416ee@@6B@
 
 // The filter's settings block.
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard
 {
     void Clear()
@@ -6471,8 +6474,8 @@ struct CombatPathingSearchPolicyStandard
         bCanFloat = 0;
     }
 
-    void*    pSearch; // 0x08
-    void*    pRequest; // 0x10
+    CombatNavmeshSearch*    pSearch; // 0x08
+    CombatPathingRequest*    pRequest; // 0x10
     uint32_t unk10; // 0x18
     uint8_t  bCanFloat; // 0x1c
 };
@@ -7112,10 +7115,11 @@ struct CombatRayCastPath
     uint32_t PathNodeArray_iSize;
 };
 
+class BSPathingCell;
 struct BSPathingLocation
 {
     uint8_t contextState[0x20];
-    void* spCell;
+    BSPathingCell* spCell;
     uint8_t pathState[0x18];
 };
 

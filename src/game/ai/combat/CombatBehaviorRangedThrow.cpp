@@ -207,8 +207,9 @@ static inline float GetElapsed(AITimeStamp stamp) {
     return AITimer_fTimer - stamp.fTime;
 }
 
+class CombatProjectileAimController;
 struct CombatBehaviorContextThrow {
-    void* spAimController;
+    CombatProjectileAimController* spAimController;
     char Weapon[0x10];
     unsigned int EquipIndex;
     AITimeStamp fLastThrowTimeStamp;

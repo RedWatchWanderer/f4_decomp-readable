@@ -3490,12 +3490,13 @@ struct GroupMember
     uint8_t memberFlags;         // +0x1f
 };
 
+class TESQuest;
 struct BGSScene
 {
     uint8_t  unk00[0x28];
     uint32_t m_uFlags;              // +0x28
     uint8_t  unk2c[0x7c];
-    void*    pParentQuest;            // +0xa8
+    TESQuest*    pParentQuest;            // +0xa8
     BGSScene*   pTemplateScene;             // +0xb0
     uint32_t uiFlags;         // +0xb8
 };

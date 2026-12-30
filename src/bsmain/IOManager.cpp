@@ -1017,8 +1017,8 @@ struct IOTask
 {
 	void* vtable;           // 00
 	void* iKey;
-	void* pLeft;
-	void* pRight;
+	IOTask* pLeft;
+	IOTask* pRight;
 	void* ppRoot;
 	void* uiParentAndBlack;
 	volatile long refCount; // 30
@@ -1197,10 +1197,11 @@ extern "C" void BSTEventSource_BSTaskManagerWaitAction_Notify(void* self, void* 
 extern "C" bool BSTaskThread_Pause(void* self);
 extern "C" uint8_t BSTaskThread_sDoPauseSleep;
 
+class IOManagerThread;
 struct IOManager {
     uint8_t unk00[0x8];
     uint8_t unk08[0x13b8];
-    void* pThread;
+    IOManagerThread* pThread;
     uint8_t unk13c8[0x48];
     void (*fn1410)();
     uint8_t unk1418[0x20];
@@ -1227,10 +1228,11 @@ namespace ns_IOManager_Resume {
 extern "C" bool BSTaskThread_Resume(void* self);
 extern "C" void BSTEventSource_BSTaskManagerWaitAction_Notify(void* self, void* arg);
 
+class IOManagerThread;
 struct IOManager {
     uint8_t unk00[0x8];
     uint8_t unk08[0x13b8];
-    void* pThread;
+    IOManagerThread* pThread;
     uint8_t unk13c8[0x50];
     void (*fn1418)();
     uint8_t unk1420[0x18];
@@ -4114,6 +4116,7 @@ BSTaskManagerTaskCycleComleteEvent* BSTaskManagerTaskCycleComleteEvent_ctor(BSTa
 namespace ns_IOManagerThread_ctor {
 struct IOManagerThread;
 
+class IOManager;
 struct IOManagerThread
 {
     void* m0; // +0x0

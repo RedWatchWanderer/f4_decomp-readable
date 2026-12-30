@@ -587,6 +587,8 @@ void BGSProcedureAcquire::SubProcedureComplete(BGSProcessContext& context, bool 
 namespace ns_BGSProcedureAcquireExecState_ctor {
 struct BGSProcedureAcquireExecState;
 
+class TESBoundObject;
+class BGSProcedureActivateExecState;
 struct BGSProcedureAcquireExecState
 {
     void* m0; // +0x0
@@ -594,8 +596,8 @@ struct BGSProcedureAcquireExecState
     int hAcquireRef; // +0xc
     int uiAcquireType; // +0x10
     uint8_t pad14[0x4];
-    void* pAcquireObject; // +0x18
-    void* pActivateExecState; // +0x20
+    TESBoundObject* pAcquireObject; // +0x18
+    BGSProcedureActivateExecState* pActivateExecState; // +0x20
     void* m28; // +0x28
     void* m30; // +0x30
 };
@@ -677,10 +679,11 @@ struct BGSProcedureAcquireExecState;
 struct BGSProcedureActivateExecState;
 struct Object3;
 
+class TESBoundObject;
 struct BGSProcedureAcquireExecState
 {
     uint8_t pad0[0x18];
-    void* pAcquireObject; // +0x18
+    TESBoundObject* pAcquireObject; // +0x18
     BGSProcedureActivateExecState* pActivateExecState; // +0x20
 };
 
@@ -1035,13 +1038,15 @@ extern "C" void PackageTarget_SetTargType(void* self, uint32_t value);
 extern "C" void PackageTarget_SetTargReference_BSPointerHandle(void* self, void* value);
 extern "C" void BGSProcedureActivateExecState_SetExternalTarget(void* self, void* value);
 
+class BGSProcedureActivateExecState;
+class PackageTarget;
 struct BGSProcedureAcquireExecState {
     uint8_t unk00[0xc];
     uint32_t hAcquireRef;
     uint8_t unk10[0x10];
-    void* pActivateExecState;
+    BGSProcedureActivateExecState* pActivateExecState;
     uint8_t unk28[0x18];
-    void* TargetWrapper_Pointer;
+    PackageTarget* TargetWrapper_Pointer;
 };
 
 extern "C" void BGSProcedureAcquireExecState_InitLoadGame(BGSProcedureAcquireExecState* self)

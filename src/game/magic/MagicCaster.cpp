@@ -1206,6 +1206,7 @@ extern "C" bool MagicCaster_FindTargets_uint(void* self, float scale, int* state
 extern "C" void MagicCaster_InterruptCast(void* self, int value);
 extern "C" bool MagicCaster_ReleaseCast(void* self, void* data, int value);
 
+class MagicItem;
 struct MagicCaster
 {
     void** unk00;

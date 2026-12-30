@@ -580,9 +580,10 @@ namespace ns_PeakValueModifierEffect_IsPeakValueMatch {
 extern "C" void* ActiveEffect_QEffectSetting(void* self);
 extern "C" void* EffectSetting_GetAssociatedKeyword(void* self);
 
+class ActorValueInfo;
 struct PeakValueModifierEffect {
     uint8_t unk00[0x98];
-    void* pWhichActorValue;
+    ActorValueInfo* pWhichActorValue;
 };
 
 extern "C" bool PeakValueModifierEffect_IsPeakValueMatch(PeakValueModifierEffect* self, PeakValueModifierEffect* other)

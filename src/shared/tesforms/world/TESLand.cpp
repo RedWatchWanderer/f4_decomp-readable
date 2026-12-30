@@ -1033,12 +1033,13 @@ struct Unknown_Array {
 };
 
 // An entry whose identity is the pointer at +0x20.
+class BGSTextureSet;
 struct TESLandTexture {
     uint64_t unk00;
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    void* pTextureSet;
+    BGSTextureSet* pTextureSet;
 };
 
 extern TESLandTexture* pDefText;
@@ -2435,9 +2436,13 @@ struct COORD_DATA {
     void* field48;
 };
 
+class TESFileArray;
+class ExtraDataList;
+class INTERIOR_DATA;
+class NavMeshArray;
 struct TESObjectCELL {
     void* field00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field10;
     void* field18;
     void* field20;
@@ -2446,11 +2451,11 @@ struct TESObjectCELL {
     void* GrassTaskLock;
     uint32_t flags;
     uint32_t field44;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     void* field60;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     void* ReferencesA_pBuffer;
     void* field78;
     void* field80;
@@ -2861,12 +2866,13 @@ public:
     int iY;
 };
 
+class QueuedFile;
 class TESObjectLAND {
 public:
     bool TESObjectLAND_VertexInRect(tagRECT* apRect, const NiPoint3& aPoint);
     char pad0[0x30];
     TESObjectCELL* pParentCell;
-    void* spQueuedTextures;
+    QueuedFile* spQueuedTextures;
     LoadedLandData* pLoadedData;
 };
 
@@ -3062,9 +3068,10 @@ extern "C" int TESObjectCELL_GetDataX(void* self);
 extern "C" int TESObjectCELL_GetDataY(void* self);
 extern "C" float real_45000000;
 
+class TESObjectCELL;
 struct TESObjectLAND {
     uint8_t unk00[0x30];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     uint8_t unk38[8];
     void* pLoadedData;
 };
@@ -5154,12 +5161,13 @@ TESObjectCELL* TESObjectLAND::TESObjectLAND_GetSaveParentCell() const
 
 // @f4 0x1403aa820
 namespace ns_TESLandTexture_GetTextureSet {
+class BGSTextureSet;
 struct TESLandTexture {
     uint64_t unk00;
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    void* pTextureSet;
+    BGSTextureSet* pTextureSet;
     void* GetTextureSet();
 };
 
@@ -5415,6 +5423,7 @@ void BSGeometry::BSGeometry_SetProperty(NiShadeProperty* other)
 
 // @f4 0x1403aa960
 namespace ns_TESLandTexture_SetTextureSet {
+class BGSTextureSet;
 struct TESLandTexture {
     uint64_t unk00;
     uint64_t SourceFiles;

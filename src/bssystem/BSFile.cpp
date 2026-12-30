@@ -81,8 +81,9 @@ void BSFile_PageCache_dtor(PageCache* self)
 
 // @f4 0x141b54590
 namespace ns_BSFile_PageCache_ReadAt {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
-  void *CriticalSection_DebugInfo;
+  _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
   int32_t lockCount, recursionCount;
   void *owningThread, *CriticalSection_LockSemaphore;
   uintptr_t spinCount;
@@ -205,8 +206,9 @@ unsigned BSFile_PageCache_ReadAt(PageCache *cache, BSSystemFile *source,
 
 // @f4 0x141b54900
 namespace ns_BSFile_PageCache_PrefetchAt {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
-  void *CriticalSection_DebugInfo;
+  _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
   int32_t lockCount, recursionCount;
   void *owningThread, *CriticalSection_LockSemaphore;
   uintptr_t spinCount;

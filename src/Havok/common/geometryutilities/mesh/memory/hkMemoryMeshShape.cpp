@@ -58,10 +58,11 @@ struct hkMeshSection;
 struct hkMemoryMeshShape;
 struct Object3;
 
+class hkMeshMaterial;
 struct hkMeshSection
 {
     uint8_t pad0[0x28];
-    void* m_material; // +0x28
+    hkMeshMaterial* m_material; // +0x28
     uint8_t pad30[0x8];
     int m_sectionIndex; // +0x38
 };

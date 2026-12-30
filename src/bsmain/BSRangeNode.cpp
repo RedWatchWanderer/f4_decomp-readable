@@ -396,7 +396,7 @@ public:
     void* pUnknown10;
     NiTimeController* pUnknown18;
     NiExtraDataContainer* pUnknown20;
-    void* m_pkParent;
+    NiNode* m_pkParent;
     float m_kLocal[16];
     float m_kWorld[16];
     float m_kWorldBound[4];

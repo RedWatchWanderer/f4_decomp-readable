@@ -41,12 +41,13 @@ public:
 
 
 // src: Havok (hkbEventProperty)
+class hkbEventPayload;
 struct hkbEventProperty
 {
     hkbEventProperty() : m_id(-1), m_payload(0) {}
 
     int32_t m_id;        // 00
-    void* m_payload;     // 08
+    hkbEventPayload* m_payload;     // 08
 };
 
 // src: RTTI (BSLimbCycleModifier)
@@ -113,12 +114,13 @@ struct LocalHkArray
 };
 
 // src: Havok (hkbEventProperty; the finish constructor leaves it as loaded)
+class hkbEventPayload;
 struct hkbEventProperty
 {
     hkbEventProperty(hkFinishLoadedObjectFlag flag) {}
 
     int32_t m_id;        // 00
-    void* m_payload;     // 08
+    hkbEventPayload* m_payload;     // 08
 };
 
 // src: RTTI (BSLimbCycleModifier)

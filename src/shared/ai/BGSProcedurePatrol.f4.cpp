@@ -317,9 +317,10 @@ protected:
   friend class BGSProcedurePatrol;
   float GetPatrolPointRadius() const;
 };
+class TESQuest;
 struct BGSProcessParams {
   Actor *rProcessingActor;
-  void *pQuest;
+  TESQuest* pQuest;
   BGSPackageDataList *PackageData;
   char processState[0x1b];
   bool bProcedureControlsSpeedAtPathEnd;
@@ -973,9 +974,10 @@ private:
     bool atReference;
 };
 
+class TESQuest;
 struct BGSProcessParams {
     Actor* rProcessingActor;
-    void* pQuest;
+    TESQuest* pQuest;
     const BGSPackageDataList* PackageData;
 };
 

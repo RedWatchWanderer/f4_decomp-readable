@@ -154,11 +154,13 @@ void BGSSaveGameBuffer_SaveDataEndian(BGSSaveGameBuffer* buffer, const void* dat
 void AITimer_SaveGame(void* value, BGSSaveGameBuffer* buffer);  // saves the member at +0x20
 
 // src: RTTI (.?AVCombatArea@@, a CombatObject); fields from this function
+class CombatController;
+class TESForm;
 struct CombatArea {
     void* vtable;
     void* unk08;
-    void* pCombatController;
-    void* pOwner;        // 18
+    CombatController* pCombatController;
+    TESForm* pOwner;        // 18
     uint8_t unk20[8];   // 20
     uint32_t ePriority;     // 28
     uint8_t bEnabled;      // 2C
@@ -189,10 +191,12 @@ void AITimer_LoadGame(void* value, AreaBaseLoadBuffer* buffer);                 
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                          // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatArea@@, a CombatObject); fields from this function
+class CombatController;
+class TESForm;
 struct CombatArea {
     void* vtable;
     void* unk08;
-    void* pCombatController;        // 10 (cleared on load)
+    CombatController* pCombatController;        // 10 (cleared on load)
     void* pOwner;        // 18 (a form)
     uint8_t unk20[8];   // 20
     uint32_t ePriority;     // 28
@@ -680,6 +684,7 @@ extern "C" void CombatMathUtilities_Load_Shape(void* self, void* src);
 extern "C" void BGSLoadGameBuffer_LoadFormID(void* self, uint32_t* out);
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);
 
+class TESForm;
 struct CombatAreaShape {
     uint8_t unk00[0x30];
     uint8_t field30[0xa0];
@@ -797,6 +802,7 @@ void AITimer_LoadGame(void* value, AreaReferenceLoadBuffer* buffer);       // lo
 void* TESForm_GetFormByNumericID(uint32_t formID);                                   // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatAreaReference@@, a CombatArea); fields from this function
+class TESForm;
 struct CombatAreaReference {
     uint8_t unk00[0x30];
     uint8_t unk30[0xa0];  // 30
@@ -937,10 +943,11 @@ void CombatMathUtilities_Save_Shape(BGSSaveGameBuffer* buffer, void* value);    
 void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, void* form, int unk);  // writes a form reference
 
 // src: RTTI (.?AVCombatAreaStandard@@, a CombatArea); fields from this function
+class TESForm;
 struct CombatAreaStandard {
     uint8_t unk00[0x30];
     uint8_t unk30[0xa0];  // 30
-    void* pSpace;          // D0
+    TESForm* pSpace;          // D0
     float fBaseRadius;          // D8
 };
 
@@ -966,6 +973,7 @@ void BGSLoadGameBuffer_LoadDataEndian(AreaLoadBuffer* buffer, void* data, uint32
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                       // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatAreaStandard@@, a CombatArea); fields from this function
+class TESForm;
 struct CombatAreaStandard {
     uint8_t unk00[0x30];
     uint8_t unk30[0xa0];  // 30
@@ -2036,10 +2044,11 @@ struct LocalCombatAreaHoldPosition
     int activeAreaIndex;                  // +0x108
 };
 
+class CombatBlackboard;
 struct CombatGroup
 {
     unsigned char pad[0x78];
-    void* pCombatBlackboard;    // +0x78
+    CombatBlackboard* pCombatBlackboard;    // +0x78
 };
 
 // src: PDB 1.10.155  CombatGroupMergedEvent
@@ -2891,11 +2900,12 @@ struct UnlockGuard {
     BSSpinLock* target;
 };
 
+class CombatGroup;
 struct CombatController {
     uint8_t unk00[0x30];
     BSSpinLock lock;
     uint8_t unk38[8];
-    void* pCombatGroup;
+    CombatGroup* pCombatGroup;
     void NotifyGroupMembers(void* a, void* b);
 };
 

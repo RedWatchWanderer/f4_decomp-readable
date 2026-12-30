@@ -1571,7 +1571,7 @@ struct BGSScene
     uint8_t pad60[0x18];  // 0x60
     IdArray ActorProgressionFlagsA;        // 0x78
     uint8_t pad90[0x20];  // 0x90
-    void* pTemplateScene;          // 0xb0
+    BGSScene* pTemplateScene;          // 0xb0
 };
 
 // Returns the live id array of the owner.  src: reasoned name
@@ -1759,7 +1759,7 @@ extern "C" void* BGSScene_GetActors(void* self);
 struct BGSScene {
     uint8_t unk00[0x48];
     uint8_t unk48[0x68];
-    void* pTemplateScene;
+    BGSScene* pTemplateScene;
 };
 
 struct Table {
@@ -1985,9 +1985,11 @@ char* ParentedRecord_GetRootBlock(ParentedRecord* record)
 // @f4 0x14058cb60
 namespace ns_BGSScene_GetActorCount {
 struct Result { void* field00; void* field08; uint32_t value; };
+class TESFileArray;
+class TESQuest;
 struct BGSScene {
     void* field00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field10;
     void* field18;
     void* field20;
@@ -2005,7 +2007,7 @@ struct BGSScene {
     void* ActionsA_pBuffer;
     void* field98;
     void* fieldA0;
-    void* pParentQuest;
+    TESQuest* pParentQuest;
     BGSScene* pTemplateScene;
     uint32_t GetActorCount();
 };
@@ -2599,13 +2601,14 @@ struct Result
 
 void TESQuest_GetAliasedRef(void* source, Result* out, int index);
 
+class TESQuest;
 class BGSScene
 {
 public:
     Result* BGSScene_GetLastSpeaker(Result* out);
 
     char pad00[0xa8];
-    void* pParentQuest;           // 0xa8
+    TESQuest* pParentQuest;           // 0xa8
     char padb0[0x18];
     int iSpeakerID;              // 0xc8
 };
@@ -2627,7 +2630,7 @@ bool BGSScene_QPlayerDialogueScene(void* object);
 struct BGSScene
 {
     uint8_t unk00[0xB0];
-    void* pTemplateScene;
+    BGSScene* pTemplateScene;
     uint32_t uiFlags;
     uint8_t unkBC[0xC];
     uint32_t iSpeakerID;
@@ -9704,9 +9707,10 @@ uint32_t BGSScene::BGSScene_QCombatPause() const
 
 // @f4 0x140595c50
 namespace ns_BGSSceneActionConversationBase_QCurrentTopic {
+class TESTopic;
 struct BGSSceneActionConversationBase {
     char m_pad_0x0[0x88];
-    void* pCurrentTopic;
+    TESTopic* pCurrentTopic;
     void* QCurrentTopic();
 };
 

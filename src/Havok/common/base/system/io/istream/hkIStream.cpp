@@ -14,6 +14,7 @@
 namespace ns_hkIstream_ctor_hkStreamReader {
 struct hkIstream;
 
+class hkStreamReader;
 struct hkIstream
 {
     void* m0; // +0x0
@@ -58,6 +59,7 @@ struct hkIstream;
 struct Object2;
 struct Object3;
 
+class hkStreamReader;
 struct hkIstream
 {
     void* m0; // +0x0

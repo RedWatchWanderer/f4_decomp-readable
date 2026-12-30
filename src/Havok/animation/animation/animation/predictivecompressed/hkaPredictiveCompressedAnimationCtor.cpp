@@ -22,10 +22,11 @@ namespace ns_hkaPredictiveCompressedAnimation_ctor_hkaAnimationBinding_hkaSkelet
 struct hkaAnimationBinding;
 struct hkaPredictiveCompressedAnimation;
 
+class hkaAnimation;
 struct hkaAnimationBinding
 {
     uint8_t pad0[0x18];
-    void* m_animation; // +0x18
+    hkaAnimation* m_animation; // +0x18
 };
 
 struct hkaPredictiveCompressedAnimation

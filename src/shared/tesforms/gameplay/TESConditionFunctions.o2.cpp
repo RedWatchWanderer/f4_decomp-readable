@@ -1022,9 +1022,10 @@ struct Stack
     uint32_t uiCount;               // 0x20
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* head;                     // 0x00
+    TESBoundObject* head;                     // 0x00
     Stack* spStackData;             // 0x08
 };
 
@@ -1048,7 +1049,7 @@ struct ContainerObject
 {
     uint32_t i_count;                 // 0x00
     char pad04[4];
-    void* head;                     // 0x08
+    TESBoundObject* head;                     // 0x08
 };
 
 struct TESContainer
@@ -3215,9 +3216,10 @@ bool ByteAtCHasMaskBitsWithC0(const uint8_t* fields) {
 // @f4 0x1404de5e0
 namespace ns_Actor_IsSeatedOnMount {
 // The object owning the block pointer at +0x100.  src: reasoned name
+class ExtraDataList;
 struct Actor {
     char pad00[0x100];
-    void* spExtraList;        // +0x100
+    ExtraDataList* spExtraList;        // +0x100
     char pad108[0x2c];
     uint32_t flags;     // +0x134
     bool IsSeatedOnMount();
@@ -3343,6 +3345,7 @@ void* ActionInput::QActionData() {
 
 // @f4 0x1404de790
 namespace ns_BGSRelationship_QAssociationType {
+class BGSAssociationType;
 struct BGSRelationship {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -3350,7 +3353,7 @@ struct BGSRelationship {
     uint64_t unk18;
     uint64_t pNPC1;
     uint64_t pNPC2;
-    void* pAssocType;
+    BGSAssociationType* pAssocType;
     void* QAssociationType();
 };
 
@@ -3361,6 +3364,7 @@ void* BGSRelationship::QAssociationType() {
 
 // @f4 0x1404de7a0
 namespace ns_BGSAttackData_QAttackType {
+class BGSKeyword;
 struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
@@ -3369,7 +3373,7 @@ struct BGSAttackData {
     uint64_t Data_pAttackSpell;
     uint64_t unk28;
     uint64_t unk30;
-    void* Data_pAttackType;
+    BGSKeyword* Data_pAttackType;
     void* QAttackType();
 };
 
@@ -3873,9 +3877,10 @@ void* TESIdleManager_QCurrentActionData()
 
 // @f4 0x1404de860
 namespace ns_PlayerCharacter_QCurrentAlchemyEffect {
+class EffectSetting;
 struct PlayerCharacter {
     char m_pad_0x0[0xd18];
-    void* pCurrentAlchemyEffect;
+    EffectSetting* pCurrentAlchemyEffect;
     void* QCurrentAlchemyEffect();
 };
 
@@ -4603,6 +4608,7 @@ int DetectionState::QSoundDetectionLevel() {
 
 // @f4 0x1404deac0
 namespace ns_TESCustomPackageData_QTemplateParent {
+class TESPackage;
 struct TESCustomPackageData {
     uint64_t unk00;
     uint64_t Data_pDataA;
@@ -4610,7 +4616,7 @@ struct TESCustomPackageData {
     uint64_t unk18;
     uint64_t pProcedureTree;
     uint64_t spNameMap;
-    void* pTemplateParent;
+    TESPackage* pTemplateParent;
     void* QTemplateParent();
 };
 

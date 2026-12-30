@@ -348,9 +348,10 @@ struct TESObjectREFR {
 };
 
 // What a target is resolved against: the subject reference and the package data.
+class TESQuest;
 struct AITargetContext {
     void* rUser;      // 00
-    void* pQuest;      // 08
+    TESQuest* pQuest;      // 08
 };
 
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // the invalid handle

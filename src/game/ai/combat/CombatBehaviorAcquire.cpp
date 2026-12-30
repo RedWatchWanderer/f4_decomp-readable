@@ -475,10 +475,11 @@ NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* a
 void CombatAcquireObject_LoadGame(CombatAcquireObject* a_member, void* a_source);
 
 // A reference-counted pointer at +0 and a member at +0x10, both set from one source by CombatBehaviorAcquireFurniture_LoadGame.
+class CombatAimController;
 struct CombatBehaviorAcquireFurniture
 {
 	NiPointer<NiRefObject> m_pointer;  // 00
-	void*                  spAimController;    // 08
+	CombatAimController*                  spAimController;    // 08
 	CombatAcquireObject               Furniture;   // 10
 
 	void CombatBehaviorAcquireFurniture_LoadGame(void* a_source);
@@ -4746,8 +4747,9 @@ struct BGSObjectInstance {
     uint64_t spInstanceData;
 };
 
+class CombatPath;
 struct CombatBehaviorAcquireItem {
-    void* spPath;
+    CombatPath* spPath;
     uint32_t Item_hRef;
     BGSObjectInstance Item_Object;
     float Item_fRadius;
@@ -7482,12 +7484,13 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorRepeat_float_Enter(RepeatNode_1
 // @f4 0x1410d7bb0
 namespace ns_CombatBehaviorTreeNodeObject3_Enter_CombatBehaviorAcquireResource {
 
+class CombatBehaviorResource;
 struct CombatBehaviorAcquireResource
 {
-    void* spResource;
+    CombatBehaviorResource* spResource;
     uint32_t uiPriority;
     uint32_t Flags;
-    void* pChildThread;
+    CombatBehaviorThread* pChildThread;
 };
 
 struct CombatBehaviorThread;

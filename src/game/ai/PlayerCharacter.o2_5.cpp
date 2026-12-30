@@ -1152,10 +1152,11 @@ extern bool bPlayerGraphFeedback_uValue_str;
 
 extern bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(void* object);
 
+class AIProcess;
 struct PlayerCharacter
 {
     uint8_t unknown000[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 bool PlayerCharacter_ComputeMotionFeedbackSpeedAndDirection(PlayerCharacter* object)

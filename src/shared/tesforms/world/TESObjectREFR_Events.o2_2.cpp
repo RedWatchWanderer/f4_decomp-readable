@@ -9519,10 +9519,11 @@ public:
     volatile long packedCount;
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint64_t formState;
@@ -9569,10 +9570,11 @@ public:
     long referenceState;
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     const void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

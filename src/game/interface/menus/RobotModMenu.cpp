@@ -4961,15 +4961,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -5019,15 +5020,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -5127,9 +5129,10 @@ struct Stack
 };
 
 // A list whose first node is at +8.
+class TESBoundObject;
 struct BGSInventoryItem
 {
-	void*      pObject;   // 00
+	TESBoundObject*      pObject;   // 00
 	Stack* spStackData;  // 08
 
 	int BGSInventoryItem_ForEachExtraList_lambda_24e6f4dc(unsigned int** a_out);

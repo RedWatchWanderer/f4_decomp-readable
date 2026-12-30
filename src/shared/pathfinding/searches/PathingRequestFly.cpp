@@ -733,9 +733,10 @@ void BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Destroy(void*, BSPathi
 
 // @f4 0x140792f90
 namespace ns_PathingRequestFly_QIdle {
+class TESIdleForm;
 struct PathingRequestFly {
     char m_pad_0x0[0x148];
-    void* pIdle;
+    TESIdleForm* pIdle;
     void* QIdle();
 };
 

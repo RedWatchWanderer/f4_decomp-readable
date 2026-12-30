@@ -73,7 +73,7 @@ bool hkClass::equals(const hkClass* other) const
 namespace ns_hkClass_getParent {
 struct hkClass {
     uint64_t m_name;
-    void* m_parent;
+    hkClass* m_parent;
 };
 
 void* hkClass_getParent(hkClass* self) {
@@ -85,7 +85,7 @@ void* hkClass_getParent(hkClass* self) {
 namespace ns_hkClass_getParent_2 {
 struct hkClass {
     uint64_t m_name;
-    void* m_parent;
+    hkClass* m_parent;
     void* getParent();
 };
 
@@ -231,11 +231,12 @@ extern "C" void* hkClass_getEnumByName(void* self, void* key)
 // @f4 0x1414ff640
 namespace ns_hkClass_getNumEnums {
 // src: reasoned layout: a chain of nodes linked at +8, each counting at +0x20
+class hkClassEnum;
 struct hkClass {
     void* m_name;            // 00
     hkClass* m_parent;   // 08
     void* unk10;            // 10
-    void* m_declaredEnums;            // 18
+    hkClassEnum* m_declaredEnums;            // 18
     int m_numDeclaredEnums;              // 20
 };
 
@@ -261,7 +262,7 @@ struct hkClassEnum {
 // src: reasoned layout: an element array pointer at +0x18
 struct hkClass {
     void* m_name;                  // 00
-    void* m_parent;                  // 08
+    hkClass* m_parent;                  // 08
     void* unk10;                  // 10
     hkClassEnum* m_declaredEnums;  // 18
 };
@@ -319,6 +320,7 @@ int hkClass_getNumDeclaredEnums(const hkClass* record)
 namespace ns_hkClass_getMember {
 extern "C" int hkClass_getNumMembers(void* self);
 
+class hkClassMember;
 struct hkClass {
     uint8_t unk00[8];
     hkClass* m_parent;
@@ -431,13 +433,15 @@ extern "C" int hkClass_getMemberIndexByNameCaseInsensitive(void* self, void* key
 // @f4 0x1414ff920
 namespace ns_hkClass_getNumMembers {
 // src: reasoned layout: a chain of nodes linked at +8, each counting at +0x30
+class hkClassEnum;
+class hkClassMember;
 struct hkClass {
     void* m_name;            // 00
     hkClass* m_parent;   // 08
     void* unk10;            // 10
-    void* m_declaredEnums;            // 18
+    hkClassEnum* m_declaredEnums;            // 18
     void* unk20;            // 20
-    void* m_declaredMembers;            // 28
+    hkClassMember* m_declaredMembers;            // 28
     int m_numDeclaredMembers;              // 30
 };
 
@@ -461,11 +465,12 @@ struct hkClassMember {
 };
 
 // src: reasoned layout: an element array pointer at +0x28
+class hkClassEnum;
 struct hkClass {
     void* m_name;                  // 00
-    void* m_parent;                  // 08
+    hkClass* m_parent;                  // 08
     void* unk10;                  // 10
-    void* m_declaredEnums;                  // 18
+    hkClassEnum* m_declaredEnums;                  // 18
     void* unk20;                  // 20
     hkClassMember* m_declaredMembers;  // 28
 };

@@ -1993,12 +1993,13 @@ const NiRTTI* NiSkinInstance::GetRTTI() const
 
 // @f4 0x141bcf1e0
 namespace ns_NiSkinInstance_GetRootParent {
+class NiAVObject;
 struct NiSkinInstance {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_spSkinData;
     uint64_t m_spSkinPartition;
-    void* m_pkRootParent;
+    NiAVObject* m_pkRootParent;
     void* GetRootParent();
 };
 
@@ -2023,11 +2024,12 @@ void* NiSkinData::GetRootParentToSkin() {
 
 // @f4 0x141bcf200
 namespace ns_NiSkinInstance_GetSkinPartition {
+class NiSkinPartition;
 struct NiSkinInstance {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_spSkinData;
-    void* m_spSkinPartition;
+    NiSkinPartition* m_spSkinPartition;
     void* GetSkinPartition();
 };
 

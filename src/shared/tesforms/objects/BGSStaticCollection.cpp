@@ -1592,12 +1592,13 @@ namespace ns_BGSStaticCollection_lambda_6d69de54_operator_call {
 struct ModelCache;
 struct ModelCacheOwner;
 
+class TESFileArray;
 class TESBoundObject
 {
 public:
     virtual ~TESBoundObject();
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;

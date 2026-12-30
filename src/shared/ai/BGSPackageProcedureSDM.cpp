@@ -3889,8 +3889,9 @@ void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
 // The item's conditions.  src: reasoned name
+class TESConditionItem;
 struct TESCondition {
-    void* pHead;
+    TESConditionItem* pHead;
     TESCondition() { TESCondition_ctor(this); }
 };
 
@@ -3961,8 +3962,9 @@ void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
 // The item's conditions.  src: reasoned name
+class TESConditionItem;
 struct TESCondition {
-    void* pHead;
+    TESConditionItem* pHead;
     TESCondition() { TESCondition_ctor(this); }
 };
 
@@ -4033,8 +4035,9 @@ void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
 // The item's conditions.  src: reasoned name
+class TESConditionItem;
 struct TESCondition {
-    void* pHead;
+    TESConditionItem* pHead;
     TESCondition() { TESCondition_ctor(this); }
 };
 
@@ -4105,8 +4108,9 @@ void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
 // The item's conditions.  src: reasoned name
+class TESConditionItem;
 struct TESCondition {
-    void* pHead;
+    TESConditionItem* pHead;
     TESCondition() { TESCondition_ctor(this); }
 };
 
@@ -4481,9 +4485,10 @@ namespace ns_BGSProcedureTreeSequence_ctor {
 // The constructor of BGSProcedureTreeSequence: a procedure-tree branch that runs its children one after another.
 // src: RTTI (the three vtables it stores)
 
+class TESConditionItem;
 class TESCondition {
 public:
-    void* pHead;  // 00
+    TESConditionItem* pHead;  // 00
 };
 
 void TESCondition_ctor(TESCondition* a_condition);  // TESCondition's constructor
@@ -4579,8 +4584,9 @@ void BSTArrayHeapAllocator_ctor(ArrayHeap* heap) throw();
 void BSTArrayBase_ctor(ArrayCount* count) throw();
 
 // The item's conditions.  src: reasoned name
+class TESConditionItem;
 struct TESCondition {
-    void* pHead;
+    TESConditionItem* pHead;
     TESCondition() { TESCondition_ctor(this); }
 };
 
@@ -4819,9 +4825,10 @@ extern "C" void* BSTFactoryManager_GetFactory_IProcedureTreeExecState(void* self
 extern "C" void* BGSProcedureTreeOneChildExecState_vftable;
 extern "C" void* IProcedureTreeExecState_vftable;
 
+class IProcedureTreeExecState;
 struct BGSProcedureTreeOneChildExecState {
     void* vtable;
-    void* pChildState;
+    IProcedureTreeExecState* pChildState;
 };
 
 extern "C" void BGSProcedureTreeOneChildExecState_dtor(BGSProcedureTreeOneChildExecState* self)

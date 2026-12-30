@@ -96,10 +96,11 @@ const void* getVtablehkpPointToPathConstraintData()
 namespace ns_hkpBridgeAtoms_ctor {
 struct hkpBridgeAtoms;
 
+class hkpConstraintData;
 struct hkpBridgeAtoms
 {
     uint8_t pad0[0x10];
-    void* m_bridgeAtom_m_constraintData; // +0x10
+    hkpConstraintData* m_bridgeAtom_m_constraintData; // +0x10
 };
 
 void hkpBridgeConstraintAtom_init(hkpBridgeAtoms*, void*);
@@ -118,10 +119,11 @@ void* hkpBridgeAtoms_ctor(hkpBridgeAtoms* apArg1, int apArg2)
 namespace ns_hkpBridgeConstraintAtom_ctor {
 struct hkpBridgeConstraintAtom;
 
+class hkpConstraintData;
 struct hkpBridgeConstraintAtom
 {
     uint8_t pad0[0x10];
-    void* m_constraintData; // +0x10
+    hkpConstraintData* m_constraintData; // +0x10
 };
 
 void hkpBridgeConstraintAtom_init(hkpBridgeConstraintAtom*, void*);

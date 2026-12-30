@@ -11494,9 +11494,11 @@ bool Script_TestHandleManagerWarnAndKillSDM()
 namespace ns_Script_SetTreeTrunkFlexibility {
 class TESBoundObject { public: virtual ~TESBoundObject(); };
 class TESObjectTREE:public TESBoundObject {};
+class TESFileArray;
+class TESObjectCELL;
 struct TESObjectREFR {
 void* field0;
-void* SourceFiles;
+TESFileArray* SourceFiles;
 void* field10;
 void* field18;
 void* field20;
@@ -11518,7 +11520,7 @@ void* pPendingUnregistersA_pBuffer;
 void* fielda0;
 void* fielda8;
 void* fieldb0;
-void* pParentCell;
+TESObjectCELL* pParentCell;
 void* fieldc0;
 void* fieldc8;
 void* fieldd0;
@@ -11535,9 +11537,11 @@ bool Script_SetTreeTrunkFlexibility(void* params,void* data,TESObjectREFR* objec
 namespace ns_Script_SetTreeBranchFlexibility {
 class TESBoundObject { public: virtual ~TESBoundObject(); };
 class TESObjectTREE:public TESBoundObject {};
+class TESFileArray;
+class TESObjectCELL;
 struct TESObjectREFR {
 void* field0;
-void* SourceFiles;
+TESFileArray* SourceFiles;
 void* field10;
 void* field18;
 void* field20;
@@ -11559,7 +11563,7 @@ void* pPendingUnregistersA_pBuffer;
 void* fielda0;
 void* fielda8;
 void* fieldb0;
-void* pParentCell;
+TESObjectCELL* pParentCell;
 void* fieldc0;
 void* fieldc8;
 void* fieldd0;
@@ -11857,6 +11861,7 @@ struct Object2
     float m100;
 };
 
+class TESBoundObject;
 struct TESObjectREFR
 {
     virtual void vf0();
@@ -12001,7 +12006,7 @@ struct TESObjectREFR
     virtual void vf139();
     virtual Object3* vf140();
     uint8_t pad8[0xd8];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 extern char TESBoundObject_RTTI_Type_Descriptor[];
@@ -16667,6 +16672,7 @@ struct OBJ_REFR
     BaseObject* pObjectReference;
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     typedef void (*VirtualFunction)();
@@ -16674,7 +16680,7 @@ struct TESObjectREFR
     enum { kGetEditorId = 0x3a };
 
     VirtualFunction* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

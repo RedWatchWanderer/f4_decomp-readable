@@ -184,6 +184,7 @@ struct TlsBlock {
     Object* allocator;
 };
 
+class hkbGeneratorSyncInfo;
 struct hkbGenerator {
     uint64_t unk00;
     uint64_t unk08;
@@ -200,7 +201,7 @@ struct hkbGenerator {
     uint64_t unk60;
     uint64_t unk68;
     uint64_t unk70;
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
 };
 
 void hkbGenerator_discardSyncInfo(hkbGenerator* owner)

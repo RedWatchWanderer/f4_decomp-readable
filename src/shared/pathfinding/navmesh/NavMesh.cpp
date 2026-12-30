@@ -6475,9 +6475,10 @@ void* ConcreteFormFactory_NavMesh_76_GetFormName(UnkObject* self) {
 
 // @f4 0x1407474b0
 namespace ns_NavMeshInfo_GetNavMesh {
+class BSNavmesh;
 struct NavMeshInfo {
     uint8_t unk00[0x40];
-    void* pNavMesh;
+    BSNavmesh* pNavMesh;
 };
 
 struct Ref {

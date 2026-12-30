@@ -69,9 +69,9 @@ public:
 
     void* hMovieLoadingThreadHandle;
     HANDLE hThread; // 0x10
-    void* pCurrentMovie;
-    void* pPausedMovie;
-    void* pThreadLoadedMovie;
+    Movie* pCurrentMovie;
+    Movie* pPausedMovie;
+    Movie* pThreadLoadedMovie;
     void* unk30;
     void* fpThreadLoadCallback;
     void* unk40;

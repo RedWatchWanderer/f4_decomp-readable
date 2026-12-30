@@ -2861,10 +2861,11 @@ void* bhkCollisionQueryRequest_operator_assign(Object2* apArg1, Object* apArg2)
 namespace ns_bhkCollisionQueryRequest_Cancel {
 struct bhkCollisionQueryRequest;
 
+class hknpShape;
 struct bhkCollisionQueryRequest
 {
     uint8_t pad0[0x38];
-    void* spShape;
+    hknpShape* spShape;
     uint8_t pad40[0x4];
     int uiFlags;
 };

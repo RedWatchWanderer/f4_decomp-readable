@@ -398,6 +398,8 @@ struct BGSObjectInstance
     TBO_InstanceData* spInstanceData;
 };
 
+class MagicItem;
+class MagicTarget;
 struct SlowTimeEffect
 {
     uint64_t unk00;
@@ -409,9 +411,9 @@ struct SlowTimeEffect
     uint64_t PersistentSound;
     uint64_t unk38;
     uint64_t spSourceNode;
-    void* pSpell;
+    MagicItem* pSpell;
     uint64_t pEffect;
-    void* pTarget;
+    MagicTarget* pTarget;
     uint64_t pSource;
     uint64_t pHitEffects;
     uint64_t pDisplacementSpell;

@@ -799,10 +799,11 @@ namespace Workshop {
 // @f4 0x1401f49d0
 namespace ns_Workshop_WorkshopCanSelectRef {
 // Base form fields used here.
+class TESFileArray;
 struct TESBoundObject
 {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t formID;
 };
@@ -810,7 +811,7 @@ struct TESBoundObject
 struct TESObjectREFR
 {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t formID;
     uint16_t sInGameFormFlags;
@@ -2200,12 +2201,13 @@ extern "C" uint32_t Workshop_lambda_1f28c847_helper_func_cdecl(TESObjectREFR* se
 // @f4 0x14020fb20
 namespace ns_Workshop_CheckStackItem {
 
+class TESBoundObject;
 struct TESObjectREFR
 {
     char pad00[0x20];
     RefBase ref;      // 0x20 (embedded, own vptr)
     char pad30[0xe0 - 0x30];
-    void* data_pObjectReference;            // 0xe0
+    TESBoundObject* data_pObjectReference;            // 0xe0
 };
 
 struct Handle;
@@ -2368,7 +2370,7 @@ class TESObjectREFR;
 
 struct TESBoundObject {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -2929,10 +2931,12 @@ struct KeywordHolder
     virtual bool HasKeyword(Form* keyword, unsigned int data);
 };
 
+class TESFileArray;
+class TESObjectCELL;
 struct TESObjectREFR
 {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -2954,7 +2958,7 @@ struct TESObjectREFR
     void* unkA0;
     void* unkA8;
     void* unkB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unkC0;
     void* unkC8;
     __m128 position;

@@ -1156,9 +1156,15 @@ int BGSLoadedReferenceCollection_lambda_abbeec9d_operator_call(Context* context,
 // @f4 0x14037ab10
 namespace ns_CheckCanAccess {
 struct Record { void* f00; void* f08; void* f10; uint16_t f18; uint8_t type; };
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 struct TESObjectREFR {
     void* field00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field10;
     void* field18;
     void* field20;
@@ -1180,16 +1186,16 @@ struct TESObjectREFR {
     void* fieldA0;
     void* fieldA8;
     void* fieldB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* fieldC0;
     void* fieldC8;
     void* fieldD0;
     void* fieldD8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* fieldE8;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
 };
 bool ExtraDataList_GetOwnedNoCrime(void*);
 bool TESObjectREFR_IsAnOwner(TESObjectREFR*, Record*, bool, bool);
@@ -1649,10 +1655,11 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_c66ea436 {
 extern "C" bool BGSInventoryItem_CanBePickedUp(void*);
 extern "C" void BGSInventoryItem_ForEachStack_lambda_abbeec9d(void*, void*);
 
+class TESBoundObject;
 struct ContainerObject
 {
     int i_count;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer

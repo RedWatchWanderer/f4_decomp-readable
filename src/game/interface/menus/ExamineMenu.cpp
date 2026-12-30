@@ -1206,6 +1206,7 @@ void ExamineMenu::ExamineMenu_GetInitialInstanceData(BSTSmartPointer<RefCounted>
 namespace ns_ExamineMenu_GetCurrentInstanceData {
 extern "C" void BGSObjectInstanceExtra_CreateBaseInstanceData(void* self, void* a, void* b);
 
+class TESBoundObject;
 struct ExamineMenu {
     uint8_t unk00[0x548];
     void* ModdedInventoryItem_pObject;
@@ -8662,15 +8663,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -8720,15 +8722,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -8778,15 +8781,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -8836,15 +8840,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -8894,15 +8899,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -8952,15 +8958,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -9010,15 +9017,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -9353,9 +9361,10 @@ struct Stack
 };
 
 // A list whose first node is at +8.
+class TESBoundObject;
 struct BGSInventoryItem
 {
-	void*      pObject;   // 00
+	TESBoundObject*      pObject;   // 00
 	Stack* spStackData;  // 08
 
 	int BGSInventoryItem_ForEachExtraList_lambda_57a96029(unsigned int** a_out);
@@ -9390,9 +9399,10 @@ struct Stack
 };
 
 // A list whose first node is at +8.
+class TESBoundObject;
 struct BGSInventoryItem
 {
-	void*      pObject;   // 00
+	TESBoundObject*      pObject;   // 00
 	Stack* spStackData;  // 08
 
 	int BGSInventoryItem_ForEachExtraList_lambda_a13df6d2(unsigned int** a_out);
@@ -9427,9 +9437,10 @@ struct Stack
 };
 
 // A list whose first node is at +8.
+class TESBoundObject;
 struct BGSInventoryItem
 {
-	void*      pObject;   // 00
+	TESBoundObject*      pObject;   // 00
 	Stack* spStackData;  // 08
 
 	int BGSInventoryItem_ForEachExtraList_lambda_c3d4bfb4(unsigned int** a_out);
@@ -9464,9 +9475,10 @@ struct Stack
 };
 
 // A list whose first node is at +8.
+class TESBoundObject;
 struct BGSInventoryItem
 {
-	void*      pObject;   // 00
+	TESBoundObject*      pObject;   // 00
 	Stack* spStackData;  // 08
 
 	int BGSInventoryItem_ForEachExtraList_lambda_f301e35d(unsigned int** a_out);
@@ -9988,9 +10000,10 @@ struct OuterContext {
     MatchContext* match;
 };
 
+class BSExtraData;
 struct BGSObjectInstanceExtra {
     void* unk00;
-    void* pNext;
+    BSExtraData* pNext;
     void* unk10;
     RecordTable* pValues;
 };
@@ -10897,9 +10910,10 @@ struct Context {
     void** unk08;
 };
 
+class BSExtraData;
 struct BGSObjectInstanceExtra {
     void* unk00;
-    void* pNext;
+    BSExtraData* pNext;
     void* unk10;
     RecordTable* pValues;
 };

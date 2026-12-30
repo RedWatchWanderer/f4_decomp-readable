@@ -311,6 +311,7 @@ extern Factory* BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 struct NavMesh;
 void TESForm_SetFormID(NavMesh* object, uint32_t id, void* extra);
 
+class BSNavmeshInfo;
 struct NavMesh
 {
     void NavMesh_ForceSetFormID(uint32_t id);

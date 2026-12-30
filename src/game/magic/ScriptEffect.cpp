@@ -109,11 +109,14 @@ namespace ns_ScriptEffect_Start {
 extern "C" void* Script_CloneLocals(void* self);
 extern "C" void Script_RunScriptEffectStart(void* a, void* b, void* c);
 
+class MagicTarget;
+class Script;
+class ScriptLocals;
 struct ScriptEffect {
     uint8_t unk00[0x58];
-    void* pTarget;
+    MagicTarget* pTarget;
     uint8_t unk60[0x38];
-    void* pScript;
+    Script* pScript;
     void* pEffectLocals;
 };
 
@@ -323,6 +326,8 @@ extern "C" void ScriptLocals_LoadGame(void* self, void* arg);
 extern "C" void ScriptLocals_ctor(void* self);
 extern "C" void ScriptLocals_dtor(void* self);
 
+class Script;
+class ScriptLocals;
 struct ScriptEffect {
     uint8_t unk00[0x98];
     void* pScript;

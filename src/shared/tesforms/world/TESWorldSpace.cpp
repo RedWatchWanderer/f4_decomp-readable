@@ -190,10 +190,16 @@ struct PortalPtr {
     }
 };
 #pragma pack(push,4)
+class TESClimate;
+class BGSLightingTemplate;
+class TESWaterForm;
+class BGSMusicType;
+class BGSEncounterZone;
+class BGSLocation;
 class TESWorldSpace : public TESForm {
 public:
     char pad20[0x60];            // 0x20..0x80
-    void* pClimate;              // 0x80
+    TESClimate* pClimate;              // 0x80
     unsigned char cFlags;        // 0x88
     unsigned short sParentUseFlags; // 0x8a
     unsigned char cWorldFlags;   // 0x8c
@@ -202,23 +208,23 @@ public:
     void* pMultiboundRefMap;     // 0x168
     void* pRefMultiboundMap;     // 0x170
     char pad178[0x188 - 0x178];
-    void* pParentWorld;          // 0x188
-    void* pLightingTemplate;     // 0x190
-    void* pWorldWater;           // 0x198
-    void* pLODWater;             // 0x1a0
+    TESWorldSpace* pParentWorld;          // 0x188
+    BGSLightingTemplate* pLightingTemplate;     // 0x190
+    TESWaterForm* pWorldWater;           // 0x198
+    TESWaterForm* pLODWater;             // 0x1a0
     float fLODWaterHeight;       // 0x1a8
     char pad1ac[0x1bc - 0x1ac];
     unsigned long long WorldMapOffset; // 0x1bc
     unsigned long long WorldMapOffset2; // 0x1c4
     char pad1cc[4];
-    void* pMusicType;            // 0x1d0
+    BGSMusicType* pMusicType;            // 0x1d0
     char pad1d8[0x218 - 0x1d8];
     float fDefaultLandHeight;    // 0x218
     float fDefaultWaterHeight;   // 0x21c
     float fDistantLODMult;       // 0x220
     char pad224[4];
-    void* pEncounterZone;        // 0x228
-    void* pLocation;             // 0x230
+    BGSEncounterZone* pEncounterZone;        // 0x228
+    BGSLocation* pLocation;             // 0x230
     TESTextureStub CanopyShadowTexture; // 0x238
     TESTextureStub WaterEnvMap;  // 0x248
     char pad258[0x2b8 - 0x258];
@@ -1093,6 +1099,7 @@ TESClimate* TESWorldSpace::GetClimate() const
 
 // @f4 0x140493060
 namespace ns_TESWorldSpace_SetClimate {
+class TESClimate;
 struct TESWorldSpace {
     char m_pad_0x0[0x80];
     void* pClimate;
@@ -1616,7 +1623,7 @@ struct TESWorldSpace
     uint8_t unknown000[0x8a];
     uint8_t unknown08a;
     uint8_t unknown08b[0xfd];
-    void* pParentWorld;
+    TESWorldSpace* pParentWorld;
     void* GetParentWorld(uint32_t index);
 };
 
@@ -1636,7 +1643,7 @@ void* TESWorldSpace::GetParentWorld(uint32_t index)
 namespace ns_TESWorldSpace_GetParentWorldSimple {
 struct TESWorldSpace {
     char m_pad_0x0[0x188];
-    void* pParentWorld;
+    TESWorldSpace* pParentWorld;
     void* GetParentWorldSimple();
 };
 
@@ -1869,6 +1876,7 @@ TESWaterForm* TESWorldSpace::GetWaterType() const
 
 // @f4 0x140493960
 namespace ns_TESWorldSpace_SetWaterType {
+class TESWaterForm;
 struct TESWorldSpace {
     char m_pad_0x0[0x198];
     void* pWorldWater;
@@ -1934,6 +1942,7 @@ TESWaterForm* TESWorldSpace::GetLODWaterType() const
 
 // @f4 0x1404939c0
 namespace ns_TESWorldSpace_SetLODWaterType {
+class TESWaterForm;
 struct TESWorldSpace {
     char m_pad_0x0[0x1a0];
     void* pLODWater;
@@ -1945,9 +1954,10 @@ void TESWorldSpace::SetLODWaterType(void* v) { pLODWater = v; }
 
 // @f4 0x1404939d0
 namespace ns_TESWorldSpace_GetMusicType {
+class BGSMusicType;
 struct TESWorldSpace {
     char m_pad_0x0[0x1d0];
-    void* pMusicType;
+    BGSMusicType* pMusicType;
     void* GetMusicType();
 };
 
@@ -1956,6 +1966,7 @@ void* TESWorldSpace::GetMusicType() { return pMusicType; }
 
 // @f4 0x1404939e0
 namespace ns_TESWorldSpace_SetMusicType {
+class BGSMusicType;
 struct TESWorldSpace {
     char m_pad_0x0[0x1d0];
     void* pMusicType;
@@ -2611,9 +2622,10 @@ void TESWorldSpace::TESWorldSpace_ClearMultiBoundRefs() {
 
 // @f4 0x1404949c0
 namespace ns_TESWorldSpace_GetPortalGraph {
+class BSPortalGraph;
 struct TESWorldSpace {
     char m_pad_0x0[0x160];
-    void* spPortalGraph;
+    BSPortalGraph* spPortalGraph;
     void* GetPortalGraph();
 };
 
@@ -2760,10 +2772,11 @@ struct DispatchTable {
 
 extern "C" Manager* BSShaderManager_St;
 
+class NiNode;
 struct TESWorldSpace {
     char pad[0x178];
-    void* spMultiboundNode;
-    void* spPortalSharedNode;
+    NiNode* spMultiboundNode;
+    NiNode* spPortalSharedNode;
     void AttachPortalGraph();
 };
 
@@ -2786,10 +2799,11 @@ void TESWorldSpace::AttachPortalGraph()
 namespace ns_TESWorldSpace_DetachPortalGraph {
 extern "C" void* BSShaderManager_St;
 
+class NiNode;
 struct TESWorldSpace {
     uint8_t unk00[0x178];
-    void* spMultiboundNode;
-    void* spPortalSharedNode;
+    NiNode* spMultiboundNode;
+    NiNode* spPortalSharedNode;
 };
 
 extern "C" void TESWorldSpace_DetachPortalGraph(TESWorldSpace* self)
@@ -2809,10 +2823,11 @@ extern "C" void TESWorldSpace_DetachPortalGraph(TESWorldSpace* self)
 
 // @f4 0x140495160
 namespace ns_TESWorldSpace_IsFixedRef {
+class TESFileArray;
 struct TESBoundObject
 {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -3011,6 +3026,7 @@ void TESWorldSpace::TESWorldSpace_RemovePersistentRef(void* value)
 
 // @f4 0x140495a00
 namespace ns_TESWorldSpace_GetPersistentCell {
+class TESObjectCELL;
 struct TESWorldSpace {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -3026,7 +3042,7 @@ struct TESWorldSpace {
     uint64_t CellMap_pTerminator;
     uint64_t unk60;
     uint64_t CellMap_pTable;
-    void* pPersistentCell;
+    TESObjectCELL* pPersistentCell;
     void* GetPersistentCell();
 };
 
@@ -9797,12 +9813,13 @@ void BSTScatterTableKernel_NoOpFunctor_uint_BGSLocation()
 
 // @f4 0x14049d670
 namespace ns_FindClosestLandingZoneFunctor_QClosestCrashMarker {
+class TESObjectREFR;
 struct FindClosestLandingZoneFunctor {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pClosestLandMarker;
     uint64_t unk18;
-    void* pClosestCrashMarker;
+    TESObjectREFR* pClosestCrashMarker;
     void* QClosestCrashMarker();
 };
 
@@ -9829,10 +9846,11 @@ float FindClosestLandingZoneFunctor_QClosestCrashMarkerDistanceSquared(FieldHold
 
 // @f4 0x14049d690
 namespace ns_FindClosestLandingZoneFunctor_QClosestLandMarker {
+class TESObjectREFR;
 struct FindClosestLandingZoneFunctor {
     uint64_t unk00;
     uint64_t unk08;
-    void* pClosestLandMarker;
+    TESObjectREFR* pClosestLandMarker;
     void* QClosestLandMarker();
 };
 
@@ -9862,10 +9880,11 @@ float FindClosestLandingZoneFunctor::QClosestLandMarkerDistanceSquared()
 
 // @f4 0x14049d6b0
 namespace ns_FindClosestPerchFunctor_QClosestPerch {
+class TESObjectREFR;
 struct FindClosestPerchFunctor {
     uint64_t unk00;
     uint64_t unk08;
-    void* pClosestPerch;
+    TESObjectREFR* pClosestPerch;
     void* QClosestPerch();
 };
 

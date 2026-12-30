@@ -97,9 +97,10 @@ void* AllocAndConstruct(void* arg) {
 
 // @f4 0x14171c5e0
 namespace ns_BSiStateTaggingGenerator_getMaxNumChildren {
+class hkbGenerator;
 struct BSiStateTaggingGenerator {
     char m_pad_0x0[0x90];
-    void* m_pDefaultGenerator;
+    hkbGenerator* m_pDefaultGenerator;
 };
 
 #ifdef __clang__
@@ -287,21 +288,23 @@ struct hkbGeneratorSyncInfo {
     uint8_t m_isMirrored;
 };
 
+class hkbBehaviorGraph;
 struct hkbCharacter {
     void* fn[16];
-    void* m_behaviorGraph;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 struct hkbContext {
     hkbCharacter* m_character;
-    void* m_rootBehavior;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
+class hkbGenerator;
 struct BSiStateTaggingGenerator {
     uint64_t unk00[15];
     hkbGeneratorSyncInfo* m_syncInfo;
     uint64_t unk80[2];
-    void* m_pDefaultGenerator;
+    hkbGenerator* m_pDefaultGenerator;
 };
 
 extern "C" hkbGeneratorSyncInfo* hkbBehaviorGraph_getNodeClone(void* a, void* b);
@@ -773,13 +776,16 @@ struct AllocObject {
 
 extern AllocObject hkContainerHeapAllocator_s_alloc;
 
+class hkbNode;
+class hkbBehaviorGraph;
+class hkbNodeChildInfo;
 struct hkbNodeInfo {
-    void* m_nodeTemplate;
-    void* m_nodeClone;
-    void* m_behavior;
-    void* m_rootwardmostParentClone;
-    void* m_parentClone;
-    void* m_activeChildren_m_data;       // +0x28
+    hkbNode* m_nodeTemplate;
+    hkbNode* m_nodeClone;
+    hkbBehaviorGraph* m_behavior;
+    hkbNode* m_rootwardmostParentClone;
+    hkbNode* m_parentClone;
+    hkbNodeChildInfo* m_activeChildren_m_data;       // +0x28
     uint32_t m_activeChildren_m_size;  // +0x30
     int32_t m_activeChildren_m_capacityAndFlags;  // +0x34
 };
@@ -1179,13 +1185,14 @@ struct ThreadLocalData {
     WorkDispatcher* dispatcher;
 };
 
+class hkbNodeChildInfo;
 struct hkbNodeInfo {
     uint64_t m_nodeTemplate;
     uint64_t m_nodeClone;
     uint64_t m_behavior;
     uint64_t m_rootwardmostParentClone;
     uint64_t m_parentClone;
-    void* m_activeChildren_m_data;
+    hkbNodeChildInfo* m_activeChildren_m_data;
     uint32_t m_activeChildren_m_size;
     int32_t m_activeChildren_m_capacityAndFlags;
 };
@@ -1405,10 +1412,11 @@ struct hkbNode
     void discardNodeInfo();
 };
 
+class hkbNodeChildInfo;
 struct hkbNodeInfo
 {
     uint8_t pad0[0x28];
-    void* m_activeChildren_m_data; // +0x28
+    hkbNodeChildInfo* m_activeChildren_m_data; // +0x28
     int m_activeChildren_m_size; // +0x30
     int m_activeChildren_m_capacityAndFlags; // +0x34
 };

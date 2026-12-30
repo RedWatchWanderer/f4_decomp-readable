@@ -1581,9 +1581,10 @@ extern "C" __declspec(thread) int etMemContextS;   // thread-local load marker
 extern "C" void BSSpinLock_Lock(BSSpinLock* apLock, const void* apName);   // BSSpinLock::Lock  // src: PDB 1.10.155
 extern "C" bool BShkbAnimationGraph_ReceiveRequestImpl(void* apGraph, const void* apEvent, void* apUnused); // BShkbAnimationGraph::ReceiveRequestImpl  // src: PDB 1.10.155
 
+class BShkbAnimationGraph;
 struct LoadingIdleAnimData {
     uint8_t pad0[0x18];
-    void* spAnimGraph;
+    BShkbAnimationGraph* spAnimGraph;
 };
 
 struct SendEventFunctor {
@@ -1887,8 +1888,8 @@ struct LoadingIdleAnimData
     unsigned char m8; // +0x8
     uint8_t pad9[0x7];
     void* IdleHandle; // +0x10
-    void* spAnimGraph; // +0x18
-    void* spManager; // +0x20
+    BShkbAnimationGraph* spAnimGraph; // +0x18
+    BSAnimationGraphManager* spManager; // +0x20
 };
 
 struct Object2

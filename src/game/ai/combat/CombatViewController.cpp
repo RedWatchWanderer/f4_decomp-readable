@@ -289,10 +289,11 @@ extern "C" void CombatObjectT_LoadGame_CombatObject(void* self);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* self, void* dest, uint32_t count, uint32_t itemSize);
 extern "C" void CombatFlagsT_int_LoadGame(void* self, void* src);
 
+class CombatController;
 struct CombatViewController {
     uint8_t unk00[0x10];
     uint8_t unk10[0x10];
-    void* pCombatController;
+    CombatController* pCombatController;
     uint8_t unk28[4];
     uint8_t unk2c[4];
 };
@@ -334,6 +335,7 @@ uint32_t CombatViewController_GetObjectType()
 namespace ns_CombatViewControllerStandard_ctor {
 struct CombatViewControllerStandard;
 
+class CombatController;
 struct CombatViewControllerStandard
 {
     void* m0; // +0x0
@@ -531,10 +533,11 @@ void CombatFlagsT_int_LoadGame(void* dest, void* arg);
 void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(void* arg, void* dest);
 void AITimer_LoadGame(void* dest, void* arg);
 
+class CombatController;
 struct CombatViewControllerGlance {
     char before[0x10];
     char array10[0x10];
-    void* pCombatController;
+    CombatController* pCombatController;
     uint32_t ePriority;
     uint32_t Flags;
     uint32_t hRef;
@@ -694,9 +697,10 @@ extern "C" void CombatPtr_ctor(void* out, void* self);
 extern "C" void CombatEventSource_Unregister(void* a, uint32_t b, void* c);
 extern "C" uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
 
+class CombatController;
 struct CombatViewControllerPath {
     uint8_t unk00[0x20];
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 extern "C" void CombatViewControllerPath_ClearCombatController(CombatViewControllerPath* self)
@@ -791,12 +795,13 @@ extern "C" void CombatEventSource_Register(void* self, uint32_t id, void* out);
 extern "C" void CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatViewControllerPath();
 extern "C" uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
 
+class CombatController;
 struct CombatViewControllerPath {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 extern "C" void CombatViewControllerPath_FinishLoadGame(CombatViewControllerPath* self)

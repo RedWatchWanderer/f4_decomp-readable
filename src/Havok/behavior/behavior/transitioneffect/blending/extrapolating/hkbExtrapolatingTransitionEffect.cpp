@@ -48,10 +48,12 @@ struct hkbExtrapolatingTransitionEffect
     uint8_t unk2a4;
 };
 
+class hkbCharacter;
+class hkbBehaviorGraph;
 struct hkbContext
 {
-    void* m_character;
-    void* m_rootBehavior;
+    hkbCharacter* m_character;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
 void hkbBlendingTransitionEffect_update(hkbExtrapolatingTransitionEffect* source, hkbContext* target);
@@ -175,10 +177,11 @@ struct hkbCharacter
     hkbCharacterSetup* m_setup; // +0x78
 };
 
+class hkaSkeleton;
 struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
-    void* m_animationSkeleton; // +0x20
+    hkaSkeleton* m_animationSkeleton; // +0x20
 };
 
 void hkbGeneratorPartitionInfo_mergePartitionInfos(void*, void*, void*);

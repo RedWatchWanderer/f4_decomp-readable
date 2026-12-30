@@ -195,10 +195,11 @@ struct hclTransformSet {
     hkMatrix4f* m_transforms_m_data;  // +0x10
 };
 
+class hclClothData;
 struct hclClothInstance {
     void* unk00;
     void* unk08;
-    void* m_clothData;
+    hclClothData* m_clothData;
     void* unk18;
     void* m_simClothInstances_m_data;
     void* unk28;
@@ -207,10 +208,11 @@ struct hclClothInstance {
     hclTransformSet** m_transformSets_m_data;  // +0x40
 };
 
+class hclSimClothData;
 struct hclSimClothInstance {
     void* unk00;
     void* unk08;
-    void* m_simClothData;
+    hclSimClothData* m_simClothData;
     __m128* m_particlePositions_m_data;  // +0x18
 };
 

@@ -6551,10 +6551,13 @@ void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFlankDistant(voi
 namespace ns_CombatPathingGoalPolicyFlank_IsGoal {
 extern "C" bool CombatPathingGoalPolicyFindTargetLocation_IsGoal(void* self);
 
+class CombatNavmeshSearch;
+class CombatTargetLocationSearch;
+class CombatFlankingSearchData;
 struct CombatPathingGoalPolicyFlank {
     void* pSearch;
     uint8_t unk08[0x20];
-    void* spTargetLocationSearch;
+    CombatTargetLocationSearch* spTargetLocationSearch;
     void* spSearchData;
 };
 
@@ -11858,10 +11861,11 @@ namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyFlank_Setu
 void CombatPathingSearchPolicyFlank_Setup();
 float CombatTunnelPathController_CalculateTunnelCost(void* object);
 
+class CombatPathingRequest;
 struct CombatNavmeshSearch
 {
     uint8_t unknown000[0x170];
-    void* spRequest;
+    CombatPathingRequest* spRequest;
 };
 
 struct Object
@@ -11888,11 +11892,13 @@ extern "C" void CombatPathingSearchPolicyFlank_Setup(void* self, void* arg);
 extern "C" void CombatFlankingSearchData_Setup(void* a, void* b, void* c);
 extern "C" float fCombatFlankingGoalAngleNear_uValue_str;
 
+class CombatNavmeshSearch;
+class CombatFlankingSearchData;
 struct CombatPathingSearchPolicyDistract {
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     uint64_t pRequest;
     uint64_t unk10;
-    void* spSearchData;
+    CombatFlankingSearchData* spSearchData;
 };
 
 extern "C" void CombatPathingSearchPolicyDistract_Setup(CombatPathingSearchPolicyDistract* self, void* arg)

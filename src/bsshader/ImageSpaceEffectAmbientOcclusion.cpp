@@ -151,9 +151,10 @@ static inline ShaderPass* NewShaderPass() {
 }
 
 
+class NiTexture;
 struct ImageSpaceTexture {
     bool active;
-    void* texture;
+    NiTexture* texture;
     int colorTarget, depthTarget, cubeTarget;
     unsigned filter, addressMode;
     bool external;

@@ -12,6 +12,9 @@
 namespace ns_BSCyclicBlendTransitionGenerator_ctor {
 struct BSCyclicBlendTransitionGenerator;
 
+class hkbGenerator;
+class hkbEventPayload;
+class hkbGeneratorOutput;
 struct BSCyclicBlendTransitionGenerator
 {
     void* m0; // +0x0
@@ -20,19 +23,19 @@ struct BSCyclicBlendTransitionGenerator
     uint8_t pad51[0x27];
     void* __restrict m78; // +0x78
     uint8_t pad80[0x10];
-    void* m_pBlenderGenerator; // +0x90
+    hkbGenerator* m_pBlenderGenerator; // +0x90
     unsigned int m_EventToFreezeBlendValue_m_id; // +0x98
     uint8_t pad9c[0x4];
-    void* m_EventToFreezeBlendValue_m_payload; // +0xa0
+    hkbEventPayload* m_EventToFreezeBlendValue_m_payload; // +0xa0
     unsigned int m_EventToCrossBlend_m_id; // +0xa8
     uint8_t padac[0x4];
-    void* m_EventToCrossBlend_m_payload; // +0xb0
+    hkbEventPayload* m_EventToCrossBlend_m_payload; // +0xb0
     unsigned int m_TransitionOutEvent_m_id; // +0xb8
     uint8_t padbc[0x4];
-    void* m_TransitionOutEvent_m_payload; // +0xc0
+    hkbEventPayload* m_TransitionOutEvent_m_payload; // +0xc0
     unsigned int m_TransitionInEvent_m_id; // +0xc8
     uint8_t padcc[0x4];
-    void* m_TransitionInEvent_m_payload; // +0xd0
+    hkbEventPayload* m_TransitionInEvent_m_payload; // +0xd0
     int m_fBlendParameter; // +0xd8
     int m_fTransitionDuration; // +0xdc
     unsigned char m_eBlendCurve; // +0xe0
@@ -43,7 +46,7 @@ struct BSCyclicBlendTransitionGenerator
     void* m_sortedChildren_m_data; // +0xf8
     int m_sortedChildren_m_size; // +0x100
     unsigned int m_sortedChildren_m_capacityAndFlags; // +0x104
-    void* m_pTempOutput; // +0x108
+    hkbGeneratorOutput* m_pTempOutput; // +0x108
     unsigned char m_currentMode; // +0x110
 };
 
@@ -533,21 +536,23 @@ struct hkbGeneratorSyncInfo {
     uint8_t m_isMirrored;
 };
 
+class hkbBehaviorGraph;
 struct hkbCharacter {
     void* fn[16];
-    void* m_behaviorGraph;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 struct hkbContext {
     hkbCharacter* m_character;
-    void* m_rootBehavior;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
+class hkbGenerator;
 struct BSCyclicBlendTransitionGenerator {
     uint64_t unk00[15];
     hkbGeneratorSyncInfo* m_syncInfo;
     uint64_t unk80[2];
-    void* m_pBlenderGenerator;
+    hkbGenerator* m_pBlenderGenerator;
 };
 
 extern "C" hkbGeneratorSyncInfo* hkbBehaviorGraph_getNodeClone(void* a, void* b);
@@ -616,9 +621,10 @@ fail:
 
 // @f4 0x141f647d0
 namespace ns_BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren {
+class hkbGenerator;
 struct BSCyclicBlendTransitionGenerator {
     char m_pad_0x0[0x90];
-    void* m_pBlenderGenerator;
+    hkbGenerator* m_pBlenderGenerator;
 };
 
 bool BSCyclicBlendTransitionGenerator_GetCurrentNumberOfChildren(BSCyclicBlendTransitionGenerator* self) { return self->m_pBlenderGenerator != 0; }

@@ -1083,9 +1083,10 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex
 extern "C" void hkMemoryRouter_easyFree(void* self, void* ptr);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
 
+class hkQsTransformf;
 struct hkbRagdollDriver {
     uint64_t unk00[15];
-    void* m_ragdollPoseWS;
+    hkQsTransformf* m_ragdollPoseWS;
 };
 
 extern "C" void hkbRagdollDriver_discardRagdollPoseWS(hkbRagdollDriver* self)

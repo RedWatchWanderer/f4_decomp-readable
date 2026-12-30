@@ -1960,6 +1960,7 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTArray_dtor_BSNavmesh_256(void* self);
 
+class BSPathingLockData;
 struct NavmeshSearchClosePointFilters {
     uint8_t unk00[8];
     uint8_t unk08[0x110];
@@ -1969,7 +1970,7 @@ struct NavmeshSearchClosePointFilters {
     uint8_t unk128[0x38];
     uint32_t TriangleFlagsFilter_FlagFilters_FlagCostsA_iSize;
     uint8_t unk164[0x14];
-    void* DoorFilter_spActorLockData;
+    BSPathingLockData* DoorFilter_spActorLockData;
 };
 
 extern "C" void NavmeshSearchClosePointFilters_dtor(NavmeshSearchClosePointFilters* self)

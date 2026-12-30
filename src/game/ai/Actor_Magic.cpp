@@ -124,6 +124,7 @@ float ReadOptionalFloatAt8Offset44C(const float* const* ptr);
 void BSLightingShaderProperty_SetRefractionRecurse(void* target, uint8_t flag, float value, int zero);
 void ExtraDataList_SetRefractionPropertyExtra(void* target, uint8_t flag, float value);
 
+class ExtraDataList;
 struct Actor {
     virtual void v000();
     virtual void GetFormComponentType();
@@ -267,7 +268,7 @@ struct Actor {
     virtual void v458();
     virtual void* getTarget460();
     uint8_t pad08[0xf8];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     uint8_t pad108[0x1f8];
     const float* const* pCurrentProcess;
 };
@@ -631,10 +632,11 @@ struct ActorVTable {
 };
 
 // The Actor layout fields used here.
+class AIProcess;
 struct Actor {
     ActorVTable* vtable;
     char unk08[0x2f8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" int Actor_GetProcessLevel(void* self);
@@ -669,9 +671,10 @@ extern float real_3f800000;
 int Actor_GetProcessLevel(void* self);
 float AIProcess_QMaxAlpha(void* object);
 
+class AIProcess;
 struct Actor {
     char unk000[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 float Actor_GetAlpha(Actor* self)
@@ -691,9 +694,10 @@ extern "C" {
     extern float real_3f800000;
 }
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" float Actor_GetAlphaMult(Actor* self)
@@ -2328,10 +2332,11 @@ struct TESForm
     uint8_t cFormType; // 0x1a
 };
 
+class TBO_InstanceData;
 struct BGSObjectInstance
 {
     TESForm* pObject;  // 0x00
-    void*           spInstanceData; // 0x08
+    TBO_InstanceData*           spInstanceData; // 0x08
 };
 
 struct Actor;
@@ -3358,9 +3363,24 @@ struct MagicItem {
 
 struct Target_AIProcess_SetDualCasting;
 
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class TESForm;
+class BGSLocation;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
 struct Actor {
     void** vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk010;
     void* unk018;
     void* unk020;
@@ -3382,16 +3402,16 @@ struct Actor {
     void* unk0A0;
     void* unk0A8;
     void* unk0B0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unk0C0;
     void* unk0C8;
     void* unk0D0;
     void* unk0D8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unk0E8;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
     void* unk108;
     void* unk110;
     void* pPostUpdateDispelList;
@@ -3453,15 +3473,15 @@ struct Actor {
     void* unk2D8;
     void* unk2E0;
     void* unk2E8;
-    void* pEditorLocForm;
-    void* pEditorLocation;
+    TESForm* pEditorLocForm;
+    BGSLocation* pEditorLocation;
     Target_AIProcess_SetDualCasting* pCurrentProcess;
-    void* pActorMover;
-    void* pSpeakingAnimArchType;
-    void* spMovementController;
-    void* pInitialPackage;
-    void* pCombatController;
-    void* pVendorFaction;
+    ActorMover* pActorMover;
+    BGSKeyword* pSpeakingAnimArchType;
+    MovementControllerNPC* spMovementController;
+    TESPackage* pInitialPackage;
+    CombatController* pCombatController;
+    TESFaction* pVendorFaction;
     void* AVStorage_BaseValuesA_pBuffer;
     void* unk340;
     void* unk348;
@@ -3469,7 +3489,7 @@ struct Actor {
     void* unk358;
     void* unk360;
     void* AVStorage_AVLock;
-    void* pExclusiveBranch;
+    BGSDialogueBranch* pExclusiveBranch;
     void* unk378;
     void* unk380;
     void* unk388;
@@ -3525,9 +3545,10 @@ struct Vtbl {
     bool (__fastcall* fn398)(void*);
 };
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     uint8_t unk308[0xe0];
     void* ptr3e8;
 };
@@ -3799,12 +3820,13 @@ extern "C" void Actor_SetSelectedSpell(Actor* self, int index, void* ptr)
 // @f4 0x140e13d30
 namespace ns_Actor_DeselectSpell {
 // The object whose slots are searched.
+class TESForm;
 struct Actor
 {
     unsigned char pad3e8[0x3e8];
     void* slots[4];        // 0x3e8
     unsigned char pad408[8];
-    void* pSelectedPower;         // 0x410
+    TESForm* pSelectedPower;         // 0x410
 };
 
 // The current holder, with a type byte.
@@ -4120,9 +4142,10 @@ extern "C" void ActorMagicCaster_DetachCastingArt(void* self, uint8_t arg);
 extern "C" void* MagicCaster_GetSoundHandle(void* self, void* arg);
 extern "C" void BSSoundHandle_Stop(void* self);
 
+class TESObjectCELL;
 struct Actor {
     uint8_t unk00[0xb8];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     uint8_t unk_c0[0x328];
     void* unk_3e8;
 };
@@ -4754,11 +4777,13 @@ struct ActionDefaults
 };
 
 // Stack image of a TESActionData (ActionInput, then the BGSActionData strings, then TESActionData fields).
+class TESObjectREFR;
+class TESIdleForm;
 struct BGSActionData
 {
     const void* const* vtable;
-    void* spRef;
-    void* spTargetRef;
+    TESObjectREFR* spRef;
+    TESObjectREFR* spTargetRef;
     BGSAction* pAction;
     uint32_t ePriority;
     uint32_t ActionData;
@@ -4766,8 +4791,8 @@ struct BGSActionData
     const char* TargetAnimEvent;
     uint32_t iResult;
     uint32_t unk3C;
-    void* pSequence;
-    void* pAnimObjIdle;
+    TESIdleForm* pSequence;
+    TESIdleForm* pAnimObjIdle;
     uint32_t uiSequenceIndex;
     uint32_t unk54;
     uint32_t uiFlags;
@@ -4829,9 +4854,10 @@ struct RefPart {
     uint32_t refCount;
 };
 
+class TESFileArray;
 struct Actor {
     void* field00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field10;
     void* field18;
     RefPart part;
@@ -5098,9 +5124,10 @@ struct ReturnedObject {
     SpellItem* unkB8;
 };
 
+class TESPackage;
 struct AIProcess {
     uint8_t unk00[0x20];
-    void* CurrentPackage_pPackage;
+    TESPackage* CurrentPackage_pPackage;
 };
 
 struct Actor {
@@ -5178,9 +5205,10 @@ extern "C" uint16_t Actor_GetLevel(void* self);
 extern "C" uint32_t MagicFormulas_GetActorSoulLevel(uint16_t a, uint8_t b);
 extern "C" void TESSoulGem_GetSoulLevelValue(uint32_t value);
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" void Actor_GetSoul(Actor* self)
@@ -5205,9 +5233,10 @@ extern "C" uint8_t Actor_IsNPC(void* self);
 extern "C" uint16_t Actor_GetLevel(void* self);
 extern "C" uint32_t MagicFormulas_GetActorSoulLevel(uint16_t a, uint8_t b);
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" uint32_t Actor_GetSoulLevel(Actor* self)
@@ -5288,6 +5317,7 @@ struct Object7
     virtual unsigned char vf4(void* f);
 };
 
+class AIProcess;
 struct Actor
 {
     virtual void vf0();
@@ -5585,7 +5615,7 @@ struct Actor
     uint8_t pad50[0xe4];
     int m134;
     uint8_t pad138[0x1c8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     void PostReanimate();
 };
 
@@ -10122,10 +10152,11 @@ struct Target {
     Inner* inner;
 };
 
+class TESBoundObject;
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -10509,10 +10540,11 @@ extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_a16fca6a(void* self, void* param);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" void TESObjectREFR_ForEachEquippedItem_DispelWornItemEnchantsVisitor(TESObjectREFR* self, void* param)
@@ -10538,10 +10570,11 @@ extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b12e2cbe(void* self, void* param);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedWeaponMagicItemFunctor(TESObjectREFR* self, void* param)
@@ -10788,9 +10821,10 @@ int CastPermanentMagicFunctor_operator_call(void* a, void* b);
 
 struct Node;
 
+class TESFileArray;
 struct SpellItem {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
 };
 
@@ -10965,8 +10999,9 @@ struct FindEquippedWeaponMagicItemFunctor {
     void* (*fn)(FindEquippedWeaponMagicItemFunctor*, Stack*);
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
@@ -11213,12 +11248,13 @@ struct BGSInventoryEquipSlotIndex
 };
 
 // The object being initialised.  src: reasoned name
+class ExtraDataList;
 struct FindEquippedExtraFunctor
 {
     char pad000[0x10];
     int SlotIndex;    // 0x10
     char pad014[0x04];
-    void* pExtra;  // 0x18
+    ExtraDataList* pExtra;  // 0x18
 };
 
 // Initialises the object.  src: reasoned name
@@ -13525,9 +13561,10 @@ unsigned int IsCastingMagicCasterVisitor::QCastersCasting() {
 
 // @f4 0x140e1ae50
 namespace ns_EffectSetting_QEquipAbility {
+class SpellItem;
 struct EffectSetting {
     char m_pad_0x0[0x148];
-    void* data_pEquipAbility;
+    SpellItem* data_pEquipAbility;
     void* QEquipAbility();
 };
 
@@ -13536,11 +13573,12 @@ void* EffectSetting::QEquipAbility() { return data_pEquipAbility; }
 
 // @f4 0x140e1ae60
 namespace ns_FindEquippedExtraFunctor_QExtra {
+class ExtraDataList;
 struct FindEquippedExtraFunctor {
     uint64_t Object_pObject;
     uint64_t Object_spInstanceData;
     uint64_t unk10;
-    void* pExtra;
+    ExtraDataList* pExtra;
     void* QExtra();
 };
 

@@ -35,9 +35,10 @@ struct EffectSettingFlags
 };
 
 // A condition list is a single pointer to its first condition item. // src: PDB 1.10.155
+class TESConditionItem;
 struct TESCondition
 {
-	void* pHead;
+	TESConditionItem* pHead;
 };
 
 // Effect item layout used by Compare. // src: PDB 1.10.155

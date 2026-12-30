@@ -1065,8 +1065,9 @@ void AllocatorArray::BSTArray_TESKey_BSScrapArrayAllocator_dtor()
 
 // @f4 0x14030b900
 namespace ns_GatherKeysFunctor_dtor {
+class ScrapHeap;
 struct GatherKeysFunctor {
-    void* AllKeysA_pScrapHeap;
+    ScrapHeap* AllKeysA_pScrapHeap;
     void* AllKeysA_pBuffer;
     uint32_t AllKeysA_uiAllocSize;
     uint32_t unknown014;

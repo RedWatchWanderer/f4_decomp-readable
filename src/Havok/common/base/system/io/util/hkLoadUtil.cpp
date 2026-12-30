@@ -89,6 +89,7 @@ struct Obj
     unsigned short m_state;
 };
 
+class hkStreamReader;
 struct hkLoadUtil
 {
     void* m_fileName;
@@ -229,12 +230,13 @@ extern unsigned char hkContainerTempAllocator_s_alloc[];
 
 bool hkLoadUtil_toArray_hkContainerTempAllocator(void* obj, hkArrayTemp* temp);
 
+class hkStreamReader;
 class hkLoadUtil
 {
 public:
     bool toString(hkStringPtr& buf);
     const char* m_fileName;
-    void* m_reader;
+    hkStreamReader* m_reader;
 };
 
 // src: PC_PDB_2019 0x141a82850

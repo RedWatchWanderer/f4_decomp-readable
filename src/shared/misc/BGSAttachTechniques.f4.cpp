@@ -130,11 +130,12 @@ public:
     };
 };
 
+class NiAVObject;
 struct RefAttachTechniqueInput
 {
     char pad[8];
     NiNode* owner;
-    void* source;
+    NiAVObject* source;
 
     bool BGSAttachTechniques_AttachItem();
 };

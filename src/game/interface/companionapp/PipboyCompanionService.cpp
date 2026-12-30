@@ -468,12 +468,13 @@ struct UpdateGuard
     }
 };
 
+class BSCompanionConnection;
 struct PipboyCompanionService
 {
     void* dispatch;
     uint32_t state;
     BSSpinLock ConnectionLock;
-    void* pConnection;
+    BSCompanionConnection* pConnection;
     uint8_t destinationState[0x170];
     volatile bool updatesDisabled;
     uint8_t sourceState[0x1f];

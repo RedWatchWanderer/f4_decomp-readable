@@ -1134,9 +1134,10 @@ extern "C" void* TESRegionDataList_Find(void* self, int type);
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flag);
 extern "C" void* TESWeatherList_GetWeatherOfType(void* self, int value);
 
+class TESRegionDataList;
 struct TESRegion {
     uint8_t unk00[0x20];
-    void* pDataList;
+    TESRegionDataList* pDataList;
 };
 
 extern "C" void* TESRegion_GetWeatherOfType(TESRegion* self, int value)
@@ -1165,6 +1166,7 @@ ListEntry* TESRegionDataList_Find(EntryList* list, uint32_t type);
 bool TESWeatherList_UsesWeather(void* data, void* candidate);
 void* TESWeatherList_GetRandomWeather(void* data);
 
+class TESWeather;
 struct TESRegion {
     void TESRegion_SetCurrentWeather(void* candidate);
 
@@ -1202,10 +1204,11 @@ struct Inner
     char sub[1];            // 0x10
 };
 
+class TESRegionDataList;
 struct TESRegion
 {
     char pad00[0x20];
-    void* pDataList;            // 0x20
+    TESRegionDataList* pDataList;            // 0x20
 
     void* TESRegion_SelectWeather();
 };
@@ -1862,12 +1865,13 @@ void TESRegionDataWeather::GetRandomWeather()
 
 // @f4 0x14028c1c0
 namespace ns_TESRegion_GetRegionDataList {
+class TESRegionDataList;
 struct TESRegion {
     uint64_t unk00;
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
-    void* pDataList;
+    TESRegionDataList* pDataList;
     void* GetRegionDataList();
 };
 
@@ -1922,6 +1926,7 @@ void TESRegionDataWeather::GetWeatherOfType()
 
 // @f4 0x14028c200
 namespace ns_TESRegion_GetWorldSpace {
+class TESWorldSpace;
 struct TESRegion {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1929,7 +1934,7 @@ struct TESRegion {
     uint64_t unk18;
     uint64_t pDataList;
     uint64_t pPointLists;
-    void* pWorldSpace;
+    TESWorldSpace* pWorldSpace;
     void* GetWorldSpace();
 };
 

@@ -345,10 +345,11 @@ extern "C" void BSGFxFunctionBase_dtor(BSGFxFunctionBase* self)
 namespace ns_BSGFxFunctionBase_scalar_deleting_dtor {
 struct BSGFxFunctionBase;
 
+class BSGFxFunctionHandler;
 struct BSGFxFunctionBase
 {
     void* m0; // +0x0
-    void* pHandler; // +0x8
+    BSGFxFunctionHandler* pHandler; // +0x8
     unsigned char m10; // +0x10
 };
 

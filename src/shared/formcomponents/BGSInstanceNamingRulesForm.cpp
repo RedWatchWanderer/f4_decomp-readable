@@ -45,10 +45,11 @@ void BGSInstanceNamingRulesForm_ClearDataComponent(void* rcx)
 namespace ns_BGSInstanceNamingRulesForm_InitComponent {
 struct FormFile;
 struct PluginFile;
+class TESFileArray;
 struct BGSInstanceNamingRules
 {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

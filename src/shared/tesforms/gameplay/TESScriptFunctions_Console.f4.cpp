@@ -4480,7 +4480,7 @@ struct TESObjectREFR {
     uint8_t unk8[0x1a - 8];
     uint8_t cFormType;
     uint8_t unk1b[0xb8 - 0x1b];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
 
     void Call588(uint32_t a) {
         typedef void (__fastcall* Fn)(void*, uint32_t);

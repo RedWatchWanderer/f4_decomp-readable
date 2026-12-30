@@ -110,9 +110,10 @@ void* AllocAndConstruct(void* arg) {
 
 // @f4 0x141f771b0
 namespace ns_DynamicAnimationTaggingGenerator_getMaxNumChildren {
+class hkbGenerator;
 struct DynamicAnimationTaggingGenerator {
     char m_pad_0x0[0x90];
-    void* m_pDefaultGenerator;
+    hkbGenerator* m_pDefaultGenerator;
 };
 
 #ifdef __clang__
@@ -298,21 +299,23 @@ struct hkbGeneratorSyncInfo {
     uint8_t m_isMirrored;
 };
 
+class hkbBehaviorGraph;
 struct hkbCharacter {
     void* fn[16];
-    void* m_behaviorGraph;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 struct hkbContext {
     hkbCharacter* m_character;
-    void* m_rootBehavior;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
+class hkbGenerator;
 struct DynamicAnimationTaggingGenerator {
     uint64_t unk00[15];
     hkbGeneratorSyncInfo* m_syncInfo;
     uint64_t unk80[2];
-    void* m_pDefaultGenerator;
+    hkbGenerator* m_pDefaultGenerator;
 };
 
 extern "C" hkbGeneratorSyncInfo* hkbBehaviorGraph_getNodeClone(void* a, void* b);

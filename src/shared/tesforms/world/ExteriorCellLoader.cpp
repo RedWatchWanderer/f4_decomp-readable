@@ -474,11 +474,13 @@ struct Progress {
 };
 
 // Transfer state machine.  src: reasoned name
+class TESObjectCELL;
+class ExteriorCellLoader;
 struct CellLoaderTask {
     char pad000[8];
     uint64_t iKey;      // +8
     char pad010[0x38];
-    void* CellData_pCell;         // +0x48
+    TESObjectCELL* CellData_pCell;         // +0x48
     uint16_t first50;       // +0x50
     char pad052[2];
     uint16_t second54;      // +0x54
@@ -487,7 +489,7 @@ struct CellLoaderTask {
     uint8_t CellData_bInterior;         // +0x5d
     uint8_t CellData_bPreload;         // +0x5e
     char pad05f;
-    void* pLoader;        // +0x60
+    ExteriorCellLoader* pLoader;        // +0x60
 };
 
 // Advances or restarts the transfer.  src: reasoned name
@@ -600,9 +602,10 @@ extern "C" const char str_CellLoaderTask_for_interior_cell_s_08X[];
 extern "C" const char str_CellLoaderTask_for_interior_cell_NONE_ca[];
 extern "C" const char str_CellLoaderTask_for_cell_i_i[];
 
+class TESObjectCELL;
 struct CellLoaderTask {
     uint8_t unk00[0x48];
-    void* CellData_pCell;
+    TESObjectCELL* CellData_pCell;
     int32_t CellData_iX;
     int32_t CellData_iY;
     uint8_t unk58[5];
@@ -3252,6 +3255,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class QueuedFile;
 struct CellLoaderTask {
     void* vtable;
     uint64_t unk08[12];

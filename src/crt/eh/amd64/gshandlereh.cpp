@@ -10,14 +10,16 @@ struct _EXCEPTION_RECORD
     uint32_t ExceptionFlags;
 };
 
+class _IMAGE_RUNTIME_FUNCTION_ENTRY;
+class _CONTEXT;
 struct _DISPATCHER_CONTEXT
 {
     uint64_t ControlPc;
     uint64_t ImageBase;
-    void* FunctionEntry;
+    _IMAGE_RUNTIME_FUNCTION_ENTRY* FunctionEntry;
     uint64_t EstablisherFrame;
     uint64_t TargetIp;
-    void* ContextRecord;
+    _CONTEXT* ContextRecord;
     void* LanguageHandler;
     void* HandlerData;
 };

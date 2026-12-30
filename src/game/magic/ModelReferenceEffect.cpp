@@ -77,6 +77,13 @@ bool ModelReferenceEffect_lambda_4b841932_operator_call(void* context, ManagedOb
 namespace ns_ModelReferenceEffect_ctor {
 struct ModelReferenceEffect;
 
+class NiNode;
+class NiAVObject;
+class TESObjectREFR;
+class TESRace;
+class bhkWorld;
+class BGSArtObject;
+class BGSArtObjectCloneTask;
 struct ModelReferenceEffect
 {
     void* m0; // +0x0
@@ -85,21 +92,21 @@ struct ModelReferenceEffect
     uint8_t pad50[0x10];
     void* m60; // +0x60
     void* m68; // +0x68
-    void* HitEffectArtData_spRoot; // +0x70
-    void* HitEffectArtData_spAttaching; // +0x78
+    NiNode* HitEffectArtData_spRoot; // +0x70
+    NiAVObject* HitEffectArtData_spAttaching; // +0x78
     int HitEffectArtData_uiAttachPoint; // +0x80
     uint8_t pad84[0x4];
-    void* HitEffectArtData_pObject; // +0x88
-    void* HitEffectArtData_pRace; // +0x90
-    void* HitEffectArtData_pHavokWorld; // +0x98
+    TESObjectREFR* HitEffectArtData_pObject; // +0x88
+    TESRace* HitEffectArtData_pRace; // +0x90
+    bhkWorld* HitEffectArtData_pHavokWorld; // +0x98
     int HitEffectArtData_uiCollisionGroup; // +0xa0
     uint8_t pada4[0x4];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x7];
     void* LoadedDataSubBuffer; // +0xb0
-    void* pArtObject; // +0xb8
-    void* spCloneTask; // +0xc0
-    void* spArtObject3D; // +0xc8
+    BGSArtObject* pArtObject; // +0xb8
+    BGSArtObjectCloneTask* spCloneTask; // +0xc0
+    NiAVObject* spArtObject3D; // +0xc8
     int uiFlags; // +0xd0
 };
 
@@ -272,9 +279,10 @@ LocalModelReferenceEffect::LocalModelReferenceEffect(ReferenceEffectController& 
 
 // @f4 0x140c74ae0
 namespace ns_ModelReferenceEffect_Get3D {
+class NiAVObject;
 struct ModelReferenceEffect {
     char m_pad_0x0[0xc8];
-    void* spArtObject3D;
+    NiAVObject* spArtObject3D;
 };
 
 void* ModelReferenceEffect_Get3D(ModelReferenceEffect* self) { return self->spArtObject3D; }
@@ -1581,43 +1589,53 @@ public:
     virtual void Notify(void* data, TargetItem* item);
 };
 
+class NiNode;
 struct RefAttachTechniqueInput
 {
     const void* const* vtable;
-    void* data;
+    NiNode* data;
 
     void BSAttachTechniques_AttachTechniqueInput_SetRoot(TargetItem* item);
 };
 
 extern Actor* TESObjectREFR_pPlayerRefr;
 
+class TESObjectCELL;
+class BSAnimationGraphManager;
+class SimpleAnimationGraphManagerLoadingTask;
+class NiAVObject;
+class TESObjectREFR;
+class TESRace;
+class bhkWorld;
+class BGSArtObject;
+class BGSArtObjectCloneTask;
 struct ModelReferenceEffect
 {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* pCell;
+    TESObjectCELL* pCell;
     void* unk20;
     void* unk28;
     ReferenceEffectController* listener;
     void* unk38;
     void* unk40;
     void* unk48;
-    void* spAnimationGraphManager;
-    void* spLoadingTask;
+    BSAnimationGraphManager* spAnimationGraphManager;
+    SimpleAnimationGraphManagerLoadingTask* spLoadingTask;
     void* unk60;
     RefAttachTechniqueInput slot;
-    void* HitEffectArtData_spAttaching;
+    NiAVObject* HitEffectArtData_spAttaching;
     void* unk80;
-    void* HitEffectArtData_pObject;
-    void* HitEffectArtData_pRace;
-    void* HitEffectArtData_pHavokWorld;
+    TESObjectREFR* HitEffectArtData_pObject;
+    TESRace* HitEffectArtData_pRace;
+    bhkWorld* HitEffectArtData_pHavokWorld;
     void* unkA0;
     void* HitEffectArtData_TechniqueSuffix;
     void* LoadedDataSubBuffer;
-    void* pArtObject;
-    void* spCloneTask;
-    void* spArtObject3D;
+    BGSArtObject* pArtObject;
+    BGSArtObjectCloneTask* spCloneTask;
+    NiAVObject* spArtObject3D;
     uint8_t flags;
 
     Actor* ReferenceEffect_GetTargetActor();
@@ -1815,13 +1833,14 @@ struct Locals {
     BGSLoadFormData sub;
 };
 
+class NiAVObject;
 struct ModelReferenceEffect {
     uint8_t unk00[0x48];
     void* stream;
     uint8_t unk50[0x60];
     void* LoadedDataSubBuffer;
     uint8_t unkb8[0x10];
-    void* spArtObject3D;
+    NiAVObject* spArtObject3D;
 };
 
 extern "C" {

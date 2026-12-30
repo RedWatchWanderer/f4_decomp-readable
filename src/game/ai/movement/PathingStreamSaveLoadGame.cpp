@@ -22,6 +22,7 @@
 
 // @f4 0x140f3fa20
 namespace ns_PathingStreamLoadGame_ctor {
+class BGSLoadGameBuffer;
 struct PathingStreamLoadGame {
     void* m_vt;
     void* apLoadGameBuffer;
@@ -118,9 +119,10 @@ namespace ns_PathingStreamLoadGame_DoRead_bool {
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGame, void* buffer, uint32_t size, uint32_t count);
 
 // Stand-in for PathingStreamLoadGame.
+class BGSLoadGameBuffer;
 struct PathingStreamLoadGame {
     void* vftable;   // 00
-    void* apLoadGameBuffer;  // 08
+    BGSLoadGameBuffer* apLoadGameBuffer;  // 08
 
     bool PathingStreamLoadGame_DoRead_bool(void* buffer);
 };
@@ -139,9 +141,10 @@ namespace ns_PathingStreamLoadGame_DoRead_char {
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGame, void* buffer, uint32_t size, uint32_t count);
 
 // Stand-in for PathingStreamLoadGame.
+class BGSLoadGameBuffer;
 struct PathingStreamLoadGame {
     void* vftable;   // 00
-    void* apLoadGameBuffer;  // 08
+    BGSLoadGameBuffer* apLoadGameBuffer;  // 08
 
     bool PathingStreamLoadGame_DoRead_char(void* buffer);
 };
@@ -160,9 +163,10 @@ namespace ns_PathingStreamLoadGame_DoRead_uchar {
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGame, void* buffer, uint32_t size, uint32_t count);
 
 // Stand-in for PathingStreamLoadGame.
+class BGSLoadGameBuffer;
 struct PathingStreamLoadGame {
     void* vftable;   // 00
-    void* apLoadGameBuffer;  // 08
+    BGSLoadGameBuffer* apLoadGameBuffer;  // 08
 
     bool PathingStreamLoadGame_DoRead_uchar(void* buffer);
 };
@@ -408,6 +412,7 @@ bool PathingStreamLoadGame::DoReadPlayIdleResult(BSTSmartPointer<IMovementPlayId
 
 // @f4 0x140f3fe10
 namespace ns_PathingStreamSaveGame_ctor {
+class BGSSaveGameBuffer;
 struct PathingStreamSaveGame {
     void* m_vt;
     void* apSaveGameBuffer;
@@ -468,6 +473,7 @@ int PathingStreamSaveGame_GetClassType()
 namespace ns_PathingStreamSaveGame_DoWrite_bool {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
+class BGSSaveGameBuffer;
 struct PathingStreamSaveGame {
     uint64_t unk00;
     void* apSaveGameBuffer;
@@ -497,6 +503,7 @@ extern "C" bool PathingStreamSaveGame_DoWrite_bool(PathingStreamSaveGame* self, 
 namespace ns_PathingStreamSaveGame_DoWrite_char {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
+class BGSSaveGameBuffer;
 struct PathingStreamSaveGame {
     uint64_t unk00;
     void* apSaveGameBuffer;
@@ -553,6 +560,7 @@ bool PathingStreamSaveGame_DoWrite_uchar(PathingStreamSaveGame* self, unsigned c
 namespace ns_PathingStreamSaveGame_DoWrite_short {
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
+class BGSSaveGameBuffer;
 struct PathingStreamSaveGame {
     uint64_t unk00;
     void* apSaveGameBuffer;

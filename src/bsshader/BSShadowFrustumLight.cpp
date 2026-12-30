@@ -153,13 +153,17 @@ struct ShadowGeometryEntry {
 };
 
 // src: reasoned layout. The list of geometry the light casts shadows for.
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 struct BSFadeNode {
     void* unk000;
     void* unk008;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -186,7 +190,7 @@ struct BSFadeNode {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     void* m_uFlags;
     void* uiUserData;
     void* unk118;
@@ -361,7 +365,7 @@ class NiUpdateData
 public:
     NiUpdateData() : fTime(0.0f), pCamera(0), pOwner(0), uiFlags(0) {}
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pOwner;
     unsigned int uiFlags;
 };

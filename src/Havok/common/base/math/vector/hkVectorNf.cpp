@@ -388,9 +388,10 @@ __m128* hkVectorNf_lengthSquared(Vector4Array* array, __m128* out)
 namespace ns_hkVectorNf_set {
 struct hkVectorNf;
 
+class hkVector4f;
 struct hkVectorNf
 {
-    void* m_elements; // +0x0
+    hkVector4f* m_elements; // +0x0
 };
 
 void hkVectorNf_setValues(void*, void*, int);

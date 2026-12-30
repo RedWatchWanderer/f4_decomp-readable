@@ -1746,6 +1746,7 @@ extern "C" void hknpThreadSafetyCheck_acquireReadAccess(void* self);
 extern "C" void hknpThreadSafetyCheck_releaseReadAccess(void* self);
 extern "C" void hknpWorld_setBodyTransform(void* self, uint32_t a, void* b, uint32_t c);
 
+class hknpWorld;
 struct hknpCharacterRigidBody {
     uint8_t unk00[0x10];
     int32_t m_bodyId;

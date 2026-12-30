@@ -108,13 +108,14 @@ extern "C" void* BaseFormComponent_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" char MemoryManager_Instance_cbuffer;
 
+class BaseTreeData;
 struct TESObjectTREE {
     uint8_t unk00[0x68];
     uint8_t unk68[0x40];
     uint8_t unk_a8[0x8];
     uint8_t unk_b0[0x8];
     uint8_t unk_b8[0x50];
-    void* pBaseData;
+    BaseTreeData* pBaseData;
 };
 
 extern "C" void TESObjectTREE_dtor(TESObjectTREE* self)

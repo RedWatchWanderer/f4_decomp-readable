@@ -36,9 +36,10 @@ void ImageSpaceTexture::SetTextureRenderTarget(unsigned int auiArg1)
 
 // @f4 0x1428cd940
 namespace ns_ImageSpaceTexture_SetTextureDepthBuffer {
+class NiTexture;
 struct ImageSpaceTexture {
     char pad00[8];
-    void* pTexture;      // 08
+    NiTexture* pTexture;      // 08
     int32_t iRenderTarget;   // 10
     uint32_t iDepthBuffer;   // 14
     int32_t iStencilBuffer;  // 18
@@ -78,6 +79,7 @@ void ImageSpaceTexture::SetTextureStencilBuffer(unsigned int auiArg1)
 
 // @f4 0x1428cd980
 namespace ns_ImageSpaceTexture_SetTexture {
+class NiTexture;
 struct ImageSpaceTexture {
     char pad00[8];
     void* pTexture;      // 08
@@ -195,9 +197,10 @@ int ImageSpaceTexture::GetStencilBuffer() {
 // @f4 0x1428cda90
 namespace ns_ImageSpaceTexture_ClearTexture {
 #pragma pack(push, 4)
+class NiTexture;
 struct ImageSpaceTexture {
     char pad00[8];
-    void* pTexture;      // 08
+    NiTexture* pTexture;      // 08
     int64_t handle;  // 10
     int32_t iStencilBuffer;   // 18
     void* extra;     // 1C
@@ -1696,10 +1699,11 @@ Object* ImageSpaceTexture_operator_assign(Object* apThis, Arg1* apArg1)
 // @f4 0x1428cdf00
 namespace ns_ImageSpaceTexture_QIsDepthBuffer {
 // An object with signed 32-bit values at +0x14 and +0x18 (the fields before them are not known here).
+class NiTexture;
 struct ImageSpaceTexture
 {
 	void* unk00;
-	void* pTexture;
+	NiTexture* pTexture;
 	int iRenderTarget;
 	int iDepthBuffer;   // 14
 	int iStencilBuffer;  // 18
@@ -1718,10 +1722,11 @@ int ImageSpaceTexture::ImageSpaceTexture_QIsDepthBuffer()
 // @f4 0x1428cdf10
 namespace ns_ImageSpaceTexture_QIsStencilBuffer {
 // An object with signed 32-bit values at +0x14 and +0x18 (the fields before them are not known here).
+class NiTexture;
 struct ImageSpaceTexture
 {
 	void* unk00;
-	void* pTexture;
+	NiTexture* pTexture;
 	int iRenderTarget;
 	int iDepthBuffer;   // 14
 	int iStencilBuffer;  // 18
@@ -1739,12 +1744,13 @@ int ImageSpaceTexture::ImageSpaceTexture_QIsStencilBuffer()
 
 // @f4 0x1428cdf20
 namespace ns_ImageSpaceTexture_QIsTexture {
+class NiTexture;
 struct ImageSpaceTexture
 {
     bool ImageSpaceTexture_QIsTexture() const;
 
     uint8_t unk00[0x8];
-    void* pTexture; // 0x08
+    NiTexture* pTexture; // 0x08
 };
 
 // Compares the field with zero.

@@ -170,10 +170,11 @@ void* CombatState::QAnticipatedThreatArray() { return &value80; }
 
 // @f4 0x141083620
 namespace ns_CombatAimController_QCombatController {
+class CombatController;
 struct CombatAimController {
     uint64_t unk00;
     uint64_t unk08;
-    void* pCombatController;
+    CombatController* pCombatController;
     void* QCombatController();
 };
 
@@ -210,6 +211,7 @@ float CombatInventoryItemMagic::QDuration() { return fDuration; }
 
 // @f4 0x141083650
 namespace ns_CombatInventoryItemMagic_QEffect {
+class EffectItem;
 struct CombatInventoryItemMagic {
     uint64_t unk00;
     uint64_t unk08;
@@ -218,7 +220,7 @@ struct CombatInventoryItemMagic {
     uint64_t unk20;
     uint64_t Slot_pEquipSlot;
     uint64_t unk30;
-    void* pEffect;
+    EffectItem* pEffect;
     void* QEffect();
 };
 
@@ -291,10 +293,11 @@ void* BSTScatterTableEntry_QKey_CombatMagicEffectData(void* value)
 
 // @f4 0x1410836c0
 namespace ns_CombatMagicItemData_QMagic {
+class MagicItem;
 struct CombatMagicItemData {
     uint64_t unk00;
     uint64_t result;
-    void* pMagic;
+    MagicItem* pMagic;
     void* QMagic();
 };
 
@@ -679,9 +682,10 @@ struct ComputedFloatPair {
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
+class ActorValueInfo;
 struct EffectSetting {
     uint8_t unk00[0xd8];
-    void* data_pPrimaryAV;   // D8
+    ActorValueInfo* data_pPrimaryAV;   // D8
 };
 
 // src: reasoned layout from this function: the middle object (the inner one at +0x10)
@@ -697,9 +701,10 @@ struct ComputedFloatOwner {
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
+class CombatBlackboard;
 struct CombatController {
     uint8_t unk00[0x58];
-    void* pCombatBlackboard;   // 58
+    CombatBlackboard* pCombatBlackboard;   // 58
 };
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
@@ -934,9 +939,10 @@ struct ComputedFloatPair {
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
+class ActorValueInfo;
 struct EffectSetting {
     uint8_t unk00[0xd8];
-    void* data_pPrimaryAV;   // D8
+    ActorValueInfo* data_pPrimaryAV;   // D8
 };
 
 // src: reasoned layout from this function: the middle object (the inner one at +0x10)
@@ -952,9 +958,10 @@ struct ComputedFloatOwner {
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
+class CombatBlackboard;
 struct CombatController {
     uint8_t unk00[0x58];
-    void* pCombatBlackboard;   // 58
+    CombatBlackboard* pCombatBlackboard;   // 58
 };
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
@@ -1189,9 +1196,10 @@ struct ComputedFloatPair {
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
+class ActorValueInfo;
 struct EffectSetting {
     uint8_t unk00[0xd8];
-    void* data_pPrimaryAV;   // D8
+    ActorValueInfo* data_pPrimaryAV;   // D8
 };
 
 // src: reasoned layout from this function: the middle object (the inner one at +0x10)
@@ -1207,9 +1215,10 @@ struct ComputedFloatOwner {
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
+class CombatBlackboard;
 struct CombatController {
     uint8_t unk00[0x58];
-    void* pCombatBlackboard;   // 58
+    CombatBlackboard* pCombatBlackboard;   // 58
 };
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value
@@ -1444,9 +1453,10 @@ struct ComputedFloatPair {
 };
 
 // src: reasoned layout from this function: the inner object (the value source at +0xD8)
+class ActorValueInfo;
 struct EffectSetting {
     uint8_t unk00[0xd8];
-    void* data_pPrimaryAV;   // D8
+    ActorValueInfo* data_pPrimaryAV;   // D8
 };
 
 // src: reasoned layout from this function: the middle object (the inner one at +0x10)
@@ -1462,9 +1472,10 @@ struct ComputedFloatOwner {
 };
 
 // src: reasoned layout from this function: the second argument (the target at +0x58)
+class CombatBlackboard;
 struct CombatController {
     uint8_t unk00[0x58];
-    void* pCombatBlackboard;   // 58
+    CombatBlackboard* pCombatBlackboard;   // 58
 };
 
 float CombatAIFormulas_CalcRestoreRestrictTime(void* source);                                                // the computed value

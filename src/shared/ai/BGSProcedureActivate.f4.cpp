@@ -383,9 +383,10 @@ BGSKeyword* PowerArmor_GetFurnitureKeyword();
 // `anonymous namespace'::ShouldExitPowerArmor
 bool ShouldExitPowerArmor(Actor& arActor, ObjectRefHandle aTarget);
 
+class TESQuest;
 struct BGSProcessParams {
     Actor* pActor;       // 00
-    void* pPackage;      // 08
+    TESQuest* pPackage;      // 08
 };
 
 struct TargetContext {
@@ -647,6 +648,7 @@ public:
            float afHeight);
 };
 
+class TESQuest;
 struct BGSProcessParams {
   void *p0;
   void *p1;

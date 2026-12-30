@@ -482,9 +482,10 @@ struct CombatTarget {
                       : ActorSource();
   }
 };
+class CombatPathingRequest;
 struct CombatNavmeshSearch {
   char settings[0x170];
-  void *spRequest;
+  CombatPathingRequest* spRequest;
   char runtimeData[0x1c8 - 0x178];
   unsigned eState;
 };
@@ -568,10 +569,12 @@ struct CombatRange
 void CombatRange_LoadGame(CombatRange* a_value, LoadSource* a_source);
 
 // Loads the object pointer at +0x28 from the source, then the values at +0x30 and +0x38.
+class CombatNavmeshSearch;
+class BSNavmesh;
 struct CombatPathingGoalPolicyFindAttackLocation
 {
-	void*                  pSearch;     // 00
-	void*                  Goal_pNavMesh;     // 08
+	CombatNavmeshSearch*                  pSearch;     // 00
+	BSNavmesh*                  Goal_pNavMesh;     // 08
 	void*                  unk10;     // 10
 	void*                  unk18;     // 18
 	void*                  unk20;     // 20
@@ -2229,9 +2232,11 @@ struct RefPtr {
 };
 
 // Three words passed by value.  src: reasoned name
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard {
-    void* pSearch;
-    void* pRequest;
+    CombatNavmeshSearch* pSearch;
+    CombatPathingRequest* pRequest;
     void* c;
 };
 
@@ -6049,6 +6054,8 @@ struct RefCounted2 {
     volatile long refCount;
 };
 
+class CombatAimController;
+class Actor;
 struct CombatPathingGoalPolicyFindAttackLocation {
     uint8_t unk00[0x10];
     uint16_t Goal_usTriangle;
@@ -6873,10 +6880,12 @@ struct TailMember
 };
 
 // Teardown: the member at +0x70, then the two handle pointers and the object pointer, last to first.
+class CombatNavmeshSearch;
+class BSNavmesh;
 struct CombatPathingGoalPolicyFindAttackLocation
 {
-	void*                  pSearch;   // 00
-	void*                  Goal_pNavMesh;   // 08
+	CombatNavmeshSearch*                  pSearch;   // 00
+	BSNavmesh*                  Goal_pNavMesh;   // 08
 	void*                  m_unk10;   // 10
 	void*                  m_unk18;   // 18
 	void*                  m_unk20;   // 20
@@ -12780,9 +12789,10 @@ struct CombatRange
 void CombatRange_LoadGame(CombatRange* a_record, LoadSource* a_source);
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);
 
+class CombatNavmeshSearch;
 struct CombatPathingSearchPolicyStandard
 {
-	void* pSearch;  // 00
+	CombatNavmeshSearch* pSearch;  // 00
 };
 
 void CombatPathingSearchPolicyStandard_LoadGame(CombatPathingSearchPolicyStandard* a_record, LoadSource* a_source);
@@ -13390,9 +13400,10 @@ struct CombatRange
 	void* m_data;  // 00
 };
 
+class CombatNavmeshSearch;
 struct CombatPathingSearchPolicyStandard
 {
-	void* pSearch;  // 00
+	CombatNavmeshSearch* pSearch;  // 00
 };
 
 void CombatRange_LoadGame(CombatRange* a_record, LoadSource* a_source);

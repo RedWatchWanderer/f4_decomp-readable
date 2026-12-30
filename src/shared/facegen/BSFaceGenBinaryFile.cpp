@@ -1074,6 +1074,7 @@ Iter* std_vector_char_std_allocator_char_erase(ByteVec* v, Iter* ret, Iter first
 namespace ns_FutBinaryFileC_valid {
 // FutBinaryFileC_valid: whether the pointer at +0x48 is set.
 // src: reasoned (name unknown)
+class _iobuf;
 struct FutBinaryFileC {
     uint64_t unk00;  // 00
     uint64_t m_fname__Bx__Ptr;  // 08
@@ -1084,7 +1085,7 @@ struct FutBinaryFileC {
     uint64_t unk30;  // 30
     uint64_t fileId__Mysize;  // 38
     uint64_t fileId__Myres;  // 40
-    void*    fptr;  // 48
+    _iobuf*    fptr;  // 48
 
     bool FutBinaryFileC_valid();
 };

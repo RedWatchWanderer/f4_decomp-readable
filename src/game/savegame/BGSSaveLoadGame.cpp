@@ -4495,8 +4495,9 @@ void BGSSaveLoadUtilities_ScrapBuffer_4096_dtor(char* self)
 
 // @f4 0x140ce2720
 namespace ns_GatherChangedFormsFunctor_dtor {
+class ScrapHeap;
 struct GatherChangedFormsFunctor {
-    void* FormArray_pScrapHeap;
+    ScrapHeap* FormArray_pScrapHeap;
     void* FormArray_pBuffer;
     uint32_t FormArray_uiAllocSize;
     uint32_t unknown014;

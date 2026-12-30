@@ -404,12 +404,13 @@ static void Append(OutputStream* stream, uint8_t value) throw()
     stream->position = end;
 }
 
+class CombatInventoryItem;
 struct CombatBehaviorEquipContext {
     void CombatBehaviorEquipContext_SaveGame(OutputStream* stream) throw();
 
     uint32_t uiSlot;
     uint32_t unk04;
-    void* spItem;
+    CombatInventoryItem* spItem;
     uint8_t bEquipped;
 };
 

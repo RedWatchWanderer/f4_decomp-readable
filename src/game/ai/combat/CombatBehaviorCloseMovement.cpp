@@ -690,11 +690,15 @@ namespace ns_CombatBehaviorAdvance_SaveGame {
 void CombatObjectT_Save_CombatObject(void* collector, void* value);
 
 // A holder of four tagged values that are reported together.
+class CombatPath;
+class CombatTrackTargetAimController;
+class CombatTargetLocationSearch;
+class CombatTargetLocationSearchResult;
 struct CombatBehaviorAdvance {
-    void* spPath;
-    void* spAimController;
-    void* spTargetLocationSearch;
-    void* spTargetLocationSearchResult;
+    CombatPath* spPath;
+    CombatTrackTargetAimController* spAimController;
+    CombatTargetLocationSearch* spTargetLocationSearch;
+    CombatTargetLocationSearchResult* spTargetLocationSearchResult;
     void SaveGame(void* collector);
 };
 
@@ -3092,9 +3096,10 @@ struct Resource
     long referenceCount;
 };
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyRetreat
 {
-    const void* shape;
+    const CombatNavmeshSearch* shape;
     float offsetX;
     float offsetY;
     float offsetZ;
@@ -3107,10 +3112,11 @@ struct CombatPathingGoalPolicyRetreat
     }
 };
 
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard
 {
-    const void* pSearch;
-    const void* pRequest;
+    const CombatNavmeshSearch* pSearch;
+    const CombatPathingRequest* pRequest;
     const void* filter;
 };
 

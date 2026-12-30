@@ -973,13 +973,14 @@ struct Object2
     void* m18; // +0x18
 };
 
+class NiNode;
 struct NiAVObject
 {
     virtual void vf0();
     virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
     uint8_t padc[0x1c];
-    void* m_pkParent; // +0x28
+    NiNode* m_pkParent; // +0x28
 };
 
 struct BGSArtObjectCloneTask
@@ -1144,6 +1145,7 @@ struct BSAnimationUpdateData {
     bool bFlag5;
 };
 
+class ReferenceEffectController;
 struct SummonPlacementEffect {
     void* vtbl;
     char pad08[8];
@@ -1151,7 +1153,7 @@ struct SummonPlacementEffect {
     char pad14[0xc];
     float fAge;
     char pad24[0xc];
-    void* pController;
+    ReferenceEffectController* pController;
     uint32_t hTarget;
     char pad3c[0xc];
     char animHolder[0x18];
@@ -2618,9 +2620,10 @@ void* ActiveEffect_QHitEffectController(UnkObject* self) {
 
 // @f4 0x140c87d40
 namespace ns_SummonPlacementEffect_QObject {
+class NiAVObject;
 struct SummonPlacementEffect {
     uint8_t pad0[0x80];
-    void* spArtObject3D;
+    NiAVObject* spArtObject3D;
     void* QObject();
 };
 

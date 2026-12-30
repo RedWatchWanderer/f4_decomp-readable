@@ -1688,9 +1688,10 @@ float NiMax(float a_first, float a_second)
 
 // @f4 0x1403132b0
 namespace ns_TESEffectShader_QAmbientSound {
+class BGSSoundDescriptorForm;
 struct TESEffectShader {
     char m_pad_0x0[0xc0];
-    void* Data_pAmbientSound;
+    BGSSoundDescriptorForm* Data_pAmbientSound;
     void* QAmbientSound();
 };
 
@@ -1857,12 +1858,13 @@ void BSEffectShaderData::SetAlphaTestRef(bool value) { ucAlphaTestRef = value; }
 namespace ns_BSEffectShaderData_SetBaseFillAlpha {
 // BSEffectShaderData_SetBaseFillAlpha: float setter at offset 0x50.
 // src: reasoned â€” movss setter shape.
+class NiTexture;
 struct BSEffectShaderData {
     void* f00;
     void* pNodeFilterFunction;
-    void* spBaseTexture;
-    void* spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -1878,12 +1880,13 @@ void BSEffectShaderData::SetBaseFillAlpha(float v) { fBaseFillAlpha = v; }
 namespace ns_BSEffectShaderData_SetBaseFillScale {
 // BSEffectShaderData_SetBaseFillScale: float setter at offset 0x4c.
 // src: reasoned â€” movss setter shape.
+class NiTexture;
 struct BSEffectShaderData {
     void* f00;
     void* pNodeFilterFunction;
-    void* spBaseTexture;
-    void* spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -1899,12 +1902,13 @@ void BSEffectShaderData::SetBaseFillScale(float v) { fBaseFillScale = v; }
 namespace ns_BSEffectShaderData_SetBaseRimAlpha {
 // BSEffectShaderData_SetBaseRimAlpha: float setter at offset 0x54.
 // src: reasoned â€” movss setter shape.
+class NiTexture;
 struct BSEffectShaderData {
     void* f00;
     void* pNodeFilterFunction;
-    void* spBaseTexture;
-    void* spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -1976,12 +1980,13 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
 namespace ns_BSEffectShaderData_SetBoundDiameter {
 // BSEffectShaderData_SetBoundDiameter: float setter at offset 0x6c.
 // src: reasoned â€” movss setter shape.
+class NiTexture;
 struct BSEffectShaderData {
     void* f00;
     void* pNodeFilterFunction;
-    void* spBaseTexture;
-    void* spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -2001,12 +2006,13 @@ void BSEffectShaderData::SetBoundDiameter(float v) { fBoundDiameter = v; }
 namespace ns_BSEffectShaderData_SetEdgeExponent {
 // BSEffectShaderData_SetEdgeExponent: float setter at offset 0x68.
 // src: reasoned â€” movss setter shape.
+class NiTexture;
 struct BSEffectShaderData {
     void* f00;
     void* pNodeFilterFunction;
-    void* spBaseTexture;
-    void* spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -2025,12 +2031,13 @@ void BSEffectShaderData::SetEdgeExponent(float v) { fEdgeExponent = v; }
 namespace ns_BSEffectShaderData_SetFillAlpha {
 // BSEffectShaderData_SetFillAlpha: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
+class NiTexture;
 struct BSEffectShaderData {
     void* f00;
     void* pNodeFilterFunction;
-    void* spBaseTexture;
-    void* spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     void* f28;
     void* f30;
     float FillColor_a;
@@ -2135,12 +2142,13 @@ void BSEffectShaderData::BSEffectShaderData_SetPaletteTexture(NiTexture* other)
 namespace ns_BSEffectShaderData_SetRimAlpha {
 // BSEffectShaderData_SetRimAlpha: float setter at offset 0x48.
 // src: reasoned â€” movss setter shape.
+class NiTexture;
 struct BSEffectShaderData {
     void* f00;
     void* pNodeFilterFunction;
-    void* spBaseTexture;
-    void* spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -2164,12 +2172,13 @@ void CopyDword0To3CAnd4To40And8To44AndCTo48(uint32_t* dest, const uint32_t* src)
 namespace ns_BSEffectShaderData_SetUOffset {
 // BSEffectShaderData_SetUOffset: float setter at offset 0x58.
 // src: reasoned â€” movss setter shape.
+class NiTexture;
 struct BSEffectShaderData {
     void* f00;
     void* pNodeFilterFunction;
-    void* spBaseTexture;
-    void* spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -2186,12 +2195,13 @@ void BSEffectShaderData::SetUOffset(float v) { fUOffset = v; }
 namespace ns_BSEffectShaderData_SetUScale {
 // BSEffectShaderData_SetUScale: float setter at offset 0x60.
 // src: reasoned â€” movss setter shape.
+class NiTexture;
 struct BSEffectShaderData {
     void* f00;
     void* pNodeFilterFunction;
-    void* spBaseTexture;
-    void* spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;
@@ -2209,12 +2219,13 @@ void BSEffectShaderData::SetUScale(float v) { fUScale = v; }
 namespace ns_BSEffectShaderData_SetVOffset {
 // BSEffectShaderData_SetVOffset: float setter at offset 0x5c.
 // src: reasoned â€” movss setter shape.
+class NiTexture;
 struct BSEffectShaderData {
     void* f00;
     void* pNodeFilterFunction;
-    void* spBaseTexture;
-    void* spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBaseTexture;
+    NiTexture* spPaletteTexture;
+    NiTexture* spBlockOutTexture;
     void* f28;
     void* f30;
     void* f38;

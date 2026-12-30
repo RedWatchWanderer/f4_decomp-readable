@@ -928,9 +928,10 @@ public:
 };
 
 // One per-entry data item.  src: reasoned name
+class TESConditionItem;
 struct TESCondition
 {
-    void* pHead;  // 0x00
+    TESConditionItem* pHead;  // 0x00
 };
 
 // The perk entry point.  src: RTTI owner (BGSEntryPointPerkEntry)
@@ -3631,6 +3632,7 @@ struct ChunkReader : ScratchBuffer {
 };
 
 // What the chunk holds: a form (stored as its id until it is resolved) and a 16-bit value.
+class TESQuest;
 struct QuestPerkEntryData {
     void* pQuest;
     uint16_t uiQuestStage;
@@ -5136,11 +5138,12 @@ bool BGSPerkEntry_GetFunction(const BGSPerkEntry*)
 
 // @f4 0x140573770
 namespace ns_BGSEntryPointPerkEntry_GetFunctionData {
+class BGSEntryPointFunctionData;
 struct BGSEntryPointPerkEntry {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* pFunctionData;
+    BGSEntryPointFunctionData* pFunctionData;
 };
 
 void* BGSEntryPointPerkEntry_GetFunctionData(BGSEntryPointPerkEntry* self) {
@@ -5158,9 +5161,10 @@ int BGSPerkEntry_GetFunctionData(const BGSPerkEntry*)
 
 // @f4 0x140573790
 namespace ns_BGSPerk_GetLevel {
+class TESFileArray;
 struct BGSPerk {
   void *unk00;
-  void *SourceFiles;
+  TESFileArray* SourceFiles;
   void *unk10;
   void *unk18;
   void *unk20;

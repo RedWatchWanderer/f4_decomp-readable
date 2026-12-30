@@ -164,10 +164,11 @@ struct hkbnpRagdollInterface
     hknpRagdoll* m_ragdoll; // +0x18
 };
 
+class hkaSkeleton;
 struct hknpRagdoll
 {
     uint8_t pad0[0x40];
-    void* m_skeleton; // +0x40
+    hkaSkeleton* m_skeleton; // +0x40
 };
 
 
@@ -189,6 +190,7 @@ struct hkbnpRagdollInterface
     hknpRagdoll* m_ragdoll; // +0x18
 };
 
+class hkaSkeleton;
 struct hknpRagdoll
 {
     uint8_t pad0[0x10];
@@ -375,10 +377,11 @@ struct hkbnpRagdollInterface
     void* getRagdollData();
 };
 
+class hknpPhysicsSystemData;
 struct hknpRagdoll
 {
     uint8_t pad0[0x10];
-    void* m_data; // +0x10
+    hknpPhysicsSystemData* m_data; // +0x10
 };
 
 
@@ -1085,13 +1088,15 @@ void hkbnpRagdollInterface::cacheRigidBodyHandles()
 namespace ns_hkbnpRagdollInterface_ctor {
 struct hkbnpRagdollInterface;
 
+class hkbnpPhysicsInterface;
+class hknpRagdoll;
 struct hkbnpRagdollInterface
 {
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m_physicsInterface; // +0x10
-    void* m_ragdoll; // +0x18
+    hkbnpPhysicsInterface* m_physicsInterface; // +0x10
+    hknpRagdoll* m_ragdoll; // +0x18
     void* m_scaledObjects_m_data; // +0x20
     int m_scaledObjects_m_size; // +0x28
     unsigned int m_scaledObjects_m_capacityAndFlags; // +0x2c
@@ -1133,12 +1138,14 @@ hkbnpRagdollInterface* hkbnpRagdollInterface_ctor(hkbnpRagdollInterface* apArg1)
 namespace ns_hkbnpRagdollInterface_ctor_hkFinishLoadedObjectFlag {
 struct hkbnpRagdollInterface;
 
+class hkbnpPhysicsInterface;
+class hknpRagdoll;
 struct hkbnpRagdollInterface
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_physicsInterface; // +0x10
-    void* m_ragdoll; // +0x18
+    hkbnpPhysicsInterface* m_physicsInterface; // +0x10
+    hknpRagdoll* m_ragdoll; // +0x18
     void* m_scaledObjects_m_data; // +0x20
     int m_scaledObjects_m_size; // +0x28
     unsigned int m_scaledObjects_m_capacityAndFlags; // +0x2c

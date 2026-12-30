@@ -63,10 +63,11 @@ public:
 extern uint8_t hkContainerHeapAllocator_s_alloc[];
 extern void* hkBaseObject_vftable;
 
+class hkVector4f;
 struct hknpGlobals {
     const void* const* vtable;
     uint8_t unk08[0xf8];
-    void* m_convexShapeDisplayExpansionNormals_m_data;
+    hkVector4f* m_convexShapeDisplayExpansionNormals_m_data;
     uint32_t m_convexShapeDisplayExpansionNormals_m_size;
     int32_t m_convexShapeDisplayExpansionNormals_m_capacityAndFlags;
 };

@@ -1711,8 +1711,9 @@ namespace ns_PlayerControls_lambda_165fdcca_helper_func_cdecl {
 extern "C" void* pPlayer_2;
 extern "C" bool Actor_IsAttacking(void* self, uint32_t value);
 
+class TESForm;
 struct EquippedWeapon {
-    void* Item_pObject;
+    TESForm* Item_pObject;
     uint8_t unk08[0x10];
     uint32_t EquipIndex;
 };
@@ -3436,6 +3437,7 @@ extern "C" void* BSInputEventUser_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" int MemoryManager_Instance_cbuffer;
 
+class BSInputEnableLayer;
 struct ActivateHandler
 {
     void* vtable;
@@ -3443,7 +3445,7 @@ struct ActivateHandler
     uint64_t rData;
     uint64_t unk18;
     uint64_t unk20;
-    void* spInputLayer;
+    BSInputEnableLayer* spInputLayer;
 };
 
 extern "C" void ActivateHandler_dtor(ActivateHandler* self)
@@ -3483,6 +3485,7 @@ extern "C" void* BSInputEventUser_vftable;
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" int MemoryManager_Instance_cbuffer;
 
+class BSInputEnableLayer;
 struct TogglePOVHandler
 {
     void* vtable;
@@ -3490,7 +3493,7 @@ struct TogglePOVHandler
     uint64_t rData;
     uint64_t unk18;
     uint64_t unk20;
-    void* spInputLayer;
+    BSInputEnableLayer* spInputLayer;
 };
 
 extern "C" void TogglePOVHandler_dtor(TogglePOVHandler* self)
@@ -5470,9 +5473,10 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class BSInputEnableLayer;
 struct ActivateHandler {
     uint8_t unk00[0x28];
-    void* spInputLayer;
+    BSInputEnableLayer* spInputLayer;
 };
 
 extern "C" void ActivateHandler_ReenableInput(ActivateHandler* self)

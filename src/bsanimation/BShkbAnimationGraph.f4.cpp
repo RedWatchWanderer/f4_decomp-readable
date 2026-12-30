@@ -432,16 +432,18 @@ struct hkbGeneratorOutput
     Entry& getTrack(int i) { return m0->m10[i]; }
 };
 
+class hkbnpPhysicsInterface;
 struct bhkWorld
 {
     uint8_t pad0[0x30];
-    void* m30;
+    hkbnpPhysicsInterface* m30;
 };
 
+class hkaSkeleton;
 struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
-    void* m20;
+    hkaSkeleton* m20;
 };
 
 struct Object6
@@ -455,6 +457,7 @@ struct Object7
     short m34;
 };
 
+class hkbBehaviorGraph;
 struct BShkbAnimationGraph
 {
     virtual void vf0();
@@ -489,7 +492,7 @@ struct BShkbAnimationGraph
     uint8_t pad2a1[0xbf];
     unsigned char m360;
     uint8_t pad361[0x17];
-    void* m378;
+    hkbBehaviorGraph* m378;
     uint8_t pad380[0x10];
     hkbGeneratorOutput* m390;
     uint8_t pad398[0x20];
@@ -650,6 +653,9 @@ struct Unknown_ControllerArray {
 // src: PC_PDB_2019 hkbCharacter
 class hkbGeneratorOutput;
 class hkbSpatialQueryInterface;
+class hkbWorld;
+class hkbEventQueue;
+class hkbProjectAssetManager;
 class hkbCharacter : public hkReferencedObject {
 public:
     void* m_nearbyCharactersData;
@@ -672,13 +678,13 @@ public:
     hkReferencedObject* m_projectData;
     hkReferencedObject* m_animationBindingSet;
     hkbSpatialQueryInterface* m_spatialQueryInterface;
-    void* m_world;
+    hkbWorld* m_world;
     void* m_boneAttachmentsData;
     int m_boneAttachmentsSize;
     int m_boneAttachmentsCapacity;
-    void* m_eventQueue;
+    hkbEventQueue* m_eventQueue;
     void* m_characterLuaState;
-    void* m_assetManager;
+    hkbProjectAssetManager* m_assetManager;
     int m_capabilities;
     int m_effectiveCapabilities;
 };
@@ -4016,10 +4022,11 @@ struct hkbBehaviorGraph
 };
 
 // The extra object stored at owner+0x3b8.  src: reasoned name
+class hkbnpPhysicsInterface;
 struct bhkWorld
 {
     uint8_t m_auGap00[0x30];
-    void*   spBehaviorInterface;   // +0x30
+    hkbnpPhysicsInterface*   spBehaviorInterface;   // +0x30
 };
 
 // The script owner.  src: reasoned name
@@ -4522,6 +4529,17 @@ public:
 };
 
 // Only the members this unit touches are named; the rest are listed by offset.
+class hkbRagdollInterface;
+class hkbCharacterControllerDriver;
+class hkbFootIkDriver;
+class hkbHandIkDriver;
+class hkbDockingDriver;
+class hkbProjectData;
+class hkbAnimationBindingSet;
+class hkbSpatialQueryInterface;
+class hkbWorld;
+class hkbEventQueue;
+class hkbProjectAssetManager;
 class hkbCharacter : public hkReferencedObject {
 public:
     void* pUnknown10;                            // 10
@@ -4531,27 +4549,29 @@ public:
     hkbGeneratorOutput* m_generatorOutput;       // 30
     void* pUnknown38;                            // 38
     hkbRagdollDriver* m_ragdollDriver;           // 40
-    void* pUnknown48;                            // 48
-    void* pUnknown50;                            // 50
-    void* pUnknown58;                            // 58
-    void* pUnknown60;                            // 60
-    void* pUnknown68;                            // 68
+    hkbRagdollInterface* pUnknown48;                            // 48
+    hkbCharacterControllerDriver* pUnknown50;                            // 50
+    hkbFootIkDriver* pUnknown58;                            // 58
+    hkbHandIkDriver* pUnknown60;                            // 60
+    hkbDockingDriver* pUnknown68;                            // 68
     hkReferencedObject* pUnknown70;                            // 70
     hkbCharacterSetup* m_setup;                  // 78
     hkbBehaviorGraph* pUnknown80;                            // 80
-    void* pUnknown88;                            // 88
-    void* pUnknown90;                            // 90
-    void* pUnknown98;                            // 98
-    void* pUnknownA0;                            // A0
+    hkbProjectData* pUnknown88;                            // 88
+    hkbAnimationBindingSet* pUnknown90;                            // 90
+    hkbSpatialQueryInterface* pUnknown98;                            // 98
+    hkbWorld* pUnknownA0;                            // A0
     void* pUnknownA8;                            // A8
     void* pUnknownB0;                            // B0
-    void* pUnknownB8;                            // B8
+    hkbEventQueue* pUnknownB8;                            // B8
     void* pUnknownC0;                            // C0
-    void* pUnknownC8;                            // C8
+    hkbProjectAssetManager* pUnknownC8;                            // C8
     void* pUnknownD0;                            // D0
 };
 
 class hkbSyncVariableSetup;
+class hkbPhysicsInterface;
+class hkbAttachmentManager;
 class hkbContext {
 public:
     hkbContext(hkbCharacter* character, hkbPhysicsInterface* physicsInterface, hkbAttachmentManager* attachmentManager);
@@ -4561,14 +4581,14 @@ public:
     hkbBehaviorGraph* pUnknown08;   // 08
     hkbBehaviorGraph* pUnknown10;   // 10
     void* pUnknown18;   // 18
-    void* pUnknown20;   // 20
+    hkbEventQueue* pUnknown20;   // 20
     hkbSharedEventQueue* pUnknown28;   // 28
     hkbGeneratorOutputListener* pUnknown30;   // 30
     hkbSyncVariableSetup* pUnknown38;   // 38
     void* pUnknown40;   // 40
     void* pUnknown48;   // 48
-    void* pUnknown50;   // 50
-    void* pUnknown58;   // 58
+    hkbPhysicsInterface* pUnknown50;   // 50
+    hkbAttachmentManager* pUnknown58;   // 58
 };
 
 class hkTaskQueue;

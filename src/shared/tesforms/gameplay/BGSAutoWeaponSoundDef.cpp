@@ -229,9 +229,10 @@ extern "C" float BGSSoundDescriptorForm_GetMaxAudibleDistance(void* rcx);
 
 extern "C" float real_7f7fffff;
 
+class BGSSoundDescriptorForm;
 struct BGSAutoWeaponSoundDef {
     uint8_t unk00[0x18];
-    void* pBaseDescriptor;
+    BGSSoundDescriptorForm* pBaseDescriptor;
 };
 
 extern "C" float BGSAutoWeaponSoundDef_DoGetMaxAudibleDistance(BGSAutoWeaponSoundDef* self)

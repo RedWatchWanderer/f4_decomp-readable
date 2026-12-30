@@ -763,9 +763,10 @@ hkLocalBuffer<bool>::hkLocalBuffer(int capacity, const char*)
 namespace ns_hkMatrixfNm_ctor_int {
 struct hkMatrixfNm;
 
+class hkVector4f;
 struct hkMatrixfNm
 {
-    void* m_elements_m_data; // +0x0
+    hkVector4f* m_elements_m_data; // +0x0
     int m_elements_m_size; // +0x8
     unsigned int m_elements_m_capacityAndFlags; // +0xc
 };

@@ -195,13 +195,14 @@ struct NiStream
     }
 };
 
+class NiParticleSystem;
 struct NiPSysModifier
 {
     void* dispatch;
     uint32_t m_uiRefCount;
     const char* m_kName;
     uint32_t m_uiOrder;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     bool m_bActive;
 };
 

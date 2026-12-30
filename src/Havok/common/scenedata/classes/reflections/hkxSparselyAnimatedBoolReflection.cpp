@@ -95,11 +95,12 @@ namespace ns_hkxSparselyAnimatedBool_dtor {
 struct hkxSparselyAnimatedBool;
 struct Object2;
 
+class hkBool;
 struct hkxSparselyAnimatedBool
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_bools_m_data; // +0x10
+    hkBool* m_bools_m_data; // +0x10
     int m_bools_m_size; // +0x18
     int m_bools_m_capacityAndFlags; // +0x1c
     void* m_times_m_data; // +0x20

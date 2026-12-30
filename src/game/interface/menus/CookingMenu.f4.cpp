@@ -1540,9 +1540,10 @@ public:
     void Get(BSString* text, TESForm* owner);
 };
 
+class TESConditionItem;
 struct TESCondition
 {
-    void* pHead;                      // 0x00
+    TESConditionItem* pHead;                      // 0x00
 };
 
 struct BGSConstructibleObject

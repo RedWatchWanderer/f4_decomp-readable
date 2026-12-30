@@ -136,8 +136,9 @@ struct Res {
     Req* request;
 };
 
+class BSActorPathingMessageQueue;
 struct BGSDeferredPathHelper {
-    void* spMessageQueue;
+    BSActorPathingMessageQueue* spMessageQueue;
     BSPathingRequest* spRequest;
     uint8_t bWaitingForPathResult;
     bool CheckAndSetDeferredPath(void* target);
@@ -231,8 +232,9 @@ struct Result {
     Request* unk10;
 };
 
+class BSActorPathingMessageQueue;
 struct BGSDeferredPathHelper {
-    void* spMessageQueue;
+    BSActorPathingMessageQueue* spMessageQueue;
     BSPathingRequest* spRequest;
     uint8_t bWaitingForPathResult;
     bool CheckAndReturnDeferredPath(void* argument);

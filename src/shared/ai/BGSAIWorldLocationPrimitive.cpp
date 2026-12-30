@@ -273,10 +273,11 @@ struct NiPoint3 {
     float z;
 };
 
+class TESForm;
 struct BGSWorldLocation {
     NiPoint3 Point;
     uint8_t padc[0x4];
-    void* pSpace;
+    TESForm* pSpace;
 };
 
 struct Ptr {

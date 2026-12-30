@@ -41,13 +41,14 @@ struct LocalPair{Ref* object;void* value;};
 struct LocalArray{LocalPair* data;int count,capacity;LocalArray():data(0),count(0),capacity(0x80000000u){}void Clear(){count=0;if(capacity>=0)hkContainerTempAllocator_s_alloc.Free(data,(capacity&0x3fffffff)*16);}};
 struct hkbGenerator{void hkbUtils_collectNodesLeafFirst(hkbBehaviorGraph*,unsigned,LocalArray*);};
 void hkDeepCopier_freeDeepCopy(void*,hkbGenerator*);
+class hkPseudoRandomGenerator;
 struct hkbBehaviorGraph{
 void** vtable;
 char pad8[136];
 Array a90;
 Map* pa0;
 Array aa8;
-void* m_pseudoRandomGenerator;
+hkPseudoRandomGenerator* m_pseudoRandomGenerator;
 Ref* pc0;
 Ref* pc8;
 Ref* pd0;
@@ -161,10 +162,11 @@ struct ThreadMem {
     void* m_pool;
 };
 
+class hkbGenerateNodesJobNodeSetup;
 struct hkbGenerateNodesJob {
     unsigned char m_f00[0x20];
     void* m_characterInfo;
-    void* m_nodeSetups;
+    hkbGenerateNodesJobNodeSetup* m_nodeSetups;
     unsigned char m_f30[8];
     void* m_variableAndAttributeSetups;
     unsigned char m_f40[8];
@@ -766,14 +768,16 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkbNodeInternalStateInfo_dtor {
 struct hkbNodeInternalStateInfo;
 
+class hkbReferencedGeneratorSyncInfo;
+class hkReferencedObject;
 struct hkbNodeInternalStateInfo
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_syncInfo; // +0x10
+    hkbReferencedGeneratorSyncInfo* m_syncInfo; // +0x10
     unsigned char m18; // +0x18
     uint8_t pad19[0x7];
-    void* m_internalState; // +0x20
+    hkReferencedObject* m_internalState; // +0x20
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -2156,9 +2160,10 @@ struct hkRefVariant;
 struct Object2;
 struct Object3;
 
+class hkReferencedObject;
 struct hkRefVariant
 {
-    void* m_pntr; // +0x0
+    hkReferencedObject* m_pntr; // +0x0
 };
 
 struct Object2
@@ -4102,9 +4107,10 @@ struct ChildrenInfo {
     ChildInfoArray* m_childInfos;
 };
 
+class hkbGenerator;
 struct hkbBehaviorGraph {
     uint8_t pad00[0xc0];
-    void* m_rootGenerator;
+    hkbGenerator* m_rootGenerator;
 
     void getChildren(int flags, ChildrenInfo& childrenInfo);
 };
@@ -4219,13 +4225,13 @@ struct hkbGeneratorSyncInfo;
 struct hkbContext
 {
     hkbCharacter* m_character; // +0x0
-    void* m_rootBehavior; // +0x8
+    hkbBehaviorGraph* m_rootBehavior; // +0x8
 };
 
 struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m_behaviorGraph; // +0x80
+    hkbBehaviorGraph* m_behaviorGraph; // +0x80
 };
 
 class hkbGenerator;

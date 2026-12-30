@@ -3025,8 +3025,9 @@ extern "C" {
 void Scaleform_RefCountImpl_AddRef(void* obj);
 void Scaleform_RefCountImpl_Release(void* obj);
 }
+class IMenu;
 struct UIMenuEntry {
-    void* spMenu;
+    IMenu* spMenu;
     uint64_t pfCreate;
     uint64_t pfStaticUpdate;
     __forceinline void Assign(const UIMenuEntry& o) {

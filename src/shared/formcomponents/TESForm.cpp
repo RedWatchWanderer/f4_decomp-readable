@@ -6813,9 +6813,10 @@ void BSVMLoadTask_Finish(void *task)
 
 // @f4 0x1401581c0
 namespace ns_TESDataHandler_GetActiveFile {
+class TESFile;
 struct TESDataHandler {
     char m_pad_0x0[0xfa8];
-    void* pActiveFile;
+    TESFile* pActiveFile;
     void* GetActiveFile();
 };
 

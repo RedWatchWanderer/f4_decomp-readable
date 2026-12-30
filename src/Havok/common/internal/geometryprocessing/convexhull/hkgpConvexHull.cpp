@@ -248,10 +248,11 @@ void hkgpConvexHull_dtor(uint64_t *self)
 namespace ns_hkgpConvexHull_reset {
 struct hkgpConvexHull;
 
+class hkgpConvexHullImpl;
 struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m_data; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
     void reset();
 };
 
@@ -470,10 +471,11 @@ void hkgpConvexHull::buildPlanar(void* points, void* numPoints,
 namespace ns_hkgpConvexHull_simplify {
 struct hkgpConvexHull;
 
+class hkgpConvexHullImpl;
 struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m_data; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
     void* simplify(void* apArg2);
 };
 
@@ -490,10 +492,11 @@ void* hkgpConvexHull::simplify(void* apArg2)
 namespace ns_hkgpConvexHull_ensureContainment {
 struct hkgpConvexHull;
 
+class hkgpConvexHullImpl;
 struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m_data; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
     void* ensureContainment(void* apArg2);
 };
 
@@ -799,10 +802,11 @@ int hkgpConvexHull_getDimensions(hkgpConvexHull* apArg1)
 namespace ns_hkgpConvexHull_getOrientedBoundingBox {
 struct hkgpConvexHull;
 
+class hkgpConvexHullImpl;
 struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m_data; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
 };
 
 void hkgpConvexHullImpl_getOrientedBoundingBox(void*);
@@ -1936,10 +1940,11 @@ void hkgpConvexHull::getFarthestVertex(Inputs inputs, const hkVector4f& point, h
 namespace ns_hkgpConvexHull_getCentroid {
 struct hkgpConvexHull;
 
+class hkgpConvexHullImpl;
 struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m_data; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
     void getCentroid();
 };
 
@@ -2721,10 +2726,11 @@ hkgpConvexHullImpl::HullVertex* vertex = m_data->m_mesh.m_vertices.m_first;
 namespace ns_hkgpConvexHull_splitByPlane {
 struct hkgpConvexHull;
 
+class hkgpConvexHullImpl;
 struct hkgpConvexHull
 {
     uint8_t pad0[0x10];
-    void* m_data; // +0x10
+    hkgpConvexHullImpl* m_data; // +0x10
     void splitByPlane();
 };
 
@@ -2925,9 +2931,10 @@ struct hkBool {
 	char m_bool;
 };
 
+class hkgpConvexHullImpl;
 struct hkgpConvexHull {
 	char pad[0x10];
-	void *m_data;
+	hkgpConvexHullImpl* m_data;
     int generateIndexedFaces(int inputs, void *verticesPerFace, void *indices, hkBool maximizeArea) const;
 };
 
@@ -2947,9 +2954,10 @@ struct hkBool {
 	char m_bool;
 };
 
+class hkgpConvexHullImpl;
 struct hkgpConvexHull {
 	char pad[0x10];
-	void *m_data;
+	hkgpConvexHullImpl* m_data;
     int generateIndexedFaces(int inputs, void *verticesPerFace, void *indices, hkBool maximizeArea) const;
 };
 

@@ -33,11 +33,12 @@ void* hknpStaticCompoundShape_ctor_hkFinishLoadedObjectFlag(hknpStaticCompoundSh
 namespace ns_hknpStaticCompoundShape_dtor {
 struct hknpStaticCompoundShape;
 
+class hknpStaticCompoundShapeData;
 struct hknpStaticCompoundShape
 {
     void* m0; // +0x0
     uint8_t pad8[0xb8];
-    void* m_boundingVolumeData; // +0xc0
+    hknpStaticCompoundShapeData* m_boundingVolumeData; // +0xc0
 };
 
 extern unsigned char hknpStaticCompoundShape_vftable[];

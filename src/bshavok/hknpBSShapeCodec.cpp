@@ -11,10 +11,11 @@ struct Object4;
 struct Object5;
 struct Object6;
 
+class hkRefCountedProperties;
 struct hknpShape
 {
     uint8_t pad0[0x20];
-    void* m_properties; // +0x20
+    hkRefCountedProperties* m_properties; // +0x20
 };
 
 struct hknpBody

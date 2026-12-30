@@ -1208,11 +1208,12 @@ void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(Save
 void CombatFlagsT_int_LoadGame(void* member, SaveStream* stream);
 void AITimer_LoadGame(void* member, SaveStream* stream);
 
+class CombatController;
 struct CombatAimController
 {
     void* vtable;
     void* unknown08;
-    void* pCombatController;
+    CombatController* pCombatController;
     uint8_t position[12];
     uint32_t hTarget;
     uint32_t ePriority;
@@ -1785,6 +1786,7 @@ extern "C" unsigned char CombatAimController_vftable[];
 extern "C" unsigned char CombatTrackTargetAimController_vftable[];
 extern "C" unsigned char CombatMeleeAimController_vftable[];
 
+class CombatController;
 struct CombatMeleeAimController
 {
     void* m0;
@@ -2405,9 +2407,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (.?AVCombatProjectileAimController@@, a CombatAimController); fields from this function
+class CombatController;
 struct CombatProjectileAimController {
     uint8_t unk00[0x10];
-    void* pCombatController;   // 10 (told about the new copy)
+    CombatController* pCombatController;   // 10 (told about the new copy)
 };
 
 CombatProjectileAimController* CombatProjectileAimController_ctor_CombatAimController(void* memory, CombatProjectileAimController* other);  // the copy constructor; returns the object
@@ -7239,11 +7242,12 @@ void* CombatAimControllerBase::CombatAimControllerBase_scalar_deleting_dtor(unsi
 namespace ns_CombatDisableAimController_scalar_deleting_dtor {
 struct CombatDisableAimController;
 
+class CombatController;
 struct CombatDisableAimController
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* pCombatController; // +0x10
+    CombatController* pCombatController; // +0x10
     uint8_t pad18[0x1c];
     int Flags; // +0x34
 };
@@ -7633,10 +7637,11 @@ void BSTTupleNiPoint3NiPoint3Array::Clear(bool freeMemory)
 
 // @f4 0x140ff8b80
 namespace ns_CombatAimController_ClearCombatController {
+class CombatController;
 struct CombatAimController {
     void* f0;
     void* f1;
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 void CombatAimController_ClearCombatController(CombatAimController* self)
@@ -8574,9 +8579,10 @@ void* CombatAimController_GetTargetLocation(CombatAimController* self) {
 namespace ns_CombatProjectileAimController_GetTargetLocation {
 // CombatProjectileAimController_GetTargetLocation: returns address of the sub-object at offset 0x80.
 // src: reasoned â€” field-address return via a named trailing member.
+class BGSProjectile;
 struct CombatProjectileAimController {
     void* f00; void* f08; void* f10; void* f18; void* f20; void* f28; void* f30; void* f38;
-    void* pProjectile; void* f48; void* f50; void* f58; void* f60; void* f68; void* f70; void* f78;
+    BGSProjectile* pProjectile; void* f48; void* f50; void* f58; void* f60; void* f68; void* f70; void* f78;
     char value80;
 };
 void* CombatProjectileAimController_GetTargetLocation(CombatProjectileAimController* self) { return &self->value80; }
@@ -8594,10 +8600,11 @@ void BGSLoadGameBuffer_LoadData_NiPoint2(void* apArg1, void* apArg2, void* apArg
 
 // @f4 0x140ff9260
 namespace ns_CombatTargetPtr_QActor {
+class Actor;
 struct CombatTargetPtr {
     uint64_t spObject;
     uint64_t pObject;
-    void* pActor;
+    Actor* pActor;
     void* QActor();
 };
 
@@ -8608,8 +8615,9 @@ void* CombatTargetPtr::QActor() {
 
 // @f4 0x140ff9270
 namespace ns_CombatInventory_QActorExtents {
+class CombatController;
 struct CombatInventory {
-    void* pCombatController; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; int f1b8;
+    CombatController* pCombatController; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; void* f098; void* f0a0; void* f0a8; void* f0b0; void* f0b8; void* f0c0; void* f0c8; void* f0d0; void* f0d8; void* f0e0; void* f0e8; void* f0f0; void* f0f8; void* f100; void* f108; void* f110; void* f118; void* f120; void* f128; void* f130; void* f138; void* f140; void* f148; void* f150; void* f158; void* f160; void* f168; void* f170; void* f178; void* f180; void* f188; void* f190; void* f198; void* f1a0; void* f1a8; void* f1b0; int f1b8;
     float fActorExtents;
     float QActorExtents();
 };

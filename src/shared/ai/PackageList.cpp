@@ -425,8 +425,9 @@ namespace ns_PackageList_Copy {
 extern "C" void PackageList_FreePackageList(void* self);
 extern "C" void PackageList_AddPackage(void* self, void* item);
 
+class TESPackage;
 struct PackageList {
-    void* listPackages_m_item;
+    TESPackage* listPackages_m_item;
     PackageList* listPackages_m_pkNext;
 };
 

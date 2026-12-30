@@ -457,6 +457,7 @@ struct Object2
     unsigned char m10;
 };
 
+class hkReferencedObject;
 struct bhkCharRigidBodyController
 {
     virtual void vf0();
@@ -525,7 +526,7 @@ struct bhkCharRigidBodyController
     virtual void SetWorldImpl();
     virtual Object4* GetWorldImpl();
     uint8_t pad8[0x468];
-    void* CharRigidBody_spCharRigidObject;
+    hkReferencedObject* CharRigidBody_spCharRigidObject;
     void BetweenPhysicsCollideAndSolve(void* apArg2, void* apArg3);
 };
 

@@ -1131,7 +1131,7 @@ struct NiNode {
 };
 class BGSDistantObjectBlock {
 public:
-  void *pNode;
+  BGSTerrainNode* pNode;
   NiNode *spNode;
   BSSubIndexTriShape *GetMesh(const unsigned &) const;
   void UpdateInstanceVisibility(bool);

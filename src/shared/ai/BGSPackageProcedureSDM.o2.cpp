@@ -553,6 +553,7 @@ int BGSProcedureTreeBranch_GetFlagOverrides(const BGSProcedureTreeBranch*)
 
 // @f4 0x1406beb80
 namespace ns_BGSProcedureTreeSimultaneous_GetFlagOverrides {
+class BGSPackageFlagOverrides;
 struct BGSProcedureTreeSimultaneous {
     uint64_t unk00;
     uint64_t Condition;
@@ -560,7 +561,7 @@ struct BGSProcedureTreeSimultaneous {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    void* pFlagOverrides;
+    BGSPackageFlagOverrides* pFlagOverrides;
 };
 
 void* BGSProcedureTreeSimultaneous_GetFlagOverrides(BGSProcedureTreeSimultaneous* self) {
@@ -570,9 +571,10 @@ void* BGSProcedureTreeSimultaneous_GetFlagOverrides(BGSProcedureTreeSimultaneous
 
 // @f4 0x1406beb90
 namespace ns_BGSProcedureHoldPositionExecState_GetHoldPositionLocation {
+class IAIWorldLocation;
 struct BGSProcedureHoldPositionExecState {
     uint64_t unk00;
-    void* pHoldLocation;
+    IAIWorldLocation* pHoldLocation;
 };
 
 void* BGSProcedureHoldPositionExecState_GetHoldPositionLocation(BGSProcedureHoldPositionExecState* self) {

@@ -75,12 +75,13 @@ bool ActorEquipManager_lambda_4b841932_operator_call(void* context, Entry** item
 
 // @f4 0x140e1ba50
 namespace ns_ObjectEquipParams_SaveGame {
+class BGSEquipSlot;
 struct ObjectEquipParams
 {
     uint32_t uiStackID;
     uint32_t uiNumber;
-    void*    pEquipSlot;
-    void*    pSlotBeingReplaced;
+    BGSEquipSlot*    pEquipSlot;
+    BGSEquipSlot*    pSlotBeingReplaced;
     uint8_t  bQueueEquip;
     uint8_t  bForceEquip;
     uint8_t  bPlayEquipSounds;
@@ -3430,9 +3431,10 @@ struct SearchData
     int* count;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
     int ForEachStack(SearchData* search);
 };

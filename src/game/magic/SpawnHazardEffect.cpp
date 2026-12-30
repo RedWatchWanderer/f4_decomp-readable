@@ -326,11 +326,12 @@ void SpawnHazardEffect_dtor(char* self)
 namespace ns_SpawnHazardEffect_scalar_deleting_dtor {
 struct SpawnHazardEffect;
 
+class ActorCause;
 struct SpawnHazardEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x90];
-    void* spActorCause; // +0x98
+    ActorCause* spActorCause; // +0x98
 };
 
 extern int MemoryManager_Instance_uiinitFence;

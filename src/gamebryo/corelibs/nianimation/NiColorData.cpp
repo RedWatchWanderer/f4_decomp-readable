@@ -266,12 +266,13 @@ struct Object
     int m8;
 };
 
+class NiColorKey;
 struct NiColorData
 {
     uint8_t pad0[0x10];
     int m_uiNumKeys;
     uint8_t pad14[0x4];
-    void* m_pkKeys;
+    NiColorKey* m_pkKeys;
     int m_eType;
     void GetSequenceData(float apArg2, float apArg3, Object3* apArg4);
 };

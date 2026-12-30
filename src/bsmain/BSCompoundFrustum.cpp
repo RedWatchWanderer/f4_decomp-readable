@@ -369,6 +369,7 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
+class NiCamera;
 struct BSCompoundFrustum
 {
     void* kPlanes_pBuffer;
@@ -384,7 +385,7 @@ struct BSCompoundFrustum
     float kViewPosition_y;
     float kViewPosition_z;
     uint8_t unkAC[4];
-    void* pCamera;
+    NiCamera* pCamera;
     uint8_t unkB8[8];
     void* unkC0;
     uint32_t iFirstOp;
@@ -2056,9 +2057,10 @@ int FlagsObject::GetMask() const {
 
 // @f4 0x141cf3310
 namespace ns_BSOcclusionBox_QMBShape {
+class BSMultiBoundShape;
 struct BSOcclusionBox {
     char m_pad_0x0[0x1d0];
-    void* pMBShape;
+    BSMultiBoundShape* pMBShape;
     void* QMBShape();
 };
 

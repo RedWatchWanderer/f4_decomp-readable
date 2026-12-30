@@ -511,9 +511,10 @@ void BSTDerivedCreator_Destroy_PathingRequestSafeStraightLine(void*, BSPathingRe
 
 // @f4 0x140798ba0
 namespace ns_PathingRequestSafeStraightLine_GetTarget {
+class TESObjectREFR;
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
-    void* pTarget;
+    TESObjectREFR* pTarget;
     void* GetTarget();
 };
 
@@ -522,6 +523,7 @@ void* PathingRequestSafeStraightLine::GetTarget() { return pTarget; }
 
 // @f4 0x140798bb0
 namespace ns_PathingRequestSafeStraightLine_SetTarget {
+class TESObjectREFR;
 struct PathingRequestSafeStraightLine {
     char m_pad_0x0[0x188];
     void* pTarget;

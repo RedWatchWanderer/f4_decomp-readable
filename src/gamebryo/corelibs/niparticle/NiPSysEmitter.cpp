@@ -706,9 +706,10 @@ float NiParticleSystem::NiParticleSystem_QLODSizeScale()
 
 // @f4 0x141c63790
 namespace ns_NiParticles_QModelData {
+class NiParticlesData;
 struct NiParticles {
     char m_pad_0x0[0x160];
-    void* m_spModelData;
+    NiParticlesData* m_spModelData;
     void* QModelData();
 };
 

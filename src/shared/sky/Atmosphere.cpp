@@ -309,11 +309,12 @@ void Atmosphere_dtor(Atmosphere* apThis)
 
 // @f4 0x140644a20
 namespace ns_Atmosphere_GetFog {
+class BSFogProperty;
 struct Atmosphere {
     uint64_t unk00;
     uint64_t spRoot;
     uint64_t spAtmosphere;
-    void* spFog;
+    BSFogProperty* spFog;
     void* GetFog();
 };
 
@@ -324,10 +325,11 @@ void* Atmosphere::GetFog() {
 
 // @f4 0x140644a30
 namespace ns_Atmosphere_GetAthmosphereGeo {
+class BSTriShape;
 struct Atmosphere {
     uint64_t unk00;
     uint64_t spRoot;
-    void* spAtmosphere;
+    BSTriShape* spAtmosphere;
     void* GetAthmosphereGeo();
 };
 
@@ -338,13 +340,14 @@ void* Atmosphere::GetAthmosphereGeo() {
 
 // @f4 0x140644a40
 namespace ns_Atmosphere_GetSkyQuadGeo {
+class BSTriShape;
 struct Atmosphere {
     uint64_t unk00;
     uint64_t spRoot;
     uint64_t spAtmosphere;
     uint64_t spFog;
     uint64_t spSkyQuadNode;
-    void* spSkyQuad;
+    BSTriShape* spSkyQuad;
     void* GetSkyQuadGeo();
 };
 

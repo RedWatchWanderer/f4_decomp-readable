@@ -670,6 +670,7 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> RefHandles
 template <> inline NiPointer<TESObjectREFR>::NiPointer(const ObjectHandle &handle) : pObject(0) {
   RefHandles::GetSmartPointer(handle, *this);
 }
+class TESQuest;
 struct BGSProcessParams {
   Actor *actor;
   void *package;

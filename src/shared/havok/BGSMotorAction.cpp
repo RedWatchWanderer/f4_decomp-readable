@@ -150,9 +150,10 @@ struct LockHolder;
 struct Record;
 struct Handle;
 struct TESObjectREFR;
+class BSExtraData;
 struct BaseExtraList
 {
-    void* pHead;
+    BSExtraData* pHead;
 };
 
 struct ExtraDataList

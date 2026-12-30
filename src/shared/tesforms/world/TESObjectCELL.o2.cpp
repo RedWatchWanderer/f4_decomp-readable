@@ -10744,10 +10744,11 @@ extern "C" bool BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateList
 namespace ns_BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateNode {
 struct ScrapListAllocator;
 
+class TESFileArray;
 struct TESObjectREFR
 {
     const void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* metadata;
     void* context;
     uint64_t identifier;
@@ -11831,9 +11832,10 @@ float NiCamera_GetLODAdjust(const void* self)
 
 // @f4 0x1403dafd0
 namespace ns_TESWaterSystem_GetLastWaterCell {
+class TESObjectCELL;
 struct TESWaterSystem {
     char m_pad_0x0[0x110];
-    void* pLastWaterCell;
+    TESObjectCELL* pLastWaterCell;
     void* GetLastWaterCell();
 };
 
@@ -11842,9 +11844,10 @@ void* TESWaterSystem::GetLastWaterCell() { return pLastWaterCell; }
 
 // @f4 0x1403dafe0
 namespace ns_TESObjectCELL_GetLoadedData {
+class LOADED_CELL_DATA;
 struct TESObjectCELL {
     char m_pad_0x0[0xd0];
-    void* pLoadedData;
+    LOADED_CELL_DATA* pLoadedData;
     void* GetLoadedData();
 };
 

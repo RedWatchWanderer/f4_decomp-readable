@@ -411,10 +411,12 @@ struct AITimer
 };
 
 // Reasoned: two form references and two values, written in order.
+class CombatPath;
+class CombatTrackTargetAimController;
 struct CombatBehaviorHover
 {
-    void*               spPath;  // 0x00
-    void*               spAimController; // 0x08
+    CombatPath*               spPath;  // 0x00
+    CombatTrackTargetAimController*               spAimController; // 0x08
     AITimer third;  // 0x10
     AITimer fourth; // 0x18
 
@@ -653,9 +655,11 @@ namespace ns_CombatBehaviorLand_SaveGame {
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* value);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 
+class CombatPath;
+class CombatDisableActionController;
 struct CombatBehaviorLand {
-    void* spPath;
-    void* spDisableActionController;
+    CombatPath* spPath;
+    CombatDisableActionController* spDisableActionController;
     float fDistance;
 };
 

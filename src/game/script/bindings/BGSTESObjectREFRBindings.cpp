@@ -12243,6 +12243,7 @@ struct FormHandle
     uintptr_t unk08;
 };
 
+class TESObjectCELL;
 struct TESObjectREFR
 {
     virtual void unk00();
@@ -12390,7 +12391,7 @@ struct TESObjectREFR
     uint64_t SourceFiles;
     uint32_t iFormFlags;
     uint8_t unk14[0xA4];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
 };
 
 struct IVirtualMachine
@@ -17850,15 +17851,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -17908,15 +17910,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -17966,15 +17969,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -18024,6 +18028,7 @@ struct Stack {
     uint32_t count;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
     void* pObject;
     Stack* target;
@@ -18081,15 +18086,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -18223,10 +18229,11 @@ struct Target {
     Inner* inner;
 };
 
+class TESBoundObject;
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -18276,15 +18283,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -18334,15 +18342,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -19400,8 +19409,9 @@ struct Stack {
     Item_BGSInventoryItem_ForEachStack_lambda_47568879* item;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 

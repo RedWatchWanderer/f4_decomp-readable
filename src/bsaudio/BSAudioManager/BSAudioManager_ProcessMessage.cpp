@@ -694,6 +694,7 @@ struct SoundStateFlags
     };
 };
 
+class BSIAudioEffectChain;
 class BSGameSound
 {
 public:

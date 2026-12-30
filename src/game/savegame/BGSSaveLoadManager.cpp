@@ -2024,6 +2024,7 @@ inline MemoryManager* GetMemoryManager() {
 extern const char str_BGSSaveLoadManager_SysUtilLoadCompleteCa[];
 void BSprintf(const char* message);
 
+class BGSSaveLoadFile;
 struct BGSSaveLoadManager {
     bool BGSSaveLoadManager_ExecuteLoadGameFromSystemUtilityData(bool flag);
     void Main_DoBeforeNewOrLoad();
@@ -2031,7 +2032,7 @@ struct BGSSaveLoadManager {
     void BGSSaveLoadManager_CleanUpSaveLoadFile();
 
     uint8_t unk000[0x130];
-    void* pSaveLoadFile;
+    BGSSaveLoadFile* pSaveLoadFile;
     uint8_t bReturnedFromSysUtil;
     uint8_t bSysUtilLoadDataComplete;
 };
@@ -4730,10 +4731,11 @@ extern "C" void BSTSetBase_ForEach_BGSLocation(Table* self)  // src: PC_PDB_2019
 
 // @f4 0x140cf5450
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_50a8b7ee {
+class TESFileArray;
 struct TESObjectCELL
 {
     void* vtable_00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
@@ -4838,10 +4840,11 @@ struct Target {
     Inner* inner;
 };
 
+class TESBoundObject;
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -4955,9 +4958,10 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
+class GridCellArray;
 struct TES {
     char pad[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 

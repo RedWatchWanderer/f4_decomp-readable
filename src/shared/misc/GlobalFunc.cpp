@@ -978,7 +978,7 @@ struct NiTimeController
     float m_fLastTime;
     float m_fWeightedLastTime;
     float m_fScaledTime;
-    void* m_pkTarget;
+    NiObjectNET* m_pkTarget;
     NiTimeController* m_spNext;
 };
 
@@ -3653,6 +3653,7 @@ void* NiTextKey::GetText() {
 
 // @f4 0x1401d1c20
 namespace ns_NiControllerSequence_GetTextKeys {
+class NiTextKeyExtraData;
 struct NiControllerSequence {
     uint64_t unk00;
     uint64_t unk08;
@@ -3661,7 +3662,7 @@ struct NiControllerSequence {
     uint64_t m_pkInterpArray;
     uint64_t m_pkIDTagArray;
     uint64_t unk30;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     void* GetTextKeys();
 };
 
@@ -3696,10 +3697,11 @@ void* FixedStrings_QArrow()
 
 // @f4 0x1401d1c50
 namespace ns_BSEffectShaderData_QBaseTexture {
+class NiTexture;
 struct BSEffectShaderData {
     uint64_t unk00;
     uint64_t pNodeFilterFunction;
-    void* spBaseTexture;
+    NiTexture* spBaseTexture;
     void* QBaseTexture();
 };
 
@@ -3728,6 +3730,7 @@ uint32_t BSXFlags::BSXFlags_QEditorMarker() const
 
 // @f4 0x1401d1c70
 namespace ns_BSShaderProperty_QEffectShaderData {
+class BSEffectShaderData;
 struct BSShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
@@ -3739,7 +3742,7 @@ struct BSShaderProperty {
     uint64_t kRenderPassList;
     uint64_t kDebugRenderPassList;
     uint64_t pFadeNode;
-    void* pEffectData;
+    BSEffectShaderData* pEffectData;
     void* QEffectShaderData();
 };
 

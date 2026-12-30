@@ -217,12 +217,13 @@ struct hkbCharacterControllerSetup;
 struct Object2;
 struct Object3;
 
+class hkReferencedObject;
 struct hkbCharacterControllerSetup
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0xf];
-    void* m_controllerCinfo; // +0x20
+    hkReferencedObject* m_controllerCinfo; // +0x20
 };
 
 struct Object2

@@ -110,11 +110,12 @@ void* hkbCustomIdSelector_dtor(hkbCustomIdSelector* apArg1)
 namespace ns_hkbStateChooserWrapper_dtor {
 struct hkbStateChooserWrapper;
 
+class hkbStateChooser;
 struct hkbStateChooserWrapper
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_wrappedChooser; // +0x10
+    hkbStateChooser* m_wrappedChooser; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];

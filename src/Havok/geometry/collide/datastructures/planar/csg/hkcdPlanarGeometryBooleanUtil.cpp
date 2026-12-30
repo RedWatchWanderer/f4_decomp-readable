@@ -127,10 +127,11 @@ namespace ns_hkcdBspBooleanImpl_finalizeInPlaceMerge {
 struct hkcdBspBooleanImpl;
 struct Object2;
 
+class hkcdConvexCellsTree3D;
 struct hkcdBspBooleanImpl
 {
     uint8_t pad0[0x8];
-    void* m_regions; // +0x8
+    hkcdConvexCellsTree3D* m_regions; // +0x8
     uint8_t pad10[0x10];
     Object2* m20; // +0x20
 };

@@ -2578,8 +2578,9 @@ struct hkDataObjectImpl {
     long m_count;
 };
 
+class hkDataArrayImpl;
 struct hkDataArray_Value {
-    void* m_impl;
+    hkDataArrayImpl* m_impl;
     uint32_t m_index;
     uint32_t unk0c;
 };

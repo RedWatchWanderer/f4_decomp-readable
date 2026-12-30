@@ -15,6 +15,7 @@
 namespace ns_BSRandomAlarmModifier_ctor {
 struct BSRandomAlarmModifier;
 
+class hkbEventPayload;
 struct BSRandomAlarmModifier
 {
     void* m0;
@@ -27,7 +28,7 @@ struct BSRandomAlarmModifier
     int m_alarmTimeSecondsMax;
     unsigned int m_alarmEvent_m_id;
     uint8_t pad64[0x4];
-    void* m_alarmEvent_m_payload;
+    hkbEventPayload* m_alarmEvent_m_payload;
     unsigned char m_resetAlarm;
     uint8_t pad71[0x3];
     int m_secondsRemaining;

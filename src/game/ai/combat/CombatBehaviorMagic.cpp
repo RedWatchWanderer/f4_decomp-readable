@@ -1239,9 +1239,10 @@ namespace ns_CombatBehaviorCastConcentrationSpell_Enter {
 struct TlsHolder;
 
 // The resolved display object.  src: reasoned name
+class CombatProjectileAimController;
 struct CombatBehaviorContextMagic {
     uint8_t pad000[0x18];
-    void* spAimController;            // 0x18
+    CombatProjectileAimController* spAimController;            // 0x18
 };
 
 // The container that owns the indexed entry table.  src: reasoned name

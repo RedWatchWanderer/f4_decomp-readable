@@ -1006,13 +1006,14 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentDirectContr
 namespace ns_MovementHandlerAgentDirectControl_scalar_deleting_dtor {
 struct MovementHandlerAgentDirectControl;
 
+class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentDirectControl
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
     void* m18; // +0x18
     uint8_t pad20[0x28];
-    void* pRegisterInterface; // +0x48
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x48
 };
 
 extern int MemoryManager_Instance_uiinitFence;

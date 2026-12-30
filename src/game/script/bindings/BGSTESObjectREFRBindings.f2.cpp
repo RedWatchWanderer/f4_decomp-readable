@@ -1083,10 +1083,11 @@ struct ActorValueOwner
     virtual float GetBaseActorValue(const ActorValueInfo& info) const;
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     const void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

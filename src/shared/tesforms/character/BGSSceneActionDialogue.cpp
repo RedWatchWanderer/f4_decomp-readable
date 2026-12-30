@@ -217,17 +217,18 @@ namespace ns_BGSSceneActionDialogue_InitItem {
 
 
 // A topic as this code reads it: its type at +0x1A and its quest at +0x40.
+class TESQuest;
 struct TESTopic {
     char unk00[0x1A];        // 00
     uint8_t cFormType;        // 1A
     char unk1B[0x25];        // 1B
-    void* pOwnerQuest;             // 40
+    TESQuest* pOwnerQuest;             // 40
 };
 
 // The quest the action belongs to: its owner at +0xA8.
 struct BGSScene {
     char unk00[0xA8];        // 00
-    void* pParentQuest;             // A8
+    TESQuest* pParentQuest;             // A8
 };
 
 // A dialogue scene action as this fixup reads it: form ids until they are resolved.
@@ -1384,6 +1385,7 @@ bool BGSSceneActionDialogue::BGSSceneActionDialogue_QCameraSpeakerTarget() const
 
 // @f4 0x14059b1a0
 namespace ns_BGSSceneActionDialogue_QDialogueAnimFaceArchType {
+class BGSKeyword;
 struct BGSSceneActionDialogue {
     uint64_t unk00;
     uint64_t unk08;
@@ -1395,7 +1397,7 @@ struct BGSSceneActionDialogue {
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    void* pAnimFaceArchType;
+    BGSKeyword* pAnimFaceArchType;
     void* QDialogueAnimFaceArchType();
 };
 
@@ -1507,6 +1509,7 @@ float BGSSceneActionDialogue::QMinLoopTime()
 
 // @f4 0x14059b210
 namespace ns_BGSSceneActionDialogue_QSoundOutputModel {
+class BGSSoundOutput;
 struct BGSSceneActionDialogue {
     uint64_t unk00;
     uint64_t unk08;
@@ -1520,7 +1523,7 @@ struct BGSSceneActionDialogue {
     uint64_t unk48;
     uint64_t pAnimFaceArchType;
     uint64_t pSubtypeKeyword;
-    void* pOutputModel;
+    BGSSoundOutput* pOutputModel;
     void* QSoundOutputModel();
 };
 
@@ -1547,6 +1550,7 @@ unsigned char BGSSceneActionDialogue::QStartedTalking() const
 
 // @f4 0x14059b230
 namespace ns_BGSSceneActionDialogue_QSubtypeKeyword {
+class BGSKeyword;
 struct BGSSceneActionDialogue {
     uint64_t unk00;
     uint64_t unk08;
@@ -1559,7 +1563,7 @@ struct BGSSceneActionDialogue {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t pAnimFaceArchType;
-    void* pSubtypeKeyword;
+    BGSKeyword* pSubtypeKeyword;
     void* QSubtypeKeyword();
 };
 

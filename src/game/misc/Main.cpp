@@ -2118,9 +2118,10 @@ void* Sun::GetCloudSunLight() {
 
 // @f4 0x140d4d1b0
 namespace ns_BSSceneGraph_GetCullingProcess {
+class BSCullingProcess;
 struct BSSceneGraph {
     char m_pad_0x0[0x150];
-    void* pCuller;
+    BSCullingProcess* pCuller;
     void* GetCullingProcess();
 };
 

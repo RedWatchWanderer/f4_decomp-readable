@@ -298,6 +298,7 @@ struct AimFlagTable {
   void (*baseMethods[267])();
   bool (*isSet)(Actor *, unsigned char);
 };
+class AIProcess;
 struct Actor {
   AimFlagTable *methods;
   char actorState[0x12c];
@@ -305,7 +306,7 @@ struct Actor {
   unsigned gunState : 4;
   unsigned interactingFlags : 14;
   char processState[0x1c8];
-  void *pCurrentProcess;
+  AIProcess* pCurrentProcess;
   unsigned gunStateValue() const { return gunState; }
 };
 extern unsigned CombatFormulas_GetNumCrippledAttackConditions(const Actor *);

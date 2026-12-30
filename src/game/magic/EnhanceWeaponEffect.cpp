@@ -1583,10 +1583,11 @@ struct Object2
     unsigned char m1a;
 };
 
+class MagicTarget;
 struct EnhanceWeaponEffect
 {
     uint8_t pad0[0x58];
-    void* pTarget;
+    MagicTarget* pTarget;
     void EnhanceWeaponEffect_ClearWeaponEnchantment();
 };
 
@@ -2057,10 +2058,12 @@ struct Object2
     unsigned char m1a; // +0x1a
 };
 
+class MagicTarget;
+class ActorValueInfo;
 struct EnhanceWeaponEffect
 {
     uint8_t pad0[0x58];
-    void* pTarget; // +0x58
+    MagicTarget* pTarget; // +0x58
     uint8_t pad60[0x38];
     void* pWhichActorValue; // +0x98
     uint8_t pada0[0x20];

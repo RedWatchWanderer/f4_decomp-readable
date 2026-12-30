@@ -3834,9 +3834,10 @@ uint32_t TESFaction::TESFaction_QCrimeGoldUseDefaults() const
 
 // @f4 0x1405a7c50
 namespace ns_TESFaction_QCrimeGroup {
+class BGSListForm;
 struct TESFaction {
     uint8_t pad0[0x80];
-    void* CrimeData_pCrimeGroup;
+    BGSListForm* CrimeData_pCrimeGroup;
     void* QCrimeGroup();
 };
 

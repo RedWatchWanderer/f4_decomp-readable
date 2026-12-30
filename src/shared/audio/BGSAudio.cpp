@@ -1832,9 +1832,10 @@ struct TESForm;
 extern Registry SKMSearchTree;
 void KeywordStringSearchTree_Insert(Registry* registry, TESForm* entry);
 
+class TESFileArray;
 struct TESForm {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
 
     bool IsSkipped() const { return (iFormFlags >> 5) & 1; }

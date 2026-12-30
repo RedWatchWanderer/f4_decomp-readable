@@ -261,6 +261,8 @@ namespace ns_QueuedReference_ctor {
 struct QueuedReference;
 struct Object2;
 
+class NiAVObject;
+class AttachDistant3DTask;
 struct QueuedReference
 {
     void* m0; // +0x0
@@ -275,8 +277,8 @@ struct QueuedReference
     uint8_t pad304[0x4];
     int hRef; // +0x308
     uint8_t pad30c[0x4];
-    void* spCloned3D; // +0x310
-    void* spAttachDistant3DTask; // +0x318
+    NiAVObject* spCloned3D; // +0x310
+    AttachDistant3DTask* spAttachDistant3DTask; // +0x318
     int WaitCount; // +0x320
     unsigned short m324; // +0x324
 };
@@ -1458,10 +1460,11 @@ BackgroundProcessThread::~BackgroundProcessThread()
 
 // @f4 0x1400e3710
 namespace ns_BackgroundProcessThread_Pause {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct BackgroundProcessThread
 {
     void* unk00;
-    void* CriticalSection_CriticalSection_DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_CriticalSection_DebugInfo;
     void* unk10;
     void* CriticalSection_CriticalSection_OwningThread;
     void* CriticalSection_CriticalSection_LockSemaphore;
@@ -11591,9 +11594,10 @@ void BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>, 2>::
 
 // @f4 0x1400eeaa0
 namespace ns_TESObjectWEAP_Get1stPersonModel {
+class BGSModelMaterialSwap;
 struct TESObjectWEAP {
     char m_pad_0x0[0x2d0];
-    void* p1stPersonModel;
+    BGSModelMaterialSwap* p1stPersonModel;
     void* Get1stPersonModel();
 };
 

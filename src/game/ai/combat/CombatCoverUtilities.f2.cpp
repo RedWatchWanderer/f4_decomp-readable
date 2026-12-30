@@ -27,9 +27,10 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class BSNavmeshInfo;
 struct CombatCoverEdge
 {
-    void* hEdge_pNavMeshInfo;
+    BSNavmeshInfo* hEdge_pNavMeshInfo;
     uint8_t pad8[0x40];
     float fLength;
     uint8_t pad4c[0x4];

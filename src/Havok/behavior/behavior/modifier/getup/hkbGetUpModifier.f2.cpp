@@ -11,9 +11,10 @@ void* hkStringPtr_operator_assign_char(void*, const char*);
 extern __m128 g_vectorfConstants_2_m128_f32_0;
 }
 
+class hkbVariableBindingSet;
 struct hkbGetUpModifier {
     uint8_t pad0[0x10];
-    const void* m_variableBindingSet;
+    const hkbVariableBindingSet* m_variableBindingSet;
     uint8_t pad18[0x48];
     __m128 groundNormal;
     uint32_t m_duration;

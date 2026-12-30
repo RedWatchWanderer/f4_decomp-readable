@@ -242,10 +242,11 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkxSparselyAnimatedEnum_dtor {
 struct hkxSparselyAnimatedEnum;
 
+class hkxEnum;
 struct hkxSparselyAnimatedEnum
 {
     uint8_t pad0[0x30];
-    void* m_enum; // +0x30
+    hkxEnum* m_enum; // +0x30
 };
 
 void hkxSparselyAnimatedInt_dtor(void*);
@@ -422,13 +423,14 @@ struct hkxSparselyAnimatedEnum;
 struct Object2;
 struct Object3;
 
+class hkxEnum;
 struct hkxSparselyAnimatedEnum
 {
     void* m0;
     uint8_t pad8[0x2];
     unsigned short ma;
     uint8_t padc[0x24];
-    void* m_enum;
+    hkxEnum* m_enum;
 };
 
 struct Object2

@@ -2758,8 +2758,9 @@ namespace ns_CombatBehaviorContextMovementRequest_ctor {
 void CombatStaticBlackboard_ctor_CombatBehaviorContextMovementRequest(void* object);  // tears the object's contents down
 
 // src: reasoned name. A holder cleared after its contents are torn down.
+class CombatMovementRequest;
 struct CombatBehaviorContextMovementRequest {
-    void* spRequest;  // 00
+    CombatMovementRequest* spRequest;  // 00
 };
 
 // src: reasoned name. Tears the contents down, clears the pointer and returns the holder.
@@ -4462,8 +4463,9 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMovementRequest>::
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorWaitForMovementRequest {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
+class CombatBehaviorThread;
 struct AutoSetCurrentCombatBehaviorThread {
-    void* pPreviousThread;
+    CombatBehaviorThread* pPreviousThread;
 };
 
 void AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, void* target);  // takes the guard

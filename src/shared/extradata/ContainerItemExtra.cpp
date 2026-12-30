@@ -119,9 +119,10 @@ void* ContainerItemExtra_GetOwnerForm(void** slot)
 
 // @f4 0x14007eb40
 namespace ns_ContainerItemExtra_GetOwnerNPC {
+class TESFileArray;
 struct TESNPC {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned short unk10;
     unsigned short unk12;
     unsigned short unk14;
@@ -175,9 +176,10 @@ void ContainerItemExtra::SetOwnerNPC(void* value)
 
 // @f4 0x14007eb90
 namespace ns_ContainerItemExtra_GetOwnerGlobal {
+class TESFileArray;
 struct TESForm {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned short unk10;
     unsigned short unk12;
     unsigned short unk14;
@@ -205,9 +207,10 @@ void* ContainerItemExtra::GetOwnerGlobal()
 
 // @f4 0x14007ebb0
 namespace ns_ContainerItemExtra_SetOwnerGlobal {
+class TESFileArray;
 struct TESForm {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned short unk10;
     unsigned short unk12;
     unsigned short unk14;
@@ -234,9 +237,10 @@ void ContainerItemExtra::SetOwnerGlobal(void* value)
 
 // @f4 0x14007ebd0
 namespace ns_ContainerItemExtra_GetOwnerFaction {
+class TESFileArray;
 struct TESFaction {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned short unk10;
     unsigned short unk12;
     unsigned short unk14;
@@ -318,9 +322,10 @@ int32_t ContainerItemExtra::GetOwnerFactionRank() const
 
 // @f4 0x14007ec40
 namespace ns_ContainerItemExtra_SetOwnerFactionRank {
+class TESFileArray;
 struct TESForm {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     unsigned short unk10;
     unsigned short unk12;
     unsigned short unk14;

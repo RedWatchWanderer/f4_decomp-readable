@@ -32,9 +32,10 @@
 namespace ns_hknpCompoundShapeCinfo_ctor {
 struct hknpCompoundShapeCinfo;
 
+class hknpShapeInstance;
 struct hknpCompoundShapeCinfo
 {
-    void* m_instances; // +0x0
+    hknpShapeInstance* m_instances; // +0x0
     void* m8; // +0x8
     unsigned char m_isMutable; // +0x10
     uint8_t pad11[0x7];
@@ -58,6 +59,7 @@ hknpCompoundShapeCinfo* hknpCompoundShapeCinfo_ctor(hknpCompoundShapeCinfo* apAr
 namespace ns_hknpCompoundShapeCinfo_ctor_hknpShapeInstance {
 struct hknpCompoundShapeCinfo;
 
+class hknpShapeInstance;
 struct hknpCompoundShapeCinfo
 {
     void* m_instances; // +0x0

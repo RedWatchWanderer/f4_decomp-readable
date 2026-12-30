@@ -310,6 +310,9 @@ struct NiParticleInfo {
 };
 
 // src: reasoned layout. The particle data a modifier updates.
+class NiQuaternion;
+class NiPoint3;
+class NiColorA;
 struct NiPSysData {
     void* unk00;
     void* unk08;
@@ -319,14 +322,14 @@ struct NiPSysData {
     void* unk018;
     void* unk020;
     void* unk028;
-    void* m_pkRotations;
-    void* pPositions;
-    void* pColors;
+    NiQuaternion* m_pkRotations;
+    NiPoint3* pPositions;
+    NiColorA* pColors;
     void* m_pfRadii;
     float* m_pfSizes;               // 50
     void* m_pfRotationAngles;
-    void* m_pkRotationAxes;
-    void* m_pkSubTextureOffsets;
+    NiPoint3* m_pkRotationAxes;
+    NiColorA* m_pkSubTextureOffsets;
     void* m_pucTextureIndices;
     void* unk078;
     void* unk080;

@@ -1866,6 +1866,7 @@ extern Unk_Owner* pWaterExplosion;
 void Explosion_StopSounds(Explosion* self);
 bool Explosion_AddSound(Explosion* self, void* entry);
 
+class TESObjectCELL;
 struct Explosion
 {
     bool Explosion_StartSounds();
@@ -1895,7 +1896,7 @@ struct Explosion
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     uint64_t unkC0;
     uint64_t unkC8;
     uint64_t unkD0;
@@ -2347,9 +2348,16 @@ struct NiLight {
     uint32_t m_uiRefCount;
 };
 
+class TESFileArray;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class hknpCollisionResult;
+class hknpBSWorld;
 struct Explosion {
     void** vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -2376,17 +2384,17 @@ struct Explosion {
     void* unk0c8;
     void* unk0d0;
     void* unk0d8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unk0e8;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
     void* unk108;
     void* unk110;
     void* unk118;
     void* unk120;
     void* unk128;
-    void* Collector_m_hits_m_data;
+    hknpCollisionResult* Collector_m_hits_m_data;
     void* unk138;
     void* unk140;
     void* unk148;
@@ -2508,7 +2516,7 @@ struct Explosion {
     void* unk4e8;
     void* unk4f0;
     void* unk4f8;
-    void* Collector_spLatentWorld;
+    hknpBSWorld* Collector_spLatentWorld;
     void* unk508;
     void* unk510;
     void* unk518;
@@ -3016,18 +3024,23 @@ struct hknpShapeKeyPath
 };
 
 // The query being run (0x38 bytes).
+class hknpCollisionFilter;
+class hknpShape;
+class hknpBody;
 struct hknpClosestPointsQuery
 {
-    void* unk00;                // 0x00
+    hknpCollisionFilter* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
     void* unk18;                // 0x18
     void* shape;                // 0x20
     void* unk28;                // 0x28
-    void* unk30;                // 0x30
+    hknpBody* unk30;                // 0x30
 };
 
 // The per-shape context of the query (0x60 bytes).
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -3038,12 +3051,12 @@ struct hknpShapeQueryInfo
         unk30 = other.unk30;
     }
 
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    hknpBody* unk00;                // 0x00
+    hknpShape* unk08;                // 0x08
+    hknpShape* unk10;                // 0x10
     hknpShapeKeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
+    hkTransformf* unk20;                // 0x20
+    hknpShapeKeyMask* unk28;                // 0x28
     int unk30;                  // 0x30
     int unk34;                  // 0x34
     int unk38;                  // 0x38

@@ -505,10 +505,11 @@ struct hkbCharacter
     hkbCharacterSetup* m_setup; // +0x78
 };
 
+class hkaSkeleton;
 struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
-    void* m_animationSkeleton; // +0x20
+    hkaSkeleton* m_animationSkeleton; // +0x20
 };
 
 void hkbGeneratorTransitionEffectUtils_generateInternal(void*, void*);
@@ -820,12 +821,13 @@ namespace ns_hkbBehaviorGraph_getSyncInfoIsCloneIffIsTransitionEffect {
 struct hkbGenerator;
 struct Object2;
 
+class hkbGeneratorSyncInfo;
 struct hkbGenerator
 {
     uint8_t pad0[0x43];
     unsigned char m_type; // +0x43
     uint8_t pad44[0x34];
-    void* m_syncInfo; // +0x78
+    hkbGeneratorSyncInfo* m_syncInfo; // +0x78
 };
 
 struct Object2

@@ -40,11 +40,12 @@ struct Object2;
 struct Object3;
 struct BSMultiBoundRoom;
 
+class BSPortalGraph;
 struct BSPortalGraphEntry
 {
     void* m0;
     uint8_t pad8[0x8];
-    void* pPortalGraph;
+    BSPortalGraph* pPortalGraph;
     void* lMultiBoundRoomAccumList_pBuffer;
     uint8_t pad20[0x8];
     int lMultiBoundRoomAccumList_iSize;

@@ -1438,9 +1438,10 @@ void EffectSetting::QMagicItemDescription()
 
 // @f4 0x14006e460
 namespace ns_EffectSetting_QPrimaryAV {
+class ActorValueInfo;
 struct EffectSetting {
     uint8_t pad0[0xd8];
-    void* data_pPrimaryAV;
+    ActorValueInfo* data_pPrimaryAV;
     void* QPrimaryAV();
 };
 
@@ -1454,10 +1455,11 @@ void* EffectSetting::QPrimaryAV()
 namespace ns_EffectItem_QRawCost {
 // EffectItem_QRawCost: float getter at offset 0x18.
 // src: reasoned â€” movss getter shape.
+class EffectSetting;
 struct EffectItem {
     void* f00;
     void* f08;
-    void* pEffectSetting;
+    EffectSetting* pEffectSetting;
     float fRawCost;
     float QRawCost();
 };

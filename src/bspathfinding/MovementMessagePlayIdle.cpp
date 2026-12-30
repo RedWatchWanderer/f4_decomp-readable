@@ -119,11 +119,12 @@ extern "C" void MovementCorrection_dtor(void* self);
 extern "C" void MovementMessage_dtor(void* self);
 extern "C" void* MovementMessagePlayIdle_vftable;
 
+class IMovementPlayIdleResult;
 struct MovementMessagePlayIdle {
     void* vtable;
     uint8_t unk08[0x98];
     uint8_t unk_a0[0x8];
-    void* spRequester;
+    IMovementPlayIdleResult* spRequester;
 };
 
 extern "C" void MovementMessagePlayIdle_dtor(MovementMessagePlayIdle* self)

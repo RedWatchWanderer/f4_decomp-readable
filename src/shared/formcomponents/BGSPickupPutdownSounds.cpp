@@ -38,13 +38,14 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 
 // @f4 0x140146e30
 namespace ns_BGSPickupPutdownSounds_InitializeDataComponent {
+class BGSSoundDescriptorForm;
 struct BGSPickupPutdownSounds
 {
     void BGSPickupPutdownSounds_InitializeDataComponent();
 
     uint8_t unk00[0x8];
-    void* pPickupSound; // 0x08
-    void* pPutdownSound; // 0x10
+    BGSSoundDescriptorForm* pPickupSound; // 0x08
+    BGSSoundDescriptorForm* pPutdownSound; // 0x10
 };
 
 // Clears both pointers.

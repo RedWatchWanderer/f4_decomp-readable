@@ -708,10 +708,11 @@ template class hkStringMap<bool, hkContainerHeapAllocator>;
 namespace ns_hkbAssetBundleStringData_ctor_hkbBehaviorQueryUtils {
 struct hkbAssetBundleStringData;
 
+class hkStringPtr;
 struct hkbAssetBundleStringData
 {
     uint8_t pad0[0x8];
-    void* m_assetNames_m_data; // +0x8
+    hkStringPtr* m_assetNames_m_data; // +0x8
     int m_assetNames_m_size; // +0x10
     unsigned int m_assetNames_m_capacityAndFlags; // +0x14
 };

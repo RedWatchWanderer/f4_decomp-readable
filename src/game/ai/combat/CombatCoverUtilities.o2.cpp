@@ -1286,6 +1286,7 @@ unsigned int CombatNavmeshCoverEdge::QCoverEdgeIndex() {
 // @f4 0x141020700
 namespace ns_CombatCoverSearch_QCoverEdgeLocation {
 // An object whose array of pointer-sized entries starts at the pointer held at +0xB8.
+class CombatAimController;
 struct CombatCoverSearch
 {
 	void* unk00;
@@ -1304,7 +1305,7 @@ struct CombatCoverSearch
 	void* SearchData_SecondaryThreatArray_pBuffer;
 	void* unk70;
 	void* unk78;
-	void* SearchData_spAimController;
+	CombatAimController* SearchData_spAimController;
 	void* CoverEdgeArray_pBuffer;
 	void* unk90;
 	void* unk98;
@@ -2022,11 +2023,12 @@ unsigned char CoverHeightArray_QMinHeight(void* self) { return *(unsigned char*)
 // @f4 0x141020a90
 namespace ns_CombatCoverLocation_QNarrowCover {
 // An object with a signed 16-bit flag word at +0x6E (its earlier fields are not known here).
+class BSNavmeshInfo;
 struct CombatCoverLocation
 {
 	void* unk00;
 	void* unk08;
-	void* CoverEdge_hEdge_pNavMeshInfo;
+	BSNavmeshInfo* CoverEdge_hEdge_pNavMeshInfo;
 	void* unk18;
 	void* unk20;
 	void* unk28;
@@ -2059,11 +2061,12 @@ __int64 CombatCoverEdge_QNavmesh(const __int64* value)
 
 // @f4 0x141020ab0
 namespace ns_CombatNavmeshCoverEdge_QNavmesh {
+class BSNavmesh;
 struct CombatNavmeshCoverEdge {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* hEdge_pNavMesh;
+    BSNavmesh* hEdge_pNavMesh;
     void* QNavmesh();
 };
 

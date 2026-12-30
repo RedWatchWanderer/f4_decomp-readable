@@ -652,9 +652,10 @@ struct FloatSink
     float* value;                // 00
 };
 
+class TESForm;
 struct BGSObjectInstance
 {
-    void* pObject;                 // 00
+    TESForm* pObject;                 // 00
     TBO_InstanceData* spInstanceData;    // 08
 };
 

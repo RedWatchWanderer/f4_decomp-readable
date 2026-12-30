@@ -634,6 +634,7 @@ struct hkbGeneratorOutput {
     Tracks* header;
 };
 
+class hkbBehaviorGraph;
 struct hkbCharacter {
     uint64_t unk00;
     uint64_t unk08;
@@ -651,13 +652,13 @@ struct hkbCharacter {
     uint64_t m_dockingDriver;
     uint64_t m_aiControlDriver;
     uint64_t m_setup;
-    void* defaultTarget;    // 80
+    hkbBehaviorGraph* defaultTarget;    // 80
 };
 
 struct hkbContext {
     hkbCharacter* owner;    // 00
-    void* m_rootBehavior;           // 08
-    void* m_behavior;         // 10
+    hkbBehaviorGraph* m_rootBehavior;           // 08
+    hkbBehaviorGraph* m_behavior;         // 10
 };
 
 struct hkbNode {
@@ -1012,8 +1013,9 @@ struct SavedLookAtModifierBoneData {
     uint32_t fCurrentOffsetVert;
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-    void* owner;
+    ScrapHeap* owner;
     SavedLookAtModifierBoneData* data;
     uint32_t capacity;
 };

@@ -6204,9 +6204,12 @@ extern "C" bool TESForm_IsCreated(void* self);
 extern "C" void BGSCreatedObjectManager_IncrementRef(void* self, void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
 
+class TESForm;
+class TESBoundObject;
+class NiAVObject;
 struct BaseLoadedInventoryModel {
-    void* spItemBase;
-    void* pModelObj;
+    TESForm* spItemBase;
+    TESBoundObject* pModelObj;
     void* spModel;
     void* PanMinima;
     void* PanMaxima;

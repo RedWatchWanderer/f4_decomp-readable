@@ -377,10 +377,11 @@ namespace ns_BGSQuestInstanceText_AddGlobal {
 // memory context (TLS +0x9c0) set to 0x6c while it runs.
 extern __declspec(thread) uint32_t etMemContextS;
 
+class TESFileArray;
 struct TESGlobal
 {
 	void* unk00;
-	void* SourceFiles;
+	TESFileArray* SourceFiles;
 	void* unk10;
 	void* unk18;
 	void* cFormEditorID_pString;
@@ -877,6 +878,7 @@ struct PairList
     Pair* end() { return size == 0 ? 0 : data + size; }
 };
 
+class TESForm;
 struct QuestInstanceTextFindFunc
 {
     uint32_t key;               // 0x00

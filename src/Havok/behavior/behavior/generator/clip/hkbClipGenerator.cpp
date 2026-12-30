@@ -606,6 +606,7 @@ void hkbClipGenerator::setLocalTime(const hkbContext& context, hkReal seconds)
 namespace ns_hkbClipGenerator_setAnimationControl {
 struct hkbClipGenerator;
 
+class hkaDefaultAnimationControl;
 struct hkbClipGenerator
 {
     uint8_t pad0[0xbc];
@@ -1849,6 +1850,12 @@ private:
     const hkbSymbolIdMap* m_eventIdMap;
 };
 
+class hkbRagdollDriver;
+class hkbRagdollInterface;
+class hkbCharacterControllerDriver;
+class hkbFootIkDriver;
+class hkbHandIkDriver;
+class hkbDockingDriver;
 class hkbCharacter : public hkReferencedObject
 {
 public:
@@ -1861,12 +1868,12 @@ private:
     hkInt16 m_numTracksInLod;
     hkbGeneratorOutput* m_generatorOutput;
     hkStringPtr m_name;
-    void* m_ragdollDriver;
-    void* m_ragdollInterface;
-    void* m_characterControllerDriver;
-    void* m_footIkDriver;
-    void* m_handIkDriver;
-    void* m_dockingDriver;
+    hkbRagdollDriver* m_ragdollDriver;
+    hkbRagdollInterface* m_ragdollInterface;
+    hkbCharacterControllerDriver* m_characterControllerDriver;
+    hkbFootIkDriver* m_footIkDriver;
+    hkbHandIkDriver* m_handIkDriver;
+    hkbDockingDriver* m_dockingDriver;
     hkReferencedObject* m_aiControlDriver;
     hkRefPtr<hkbCharacterSetup> m_setup;
     hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
@@ -2849,13 +2856,14 @@ namespace ns_hkbClipTrigger_ctor_hkbClipGenerator {
 struct hkbClipTrigger;
 struct Object2;
 
+class hkbEventPayload;
 struct hkbClipTrigger
 {
     int m_localTime; // +0x0
     uint8_t pad4[0x4];
     int m_event_m_id; // +0x8
     uint8_t padc[0x4];
-    void* m_event_m_payload; // +0x10
+    hkbEventPayload* m_event_m_payload; // +0x10
     unsigned char m_relativeToEndOfClip_m_bool; // +0x18
     unsigned char m_acyclic_m_bool; // +0x19
     unsigned char m_isAnnotation_m_bool; // +0x1a
@@ -2937,6 +2945,7 @@ namespace ns_hkbClipTrigger_ctor_float {
 struct hkbClipTrigger;
 struct hkbEventBase;
 
+class hkbEventPayload;
 struct hkbClipTrigger
 {
     float m_localTime;
@@ -2953,7 +2962,7 @@ struct hkbEventBase
 {
     int m_id;
     uint8_t pad4[0x4];
-    void* m_payload;
+    hkbEventPayload* m_payload;
 };
 
 static inline void HkAddReference(void* p)
@@ -4452,12 +4461,13 @@ struct Cls {
     uint32_t capacity;
 };
 
+class hkbEventPayload;
 struct hkbClipTrigger {
     uint32_t m_localTime;
     uint32_t unk04;
     uint32_t m_event_m_id;
     uint32_t unk0c;
-    void* m_event_m_payload;
+    hkbEventPayload* m_event_m_payload;
     uint8_t m_relativeToEndOfClip;
     uint8_t m_acyclic;
     uint8_t m_isAnnotation;

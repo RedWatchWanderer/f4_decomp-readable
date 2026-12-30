@@ -59,6 +59,7 @@ public:
 
 class BGSProcessContext;
 
+class PackageTarget;
 class BGSProcedureSandboxExecState {
 public:
 	uint8_t pad00[0x40];

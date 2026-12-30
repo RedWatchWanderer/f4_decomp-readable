@@ -2070,6 +2070,7 @@ namespace ns_VoiceSpellCastHandler_executeHandler {
 struct Actor;
 struct Object2;
 
+class AIProcess;
 struct Actor
 {
     virtual void vf0();
@@ -2198,7 +2199,7 @@ struct Actor
     virtual void GetLookingAtLocation();
     virtual Object2* GetMagicCaster(int);
     uint8_t pad8[0x2f8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct Object2
@@ -7670,10 +7671,11 @@ bool UncullFurnitureBoneHandler::executeHandler(Actor* actor, void* arg)
 
 // @f4 0x140f6ed70
 namespace ns_CullWeaponsHandler_executeHandler {
+class AIProcess;
 struct Actor
 {
     uint8_t m_auGap00[0x300];
-    void*   pCurrentProcess;
+    AIProcess*   pCurrentProcess;
 };
 extern "C" bool AIProcess_SetWeaponBonesCulled(void* a1, void* a2, bool a3, int a4);
 bool CullWeaponsHandler_executeHandler(void* self, Actor* obj)
@@ -7800,10 +7802,11 @@ bool IdleFlavorHandler_executeHandler(void* aThis, Actor* arActor, void* arPaylo
 // @f4 0x140f6ef10
 namespace ns_PerformActivationHandler_executeHandler {
 // The object that owns the target pointer.  src: reasoned name
+class AIProcess;
 struct Actor
 {
     uint8_t m_auUnk000[0x300];
-    void* pCurrentProcess;   // 0x300
+    AIProcess* pCurrentProcess;   // 0x300
 };
 
 // Runs the target with the given flag.  src: reasoned name
@@ -8583,10 +8586,11 @@ struct TESActionData : BGSActionData { // src: PDB 1.10.155
 };
 
 
+class TESBoundObject;
 struct OBJ_REFR { // OBJ_REFR  // src: PDB 1.10.155
     NiPoint3A Angle;
     NiPoint3A Location;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 };
 
 struct Actor { // src: PDB 1.10.155
@@ -11067,6 +11071,7 @@ struct ParseContext
     ParseResult* result;
 };
 
+class AIProcess;
 struct Actor
 {
     uint64_t unk000;
@@ -11166,7 +11171,7 @@ struct Actor
     uint64_t unk2e8;
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     int ForEachAttackState(void* value);
 };
 

@@ -1837,10 +1837,11 @@ struct ThreadData
     Provider* unk58;
 };
 
+class hkbRagdollInterface;
 struct hkbRagdollControllerInstanceSetup
 {
     uint64_t m_context;
-    void* m_ragdollInterface;
+    hkbRagdollInterface* m_ragdollInterface;
 };
 
 void* hkbnpRagdollPoweredConstraintController_ctor(void* target, void* item);

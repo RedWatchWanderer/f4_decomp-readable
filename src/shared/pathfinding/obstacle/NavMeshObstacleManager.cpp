@@ -2975,9 +2975,10 @@ void NavMeshObstacleManager::UpdateObstacleActiveStatus(NiPointer<BSNavmeshObsta
 
 // @f4 0x14075ced0
 namespace ns_NavMeshObstacleManager_FindFirstObstacleFor3D {
+class bhkNPCollisionObject;
 struct BSNavmeshObstacleData {
     uint8_t unk00[0x10];
-    void* pColObj;
+    bhkNPCollisionObject* pColObj;
     uint8_t unk18[0x10a];
     uint8_t bExternallyControlled;
 };

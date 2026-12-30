@@ -394,10 +394,11 @@ const StructArrayStorage* ArrayOfTuplesImplementation::ArrayOfTuplesImplementati
 
 // @f4 0x1417d4e10
 namespace ns_RealArrayView_getWorld {
+class hkDataWorldDict;
 struct RealArrayView {
     uint64_t unk00;
     uint64_t unk08;
-    void* m_world;
+    hkDataWorldDict* m_world;
 };
 
 void* RealArrayView_getWorld(RealArrayView* self) {
@@ -407,6 +408,7 @@ void* RealArrayView_getWorld(RealArrayView* self) {
 
 // @f4 0x1417d4e20
 namespace ns_StructArrayImplementation_getWorld {
+class hkDataWorldDict;
 struct StructArrayImplementation {
     uint64_t unk00;
     uint64_t unk08;
@@ -415,7 +417,7 @@ struct StructArrayImplementation {
     uint64_t m_class;
     uint64_t m_type;
     uint64_t unk30;
-    void* m_world;
+    hkDataWorldDict* m_world;
 };
 
 void* StructArrayImplementation_getWorld(StructArrayImplementation* self) {
@@ -425,10 +427,11 @@ void* StructArrayImplementation_getWorld(StructArrayImplementation* self) {
 
 // @f4 0x1417d4e30
 namespace ns_VariableIntArrayImplementation_getWorld {
+class hkDataWorldDict;
 struct VariableIntArrayImplementation {
     uint64_t unk00;
     uint64_t unk08;
-    void* m_world;
+    hkDataWorldDict* m_world;
 };
 
 void* VariableIntArrayImplementation_getWorld(VariableIntArrayImplementation* self) {
@@ -438,12 +441,13 @@ void* VariableIntArrayImplementation_getWorld(VariableIntArrayImplementation* se
 
 // @f4 0x1417d4e40
 namespace ns_VecArrayImplementation_getWorld {
+class hkDataWorldDict;
 struct VecArrayImplementation {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_data_m_data;
     uint64_t unk18;
-    void* m_world;
+    hkDataWorldDict* m_world;
 };
 
 void* VecArrayImplementation_getWorld(VecArrayImplementation* self) {
@@ -5332,7 +5336,7 @@ struct MemberData {
 };
 
 struct hkDataObject_Value {
-    void* a;
+    hkDataObjectImpl* a;
     void* b;
     hkDataObject_Value() {}
     hkDataObject_Value(const hkDataObject_Value& o) : a(o.a), b(o.b) {}
@@ -5445,11 +5449,12 @@ struct Parent
     int state;
     int references;
 };
+class hkDataWorldDict;
 struct hkDataClassDict
 {
     virtual ~hkDataClassDict();
     void* type;
-    void* m_world;
+    hkDataWorldDict* m_world;
     void* m_name;
     void* defaults;
     Parent* m_parent;
@@ -5486,10 +5491,11 @@ void RealArrayImplementation_setReal(RealArrayImplementation* array, int i, floa
 // @f4 0x1417d79e0
 namespace ns_RealArrayView_setReal {
 // src: reasoned layout: an element array at +0x18
+class hkDataWorldDict;
 struct RealArrayView {
     void* unk00;  // 00
     void* unk08;  // 08
-    void* m_world;  // 10
+    hkDataWorldDict* m_world;  // 10
     float* m_data;  // 18
 };
 
@@ -5695,10 +5701,11 @@ struct Array
     int32_t capacityAndFlags;
 };
 
+class hkMemoryAllocator;
 struct hkDataWorldDict
 {
     uint8_t unknown000[0x18];
-    void* m_allocator;
+    hkMemoryAllocator* m_allocator;
 };
 
 struct Object
@@ -5740,10 +5747,11 @@ struct Array
     int32_t capacityAndFlags;
 };
 
+class hkMemoryAllocator;
 struct hkDataWorldDict
 {
     uint8_t unknown000[0x18];
-    void* m_allocator;
+    hkMemoryAllocator* m_allocator;
 };
 
 struct Object
@@ -5790,9 +5798,10 @@ struct hkArrayBaseImpl {
 // hkArrayUtil::_reserve  // src: PDB 1.10.155
 void hkArrayUtil_reserve(hkResult* result, void* allocator, void** ppData, uint32_t capacity, uint32_t itemSize);
 
+class hkMemoryAllocator;
 struct hkDataWorldDict {
 	char pad[0x18];
-	void* m_allocator;         // +0x18
+	hkMemoryAllocator* m_allocator;         // +0x18
 };
 
 struct BasicArrayImplementationImpl {

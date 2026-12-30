@@ -2177,9 +2177,10 @@ void TaskQueueInterface::QueueRemoveSpell(const uint32_t& a_arg1, uint64_t a_arg
 namespace ns_TaskQueueInterface_QueueSetDisplacementSpell {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
+class SpellItem;
 struct AlchemyItem {
     uint8_t unk000[0x1b0];
-    void* data_pAddictionItem;   // +0x1b0
+    SpellItem* data_pAddictionItem;   // +0x1b0
 };
 
 struct BSPackedTask {
@@ -2416,6 +2417,8 @@ struct Counted {
     volatile long refCount;   // +0x08
 };
 
+class TESEffectShader;
+class BSEffectShaderData;
 class ShaderReferenceEffect {
 public:
     virtual void Unk_00();
@@ -2488,8 +2491,8 @@ public:
     uint8_t pSecondaryQueue[0x30];
     uint32_t value;      // +0x38
     uint8_t unk3c[0xf0 - 0x3c];
-    void* second;        // +0xf0
-    void* first;         // +0xf8
+    TESEffectShader* second;        // +0xf0
+    BSEffectShaderData* first;         // +0xf8
 };
 
 struct BSPackedTask {

@@ -106,6 +106,7 @@ struct Object3
     unsigned int m2c; // +0x2c
 };
 
+class hkGeometry;
 struct hkDisplayCylinder
 {
     uint8_t pad0[0x10];

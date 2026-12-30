@@ -1003,6 +1003,7 @@ namespace ns_TESObjectCELL_KillRefVelocities {
 struct TESObjectREFR;
 struct Object2;
 
+class LOADED_REF_DATA;
 struct TESObjectREFR
 {
     virtual void vf0();
@@ -1147,7 +1148,7 @@ struct TESObjectREFR
     virtual void vf139();
     virtual void* vf140();
     uint8_t pad8[0xe8];
-    void* pLoadedData; // +0xf0
+    LOADED_REF_DATA* pLoadedData; // +0xf0
 };
 
 struct Object2
@@ -2209,10 +2210,11 @@ void* TESObjectCELL_GetFirstRefr_char(void* self, const char* id, bool skipDelet
 
 // @f4 0x1403e3400
 namespace ns_TESObjectCELL_GetFirstRefrType {
+class TESFileArray;
 struct TESBoundObject
 {
     const void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -2439,10 +2441,11 @@ namespace ns_TESObjectCELL_PerformCellNodeAttachHelper {
 
 struct TESObjectREFR;
 
+class TESObjectCELL;
 struct TESObjectREFR
 {
     uint8_t pad0[0xb8];
-    void* pParentCell; // +0xb8
+    TESObjectCELL* pParentCell; // +0xb8
 };
 
 void* TESObjectCELL_PerformCellNodeAttach(void*, TESObjectREFR*, void*, int);

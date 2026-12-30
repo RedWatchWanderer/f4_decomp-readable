@@ -185,10 +185,11 @@ public:
     virtual void WriteInterpolatorData(const void* data);
 };
 
+class NiRotData;
 struct NiQuaternionInterpolator {
     char base[0x18];
     float rotation[4];
-    const void* m_spQuaternionData;
+    const NiRotData* m_spQuaternionData;
 };
 
 extern void NiKeyBasedInterpolator_SaveBinary(NiQuaternionInterpolator* interpolator, NiStream* stream);

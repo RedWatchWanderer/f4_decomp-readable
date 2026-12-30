@@ -404,14 +404,17 @@ namespace ns_NiGeometryData_dtor {
 struct NiGeometryData;
 struct NiAdditionalGeometryData;
 
+class NiPoint3;
+class NiColorA;
+class NiPoint2;
 struct NiGeometryData
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* VertexA; // +0x30
-    void* NormalA; // +0x38
-    void* ColorA; // +0x40
-    void* TextureA; // +0x48
+    NiPoint3* VertexA; // +0x30
+    NiPoint3* NormalA; // +0x38
+    NiColorA* ColorA; // +0x40
+    NiPoint2* TextureA; // +0x48
     uint8_t pad50[0x10];
     NiAdditionalGeometryData* m_spAdditionalGeomData; // +0x60
 };
@@ -503,6 +506,7 @@ extern "C" void* memset_2(void* dst, int val, uint64_t size);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class NiPoint3;
 struct NiGeometryData {
     uint8_t unk00[0x10];
     uint16_t m_usVertices;
@@ -534,6 +538,7 @@ extern "C" void* memset_2(void* dst, int value, uint64_t size);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class NiPoint3;
 struct NiGeometryData {
     uint8_t unk00[0x10];
     uint16_t m_usVertices;
@@ -655,9 +660,10 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class NiPoint3;
 struct NiGeometryData {
     uint8_t unk00[0x38];
-    void* NormalA;
+    NiPoint3* NormalA;
 };
 
 extern "C" void NiGeometryData_ClearNormals(NiGeometryData* self)
@@ -1728,6 +1734,7 @@ unsigned int NiGeometryData_GetActiveVertexCount(NiGeometryData* self) {
 
 // @f4 0x141bb0680
 namespace ns_NiGeometryData_GetAdditionalGeometryData {
+class NiAdditionalGeometryData;
 struct NiGeometryData {
     uint64_t unk00;
     uint64_t unk08;
@@ -1741,7 +1748,7 @@ struct NiGeometryData {
     uint64_t TextureA;
     uint64_t VBLock;
     uint64_t unk58;
-    void* m_spAdditionalGeomData;
+    NiAdditionalGeometryData* m_spAdditionalGeomData;
     void* GetAdditionalGeometryData();
 };
 

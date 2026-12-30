@@ -321,9 +321,10 @@ void TESReactionForm::InitComponent(TESForm* apOwner)
 
 // @f4 0x140165710
 namespace ns_TESReactionForm_GetLowestReaction {
+class TESForm;
 struct GROUP_REACTION
 {
-    void*   pForm;
+    TESForm*   pForm;
     int32_t iReaction;
 };
 
@@ -370,8 +371,9 @@ int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** bestObject, bo
 
 // @f4 0x1401657b0
 namespace ns_TESReactionForm_GetHighestReaction {
+class TESForm;
 struct GROUP_REACTION {
-    void* pForm;
+    TESForm* pForm;
     int32_t iReaction;
 };
 
@@ -415,9 +417,10 @@ int32_t TESReactionForm::TESReactionForm_GetHighestReaction(void** best, Priorit
 
 // @f4 0x1401659e0
 namespace ns_TESReactionForm_GetReaction {
+class TESForm;
 struct GROUP_REACTION
 {
-    void* pForm;
+    TESForm* pForm;
     uint32_t iReaction;
 };
 
@@ -571,9 +574,10 @@ void TESReactionForm::ModReaction(TESForm* apForm, int aiReaction)
 
 // @f4 0x140165ba0
 namespace ns_TESReactionForm_GetFactionCombatRelation {
+class TESForm;
 struct GROUP_REACTION
 {
-    void* pForm;
+    TESForm* pForm;
     uint8_t unknown008[4];
     uint32_t iFightReaction;
 };

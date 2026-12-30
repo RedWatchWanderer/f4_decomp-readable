@@ -575,10 +575,11 @@ struct Unknown_Map {
 };
 
 // The owner of the map; the class is not identified yet.
+class PipboyValue;
 struct PipboyObject {
     void* unk00;
     void* unk08;
-    void* pParentValue;
+    PipboyValue* pParentValue;
     Unknown_Map values;
 };
 
@@ -1030,6 +1031,7 @@ struct Player {
     Holder holder;    // 0x110
 };
 
+class PipboyArray;
 struct PipboyStatsData {
     uint8_t unk00[0xc8];
     void* rPlayerStatsObject;                // 0xc8
@@ -1587,7 +1589,7 @@ struct ActiveEffect
     uint8_t pad0[0x48];
     MagicItem* pSpell; // +0x48
     uint8_t pad50[0x20];
-    void* pDisplacementSpell; // +0x70
+    MagicItem* pDisplacementSpell; // +0x70
 };
 
 struct MagicItem

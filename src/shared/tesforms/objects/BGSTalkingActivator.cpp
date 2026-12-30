@@ -62,6 +62,13 @@ extern const void* BGSTalkingActivator_vftable_BGSPropertySheet;
 extern const void* BGSTalkingActivator_vftable_BGSForcedLocRefType;
 extern const void* BGSTalkingActivator_vftable_BGSNativeTerminalForm;
 
+class BGSMaterialSwap;
+class DestructibleObjectData;
+class BGSTerminal;
+class NavMesh;
+class BGSSoundDescriptorForm;
+class TESWaterForm;
+class BGSVoiceType;
 struct BGSTalkingActivator
 {
     const void* const* formVtable;
@@ -88,10 +95,10 @@ struct BGSTalkingActivator
     void* pAddonsA;
     uint32_t modelFlags;
     uint32_t modelTextureCount;
-    void* pSwapForm;
+    BGSMaterialSwap* pSwapForm;
     void* modelSwapData;
     const void* const* destructionVtable;
-    void* pData;
+    DestructibleObjectData* pData;
     const void* const* openCloseVtable;
     const void* const* keywordVtable;
     const void* const* propertyVtable;
@@ -102,14 +109,14 @@ struct BGSTalkingActivator
     const void* const* activationVtable;
     const char* pForcedType;
     const void* const* interactionVtable;
-    void* pTerminal;
-    void* spEmbeddedNavmesh;
-    void* pSoundLoop;
-    void* pSoundActivate;
-    void* pWaterForm;
+    BGSTerminal* pTerminal;
+    NavMesh* spEmbeddedNavmesh;
+    BGSSoundDescriptorForm* pSoundLoop;
+    BGSSoundDescriptorForm* pSoundActivate;
+    TESWaterForm* pWaterForm;
     uint64_t activationFlags;
     uint64_t pTempRef;
-    void* pVoiceType;
+    BGSVoiceType* pVoiceType;
 };
 
 void TESObjectACTI_ctor(BGSTalkingActivator* activator);
@@ -332,9 +339,10 @@ void SetOptionalForm65(void *object, void *form) {
 
 // @f4 0x140306380
 namespace ns_BGSTalkingActivator_GetTempRef {
+class TESObjectREFR;
 struct BGSTalkingActivator {
     char m_pad_0x0[0x148];
-    void* pTempRef;
+    TESObjectREFR* pTempRef;
     void* GetTempRef();
 };
 
@@ -935,6 +943,7 @@ void *BGSTalkingActivator_GetObjectVoiceType(const void *object) {
 
 // @f4 0x140306bf0
 namespace ns_TESTopic_GetOwnerQuest {
+class TESQuest;
 struct TESTopic {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -944,7 +953,7 @@ struct TESTopic {
     uint64_t strFullName;
     uint64_t unk30;
     uint64_t pOwnerBranch;
-    void* pOwnerQuest;
+    TESQuest* pOwnerQuest;
     void* GetOwnerQuest();
 };
 

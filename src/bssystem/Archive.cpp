@@ -1620,10 +1620,11 @@ extern void operator_delete_array(void *);
 extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
 extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 
+class BSFileEntry;
 struct BSDirectoryEntry {
   unsigned __int64 hash;
   unsigned uiFiles;
-  void *pFiles;
+  BSFileEntry* pFiles;
 };
 struct Archive;
 struct ArchiveMethods {
@@ -2104,9 +2105,10 @@ void* ArchiveFile_GetSize(ArchiveFile* self) { return self->uiFileSize; }
 
 // @f4 0x141b5ea70
 namespace ns_ArchiveFile_Exist {
+class Archive;
 struct ArchiveFile {
     char m_pad_0x0[0x1b0];
-    void* spArchive;
+    Archive* spArchive;
 };
 
 bool ArchiveFile_Exist(ArchiveFile* self) { return self->spArchive != 0; }
@@ -2680,9 +2682,10 @@ void* CompressedArchiveFile_GetFileSize(CompressedArchiveFile* self) { return se
 
 // @f4 0x141b5f1c0
 namespace ns_CompressedArchiveFile_Exist {
+class Archive;
 struct CompressedArchiveFile {
     char m_pad_0x0[0x1b0];
-    void* spArchive;
+    Archive* spArchive;
 };
 
 bool CompressedArchiveFile_Exist(CompressedArchiveFile* self) { return self->spArchive != 0; }

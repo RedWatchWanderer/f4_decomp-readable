@@ -4515,8 +4515,9 @@ void BGSConstructedForms_dtor(uint64_t self)
 
 // @f4 0x14017ce50
 namespace ns_BGSOffsetDataArray_dtor {
+class ScrapHeap;
 struct BGSOffsetDataArray {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
     uint32_t unknown014;
@@ -5178,9 +5179,10 @@ void* BGSConstructWorldSpacesMap_scalar_deleting_dtor(BGSConstructWorldSpacesMap
 // @f4 0x14017d7b0
 namespace ns_BSTArray_ConstructFormData_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
+class TESForm;
 struct ConstructFormData
 {
-    void* pForm;
+    TESForm* pForm;
     void* second;
 };
 
@@ -5233,8 +5235,9 @@ struct Element {
     void* second;
 };
 
+class ScrapHeap;
 struct BGSOffsetDataArray {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
     uint32_t pad014;
@@ -6053,6 +6056,7 @@ struct HashTable {
     HashEntry* entries;  // +0x20
 };
 
+class TESForm;
 struct ConstructFormData {
     void* pForm;
     void* second;

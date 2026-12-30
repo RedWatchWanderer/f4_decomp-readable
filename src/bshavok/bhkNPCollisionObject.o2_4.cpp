@@ -431,7 +431,7 @@ struct bhkNPCollisionObject
     uint8_t pad8[0x10];
     unsigned short m_uFlags; // +0x18
     uint8_t pad1a[0x6];
-    void* spSystem; // +0x20
+    bhkPhysicsSystem* spSystem; // +0x20
     int uiSystemBodyIdx; // +0x28
 };
 

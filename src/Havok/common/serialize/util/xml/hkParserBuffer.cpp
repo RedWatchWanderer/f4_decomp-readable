@@ -17,6 +17,7 @@ namespace ns_hkParserBuffer_dtor {
 struct hkParserBuffer;
 struct Object2;
 
+class hkStreamReader;
 struct hkParserBuffer
 {
     void* m0; // +0x0
@@ -24,7 +25,7 @@ struct hkParserBuffer
     void* m_buffer_m_data; // +0x20
     int m_buffer_m_size; // +0x28
     int m_buffer_m_capacityAndFlags; // +0x2c
-    void* m_reader; // +0x30
+    hkStreamReader* m_reader; // +0x30
 };
 
 struct Object2

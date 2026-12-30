@@ -477,6 +477,7 @@ OBJECT_TYPE GetBGSFootstepFactoryObjectType(const IFormFactory*)
 
 // @f4 0x1404aa6b0
 namespace ns_BGSFootstep_SetImpactSet {
+class BGSImpactDataSet;
 struct BGSFootstep {
     uint64_t unk00;
     uint64_t SourceFiles;

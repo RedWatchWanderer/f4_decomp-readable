@@ -283,6 +283,7 @@ void MapMarkerData::SetFlags(bool value) { cFlags = value; }
 
 // @f4 0x1400b5e70
 namespace ns_BGSSaveFormBuffer_SetForm {
+class TESForm;
 struct BGSSaveFormBuffer {
     uint64_t unk00;
     uint64_t Buffer;
@@ -425,6 +426,7 @@ void BSPortal::SetMultiBoundRoomRight(void* v) { m_value = v; }
 
 // @f4 0x1400b5f50
 namespace ns_ExtraOcclusionPlaneRefData_SetOcclusionPlaneLinkedRefData {
+class OcclusionPlaneLinkedRefData;
 struct ExtraOcclusionPlaneRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -465,6 +467,7 @@ void ExtraReferenceHandles::SetOrigReference(int* src) { hOriginalRef = *src; }
 
 // @f4 0x1400b5f80
 namespace ns_ExtraPatrolRefData_SetPatrolRefData {
+class PatrolRefData;
 struct ExtraPatrolRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -516,6 +519,7 @@ void SetThirdFlag(Record* record, bool enabled)
 
 // @f4 0x1400b5fb0
 namespace ns_ExtraPortalRefData_SetPortalLinkedRefData {
+class PortalLinkedRefData;
 struct ExtraPortalRefData {
     uint64_t unk00;
     uint64_t pNext;
@@ -579,6 +583,7 @@ void BSTBTreePolicy_Node_SetRightEntryNode_BSPointerHandle(unsigned __int64* val
 
 // @f4 0x1400b6010
 namespace ns_ExtraRoomRefData_SetRoomLinkedRefData {
+class RoomRefData;
 struct ExtraRoomRefData {
     uint64_t unk00;
     uint64_t pNext;

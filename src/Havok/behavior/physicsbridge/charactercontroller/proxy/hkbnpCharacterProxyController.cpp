@@ -22,6 +22,7 @@ struct hknpCharacterProxyCinfo;
 struct Object3;
 struct Object4;
 
+class hknpCharacterProxy;
 struct hkbnpCharacterProxyController
 {
     void* m0; // +0x0
@@ -29,10 +30,11 @@ struct hkbnpCharacterProxyController
     void* m_characterProxy; // +0x50
 };
 
+class hknpWorld;
 struct hknpCharacterProxyCinfo
 {
     uint8_t pad0[0x70];
-    void* m_world; // +0x70
+    hknpWorld* m_world; // +0x70
     uint8_t pad78[0x29];
     unsigned char m_presenceInWorld; // +0xa1
 };
@@ -262,6 +264,7 @@ extern "C" char hkContainerHeapAllocator_s_alloc[];
 
 extern "C" void hknpCharacterProxy_checkSupportWithCollector(void* target, void* arg, void* source, void* collector);
 
+class hknpCharacterProxy;
 struct hkbnpCharacterProxyController
 {
     unsigned char unk00[0x20];
@@ -270,7 +273,7 @@ struct hkbnpCharacterProxyController
     unsigned char unk22[0x0e];
     __m128 vector30;
     unsigned char unk40[0x10];
-    void* m_characterProxy;
+    hknpCharacterProxy* m_characterProxy;
 };
 
 struct hkVector4f
@@ -392,10 +395,11 @@ struct hkbnpCharacterProxyController
     hknpCharacterProxy* m_characterProxy; // +0x50
 };
 
+class hknpWorld;
 struct hknpCharacterProxy
 {
     uint8_t pad0[0x38];
-    void* m_world; // +0x38
+    hknpWorld* m_world; // +0x38
 };
 
 

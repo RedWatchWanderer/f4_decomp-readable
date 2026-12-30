@@ -897,9 +897,11 @@ struct CheckGoalReachedFunctor {
     char state[8];
     float parameter;
 };
+class IMovementState;
+class IPathFollowerState;
 struct MovementAgentPathFollowerStandard {
     char baseState[0x10];
-    void* pMovementState;
+    IMovementState* pMovementState;
     char movementState[0x10];
     Endpoint endpoint;
     char queryState[0x90-0x30];

@@ -219,10 +219,11 @@ int64_t hkbCharacterSetup_getRetargetingSkeletonMapper(int64_t self,uint64_t sou
 
 // @f4 0x1418795d0
 namespace ns_hkbCharacterSetup_getCharacterPropertyIdMap {
+class hkbSymbolIdMap;
 struct hkbCharacterSetup
 {
     char pad[88];
-    void* m_characterPropertyIdMap;
+    hkbSymbolIdMap* m_characterPropertyIdMap;
     void* hkbCharacterSetup_getCharacterPropertyIdMap();
 };
 

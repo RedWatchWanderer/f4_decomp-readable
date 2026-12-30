@@ -242,13 +242,16 @@ struct hknpHBPUpdateDirtyBodiesTask
     hknpHybridBroadPhaseTaskContext* m10;
 };
 
+class hknpHybridBroadPhase;
+class hknpBody;
+class hknpBodyManager;
 struct hknpHybridBroadPhaseTaskContext
 {
     uint8_t pad0[0x8];
-    void* m8;
-    void* m10;
+    hknpHybridBroadPhase* m8;
+    hknpBody* m10;
     uint8_t pad18[0x8];
-    void* m20;
+    hknpBodyManager* m20;
 };
 
 extern int hkMonitorStream_m_instance;

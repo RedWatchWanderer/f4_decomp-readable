@@ -164,13 +164,14 @@ bool bhkPhysicsSystem_HasInstanceInWorld(void* p);
 void bhkPhysicsSystem_CreateInstance(void* p, void* arg, const Transform* t);
 hknpBody* bhkNPCollisionObject_AccessBody(void* self);
 
+class bhkPhysicsSystem;
 class bhkNPCollisionObject
 {
 public:
     char pad00[0x10];
     NiAVObject* m_pkSceneObject;   // 0x10
     void* handle;           // 0x18 (unused)
-    void* spSystem;            // 0x20
+    bhkPhysicsSystem* spSystem;            // 0x20
     void bhkNPCollisionObject_CreateInstance(void* arg);
 };
 
@@ -542,9 +543,10 @@ extern "C" void* bhkPhysicsSystem_getWorld(void* self);
 extern "C" void* bhkNPCollisionObject_GetBody(void* self);
 extern "C" void* bhkPhysicsSystem_GetBodyCinfo(void* self, uint32_t index);
 
+class bhkPhysicsSystem;
 struct bhkNPCollisionObject {
     uint8_t unk00[0x20];
-    void* spSystem;
+    bhkPhysicsSystem* spSystem;
     uint32_t uiSystemBodyIdx;
 };
 
@@ -645,10 +647,11 @@ struct Object2;
 struct Object3;
 struct hkVector4f;
 
+class bhkPhysicsSystem;
 struct bhkNPCollisionObject
 {
     uint8_t pad0[0x20];
-    void* spSystem;
+    bhkPhysicsSystem* spSystem;
     int uiSystemBodyIdx;
     bool GetLinearVelocity(hkVector4f* apArg2);
 };
@@ -797,9 +800,10 @@ extern int* bhkPhysicsSystem_GetBodyId(void* object, int* result, int index);
 extern void* bhkPhysicsSystem_accessWorld(void* object);
 extern void hknpBSWorld_setBodyAngularVelocity(void* world, int bodyId, const void* velocity);
 
+class bhkPhysicsSystem;
 struct bhkNPCollisionObject {
     uint8_t pad00[0x20];
-    void* spSystem;     // +0x20
+    bhkPhysicsSystem* spSystem;     // +0x20
     int uiSystemBodyIdx;  // +0x28
     bool SetAngularVelocity(const void* velocity);
 };
@@ -1158,10 +1162,11 @@ namespace ns_bhkNPCollisionObject_ApplyLinearImpulse {
 struct bhkNPCollisionObject;
 struct Object2;
 
+class bhkPhysicsSystem;
 struct bhkNPCollisionObject
 {
     uint8_t pad0[0x20];
-    void* spSystem;
+    bhkPhysicsSystem* spSystem;
     int uiSystemBodyIdx;
     bool ApplyLinearImpulse(void* apArg2);
 };

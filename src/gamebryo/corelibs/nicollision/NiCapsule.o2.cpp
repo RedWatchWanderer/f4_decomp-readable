@@ -31,6 +31,8 @@ struct State {
 };
 
 // Stand-in for parameter 2: only the pointer at +0x398 is read.
+class NiSearchPath;
+class BSFixedString;
 struct NiStream {
     void* unk000;
     void* unk008;
@@ -130,7 +132,7 @@ struct NiStream {
     void* unk2f8;
     void* unk300;
     void* unk308;
-    void* m_pkSearchPath;
+    NiSearchPath* m_pkSearchPath;
     void* unk318;
     void* m_kObjects_m_pBase;
     void* unk328;
@@ -144,7 +146,7 @@ struct NiStream {
     void* unk368;
     void* unk370;
     void* unk378;
-    void* m_kFixedStrings_m_pBase;
+    BSFixedString* m_kFixedStrings_m_pBase;
     void* unk388;
     void* unk390;
     NiBinaryStream* m_pkIstr;   // 0x398

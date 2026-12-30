@@ -5,12 +5,13 @@
 
 // @f4 0x1409e5950
 namespace ns_BackgroundScreenModel_ctor {
+class NiNode;
 struct BackgroundScreenModel
 {
     char pad00[8];
     void* hModel;                    // 0x08
     void* hModelTranslucent;                   // 0x10
-    void* spNode;                    // 0x18
+    NiNode* spNode;                    // 0x18
     uint8_t bShowing;                   // 0x20
 };
 
@@ -201,7 +202,7 @@ struct BackgroundScreenModel
     const void* vtable;
     ViewOwner* primary;
     ViewOwner* secondary;
-    void* spNode;
+    NiNode* spNode;
     bool bShowing;
 
     void BackgroundScreenModel_Show(bool enablePrimary, bool forceUpdate);

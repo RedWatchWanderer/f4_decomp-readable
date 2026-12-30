@@ -3328,9 +3328,10 @@ struct Object {
 };
 
 // The owner of the resource.  src: reasoned name
+class NiNode;
 struct RefAttachTechniqueInput {
     uint8_t pad000[0x08];
-    void* spRoot;  // 0x08
+    NiNode* spRoot;  // 0x08
     uint8_t pad010[0x30];
     BSFixedString TechniqueSuffix;  // 0x40
 };
@@ -3768,12 +3769,14 @@ void BGSParticleArrayAttach_CollectEmitterPolicy_Process(CollectEmitterPolicy* p
 
 // @f4 0x140175810
 namespace ns_BGSHavokGeometryAttach_DetachPolicy_Process {
+class NiAVObject;
+class bhkWorld;
 struct RefAttachTechniqueInput
 {
     char pad00[0x10];
-    void* spAttaching;             // 0x10
+    NiAVObject* spAttaching;             // 0x10
     char pad18[0x30 - 0x18];
-    void* pHavokWorld;         // 0x30
+    bhkWorld* pHavokWorld;         // 0x30
 };
 
 void bhkWorld_RemoveObjects(void* node, bool flag, void* extra) throw();

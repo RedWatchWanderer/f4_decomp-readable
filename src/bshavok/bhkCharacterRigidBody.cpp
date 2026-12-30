@@ -20,6 +20,7 @@
 namespace ns_hknpBSCharacterRigidBody_setWorld {
 struct hknpBSCharacterRigidBody;
 
+class hknpWorld;
 struct hknpBSCharacterRigidBody
 {
     uint8_t pad0[0x20];

@@ -328,9 +328,10 @@ namespace ns_BSMagicShaderParticles_Update3D {
 class BSTPointerArray2 : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
 
+class NiNode;
 struct BSMagicShaderParticles {
     void* spProtoSystem;
-    void* spParticlesRoot;
+    NiNode* spParticlesRoot;
     void* third;
     void* pFilter;
     void Update3D(void* target);

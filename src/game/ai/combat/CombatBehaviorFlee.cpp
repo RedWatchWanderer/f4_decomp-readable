@@ -333,6 +333,9 @@ namespace ns_CombatBehaviorFleeToCover_LoadGame {
 extern "C" void CombatBehaviorFleeBase_LoadGame(void* self);
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
 
+class CombatCoverLocation;
+class CombatCoverSearch;
+class CombatCoverSearchResult;
 struct CombatBehaviorFleeToCover {
     uint8_t unk00[0x10];
     void* spCoverLocation;
@@ -375,9 +378,11 @@ namespace ns_CombatBehaviorFlee_SaveGame {
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* value);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 
+class CombatPath;
+class CombatAimController;
 struct CombatBehaviorFlee {
-    void* spPath;
-    void* spAimController;
+    CombatPath* spPath;
+    CombatAimController* spAimController;
     float fAvoidNodeCost;
 };
 
@@ -2767,9 +2772,10 @@ struct CombatCoverSearch;
 struct Object4;
 struct Object5;
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyFindCover
 {
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     CombatCoverSearch* spCoverSearch;
 };
 
@@ -2779,10 +2785,11 @@ struct CombatCoverSearch
     volatile long m8;
 };
 
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard
 {
-    void* pSearch;
-    void* pRequest;
+    CombatNavmeshSearch* pSearch;
+    CombatPathingRequest* pRequest;
     void* m10;
 };
 
@@ -2869,9 +2876,10 @@ struct CombatPathingSearchPolicyStandard;
 struct Object4;
 struct Object5;
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyFindCover
 {
-    void* pSearch; // +0x0
+    CombatNavmeshSearch* pSearch; // +0x0
     CombatCoverSearch* spCoverSearch_m_pObject; // +0x8
 };
 
@@ -2881,10 +2889,11 @@ struct CombatCoverSearch
     int m_uiRefCount; // +0x8
 };
 
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard
 {
-    void* pSearch; // +0x0
-    void* pRequest; // +0x8
+    CombatNavmeshSearch* pSearch; // +0x0
+    CombatPathingRequest* pRequest; // +0x8
     void* m10; // +0x10
 };
 

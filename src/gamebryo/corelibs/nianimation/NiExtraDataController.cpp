@@ -811,9 +811,10 @@ struct NiExtraData {
     long m_uiRefCount;
 };
 
+class NiObjectNET;
 struct NiExtraDataController {
     uint8_t unk00[0x38];
-    void* m_pkTarget;
+    NiObjectNET* m_pkTarget;
     uint8_t unk40[0x10];
     void* m_kExtraDataName;
     NiExtraData* m_spExtraData;

@@ -130,6 +130,7 @@ namespace ns_hclCollidable_ctor {
 struct hclCollidable;
 struct Object2;
 
+class hclShape;
 struct hclCollidable
 {
     void* m0;

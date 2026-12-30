@@ -224,9 +224,10 @@ struct BSNavmeshInfo
 
 extern "C" BSNavmeshInfo* BSNavmesh_QNavmeshInfo(void* aHandle);
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeLocation
 {
-    void* pNavMesh;
+    BSNavmesh* pNavMesh;
     unsigned short volatile m_usField08;
     char pad0A[0x0E];
     float Location_x;
@@ -626,6 +627,7 @@ CopyableRecord* BSPathingLocation_operator_assign(CopyableRecord* dest, const Co
 
 // @f4 0x142489280
 namespace ns_BSPathingLocation_SetNavMeshInfo {
+class BSNavmeshInfo;
 struct BSPathingLocation {
     uint8_t unk00[0x10];
     void* pNavMesh;
@@ -750,6 +752,7 @@ struct NiPoint3
     int z;
 };
 
+class BSNavmeshInfo;
 struct BSPathingLocation
 {
     int Location_x;
@@ -876,9 +879,10 @@ struct RefCounted {
     uint32_t pad0c;
 };
 
+class BSNavmeshInfo;
 struct BSPathingLocation {
     uint8_t unk00[0x10];
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
 };
 
 extern "C" bool BSPathingLocation_GetNavMesh_BSTSmartPointer(BSPathingLocation* self, RefCounted** slot)
@@ -903,9 +907,10 @@ extern "C" bool BSPathingLocation_GetNavMesh_BSTSmartPointer(BSPathingLocation* 
 namespace ns_BSPathingLocation_GetNavMeshAndTriangle {
 extern "C" bool BSNavmeshInfo_GetNavMesh(void* self);
 
+class BSNavmeshInfo;
 struct BSPathingLocation {
     uint8_t unk00[0x10];
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     uint8_t unk18[0x10];
     uint16_t usTriangle;
 };
@@ -927,9 +932,10 @@ extern "C" bool BSPathingLocation_GetNavMeshAndTriangle(BSPathingLocation* self,
 namespace ns_BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer {
 extern "C" bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(void* self);
 
+class BSNavmeshInfo;
 struct BSPathingLocation {
     uint8_t unk00[0x10];
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     uint8_t unk18[0x10];
     uint16_t usTriangle;
 };
@@ -951,6 +957,7 @@ extern "C" bool BSPathingLocation_GetNavMeshAndTriangle_BSTSmartPointer(BSPathin
 namespace ns_BSPathingLocation_GetFastNavMeshTriLocation {
 extern "C" bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(void* self, void** out);
 
+class BSNavmeshInfo;
 struct BSPathingLocation {
     uint32_t Location_x;
     uint32_t Location_y;
@@ -961,6 +968,7 @@ struct BSPathingLocation {
     uint16_t usTriangle;
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
     void* pNavMesh;
     uint16_t usTriangle;
@@ -1568,10 +1576,11 @@ struct Table
     Entry* Get(uint16_t i) { if (i >= count) return 0; return &entries[i]; }
 };
 
+class BSNavmeshInfo;
 struct BSPathingLocation
 {
     char pad00[0x10];
-    void* pNavMesh;               // 0x10
+    BSNavmeshInfo* pNavMesh;               // 0x10
     char pad18[0x10];
     uint16_t usTriangle;             // 0x28
 
@@ -1752,14 +1761,16 @@ void BSPathingLocation::Read(BSPathingStreamRead& stream)
 
 // @f4 0x14248b260
 namespace ns_BSPathingLocation_Write {
+class BSNavmeshInfo;
+class BSPathingCell;
 struct BSPathingLocation {
     float Location_x;
     float Location_y;
     float Location_z;
     uint8_t unk0c[4];
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     uint8_t unk18[8];
-    void* spCell;
+    BSPathingCell* spCell;
     uint16_t usTriangle;
     uint8_t uiFlags;
     uint8_t uiClientData;
@@ -1809,6 +1820,8 @@ extern "C" void BSPathingLocation_Write(BSPathingLocation* self, void* writer)
 
 // @f4 0x14248b320
 namespace ns_BSPathingLocation_SetupData_NiPoint3 {
+class BSNavmeshInfo;
+class BSPathingCell;
 struct BSPathingLocation {
     uint32_t Location_x;
     uint32_t Location_y;

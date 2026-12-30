@@ -320,12 +320,13 @@ struct Object
     int m8;
 };
 
+class NiFloatKey;
 struct NiFloatData
 {
     uint8_t pad0[0x10];
     int m_uiNumKeys;
     uint8_t pad14[0x4];
-    void* m_pkKeys;
+    NiFloatKey* m_pkKeys;
     int m_eType;
     void GetSequenceData(float apArg2, float apArg3, Object3* apArg4);
 };

@@ -1023,10 +1023,11 @@ struct SegmentData;
 struct SegmentSource;
 struct WaterElement;
 
+class TESWorldSpace;
 struct BGSTerrainManager
 {
     uint64_t unk00;
-    void* pWorld;
+    TESWorldSpace* pWorld;
 };
 
 struct BGSTerrainNode
@@ -1407,8 +1408,9 @@ void BGSTerrainChunk::Attach()
 namespace ns_BGSTerrainChunk_OnLoadFinished {
 extern "C" void BGSTerrainManager_SetNeedsImmediateUpdate(void* self, int* a, int* b);
 
+class BGSTerrainNode;
 struct BGSTerrainChunk {
-    void* pNode;
+    BGSTerrainNode* pNode;
     uint8_t unk08[0x18];
     uint8_t bDoneLoading;
 };
@@ -1998,10 +2000,13 @@ unsigned int BGSTerrainChunk::GetManagerChunkCount(BGSTerrainManager* apManager)
 
 // @f4 0x1407b9c30
 namespace ns_BGSTerrainChunk_Hide {
+class BGSTerrainNode;
+class BSGeometry;
+class BSMultiBoundNode;
 struct BGSTerrainChunk {
-    void* pNode;
-    void* spLandMesh;
-    void* spWaterNode;
+    BGSTerrainNode* pNode;
+    BSGeometry* spLandMesh;
+    BSMultiBoundNode* spWaterNode;
 };
 
 extern "C" void BGSTerrainChunk_Hide(BGSTerrainChunk* self)

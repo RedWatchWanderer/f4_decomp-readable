@@ -5639,6 +5639,7 @@ public:
 class BGSLightingTemplate;
 
 // src: PC_PDB_2019 (ROOM_REF_DATA, the room data an ExtraRoomRefData owns; reasoned field names)
+class TESImageSpace;
 struct RoomRefData
 {
     RoomRefData()
@@ -5654,7 +5655,7 @@ struct RoomRefData
     void* pPortals;                             // 18
     bool bInitialized;                          // 20
     BGSLightingTemplate* pLightingTemplate;     // 28
-    void* pOcclusion;                           // 30
+    TESImageSpace* pOcclusion;                           // 30
 };
 
 // src: PC_PDB_2019 (ExtraRoomRefData)
@@ -8656,9 +8657,10 @@ void ExtraDataList::RemoveInteractionByRider(const BSPointerHandle<Actor>& arRid
 
 // @f4 0x14009a800
 namespace ns_ExtraDataList_SetBendableSplineInfo {
+class BSExtraData;
 struct ExtraBendableSplineParams {
     const void* vtable;
-    void* pNext;
+    BSExtraData* pNext;
     uint16_t usFlags;
     uint8_t cEtype;
     uint8_t field_13;

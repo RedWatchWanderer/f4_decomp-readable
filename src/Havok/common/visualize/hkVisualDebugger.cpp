@@ -123,9 +123,11 @@ LAB:
 
 // @f4 0x1419c5700
 namespace ns_hkVisualDebugger_endCapture {
+class hkSocket;
+class hkServerProcessHandler;
 struct hkVisualDebuggerClient {
-    void* m_socket;
-    void* m_processHandler;
+    hkSocket* m_socket;
+    hkServerProcessHandler* m_processHandler;
 };
 
 struct hkVisualDebugger {

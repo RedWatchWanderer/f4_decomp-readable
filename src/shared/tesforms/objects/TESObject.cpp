@@ -1846,10 +1846,11 @@ bool TESBoundObject::GetActivateText(TESObjectREFR* apItemActivated, BSString& a
 
 // @f4 0x1403257b0
 namespace ns_TESBoundObject_CalculateDoFavor {
+class AIProcess;
 struct Actor
 {
     uint8_t unknown000[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern float real_40000000;

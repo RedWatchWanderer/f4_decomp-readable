@@ -1719,6 +1719,7 @@ struct ExtraDataList {
     volatile long refCount;
 };
 
+class TESForm;
 struct BGSLoadFormBuffer {
     char pad[0x38];
     void* pForm;
@@ -1733,6 +1734,7 @@ struct Stack {
     unsigned short usFlags;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
     void* pObject;
     Stack* pStack;
@@ -2956,9 +2958,10 @@ struct Stack
     Stack* nextStack;  // 10
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* pObject;                  // 00
+    TESBoundObject* pObject;                  // 00
     Stack* spStackData;   // 08
     void Poison(void* apPoison, unsigned int auiUses);
 };
@@ -4881,9 +4884,10 @@ struct Stack
     ListItem* item;  // 0x18
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* pObject;     // 0x00
+    TESBoundObject* pObject;     // 0x00
     Stack* spStackData;  // 0x08
 
     int BGSInventoryItem_ForEachExtraList_lambda_1ac02437(StateVisitor& visitor);
@@ -5187,11 +5191,12 @@ struct Stack
     uint32_t amount;            // 0x20
 };
 
+class TESForm;
 struct GetStealValueFunctor
 {
     uint8_t bDefaultStolen;                // 0x00
     char pad01[7];
-    void* pOwner;               // 0x08
+    TESForm* pOwner;               // 0x08
     uint32_t iItemValue;        // 0x10
     int32_t iAmountCounter;          // 0x14
     uint32_t iTotal;             // 0x18

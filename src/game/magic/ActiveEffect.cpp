@@ -531,10 +531,11 @@ void* ActiveEffect::ActiveEffect_GetVisualsTarget()
 namespace ns_ActiveEffect_QEffectSetting {
 // ActiveEffect_QEffectSetting: returns the pointer at +0x10 of the object held at +0x50.
 // src: reasoned (name unknown)
+class EffectSetting;
 struct EffectItem {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    void*    value;  // 10
+    EffectSetting*    value;  // 10
 };
 
 struct ActiveEffect {
@@ -633,13 +634,14 @@ struct MagicTarget {
     virtual Result* GetActiveEffectList() = 0;
 };
 
+class MagicItem;
 struct ActiveEffect {
     uint8_t unk00[0x48];
-    void* pSpell;
+    MagicItem* pSpell;
     uint8_t unk50[0x8];
     MagicTarget* pTarget;
     uint8_t unk60[0x10];
-    void* pDisplacementSpell;
+    MagicItem* pDisplacementSpell;
     bool CheckDisplacementSpellOnTarget();
 };
 
@@ -2017,13 +2019,15 @@ extern "C" float EffectItem_GetMagnitude(void* self);
 extern "C" void ActiveEffect_Adjust(void* self, float a, uint32_t b);
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(void* a, void* b);
 
+class EffectItem;
+class MagicTarget;
 struct ActiveEffect {
     void** vtbl;
     uint8_t unk08[0x30];
     uint32_t hCaster;
     uint8_t unk3c[0x14];
-    void* pEffect;
-    void* pTarget;
+    EffectItem* pEffect;
+    MagicTarget* pTarget;
     uint8_t unk60[0x20];
     float fMagnitude;
 };

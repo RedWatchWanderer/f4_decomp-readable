@@ -326,9 +326,10 @@ namespace ns_PowerArmor_GetInternalHeadCondition {
 extern "C" void* TESRace_GetBodyPartData(void* self);
 extern "C" void* BGSBodyPartData_GetBodyPart_BGSBodyPartDefs(void* self, int flag);
 
+class TESRace;
 struct Actor {
     uint8_t unk00[0x418];
-    void* pRace;
+    TESRace* pRace;
 };
 
 extern "C" void* PowerArmor_GetInternalHeadCondition(Actor* self)
@@ -11006,15 +11007,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -11065,6 +11067,7 @@ struct Stack
     uint32_t count;
 };
 
+class TESBoundObject;
 struct ContainerObject
 {
     uint32_t count;
@@ -11134,15 +11137,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -11192,15 +11196,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -11250,15 +11255,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -11569,10 +11575,11 @@ struct Target {
     Inner* inner;
 };
 
+class TESBoundObject;
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -13423,9 +13430,10 @@ struct Stack
     void* extra;               // +0x18
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;    // +8
 };
 
@@ -14090,8 +14098,9 @@ __forceinline BSContainer::ForEachResult LocalLambda::operator()(Stack& arStack)
     return BSContainer::FER_CONTINUE;
 }
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 

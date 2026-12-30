@@ -8,14 +8,15 @@
 #include "BSSimpleList.h"
 
 // @f4 0x140c8d940
+class BGSSoundDescriptorForm;
 struct BGSSoundKeywordMapping
 {
     bool TESAudio_GetAttackDescriptor(float distance, void** model, bool* near);
 
     uint8_t unk00[0x80];
-    void*   pDescriptor;  // 0x80
+    BGSSoundDescriptorForm*   pDescriptor;  // 0x80
     uint8_t unk88[8];
-    void*   pVATSDescriptor; // 0x90
+    BGSSoundDescriptorForm*   pVATSDescriptor; // 0x90
     float   fVATSDescThreshold; // 0x98
 };
 

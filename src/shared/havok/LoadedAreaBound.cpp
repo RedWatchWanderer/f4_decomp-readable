@@ -297,9 +297,10 @@ void LocalLoadedAreaBound::LoadedAreaBound_InitSDM()
 
 // @f4 0x140637b80
 namespace ns_LoadedAreaBound_CheckForDynamicBodiesOutsideBound {
+class hknpBSWorld;
 struct bhkWorld {
     char pad0[0x60];
-    void* target;
+    hknpBSWorld* target;
 };
 
 struct LoadedAreaBound {

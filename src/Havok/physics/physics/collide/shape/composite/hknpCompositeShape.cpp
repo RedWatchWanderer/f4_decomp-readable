@@ -20,6 +20,7 @@
 namespace ns_hknpCompositeShape_ctor {
 struct hknpCompositeShape;
 
+class hkRefCountedProperties;
 struct hknpCompositeShape
 {
     void* m0;
@@ -27,7 +28,7 @@ struct hknpCompositeShape
     uint8_t padc[0x4];
     __int64 m10;
     void* m_userData;
-    void* m_properties;
+    hkRefCountedProperties* m_properties;
     uint8_t pad28[0x8];
     unsigned char m30;
     uint8_t pad31[0x27];

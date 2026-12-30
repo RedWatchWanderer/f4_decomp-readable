@@ -259,6 +259,7 @@ extern "C" BIPOBJECT* BIPOBJECT_ctor(BIPOBJECT* self)
 namespace ns_BIPOBJECT_SetModExtra {
 extern "C" void* BGSObjectInstanceExtra_MakeCopy(void* param);
 
+class BGSObjectInstanceExtra;
 struct BIPOBJECT {
     uint64_t Parent_pObject;
     uint64_t Parent_spInstanceData;
@@ -539,9 +540,10 @@ namespace ns_BipedAnim_dtor {
 extern "C" void BipedAnim_RemoveAllParts(void* self);
 extern "C" void BIPOBJECT_dtor(void* self);
 
+class NiNode;
 struct BipedAnim {
     uint8_t unk00[8];
-    void* pRoot;
+    NiNode* pRoot;
 };
 
 extern "C" void BipedAnim_dtor(BipedAnim* self)
@@ -673,10 +675,11 @@ struct BIPOBJECT
     uint64_t effectFlags;
 };
 
+class NiNode;
 struct BipedAnim
 {
     void* dispatch;
-    void* pRoot;
+    NiNode* pRoot;
 
     enum { SlotCount = 44 };
     BIPOBJECT slots[2 * SlotCount];
@@ -746,10 +749,11 @@ void ProcessIndexedRecordUnlessBypassed(void *owner, int32_t index) {
 namespace ns_BipedAnim_RemovePart_TESModel {
 extern bool bSkipRemovePart;
 
+class TESModel;
 struct BIPOBJECT
 {
     char pad00[0x20];
-    void* pPart;          // 0x20
+    TESModel* pPart;          // 0x20
     char pad28[0x58 - 0x28];
 };
 
@@ -1269,6 +1273,7 @@ bool BipedAnim::BipedAnim_SetBipObjectGraphVar_int(int32_t index, void* argument
 // @f4 0x1401c19b0
 namespace ns_BipedAnim_SetBipObjectGraphVar_float {
 // An 0x58-byte entry with a target at +0x40.
+class WeaponAnimationGraphManagerHolder;
 struct BIPOBJECT {
     uint64_t Parent_pObject;
     uint64_t Parent_spInstanceData;
@@ -1278,7 +1283,7 @@ struct BIPOBJECT {
     uint64_t pSkinTexture;
     uint64_t spPartClone;
     uint64_t HandleList;
-    void* spObjectGraphManager;
+    WeaponAnimationGraphManagerHolder* spObjectGraphManager;
     uint64_t spHitEffect;
     uint64_t unk50;
 };
@@ -4281,10 +4286,12 @@ bool IsInArray_BGSObjectInstance_ArrayEqualFunctor(ScopeTable* table, const BGSO
 
 // @f4 0x1401c68d0
 namespace ns_IsInArray_BGSObjectInstance_BSTArrayHeapAllocator_BGSObjectInstance {
+class TESForm;
+class TBO_InstanceData;
 struct BGSObjectInstance
 {
-    const void* pObject;
-    const void* spInstanceData;
+    const TESForm* pObject;
+    const TBO_InstanceData* spInstanceData;
 
     bool operator==(const BGSObjectInstance& other) const
     {
@@ -6255,9 +6262,10 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(RefCounted** items)
 
 // @f4 0x1401c88a0
 namespace ns_BSFlattenedBoneRef_DemandBoneNode {
+class NiAVObject;
 struct BSFlattenedBoneRef
 {
-    void* spBaseObj;
+    NiAVObject* spBaseObj;
     int32_t iBone;
     void DemandBoneNode();
 };

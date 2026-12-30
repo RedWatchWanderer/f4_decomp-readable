@@ -79,7 +79,7 @@ struct NiNode
     virtual void Destroy() throw();
     long m_uiRefCount;       // 0x08
     char pad0c[0x28 - 0xc];
-    void* m_pkParent;
+    NiNode* m_pkParent;
 };
 void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* manager, void* object) throw();
 void QueuedCellAttachManager_QueueAttach(void* manager, NiNode** parent, void* object, uint8_t flag) throw();

@@ -210,6 +210,8 @@ struct Object2;
 struct Object3;
 struct QueuedAnimationObject;
 
+class TESObjectANIO;
+class NiAVObject;
 struct AnimationObject
 {
     void* m0; // +0x0
@@ -217,7 +219,7 @@ struct AnimationObject
     int uiRefCount; // +0x18
     int hRef; // +0x1c
     void* pTESAnimObject; // +0x20
-    void* spLoaded3D; // +0x28
+    NiAVObject* spLoaded3D; // +0x28
     void* spQueuedAnimObj; // +0x30
     uint8_t pad38[0x8];
     unsigned short m40; // +0x40
@@ -795,11 +797,13 @@ namespace ns_AnimationObjects_Update {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 extern float appTimer_fDelta;
 
+class NiPoint3;
+class IPostAnimationChannelUpdateFunctor;
 struct BSAnimationUpdateData
 {
     float distance;
-    const void* filter;
-    const void* context;
+    const NiPoint3* filter;
+    const IPostAnimationChannelUpdateFunctor* context;
     uint32_t flags;
     bool includeStatic;
     bool includeDynamic;
@@ -875,6 +879,7 @@ struct BSNonReentrantSpinLock
     }
 };
 
+class BSInputEnableLayer;
 struct AnimationObjects
 {
     void* dispatch;
@@ -882,7 +887,7 @@ struct AnimationObjects
     uint32_t capacity;
     uint32_t generation;
     uint32_t count;
-    void* owner;
+    BSInputEnableLayer* owner;
     uint32_t flags;
     BSNonReentrantSpinLock lock;
 

@@ -456,10 +456,11 @@ void CombatInventoryItem_Unequip(CombatInventoryItem* object)
 namespace ns_CombatInventoryItem_IsValid {
 // CombatInventoryItem_IsValid: whether the pointer at +0x10 is set.
 // src: reasoned (name unknown)
+class TESForm;
 struct CombatInventoryItem {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
-    void*    Item_pObject;  // 10
+    TESForm*    Item_pObject;  // 10
 
     bool CombatInventoryItem_IsValid();
 };
@@ -700,6 +701,7 @@ void BGSLoadGameBuffer_LoadFormID(CompositeLoadBuffer* buffer, uint32_t* formID)
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                            // TESForm::GetFormByID
 
 // src: RTTI (.?AVCombatInventoryItemComposite@@, a CombatInventoryItem); fields from this function
+class TESForm;
 struct CombatInventoryItemComposite {
     void* vtable;
     void* unk08;
@@ -733,11 +735,12 @@ extern "C" int BSsprintf_char_uint64(char* buffer, size_t size, const char* form
 extern "C" const char str_s_s_7[];
 extern "C" void* imp_strcpy_s;
 
+class TESForm;
 struct CombatInventoryItemComposite {
     uint8_t unk00[0x10];
-    void* Item_pObject;
+    TESForm* Item_pObject;
     uint8_t unk18[0x20];
-    void* pSecondaryItem;
+    TESForm* pSecondaryItem;
 };
 
 extern "C" int CombatInventoryItemComposite_GetDescription(CombatInventoryItemComposite* self, char* buffer, uint32_t size, int a4)
@@ -1968,9 +1971,10 @@ struct BGSSaveFormBuffer {
 };
 
 // Object whose value is appended to the buffer.  src: reasoned name
+class TESForm;
 struct CombatInventoryItemRanged {
     char pad000[0x38];
-    void* pSecondaryItem;      // +0x38
+    TESForm* pSecondaryItem;      // +0x38
     char field40[8];    // +0x40
     float fOptimalRange;      // +0x48
 };
@@ -2319,6 +2323,7 @@ unsigned int CombatInventoryItemGrenade_GetCategory(const CombatInventoryItemGre
 namespace ns_CombatInventoryItemShield_ctor_BGSObjectInstance {
 struct CombatInventoryItemShield;
 
+class BGSEquipSlot;
 struct CombatInventoryItemShield
 {
     void* m0; // +0x0
@@ -2328,7 +2333,7 @@ struct CombatInventoryItemShield
     uint8_t pad11[0xf];
     float fScore; // +0x20
     int Flags; // +0x24
-    void* Slot_pEquipSlot; // +0x28
+    BGSEquipSlot* Slot_pEquipSlot; // +0x28
     int Slot_Slot; // +0x30
     uint8_t pad34[0x4];
     float fMaxRange; // +0x38
@@ -2873,6 +2878,7 @@ namespace ns_CombatInventoryItemOneHandedBlock_ctor_TESForm {
 struct CombatInventoryItemOneHandedBlock;
 struct Object2;
 
+class BGSEquipSlot;
 struct CombatInventoryItemOneHandedBlock
 {
     void* m0;
@@ -2882,7 +2888,7 @@ struct CombatInventoryItemOneHandedBlock
     uint8_t pad11[0xf];
     float fScore;
     int Flags;
-    void* Slot_pEquipSlot;
+    BGSEquipSlot* Slot_pEquipSlot;
     int Slot_Slot;
     uint8_t pad34[0x4];
     float fMaxRange;
@@ -4148,6 +4154,7 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProc
 bool Actor_GetIsDualCasting(const Actor* actor) throw();
 unsigned Actor_GetMagicCastingSource_BGSEquipSlot(Actor* actor, void* source) throw();
 
+class BGSEquipSlot;
 struct CombatInventoryItemMagic
 {
     virtual void b0() {}
@@ -4163,7 +4170,7 @@ struct CombatInventoryItemMagic
     virtual void b10() {}
     virtual bool CombatInventoryItemMagic_CheckBusy(CombatController* apCombatController) const throw();
     char pad8[0x28 - 8];
-    void* Slot_pEquipSlot;
+    BGSEquipSlot* Slot_pEquipSlot;
 };
 
 // addr: 0x141050540
@@ -5991,6 +5998,8 @@ CombatInventoryItemComposite* CombatInventoryItemComposite_ctor(CombatInventoryI
 namespace ns_CombatInventoryItemComposite_ctor_BGSObjectInstance {
 struct CombatInventoryItemComposite;
 
+class BGSEquipSlot;
+class TESForm;
 struct CombatInventoryItemComposite
 {
     void* m0; // +0x0
@@ -6000,7 +6009,7 @@ struct CombatInventoryItemComposite
     uint8_t pad11[0xf];
     float fScore; // +0x20
     int Flags; // +0x24
-    void* Slot_pEquipSlot; // +0x28
+    BGSEquipSlot* Slot_pEquipSlot; // +0x28
     int Slot_Slot; // +0x30
     uint8_t pad34[0x4];
     void* pSecondaryItem; // +0x38
@@ -6050,9 +6059,11 @@ inline NiRefObject::NiRefObject() : refCount(0)
 }
 
 // Two-pointer reference holder whose construction is delegated to a helper.
+class TESForm;
+class TBO_InstanceData;
 struct BGSObjectInstance {
-    void* pObject;              // +0x00
-    void* spInstanceData;            // +0x08
+    TESForm* pObject;              // +0x00
+    TBO_InstanceData* spInstanceData;            // +0x08
     BGSObjectInstance();
 };
 inline BGSObjectInstance::BGSObjectInstance()
@@ -6468,13 +6479,14 @@ extern "C" uint8_t CombatInventoryItemRanged_vftable[];
 extern "C" volatile long NiRefObject_ms_uiObjects;
 extern "C" void BGSObjectInstance_ctor_TESForm(void* self, uint32_t a, uint32_t b);
 
+class BGSEquipSlot;
 struct CombatInventoryItemRanged {
     void* vtable;
     uint32_t m_uiRefCount;
     uint32_t unk0c;
     uint8_t unk10[0x14];
     uint32_t Flags;
-    void* Slot_pEquipSlot;
+    BGSEquipSlot* Slot_pEquipSlot;
     uint32_t Slot_Slot;
     uint32_t unk34;
     uint8_t unk38[8];

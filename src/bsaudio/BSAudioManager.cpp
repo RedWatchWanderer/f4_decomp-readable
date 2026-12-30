@@ -4090,10 +4090,11 @@ void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinL
 
 void SoundMessageStack_Push(void* list, BSSoundMessage** settings) throw();
 
+class SoundMessageStack;
 struct BSAudioManager
 {
     char pad00[0x18];
-    void* pFreeMessages;     // 0x18
+    SoundMessageStack* pFreeMessages;     // 0x18
 
     void BSAudioManager_FreeMessage(BSSoundMessage* settings);
 };

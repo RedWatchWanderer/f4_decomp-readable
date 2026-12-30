@@ -858,7 +858,7 @@ class ExtraLock
 {
 public:
     uint8_t pad00[0x18];
-    void* pLock;
+    REFR_LOCK* pLock;
 };
 
 class Actor_BGSTerminal_Activate

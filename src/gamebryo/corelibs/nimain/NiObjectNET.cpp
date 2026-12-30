@@ -974,6 +974,7 @@ namespace ns_NiObjectNET_MoveExtraDataFrom {
 extern "C" void NiExtraDataContainer_MoveExtras(void* dst, void* src);
 extern "C" void NiObjectNET_RemoveAllExtraData(void* self);
 
+class NiExtraDataContainer;
 struct NiObjectNET {
     uint64_t unk00;
     uint64_t unk08;

@@ -470,6 +470,7 @@ public:
     virtual bool Check(void* target, void* context);
 };
 
+class ExtraDataList;
 class TESObjectREFR
 {
 public:
@@ -478,7 +479,7 @@ public:
     char pad00[0x50];
     Checker checker;      // 0x50
     char pad58[0x100 - 0x58];
-    void* spExtraList;                   // 0x100
+    ExtraDataList* spExtraList;                   // 0x100
 };
 
 void* ExtraDataList_GetInstanceData(void* source);
@@ -675,12 +676,13 @@ struct ConditionTester
     virtual bool Test(void* form, void* target);
 };
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     char header[0x50];
     ConditionTester tester;
     char body[0xa8];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 void* ExtraDataList_GetInstanceData(void* reference);
@@ -1631,12 +1633,13 @@ bool ActorUtils_IsConditionDismembered(Actor* owner, const void* tag)
 
 // @f4 0x140ca6740
 namespace ns_ActorUtils_GetDrawnWeaponWeight {
+class AIProcess;
 struct Actor
 {
     uint8_t unknown000[0x134];
     uint32_t unknown134;
     uint8_t unknown138[0x1c8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 void AIProcess_ForEachEquippedItem_lambda_ee49d3d5(void* target, uint8_t index, float*** result);
@@ -3445,10 +3448,11 @@ extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b7a29f16(void* self, void* param);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" void TESObjectREFR_ForEachEquippedItem_ResistanceCollection(TESObjectREFR* self, void* param)

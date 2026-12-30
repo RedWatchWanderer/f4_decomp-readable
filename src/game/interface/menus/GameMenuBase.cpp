@@ -92,7 +92,7 @@ struct GameMenuBase {
     uint32_t uiMenuFlags;
     char pad5C[0x14];
     ShaderFXArray ShaderFXObjectsA;
-    void* pFilterHolder;
+    BSGFxShaderFXTarget* pFilterHolder;
     ButtonHintBar* pButtonHintBar_mc;
     void SetUpButtonBar(BSGFxShaderFXTarget& arParentObject, const char* apButtonBarPath, int aeColorType);
 };
@@ -356,11 +356,12 @@ extern "C" void IMenu_UpdateFlag(void* self, uint32_t flags, uint8_t arg);
 extern "C" bool IMenu_IsMenuDisplayEnabled(void* self);
 extern "C" void ButtonHintBar_SetIsTopButtonBar(void* self, bool flag);
 
+class ButtonHintBar;
 struct GameMenuBase {
     uint8_t unk00[0x58];
     uint32_t uiMenuFlags;
     uint8_t unk5c[0x34];
-    void* pButtonHintBar_mc;
+    ButtonHintBar* pButtonHintBar_mc;
 };
 
 extern "C" void GameMenuBase_SetIsTopButtonBar(GameMenuBase* self, uint8_t arg)
@@ -408,11 +409,12 @@ void GameMenuBase::OnMenuDisplayStateChanged()
 
 // @f4 0x140b32b20
 namespace ns_GameMenuBase_UpdateButtonBarVisibility {
+class ButtonHintBar;
 struct GameMenuBase {
     uint8_t unknown000[0x58];
     uint32_t uiMenuFlags;
     uint8_t unknown05c[0x34];
-    void* pButtonHintBar_mc;
+    ButtonHintBar* pButtonHintBar_mc;
     void UpdateButtonBarVisibility();
 };
 

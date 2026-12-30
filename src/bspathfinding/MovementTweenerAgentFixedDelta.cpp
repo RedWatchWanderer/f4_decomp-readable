@@ -182,11 +182,12 @@ struct NiPoint3
 extern NiPoint3 NiPoint3_ZERO;
 
 // The object reset here. Its first 0x30 bytes are not touched by this function.
+class IMovementState;
 struct MovementTweenerAgentFixedDelta
 {
 	void* unk00;          // 00
 	void* unk08;          // 08
-	void* pMovementState;          // 10
+	IMovementState* pMovementState;          // 10
 	void* unk18;          // 18
 	void* unk20;          // 20
 	void* unk28;          // 28
@@ -231,6 +232,7 @@ struct VTable {
     void (*func08)(void*, void*, void*);
 };
 
+class IMovementControllerRegisterInterface;
 struct MovementTweenerAgentFixedDelta {
     uint8_t unk00[0x20];
     uint8_t unk20[0x08];
@@ -254,9 +256,10 @@ namespace ns_MovementTweenerAgentFixedDelta_UnregisterWithController {
 extern "C" void* IMovementSetCorrectionData_TypeString;
 extern "C" void* IMovementQueryTweenerState_TypeString;
 
+class IMovementControllerRegisterInterface;
 struct MovementTweenerAgentFixedDelta {
     uint8_t unk00[0x98];
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 extern "C" void MovementTweenerAgentFixedDelta_UnregisterWithController(MovementTweenerAgentFixedDelta* self)

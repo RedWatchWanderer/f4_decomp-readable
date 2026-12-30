@@ -511,6 +511,7 @@ void hkaSampleAndCombineUtils::scaleTranslations(float scaleR, hkQsTransformf* p
 
 // @f4 0x141889b60
 namespace ns_hkaSampleAndCombineUtils_copyReferencePose_hkaSkeleton {
+class hkQsTransformf;
 struct hkaSkeleton {
     uint64_t unk00;
     uint64_t unk08;
@@ -520,7 +521,7 @@ struct hkaSkeleton {
     uint64_t m_bones_m_data;
     uint32_t m_bones_m_size;
     uint32_t m_bones_m_capacityAndFlags;
-    void* m_referencePose_m_data;
+    hkQsTransformf* m_referencePose_m_data;
     uint64_t unk40;
     void* m_referenceFloats_m_data;
     uint64_t unk50;

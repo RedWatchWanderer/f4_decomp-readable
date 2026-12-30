@@ -192,9 +192,10 @@ BSXAudio2GameSound::BSXAudio2GameSound(const BSResource::ID& arFile)
 namespace ns_BSXAudio2GameSound_TestAsyncOpenReady {
 bool BSXAudio2DataSrc_DoTestAsyncOpenReady(void* format);
 
+class BSAudioDataSrcBase;
 struct BSXAudio2GameSound {
     char unk00[0x68];
-    void* spSource;  // 68
+    BSAudioDataSrcBase* spSource;  // 68
 };
 
 // src: reasoned; true when the voice has a format and BSXAudio2DataSrc_DoTestAsyncOpenReady accepts it. Name unknown.
@@ -306,6 +307,8 @@ template <class T> struct SmartPtr {
     }
 };
 
+class IXAudio2SourceVoice;
+class BSXAudio2StreamState;
 class BSXAudio2GameSound {
 public:
     virtual void OutputModelChangedImpl();
@@ -334,8 +337,8 @@ public:
     X3DAUDIO_DSP_SETTINGS DSPSettings;
     X3DAUDIO_EMITTER Emitter;
     X3DAUDIO_CONE Cone;
-    void* pSourceVoice;
-    void* spStreamState;
+    IXAudio2SourceVoice* pSourceVoice;
+    BSXAudio2StreamState* spStreamState;
     uint64_t uiLastPositionUpdate;
     int32_t iNetSamplesAtStart;
     int32_t iSeekSampleOffset;
@@ -508,11 +511,13 @@ namespace ns_BSXAudio2GameSound_Seek {
 unsigned int BSXAudio2DataSrc_MillisecondsToSamples(void* format);
 void BSXAudio2GameSound_SeekInSamples(void* voice, unsigned int value);
 
+class BSAudioDataSrcBase;
+class IXAudio2SourceVoice;
 struct BSXAudio2GameSound {
     char unk000[0x68];
-    void* spSource;      // 68
+    BSAudioDataSrcBase* spSource;      // 68
     char unk070[0x1b0];
-    void* pSourceVoice;      // 220
+    IXAudio2SourceVoice* pSourceVoice;      // 220
 };
 
 // src: reasoned; with a source, BSXAudio2GameSound_SeekInSamples with BSXAudio2DataSrc_MillisecondsToSamples of the format. Name unknown.
@@ -881,11 +886,13 @@ namespace ns_BSXAudio2GameSound_GetCurrentPlaybackPosition {
 unsigned int BSXAudio2GameSound_GetCurrentPlaybackSamples(void* voice);
 unsigned int BSXAudio2DataSrc_SamplesToMilliseconds(void* format, unsigned int samples);
 
+class BSAudioDataSrcBase;
+class IXAudio2SourceVoice;
 struct BSXAudio2GameSound {
     char unk000[0x68];
-    void* spSource;      // 68
+    BSAudioDataSrcBase* spSource;      // 68
     char unk070[0x1b0];
-    void* pSourceVoice;      // 220
+    IXAudio2SourceVoice* pSourceVoice;      // 220
 };
 
 // src: reasoned; BSXAudio2GameSound_GetCurrentPlaybackSamples's value converted through the format (BSXAudio2DataSrc_SamplesToMilliseconds), or 0 without a source. Name unknown.
@@ -1074,13 +1081,14 @@ namespace ns_BSXAudio2GameSound_PlayImpl {
 struct BSXAudio2GameSound;
 struct BSXAudio2StreamState;
 
+class IXAudio2SourceVoice;
 struct BSXAudio2GameSound
 {
     uint8_t pad0[0x94];
     int uiSoundTypeFlags;
     unsigned int uiStateFlags;
     uint8_t pad9c[0x184];
-    void* pSourceVoice;
+    IXAudio2SourceVoice* pSourceVoice;
     BSXAudio2StreamState* spStreamState;
     uint8_t pad230[0x14];
     unsigned short usPacketsInQueue;
@@ -1729,6 +1737,7 @@ struct BSISoundOutputModel {
     virtual float DoGetReverbSendLevel();
 };
 
+class IXAudio2SourceVoice;
 struct BSXAudio2GameSound {
     uint64_t unk00;
     SubObject MonitorsA;
@@ -1743,7 +1752,7 @@ struct BSXAudio2GameSound {
     uint8_t unk0c1[0xa3];
     float DSPSettings_ReverbLevel;
     uint8_t unk168[0xb8];
-    void* pSourceVoice;
+    IXAudio2SourceVoice* pSourceVoice;
 };
 
 extern float real_3f800000;
@@ -3455,6 +3464,7 @@ unsigned int BSXAudio2DataSrc::QSourceChannels() {
 
 // @f4 0x141b00480
 namespace ns_BSXAudio2GameSound_QSrc {
+class BSAudioDataSrcBase;
 struct BSXAudio2GameSound {
     uint64_t unk00;
     uint64_t unk08;
@@ -3469,7 +3479,7 @@ struct BSXAudio2GameSound {
     uint64_t unk50;
     uint64_t QueuedMessages_pHead;
     uint64_t QueuedMessages_pTail;
-    void* spSource;
+    BSAudioDataSrcBase* spSource;
     void* QSrc();
 };
 
@@ -3480,6 +3490,7 @@ void* BSXAudio2GameSound::QSrc() {
 
 // @f4 0x141b00490
 namespace ns_BSXAudio2GameSound_QSrc_2 {
+class BSAudioDataSrcBase;
 struct BSXAudio2GameSound {
     uint64_t unk00;
     uint64_t unk08;
@@ -3494,7 +3505,7 @@ struct BSXAudio2GameSound {
     uint64_t unk50;
     uint64_t QueuedMessages_pHead;
     uint64_t QueuedMessages_pTail;
-    void* spSource;
+    BSAudioDataSrcBase* spSource;
     void* QSrc();
 };
 

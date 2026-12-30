@@ -773,11 +773,12 @@ void BSFaceGenBaseMorphExtraData_dtor(BSFaceGenBaseMorphExtraData* apThis)
 
 // @f4 0x1406845b0
 namespace ns_BSFaceGenBaseMorphExtraData_AccessBaseVerts {
+class NiPoint3;
 struct BSFaceGenBaseMorphExtraData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_kName;
-    void* pBaseVerts;
+    NiPoint3* pBaseVerts;
     void* AccessBaseVerts();
 };
 
@@ -794,9 +795,10 @@ extern "C" void CompactingStore_Accessor_ctor(void* self);
 extern "C" void CompactingStore_Accessor_dtor(void* self);
 extern "C" void BSGraphics_Utility_ConvertHALFToNiPoint3Stream(void* self, void* a, uint32_t b, uint32_t c);
 
+class NiPoint3;
 struct BSFaceGenBaseMorphExtraData {
     uint8_t unk00[0x18];
-    void* pBaseVerts;
+    NiPoint3* pBaseVerts;
     uint8_t unk20[4];
     uint32_t iVertsModelCount;
 };

@@ -1622,6 +1622,7 @@ float BSParticleShaderCubeEmitter_QDensity(const void* self)
 
 // @f4 0x1403909a0
 namespace ns_BSEffectShaderProperty_QEnvCubeEmitter {
+class BSParticleShaderCubeEmitter;
 struct BSEffectShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
@@ -1637,7 +1638,7 @@ struct BSEffectShaderProperty {
     uint64_t pMaterial;
     uint64_t unk60;
     uint64_t unk68;
-    void* pEnvCubeEmitter;
+    BSParticleShaderCubeEmitter* pEnvCubeEmitter;
     void* QEnvCubeEmitter();
 };
 
@@ -1737,6 +1738,7 @@ void BGSShaderParticleGeometryData_SetData_float_Table::BGSShaderParticleGeometr
 
 // @f4 0x140390a80
 namespace ns_BSEffectShaderProperty_SetEnvCubeEmitter {
+class BSParticleShaderCubeEmitter;
 struct BSEffectShaderProperty {
     uint64_t unk00;
     uint64_t unk08;

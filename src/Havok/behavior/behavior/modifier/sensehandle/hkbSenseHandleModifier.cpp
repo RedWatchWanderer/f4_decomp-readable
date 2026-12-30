@@ -82,13 +82,14 @@ struct hkbSenseHandleModifier
     int m_rangeIndexForEventToSendNextUpdate;
 };
 
+class hkbEventQueue;
 struct hkbContext
 {
     hkbCharacter* m_character;
-    void* m_rootBehavior;
+    hkbBehaviorGraph* m_rootBehavior;
     hkbBehaviorGraph* m_behavior;
     uint8_t pad18[0x8];
-    void* m_eventQueue;
+    hkbEventQueue* m_eventQueue;
 };
 
 struct hkbBehaviorGraph
@@ -100,9 +101,9 @@ struct hkbBehaviorGraph
 struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m_behaviorGraph_m_pntr;
+    hkbBehaviorGraph* m_behaviorGraph_m_pntr;
     uint8_t pad88[0x30];
-    void* m_eventQueue;
+    hkbEventQueue* m_eventQueue;
 };
 
 struct hkbSymbolIdMap

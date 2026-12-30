@@ -695,9 +695,10 @@ void BGSProcedureFlightGrabExecState::RecycleChildren()
 namespace ns_BGSProcedureFlightGrabExecState_CleanUp {
 extern "C" void Actor_StartFlight(void* self, int mode);
 
+class PathingRequest;
 struct BGSProcedureFlightGrabExecState {
     uint8_t unk00[0x10];
-    void* spPathRequest;
+    PathingRequest* spPathRequest;
     uint8_t bInitInFlight;
     uint8_t bGrabStarted;
 };

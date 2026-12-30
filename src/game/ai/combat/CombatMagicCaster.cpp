@@ -328,9 +328,10 @@ struct HandleReference {
     volatile long referenceState;
 };
 
+class TESFileArray;
 struct Actor {
     void* dispatch;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     void* baseObject;
@@ -360,8 +361,8 @@ struct CombatMagicItemData {
     void* result;
     Weapon* pMagic;
     CombatController* pCombatController;
-    void* spAttacker;
-    void* spTarget;
+    Actor* spAttacker;
+    Actor* spTarget;
     ContextGate* pBestEffect;
     void* effect;
     CombatMagicEffectData* pBestEffectData;
@@ -1547,6 +1548,7 @@ struct Object3;
 struct Object4;
 struct Object5;
 
+class CombatInventoryItemMagic;
 struct CombatMagicCaster
 {
     virtual void vf0();
@@ -1561,7 +1563,7 @@ struct CombatMagicCaster
     virtual void CalcMagicHoldTime();
     virtual Object2* GetMagicTarget(void*, void*);
     uint8_t pad8[0x8];
-    void* spMagicItem; // +0x10
+    CombatInventoryItemMagic* spMagicItem; // +0x10
 };
 
 struct Object2
@@ -1797,12 +1799,13 @@ struct CombatMagicCasterOffensive
     float CastTimer_fTargetTime;
 };
 
+class Actor;
 struct CombatController
 {
     uint8_t pad0[0x68];
     int hAttacker;
     uint8_t pad6c[0x10c];
-    void* spCachedAttacker;
+    Actor* spCachedAttacker;
 };
 
 struct Object5
@@ -2853,14 +2856,16 @@ extern "C" void CombatBlackboard_Set_AITimer(void* self, void* a, void* b);
 extern "C" float AITimer_fTimer;
 extern "C" char MagicRestoreRestrictionTimerKey;
 
+class CombatBlackboard;
 struct CombatController {
     uint8_t unk00[0x58];
-    void* pCombatBlackboard;
+    CombatBlackboard* pCombatBlackboard;
 };
 
+class EffectItem;
 struct CombatInventoryItemMagic {
     uint8_t unk00[0x38];
-    void* pEffect;
+    EffectItem* pEffect;
 };
 
 extern "C" void CombatMagicCasterRestore_Unequip(CombatController* self, CombatInventoryItemMagic* arg)
@@ -2905,14 +2910,17 @@ void AITimeStamp_SaveGame(void* value, BGSSaveFormBuffer* buffer);         // sa
 void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, void* form, int unk);  // writes a form reference
 
 // src: RTTI (.?AVCombatMagicCasterRestore@@, a CombatMagicCaster); fields from this function
+class CombatInventoryItemMagic;
+class MagicItem;
+class ActorValueInfo;
 struct CombatMagicCasterRestore {
     void* vtable;
     void* unk08;
-    void* spMagicItem;         // 10
-    void* pMagic;
+    CombatInventoryItemMagic* spMagicItem;         // 10
+    MagicItem* pMagic;
     uint32_t fCastStartTimeStamp;      // 20
     float fTotalMagnitude;         // 24
-    void* pActorValue;         // 28
+    ActorValueInfo* pActorValue;         // 28
 };
 
 void CombatObjectT_SaveGame_CombatFormObject(CombatMagicCasterRestore* caster, BGSSaveFormBuffer* buffer);  // CombatObject's save
@@ -2974,6 +2982,7 @@ void BGSLoadGameBuffer_LoadDataEndian(CasterRestoreLoadBuffer* buffer, void* dat
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);                                                                 // TESForm::GetFormByID (modding-community name)
 
 // src: RTTI (.?AVCombatMagicCasterRestore@@, a CombatMagicCaster); fields from this function
+class MagicItem;
 struct CombatMagicCasterRestore {
     uint8_t unk00[0x10];
     CasterRestorePointer spMagicItem;   // 10
@@ -3020,6 +3029,7 @@ uint32_t CombatMagicCasterRestore_GetObjectType() {
 namespace ns_CombatMagicCasterSummon_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
+class CombatInventoryItemMagic;
 struct CombatMagicCasterSummon
 {
     uint8_t pad0[0x10];
@@ -3093,6 +3103,7 @@ uint32_t CombatMagicCasterSummon_GetObjectType() {
 namespace ns_CombatMagicCasterStagger_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
+class CombatInventoryItemMagic;
 struct CombatMagicCasterStagger
 {
     uint8_t pad0[0x10];
@@ -3341,6 +3352,7 @@ extern float fCombatMagicStaggerRestrictTimeMax_uValue_str;
 extern float AITimer_fTimer;
 extern char MagicStaggerRestrictionTimerKey;
 
+class CombatBlackboard;
 struct CombatController {
     uint64_t unk00;
     uint64_t unk08;
@@ -3353,7 +3365,7 @@ struct CombatController {
     uint64_t pCombatGroup;
     uint64_t pCombatState;
     uint64_t pCombatInventory;
-    void* pCombatBlackboard;
+    CombatBlackboard* pCombatBlackboard;
 };
 
 // The stagger reaction of a combat magic caster.  src: RTTI
@@ -3629,6 +3641,7 @@ uint32_t CombatMagicCasterDisarm_GetObjectType()
 namespace ns_CombatMagicCasterCloak_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
+class CombatInventoryItemMagic;
 struct CombatMagicCasterCloak
 {
     uint8_t pad0[0x10];
@@ -3983,6 +3996,7 @@ uint32_t CombatMagicCasterLight_GetObjectType() {
 namespace ns_CombatMagicCasterInvisibility_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
+class CombatInventoryItemMagic;
 struct CombatMagicCasterInvisibility
 {
     uint8_t pad0[0x10];
@@ -4048,6 +4062,7 @@ uint32_t CombatMagicCasterInvisibility_GetObjectType() {
 namespace ns_CombatMagicCasterChameleon_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
+class CombatInventoryItemMagic;
 struct CombatMagicCasterChameleon
 {
     uint8_t pad0[0x10];
@@ -4113,6 +4128,7 @@ uint32_t CombatMagicCasterChameleon_GetObjectType() {
 namespace ns_CombatMagicCasterBoundItem_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
+class CombatInventoryItemMagic;
 struct CombatMagicCasterBoundItem
 {
     uint8_t pad0[0x10];
@@ -4458,6 +4474,7 @@ uint32_t CombatMagicCasterBoundItem_GetObjectType() {
 namespace ns_CombatMagicCasterArmor_GetCategory {
 extern float fCombatMagicTacticalDuration_uValue_str;
 
+class CombatInventoryItemMagic;
 struct CombatMagicCasterArmor
 {
     uint8_t pad0[0x10];
@@ -4967,6 +4984,8 @@ struct CombatMagicCasterReanimate;
 struct CombatInventoryItemMagic;
 struct Object3;
 
+class MagicItem;
+class CombatProjectileAimController;
 struct CombatMagicCasterReanimate
 {
     void* m0; // +0x0
@@ -4974,7 +4993,7 @@ struct CombatMagicCasterReanimate
     uint8_t padc[0x4];
     Object3* spMagicItem; // +0x10
     void* pMagic; // +0x18
-    void* spAimController; // +0x20
+    CombatProjectileAimController* spAimController; // +0x20
     int hTarget; // +0x28
 };
 

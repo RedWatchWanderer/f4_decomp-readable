@@ -1241,12 +1241,14 @@ struct BGSLoadFormBuffer
     BGSLoadFormData owner;
 };
 
+class TESGlobal;
+class LEVELED_OBJECT;
 struct TESLeveledList
 {
     void* operations;
-    void* pChanceGlobal;
+    TESGlobal* pChanceGlobal;
     void* pKeywordChanceA;
-    void* pLeveledListA;
+    LEVELED_OBJECT* pLeveledListA;
     void* pScriptAddedListA;
     uint8_t ucScriptListCount;
     void LoadGame(BGSLoadFormBuffer* stream);

@@ -545,9 +545,10 @@ struct BufferInfo
     int type;             // +0x18
 };
 
+class hclClothInstance;
 struct hclInstantiationInput
 {
-    void* m_clothInstance;  // +0
+    hclClothInstance* m_clothInstance;  // +0
 };
 
 struct InputMiddle
@@ -681,9 +682,10 @@ public:
     };
 };
 
+class hclClothInstance;
 struct hclInstantiationInput
 {
-    void* data;
+    hclClothInstance* data;
 };
 
 struct hclInstantiationUtil

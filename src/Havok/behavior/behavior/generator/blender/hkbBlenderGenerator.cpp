@@ -1182,10 +1182,11 @@ public:
 
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 
+class hkbVariableBindingSet;
 struct hkbBoneWeightArray {
     void* unk00;
     void* unk08;
-    void* m_variableBindingSet;
+    hkbVariableBindingSet* m_variableBindingSet;
     void* m_cachedBindables_m_data;
     void* unk20;
     void* unk28;

@@ -3664,9 +3664,10 @@ struct ObjectArray
     uint32_t unk14;
 };
 
+class CombatController;
 struct CombatInventory
 {
-    void* pCombatController;
+    CombatController* pCombatController;
     ObjectArray arrays[4];
 
     NiRefObject* CombatInventory_GetItem_CombatInventoryItem(int32_t type, uint32_t index);
@@ -3686,9 +3687,10 @@ void BSReadWriteLock_LockForRead(void* lock);
 void BSReadWriteLock_UnlockRead(void* lock);
 bool BaseExtraList_HasExtra(void* object, uint8_t key);
 
+class BSExtraData;
 struct ExtraDataList {
     uint8_t unk00[8];
-    void* ExtraData_pHead;
+    BSExtraData* ExtraData_pHead;
     uint8_t unk10[0x10];
     uint8_t lock[8];
     bool HasDismembermentExtra();

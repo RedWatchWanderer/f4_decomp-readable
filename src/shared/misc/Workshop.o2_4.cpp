@@ -1283,10 +1283,11 @@ bool IsWorkshopItem(const TESObjectREFR& arRefr) {
 namespace ns_Workshop_IsInventoryItem {
 extern "C" bool TESContainer_ContainerCanHoldForm(void* self);
 
+class TESBoundObject;
 struct TESObjectREFR {
     void** vtable;
     uint8_t unk08[0xd8];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 extern "C" bool Workshop_IsInventoryItem(TESObjectREFR* self)
@@ -1603,11 +1604,12 @@ extern "C" void* TESObjectREFR_GetOriginalObjectReference(void* p);
 extern "C" void Workshop_AdjustScrapComponentCount_TESBoundObject(void* x, void* a2, uint32_t a3);
 
 // The effect.  src: reasoned name
+class TESBoundObject;
 struct TESObjectREFR {
     uint8_t m_pad000[0x1a];
     uint8_t cFormType;     // +0x1a
     uint8_t m_pad01b[0xc5];
-    void* data_pObjectReference;      // +0xe0
+    TESBoundObject* data_pObjectReference;      // +0xe0
 };
 
 // Resolves the effect and forwards the arguments.  src: reasoned name
@@ -1747,10 +1749,11 @@ extern float real_7f7fffff;
 
 void TES_ForEachLoadedCell_lambda_1b331e43(void* manager, Outer* functor, int flags);
 
+class TESObjectCELL;
 struct TESObjectREFR
 {
     char pad[0xb8];
-    void* pParentCell;       // 0xb8
+    TESObjectCELL* pParentCell;       // 0xb8
     char padc0[0x10];
     NiPoint3A data_Location; // 0xd0
     void* Workshop_FindNearestValidWorkshop();
@@ -8512,10 +8515,11 @@ struct BGSKeyword;
 struct TESObjectCELL;
 struct ActorValueSink;
 
+class TESFileArray;
 struct TESBoundObject
 {
     const void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -10131,10 +10135,11 @@ extern Player* pPlayer_2;
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern void* Workshop_WorkshopItemKeyword_pForm;
 
+class ExtraDataList;
 struct Actor
 {
     char pad00[0x100];
-    void* spExtraList;            // 0x100
+    ExtraDataList* spExtraList;            // 0x100
 
     void Workshop_HighlightAssignedReferences();
 };
@@ -11152,6 +11157,7 @@ extern "C" void* TESObjectREFR_GetOriginalObjectReference(const void* self);
 extern "C" void TESObjectREFR_SetMarkerUsed(void* self, uint32_t index, void* a, uint8_t b, uint8_t c);
 extern "C" void* pPlayer_2;
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint8_t unk00[0x1a];
     uint8_t cFormType;
@@ -11384,10 +11390,11 @@ struct Object
     virtual void* vf170(void*);
 };
 
+class TESBoundObject;
 struct TESObjectREFR
 {
     uint8_t pad0[0xe0];
-    void* data_pObjectReference; // +0xe0
+    TESBoundObject* data_pObjectReference; // +0xe0
     void Workshop_CreateSharedWorkshopContainer();
 };
 

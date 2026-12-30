@@ -111,13 +111,16 @@ bool CollisionNode::NiOBBLeaf_TestCollision(CollisionNode* other, unsigned char*
 // @f4 0x141c05ca0
 namespace ns_NiOBBLeaf_FindCollisions {
 struct Transform;
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
 struct NiAVObject {
     void* field00;
     void* field08;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* field30;
     void* field38;
     void* field40;

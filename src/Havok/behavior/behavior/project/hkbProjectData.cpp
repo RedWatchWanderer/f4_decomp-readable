@@ -133,7 +133,7 @@ struct hkbProjectData
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m_stringData; // +0x20
+    hkbProjectStringData* m_stringData; // +0x20
 };
 
 extern unsigned char hkBaseObject_vftable[];

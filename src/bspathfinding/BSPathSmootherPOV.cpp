@@ -38,19 +38,23 @@
 namespace ns_BSPathSmootherPOVSearch_ctor {
 struct BSPathSmootherPOVSearch;
 
+class BSNavmesh;
+class ScrapHeap;
+class BSPathSmootherPOV;
+class IPathSmootherTracker;
 struct BSPathSmootherPOVSearch
 {
     void* m0; // +0x0
     uint8_t pad8[0x1a8];
     void* rRequest; // +0x1b0
-    void* StartTriLocation_pNavMesh; // +0x1b8
+    BSNavmesh* StartTriLocation_pNavMesh; // +0x1b8
     unsigned short StartTriLocation_usTriangle; // +0x1c0
     uint8_t pad1c2[0x6];
     float StartTriLocation_Location_x; // +0x1c8
     float StartTriLocation_Location_y; // +0x1cc
     float StartTriLocation_Location_z; // +0x1d0
     uint8_t pad1d4[0x4];
-    void* GoalTriLocation_pNavMesh; // +0x1d8
+    BSNavmesh* GoalTriLocation_pNavMesh; // +0x1d8
     unsigned short GoalTriLocation_usTriangle; // +0x1e0
     uint8_t pad1e2[0x6];
     float GoalTriLocation_Location_x; // +0x1e8
@@ -63,45 +67,45 @@ struct BSPathSmootherPOVSearch
     void* rTriangles; // +0x210
     void* rEdges; // +0x218
     void* rBadNodes; // +0x220
-    void* LeftPOVs_pScrapHeap; // +0x228
+    ScrapHeap* LeftPOVs_pScrapHeap; // +0x228
     void* LeftPOVs_pBuffer; // +0x230
     int LeftPOVs_uiAllocSize; // +0x238
     uint8_t pad23c[0x4];
     unsigned char m240; // +0x240
     uint8_t pad241[0x7];
-    void* RightPOVs_pScrapHeap; // +0x248
+    ScrapHeap* RightPOVs_pScrapHeap; // +0x248
     void* RightPOVs_pBuffer; // +0x250
     int RightPOVs_uiAllocSize; // +0x258
     uint8_t pad25c[0x4];
     unsigned char m260; // +0x260
     uint8_t pad261[0x7];
-    void* AvoidNodePOVs_pScrapHeap; // +0x268
+    ScrapHeap* AvoidNodePOVs_pScrapHeap; // +0x268
     void* AvoidNodePOVs_pBuffer; // +0x270
     int AvoidNodePOVs_uiAllocSize; // +0x278
     uint8_t pad27c[0x4];
     unsigned char m280; // +0x280
     uint8_t pad281[0x7];
-    void* StartEdgeHelperPOVs_pScrapHeap; // +0x288
+    ScrapHeap* StartEdgeHelperPOVs_pScrapHeap; // +0x288
     void* StartEdgeHelperPOVs_pBuffer; // +0x290
     int StartEdgeHelperPOVs_uiAllocSize; // +0x298
     uint8_t pad29c[0x4];
     unsigned char m2a0; // +0x2a0
     uint8_t pad2a1[0x7];
-    void* GoalEdgeHelperPOVs_pScrapHeap; // +0x2a8
+    ScrapHeap* GoalEdgeHelperPOVs_pScrapHeap; // +0x2a8
     void* GoalEdgeHelperPOVs_pBuffer; // +0x2b0
     int GoalEdgeHelperPOVs_uiAllocSize; // +0x2b8
     uint8_t pad2bc[0x4];
     unsigned char m2c0; // +0x2c0
     uint8_t pad2c1[0x7];
-    void* AvoidNodeHelpers_pScrapHeap; // +0x2c8
+    ScrapHeap* AvoidNodeHelpers_pScrapHeap; // +0x2c8
     void* AvoidNodeHelpers_pBuffer; // +0x2d0
     int AvoidNodeHelpers_uiAllocSize; // +0x2d8
     uint8_t pad2dc[0x4];
     unsigned char m2e0; // +0x2e0
     uint8_t pad2e1[0x7];
-    void* pStartPov; // +0x2e8
-    void* pGoalPov; // +0x2f0
-    void* pTracker; // +0x2f8
+    BSPathSmootherPOV* pStartPov; // +0x2e8
+    BSPathSmootherPOV* pGoalPov; // +0x2f0
+    IPathSmootherTracker* pTracker; // +0x2f8
 };
 
 extern float NiPoint3_ZERO;

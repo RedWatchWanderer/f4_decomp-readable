@@ -3062,6 +3062,7 @@ uint32_t BSEffectShaderProperty_SetBaseColor_NiColor(uint64_t self, uint64_t aBa
 
 // @f4 0x1401e0e40
 namespace ns_NiCullingProcess_SetCamera {
+class NiCamera;
 struct NiCullingProcess {
     uint64_t unk00;
     uint64_t unk08;

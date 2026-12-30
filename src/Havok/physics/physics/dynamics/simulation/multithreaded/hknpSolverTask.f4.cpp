@@ -292,10 +292,11 @@ public:
     hknpThreadSafetyCheck m_threadSafetyCheck;
 };
 
+class hkBlockStreamAllocator;
 struct hkThreadLocalBlockStreamAllocator
 {
     void* m_data;
-    void* m_blockStreamAllocator;
+    hkBlockStreamAllocator* m_blockStreamAllocator;
 };
 
 class hknpCsAbstractJacGrid
@@ -332,13 +333,14 @@ struct hknpSolverSchedulerTask
 
 class hkIntSpaceUtil;
 class hknpMotionProperties;
+class hknpBodyQuality;
 class hknpSolverStepInfo
 {
 public:
     __forceinline void* operator new(size_t numBytes) { return hkMemoryRouter::getInstance().heap().blockAlloc(int(numBytes)); }
 
-    void* m_tempAllocator;
-    void* m_heapAllocator;
+    hkBlockStreamAllocator* m_tempAllocator;
+    hkBlockStreamAllocator* m_heapAllocator;
     hknpSimulationContext* m_simulationContext;
     hknpSolverData* m_solverData;
     hkBool m_ready;

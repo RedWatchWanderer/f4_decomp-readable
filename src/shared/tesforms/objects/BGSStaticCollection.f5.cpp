@@ -735,7 +735,7 @@ public:
     NiAVObject* m_pParent;              // 10
     NiTimeController* m_spControllers_m_pObject;
     NiExtraDataContainer* pExtra;
-    void* m_pkParent;
+    NiNode* m_pkParent;
     NiTransform m_kLocal;               // 30
     NiTransform m_kWorld;               // 70
     NiTransform m_kPreviousWorld;       // b0

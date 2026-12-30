@@ -95,9 +95,10 @@ struct ChildrenInfo {
     ChildInfoArray* m_childInfos;
 };
 
+class hkbGenerator;
 struct hkbDockingGenerator {
     uint8_t pad00[0xb8];
-    void* m_child;
+    hkbGenerator* m_child;
 
     void getChildren(int flags, ChildrenInfo& childrenInfo);
 };

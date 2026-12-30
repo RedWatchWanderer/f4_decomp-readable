@@ -86,6 +86,7 @@ namespace ns_BSVirtualPathingNode_ctor_BSNavmeshInfo {
 extern "C" void BSPathingLocation_ctor(void* self);
 extern "C" void BSPathingLocation_SetNavMeshInfo(void* self, void* src);
 
+class MovementMessage;
 struct BSVirtualPathingNode {
     uint32_t Location_Location_x;
     uint32_t Location_Location_y;
@@ -93,7 +94,7 @@ struct BSVirtualPathingNode {
     uint8_t unk0c[0x1f];
     uint8_t Location_uiClientData;
     uint8_t unk2c[0x4];
-    void* spActionAtNode;
+    MovementMessage* spActionAtNode;
 };
 
 extern "C" BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSNavmeshInfo(BSVirtualPathingNode* self, void* src)
@@ -192,12 +193,13 @@ struct NiPoint3
     }
 };
 
+class BSPathingCell;
 struct BSVirtualPathingNode
 {
     NiPoint3 Location;
     Door* Location_pNavMesh;
     void* Location_pNavMeshes;
-    void* Location_spCell;
+    BSPathingCell* Location_spCell;
     uint16_t Location_usTriangle;
     uint8_t Location_uiFlags;
     uint8_t Location_uiClientData;
@@ -251,12 +253,13 @@ struct NiPoint3 {
 };
 
 // An entry that keeps a position, a state code and an optional link.  src: reasoned name
+class MovementMessage;
 struct BSVirtualPathingNode {
     NiPoint3 Location;          // +0x00
     char pad0c[0x2b - 0x0c];
     volatile uint8_t state; // +0x2b
     char pad2c[0x30 - 0x2c];
-    void* spActionAtNode;             // +0x30
+    MovementMessage* spActionAtNode;             // +0x30
 };
 
 extern "C" void BSPathingLocation_ctor(BSVirtualPathingNode* self);

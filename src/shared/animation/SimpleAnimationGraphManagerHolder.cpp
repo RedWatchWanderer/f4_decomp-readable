@@ -102,10 +102,11 @@ void SimpleAnimationGraphManagerHolder_dtor(SimpleAnimationGraphManagerHolder* a
 namespace ns_SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask {
 // SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask: whether the pointer at +0x10 is set.
 // src: reasoned (name unknown)
+class SimpleAnimationGraphManagerLoadingTask;
 struct SimpleAnimationGraphManagerHolder {
     uint64_t unk00;  // 00
     uint64_t spAnimationGraphManager;  // 08
-    void*    spLoadingTask;  // 10
+    SimpleAnimationGraphManagerLoadingTask*    spLoadingTask;  // 10
 
     bool SimpleAnimationGraphManagerHolder_HasAnimationLoadingTask();
 };

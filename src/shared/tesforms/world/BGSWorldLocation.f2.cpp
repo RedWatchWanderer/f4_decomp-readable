@@ -11,12 +11,13 @@ namespace ns_BGSWorldLocation_GetDistance {
 extern "C" float real_7f7fffff;
 
 // The positioned point.  src: reasoned name
+class TESForm;
 struct BGSWorldLocation {
     float Point_x;            // +0x00
     float Point_y;            // +0x04
     float Point_z;            // +0x08
     uint8_t m_pad00c[4];
-    void* pSpace;      // +0x10
+    TESForm* pSpace;      // +0x10
     float GetDistance(BGSWorldLocation* b);
 };
 

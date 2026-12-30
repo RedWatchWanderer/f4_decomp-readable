@@ -290,6 +290,7 @@ struct bhkPickData
     uint64_t padD8;
 };
 
+class hknpShape;
 struct hknpBody
 {
     uint64_t unk00;
@@ -301,7 +302,7 @@ struct hknpBody
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* m_shape;
+    hknpShape* m_shape;
 };
 
 extern float fGetMaterialPickHeightOffset_uValue_str;

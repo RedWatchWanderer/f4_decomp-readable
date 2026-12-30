@@ -80,6 +80,7 @@ uint8_t* InitializeFields0And8And10And18And20And28And30And64And38And40And48And50
 
 // @f4 0x14072a770
 namespace ns_ConditionCheckParams_ctor_TESForm {
+class TESObjectREFR;
 struct ConditionCheckParams {
     void* pActionRef;
     void* pTargetRef;

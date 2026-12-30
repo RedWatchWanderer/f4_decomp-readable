@@ -369,10 +369,11 @@ namespace ns_BSMultiBoundNode_ctor_NiNode {
 extern "C" void BSNiNode_ctor_NiNode(void* self, void* param, uint8_t flag);
 extern "C" void* BSMultiBoundNode_vftable;
 
+class BSMultiBound;
 struct BSMultiBoundNode {
     void* vtable;
     uint8_t unk08[0x138];
-    void* spMultiBound;
+    BSMultiBound* spMultiBound;
     void* unk148;
 };
 

@@ -6042,9 +6042,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6105,9 +6106,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6168,9 +6170,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6231,9 +6234,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6294,9 +6298,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6357,9 +6362,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6420,9 +6426,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6483,9 +6490,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6546,9 +6554,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6609,9 +6618,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6672,9 +6682,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6735,9 +6746,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6798,9 +6810,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6861,9 +6874,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6924,9 +6938,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -6987,9 +7002,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7050,9 +7066,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7113,9 +7130,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7176,9 +7194,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7239,9 +7258,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7302,9 +7322,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7365,9 +7386,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7428,9 +7450,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7491,9 +7514,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7554,9 +7578,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7617,9 +7642,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7680,9 +7706,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7743,9 +7770,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7806,9 +7834,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7869,9 +7898,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7932,9 +7962,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -7995,9 +8026,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8058,9 +8090,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8121,9 +8154,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8184,9 +8218,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8247,9 +8282,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8310,9 +8346,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8373,9 +8410,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8436,9 +8474,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8499,9 +8538,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8562,9 +8602,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8625,9 +8666,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8688,9 +8730,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8751,9 +8794,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8814,9 +8858,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8877,9 +8922,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -8940,9 +8986,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9003,9 +9050,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9066,9 +9114,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9129,9 +9178,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9192,9 +9242,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9255,9 +9306,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9318,9 +9370,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9381,9 +9434,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9444,9 +9498,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9507,9 +9562,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9570,9 +9626,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9675,9 +9732,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };
@@ -9728,9 +9786,10 @@ struct BGSObjectInstance
 	char data[0x14];
 	BGSObjectInstance() { BGSObjectInstance_ctor_TESForm(this, 0, 0); }
 };
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
-	void* p;
+	BGSEquipSlot* p;
 	int i;
 	CombatInventoryItemSlot() : p(0), i(0) {}
 };

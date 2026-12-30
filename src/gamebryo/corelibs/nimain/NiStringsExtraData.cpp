@@ -61,6 +61,8 @@ namespace ns_NiStringsExtraData_LoadBinary {
 // Reference: saved FNV nistringsextradata.cpp nullable string-array load; stream ABI helper from task-0930; target uses x64 virtual stream Read and position accounting.
 struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual unsigned __int64 Read(void*,unsigned __int64);unsigned __int64 position;unsigned __int64 BinaryRead(void* p,unsigned __int64 bytes){unsigned __int64 read=Read(p,bytes);position+=read;return read;}};
 template<class T>inline void Load(NiBinaryStream* stream,T* value,unsigned int n){stream->BinaryRead(value,n*sizeof(T));}
+class NiSearchPath;
+class BSFixedString;
 struct NiStream {
 void* field0;
 void* field8;
@@ -160,7 +162,7 @@ void* field2f0;
 void* field2f8;
 void* field300;
 void* field308;
-void* m_pkSearchPath;
+NiSearchPath* m_pkSearchPath;
 void* field318;
 void* m_kObjects_m_pBase;
 void* field328;
@@ -174,7 +176,7 @@ void* m_kTopObjects_m_pBase;
 void* field368;
 void* field370;
 void* field378;
-void* m_kFixedStrings_m_pBase;
+BSFixedString* m_kFixedStrings_m_pBase;
 void* field388;
 void* field390;
 NiBinaryStream* m_pkIstr;void NiStream_LoadCString(void**);};

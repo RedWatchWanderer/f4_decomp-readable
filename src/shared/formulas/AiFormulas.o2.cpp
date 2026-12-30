@@ -474,9 +474,10 @@ struct TBO_InstanceData
     }
 };
 
+class TESForm;
 struct BGSObjectInstance
 {
-    void* pObject;
+    TESForm* pObject;
     TBO_InstanceData* spInstanceData;
 };
 

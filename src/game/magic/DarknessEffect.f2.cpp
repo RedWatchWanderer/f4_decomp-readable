@@ -162,11 +162,12 @@ public:
 };
 
 // src: RTTI (.?AVDarknessEffect@@, an ActiveEffect); fields from this function
+class ActorValueInfo;
 struct DarknessEffect {
     uint8_t unk00[0x58];
     MagicTarget* pTarget;   // 58
     uint8_t unk60[0x38];
-    void* pWhichActorValue;           // 98 (the value looked up)
+    ActorValueInfo* pWhichActorValue;           // 98 (the value looked up)
 };
 
 extern float real_3f800000;   // 1.0

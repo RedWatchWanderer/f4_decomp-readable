@@ -1242,6 +1242,7 @@ bool BGSImpactData_GetUseTextureSetDecalData(const Record* record)
 
 // @f4 0x1404ac6a0
 namespace ns_BGSImpactData_SetDecalTextureSet {
+class BGSTextureSet;
 struct BGSImpactData {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1267,6 +1268,7 @@ void BGSImpactData::SetDecalTextureSet(void* value) {
 
 // @f4 0x1404ac6b0
 namespace ns_BGSImpactData_SetExplosion {
+class BGSExplosion;
 struct BGSImpactData {
     char m_pad_0x0[0x88];
     void* pExplosion;
@@ -1278,6 +1280,7 @@ void BGSImpactData::SetExplosion(void* v) { pExplosion = v; }
 
 // @f4 0x1404ac6c0
 namespace ns_BGSImpactData_SetHazard {
+class BGSHazard;
 struct BGSImpactData {
     char m_pad_0x0[0x90];
     void* pHazard;
@@ -1289,6 +1292,7 @@ void BGSImpactData::SetHazard(void* v) { pHazard = v; }
 
 // @f4 0x1404ac6d0
 namespace ns_BGSImpactData_SetSecondaryDecalTextureSet {
+class BGSTextureSet;
 struct BGSImpactData {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1315,6 +1319,7 @@ void BGSImpactData::SetSecondaryDecalTextureSet(void* value) {
 
 // @f4 0x1404ac6e0
 namespace ns_BGSImpactData_SetSound1 {
+class BGSSoundDescriptorForm;
 struct BGSImpactData {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1342,6 +1347,7 @@ void BGSImpactData::SetSound1(void* value) {
 
 // @f4 0x1404ac6f0
 namespace ns_BGSImpactData_SetSound2 {
+class BGSSoundDescriptorForm;
 struct BGSImpactData {
     char m_pad_0x0[0x80];
     void* pSound2;

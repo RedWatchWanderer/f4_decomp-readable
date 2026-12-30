@@ -490,13 +490,14 @@ struct BaseSlotIndexFunctor
 
 ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_f155f76c_lambda_916b2bc9(const BGSEquipSlot* apSlot, SlotFlag& arFlag, BaseSlotIndexFunctor& arFunctor);
 
+class ActorValueInfo;
 class BGSEquipSlot
 {
 public:
     char pad00[0x20];
     EquipSlotArray ParentSlotA;
     unsigned int uiFlags;
-    void* pConditionActorValue;
+    ActorValueInfo* pConditionActorValue;
 
     unsigned int BGSEquipSlot_GetBaseSlotIndex(const BGSEquipSlot* apEquipSlot) const;
 
@@ -573,13 +574,14 @@ struct BaseSlotFunctor
 // recursive visit of one parent slot
 int BGSEquipSlot_ForEachBaseSlot_lambda_90a1e021_lambda_7dc701ee(BGSEquipSlot* apSlot, SlotFlag& arFlag, BaseSlotFunctor& arFunctor);
 
+class ActorValueInfo;
 class BGSEquipSlot
 {
 public:
     char pad00[0x20];
     EquipSlotArray parentSlots;
     unsigned int uiFlags;
-    void* pConditionActorValue;
+    ActorValueInfo* pConditionActorValue;
 
     BGSEquipSlot* BGSEquipSlot_GetBaseSlot(unsigned int auiSlotIndex);
 
@@ -634,10 +636,11 @@ struct NodeArray : BSTArrayHeapAllocator, BSTArrayBase
 struct LeafFilter {};
 int BGSEquipSlot_ForEachSlot_lambda_abe35598_lambda_53fb3933(BGSEquipSlot* node, const LeafFilter& filter, LeafCounter& counter);
 
+class TESFileArray;
 struct BGSEquipSlot
 {
     void* unk00;  // 00
-    void* SourceFiles;  // 08
+    TESFileArray* SourceFiles;  // 08
     void* unk10;  // 10
     void* unk18;  // 18
     NodeArray ParentSlotA;  // 20
@@ -1306,15 +1309,17 @@ struct SlotArray
     uint32_t unk14;
 };
 
+class TESFileArray;
+class ActorValueInfo;
 struct BGSEquipSlot
 {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     SlotArray ParentSlotA;
     uint32_t uiFlags;
-    void* pConditionActorValue;
+    ActorValueInfo* pConditionActorValue;
     ForEachResult ForEachBaseSlot(void const* apFunctor) const;
 };
 
@@ -1372,12 +1377,13 @@ struct SlotArray
     uint32_t unk14;
 };
 
+class ActorValueInfo;
 struct BGSEquipSlot
 {
     uint8_t pad00[0x20];
     SlotArray ParentSlotA;
     uint32_t uiFlags;
-    void* pConditionActorValue;
+    ActorValueInfo* pConditionActorValue;
     ForEachResult ForEachBaseSlot(void const* apFunctor) const;
 };
 

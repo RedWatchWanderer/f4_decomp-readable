@@ -505,9 +505,10 @@ class TESForm_ctor_ {
     uint16_t revision;
     uint8_t formType;
 };
+class TESConditionItem;
 struct TESCondition {
     TESCondition();
-    void *pHead;
+    TESConditionItem* pHead;
 };
 struct NodeArray {
     NodeArray() {

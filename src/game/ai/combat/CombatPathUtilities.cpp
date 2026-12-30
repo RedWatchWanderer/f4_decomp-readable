@@ -1870,8 +1870,9 @@ struct Wrapper {
     Inner* inner;
 };
 
+class BSPathingSolution;
 struct CombatPathingSolution {
-    void* spPath;
+    BSPathingSolution* spPath;
     float fPosition;
 };
 
@@ -2549,9 +2550,11 @@ extern "C" void CombatPathingGoalPolicyRetreat_LoadGame(void* self, void* reader
 namespace ns_CombatPathingGoalPolicyFollow_ctor_Actor {
 struct CombatPathingGoalPolicyFollow;
 
+class CombatNavmeshSearch;
+class BSPathingSolution;
 struct CombatPathingGoalPolicyFollow
 {
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     uint8_t pad8[0x20];
     unsigned char m28;
     uint8_t pad29[0x3];
@@ -2563,7 +2566,7 @@ struct CombatPathingGoalPolicyFollow
     unsigned char m48;
     uint8_t pad49[0x7];
     __int64 m50;
-    void* TargetPath_spPath;
+    BSPathingSolution* TargetPath_spPath;
     int TargetPath_fPosition;
 };
 
@@ -2671,12 +2674,13 @@ struct ObjectSlot {
 };
 
 // The holder: the current form id, a cached value and a managed slot.  src: reasoned name
+class BSPathingSolution;
 struct CombatPathingGoalPolicyFollow {
     char pad28[0x28];
     uint32_t hTarget;      // +0x28
     float fTargetAimHeading;          // +0x2c
     char pad30[0x58 - 0x30];
-    void* TargetPath_spPath;           // +0x58
+    BSPathingSolution* TargetPath_spPath;           // +0x58
     void Update();
 };
 
@@ -6173,9 +6177,11 @@ struct RefPtr {
 };
 
 // Three words passed by value.  src: reasoned name
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard {
-    void* pSearch;
-    void* pRequest;
+    CombatNavmeshSearch* pSearch;
+    CombatPathingRequest* pRequest;
     void* c;
 };
 

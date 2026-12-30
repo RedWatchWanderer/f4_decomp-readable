@@ -83,10 +83,11 @@ public:
 extern Object hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
+class hkBool;
 struct hkbEventsFromRangeModifierInternalState {
     const void* const* vtable;
     uint64_t unk08;
-    void* m_wasActiveInPreviousFrame_m_data;
+    hkBool* m_wasActiveInPreviousFrame_m_data;
     uint32_t m_wasActiveInPreviousFrame_m_size;
     int32_t m_wasActiveInPreviousFrame_m_capacityAndFlags;
 };

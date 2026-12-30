@@ -182,6 +182,7 @@ void hkpPointToPathConstraintData::setInBodySpace(const hkVector4f& pivotA, cons
 namespace ns_hkpPointToPathConstraintData_setPath {
 struct hkpPointToPathConstraintData;
 
+class hkpParametricCurve;
 struct hkpPointToPathConstraintData
 {
     uint8_t pad0[0x40];

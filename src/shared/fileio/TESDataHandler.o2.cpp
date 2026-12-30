@@ -1139,9 +1139,10 @@ extern "C" void NEW_REFR_DATA_HandlePre3D(NEW_REFR_DATA*, TESObjectREFR*)
 
 // @f4 0x140129220
 namespace ns_TESObjectREFR_HasInventoryChanges {
+class BGSInventoryList;
 struct TESObjectREFR {
     char m_pad_0x0[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
     bool HasInventoryChanges();
 };
 
@@ -1510,12 +1511,13 @@ bool BaseExtraList::IsExtraListEmpty()
 
 // @f4 0x1401297f0
 namespace ns_ExtraDataList_IsExtraListEmpty {
+class BSExtraData;
 struct ExtraDataList
 {
     bool ExtraDataList_IsExtraListEmpty() const;
 
     uint8_t unk00[0x8];
-    void* ExtraData_pHead; // 0x08
+    BSExtraData* ExtraData_pHead; // 0x08
 };
 
 // Compares the field with zero.
@@ -3186,9 +3188,10 @@ void* BSTScatterTableEntry_QValue_BGSRelationship(UnkObject* self) {
 
 // @f4 0x14012b290
 namespace ns_Actor_QVendorFaction {
+class TESFaction;
 struct Actor {
     char m_pad_0x0[0x330];
-    void* pVendorFaction;
+    TESFaction* pVendorFaction;
     void* QVendorFaction();
 };
 
@@ -3197,9 +3200,10 @@ void* Actor::QVendorFaction() { return pVendorFaction; }
 
 // @f4 0x14012b2a0
 namespace ns_TESQuest_QWaitingOnPromote {
+class QueuedPromoteQuestTask;
 struct TESQuest {
     char m_pad_0x0[0x2d0];
-    void* spPromoteTask;
+    QueuedPromoteQuestTask* spPromoteTask;
     bool QWaitingOnPromote();
 };
 

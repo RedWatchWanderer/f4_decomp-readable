@@ -763,14 +763,16 @@ namespace ns_BGSRelationship_GetChildAssociationLabel {
 extern "C" int TESActorBase_GetSex(void* self);
 extern "C" int BGSAssociationType_GetAssociationLabel(void* self, int a, int b);
 
+class TESNPC;
+class BGSAssociationType;
 struct BGSRelationship {
     uint64_t unk00;
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t pNPC1;
-    void* pNPC2;
-    void* pAssocType;
+    TESNPC* pNPC2;
+    BGSAssociationType* pAssocType;
 };
 
 extern "C" int BGSRelationship_GetChildAssociationLabel(BGSRelationship* self)

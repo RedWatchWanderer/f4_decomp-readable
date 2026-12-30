@@ -17,13 +17,15 @@ extern void hkbGeneratorPartitionInfo_ctor(void* self);
 extern const void* hkbGenerator_vftable[];
 extern const void* hkbReferencePoseGenerator_vftable[];
 
+class hkbGeneratorSyncInfo;
+class hkaSkeleton;
 struct hkbReferencePoseGenerator {
     const void* vtable;
     uint8_t pad08[0x48];
     uint8_t partitionInfo[0x28];
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     uint8_t pad80[8];
-    const void* m_skeleton;
+    const hkaSkeleton* m_skeleton;
 };
 
 hkbReferencePoseGenerator* hkbReferencePoseGenerator_ctor(hkbReferencePoseGenerator* self)
@@ -42,13 +44,15 @@ hkbReferencePoseGenerator* hkbReferencePoseGenerator_ctor(hkbReferencePoseGenera
 namespace ns_hkbReferencePoseGenerator_ctor_hkaSkeleton {
 struct hkbReferencePoseGenerator;
 
+class hkbGeneratorSyncInfo;
+class hkaSkeleton;
 struct hkbReferencePoseGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
     unsigned char m50; // +0x50
     uint8_t pad51[0x27];
-    void* m_syncInfo; // +0x78
+    hkbGeneratorSyncInfo* m_syncInfo; // +0x78
     uint8_t pad80[0x8];
     void* m_skeleton; // +0x88
 };
@@ -75,13 +79,15 @@ namespace ns_hkbReferencePoseGenerator_ctor_2 {
 struct hkbReferencePoseGenerator;
 struct Object2;
 
+class hkbGeneratorSyncInfo;
+class hkaSkeleton;
 struct hkbReferencePoseGenerator
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
     unsigned char m50; // +0x50
     uint8_t pad51[0x27];
-    void* m_syncInfo; // +0x78
+    hkbGeneratorSyncInfo* m_syncInfo; // +0x78
     uint8_t pad80[0x8];
     void* m_skeleton; // +0x88
 };

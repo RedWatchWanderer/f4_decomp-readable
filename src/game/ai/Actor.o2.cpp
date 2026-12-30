@@ -166,6 +166,7 @@ void BGSInventoryList_SetCachedWeightDirty(void* object);
 void* InterfaceStrings_QConsole();
 
 // The object being reset: two timers at +0x47c/+0x480.
+class BGSInventoryList;
 struct Actor {
     Source* BSTSingletonImplicit_ActorValue_QInstance();
     void ActorUtils_CalculateDamageTypeResistances();
@@ -174,7 +175,7 @@ struct Actor {
     void Actor_ResetCachedValuesForPerk();
 
     char pad00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
     char pad100[0x110 - 0x100];
     Holder holder;
     char pad118[0x338 - 0x118];
@@ -244,6 +245,7 @@ void Perks_DoRemovePerk(void* manager, Actor* object, void* arg, uint8_t flag);
 void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(uint32_t* handle, Actor* object);
 void BSTEventSource_PerkValueEvents_PerkValueChangedEvent_Notify(void* queue, void* item);
 
+class Perks;
 struct Actor
 {
     uint8_t unk00[0x28];
@@ -251,7 +253,7 @@ struct Actor
     uint8_t unk2c[0x1c8 - 0x2c];
     uint8_t queue;
     uint8_t unk1c9[0x420 - 0x1c9];
-    void* pPerks;
+    Perks* pPerks;
     void DoRemovePerk(void* arg, uint8_t flag);
 };
 
@@ -549,6 +551,7 @@ extern "C" {
     void ExtraDataList_SetRunOnceExtraPackage(void* param1);
 }
 
+class ExtraDataList;
 struct Actor {
     void* vtable;
     uint64_t SourceFiles;
@@ -582,7 +585,7 @@ struct Actor {
     uint64_t unk_field_29;
     uint64_t pLoadedData;
     uint16_t unk_field_31;
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     void SetRunOnceExtraPackage();
 };
 
@@ -1059,9 +1062,10 @@ void Actor_SetCanDoFavor(char* self, uint8_t abCanDoFavor)
 
 // @f4 0x140da75a0
 namespace ns_Actor_IsImmobile {
+class TESRace;
 struct Actor {
     uint8_t unk00[0x418];
-    void* pRace;
+    TESRace* pRace;
 };
 
 struct Actor_IsImmobile_Data {
@@ -1285,9 +1289,10 @@ extern "C" void* AIProcess_GetCharController(void* self);
 extern "C" int hknpCharacterContext_getState(void* self);
 extern "C" void* hknpCharacterStateManager_getState(void* self, uint32_t id);
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct Cls_inner {
@@ -1406,9 +1411,10 @@ extern "C" void* AIProcess_GetSoundHandle(void* self, uint32_t index);
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void BSSoundHandle_Pause(void* self);
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     uint8_t unk308[0x84];
     float fVoiceTimer;
 };
@@ -1437,9 +1443,10 @@ extern "C" void* AIProcess_GetSoundHandle(void* self, uint32_t index);
 extern "C" bool BSSoundHandle_IsValid(void* self);
 extern "C" void BSSoundHandle_Play(void* self);
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     uint8_t unk308[0x84];
     float fVoiceTimer;
 };
@@ -2174,18 +2181,21 @@ void Actor::RememberPackageStartLocation()
 namespace ns_Actor_UpdatePackageStartLocation {
 struct Actor;
 
+class TESObjectCELL;
+class ExtraDataList;
+class AIProcess;
 struct Actor
 {
     uint8_t pad0[0xb8];
-    void* pParentCell; // +0xb8
+    TESObjectCELL* pParentCell; // +0xb8
     uint8_t padc0[0x8];
     float data_Angle_z; // +0xc8
     uint8_t padcc[0x4];
     unsigned char md0; // +0xd0
     uint8_t padd1[0x2f];
-    void* spExtraList; // +0x100
+    ExtraDataList* spExtraList; // +0x100
     uint8_t pad108[0x1f8];
-    void* pCurrentProcess; // +0x300
+    AIProcess* pCurrentProcess; // +0x300
     void UpdatePackageStartLocation();
 };
 
@@ -2250,6 +2260,7 @@ int Actor::Actor_GetActorKnowledge()
 
 // @f4 0x140daa2e0
 namespace ns_Actor_CreateActorKnowledge {
+class AIProcess;
 struct Actor
 {
     uint64_t unk_field_1;
@@ -2348,7 +2359,7 @@ struct Actor
     uint64_t unk_field_94;
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" void AIProcess_CreateActorKnowledge(void* rcx, Actor* rdx, void* r8);
@@ -2443,9 +2454,10 @@ namespace ns_Actor_AddDetectionListener {
 extern "C" void* AIProcess_CreateActorKnowledge(void* self, void* a, void* b);
 extern "C" void ActorKnowledge_AddDetectionListener(void* self, void* a, uint32_t b);
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" bool Actor_AddDetectionListener(Actor* self, void* a, void* b, uint32_t c)
@@ -5890,6 +5902,7 @@ void Actor::MakeMovementParametersRun(BSTSmartPointer<IMovementParameters, BSTSm
 
 // @f4 0x140daf770
 namespace ns_Actor_GetCachedPathingLocation {
+class AIProcess;
 struct Actor
 {
     uint64_t unk_field_1;
@@ -5988,7 +6001,7 @@ struct Actor
     uint64_t unk_field_94;
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" void AIProcess_GetCachedPathingLocation(void* rcx, Actor* rdx, void* r8);
@@ -6824,6 +6837,7 @@ struct SubObject {
 };
 
 // The object whose state is tested.  src: reasoned name
+class AIProcess;
 struct Actor {
     void* vtable;            // +0x00
     char pad08[0x40];        // +0x08
@@ -6832,7 +6846,7 @@ struct Actor {
     uint32_t flags130;       // +0x130
     uint8_t byte134;         // +0x134
     char pad135[0x300 - 0x135];
-    void* pCurrentProcess;          // +0x300
+    AIProcess* pCurrentProcess;          // +0x300
     char pad308[0x43c - 0x308];
     Flags43c flags43c;       // +0x43c
     bool GetWantKnockedDownMovementDelta();
@@ -6952,6 +6966,7 @@ bool Actor::GetKnockedDownMovementDelta(NiPoint3& arDelta)
 // @f4 0x140db0910
 namespace ns_Actor_SetSpeakingAnimArchType {
 // Minimal stand-in for the owning object; the field of interest is at offset 0x310.
+class BGSKeyword;
 struct Actor {
     char pad[0x310];
     void* pSpeakingAnimArchType;
@@ -7603,15 +7618,18 @@ extern "C" void* IMovementSetWarp_TypeString;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 extern "C" void BSPathEventManager_TriggerEvents(void* a, void* b, void* c);
 
+class MovementControllerNPC;
 struct Actor {
     uint8_t unk00[0x318];
-    void* spMovementController;
+    MovementControllerNPC* spMovementController;
 };
 
+class BSPathingRequest;
+class BSPathingSolution;
 struct MovementMessagePathFailed {
     uint8_t unk00[0x10];
-    void* spRequest;
-    void* spPath;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spPath;
 };
 
 extern "C" uint32_t Actor_OnPathFailed(Actor* self, MovementMessagePathFailed* arg)
@@ -7689,10 +7707,11 @@ struct BSPathingDoor
     int uiRefCount; // +0x8
 };
 
+class AIProcess;
 struct Actor
 {
     uint8_t pad0[0x300];
-    void* pCurrentProcess; // +0x300
+    AIProcess* pCurrentProcess; // +0x300
     int OnApproachDoor(MovementMessageApproachingDoor* apArg2);
 };
 
@@ -9020,7 +9039,7 @@ struct BaseExtraList
 {
     BSExtraData* BaseExtraList_GetExtraData(uint8_t type) const throw();   // GetByType
 
-    void* pHead;   // 00
+    BSExtraData* pHead;   // 00
 };
 
 // src: modding community (ExtraDataList)
@@ -9223,14 +9242,19 @@ struct CachedValues
 };
 
 // What a reference holds once its 3D is loaded.
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
+class TESPackage;
+class ActorPackageData;
 struct AIProcess
 {
-	void* pMiddleLow;
-	void* pMiddleHigh;
-	void* pHigh;
+	MiddleLowProcessData* pMiddleLow;
+	MiddleHighProcessData* pMiddleHigh;
+	HighProcessData* pHigh;
 	void* CurrentPackage_PackageLock;
-	void* CurrentPackage_pPackage;
-	void* CurrentPackage_pData;
+	TESPackage* CurrentPackage_pPackage;
+	ActorPackageData* CurrentPackage_pData;
 	void* unk30;
 	void* unk38;
 	void* unk40;
@@ -9458,10 +9482,18 @@ struct Settings
 
 Settings* BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
 
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class TESForm;
+class BGSLocation;
 struct Actor
 {
 	void* unk00;
-	void* SourceFiles;
+	TESFileArray* SourceFiles;
 	void* unk10;
 	void* unk18;
 	void* unk20;
@@ -9483,16 +9515,16 @@ struct Actor
 	void* unkA0;
 	void* unkA8;
 	void* unkB0;
-	void* pParentCell;
+	TESObjectCELL* pParentCell;
 	void* unkC0;
 	void* unkC8;
 	void* unkD0;
 	void* unkD8;
-	void* data_pObjectReference;
+	TESBoundObject* data_pObjectReference;
 	void* unkE8;
-	void* pLoadedData;
-	void* pInventoryList;
-	void* spExtraList;
+	LOADED_REF_DATA* pLoadedData;
+	BGSInventoryList* pInventoryList;
+	ExtraDataList* spExtraList;
 	void* unk108;
 	void* unk110;
 	void* pPostUpdateDispelList;
@@ -9554,8 +9586,8 @@ struct Actor
 	void* unk2D8;
 	void* unk2E0;
 	void* unk2E8;
-	void* pEditorLocForm;
-	void* pEditorLocation;
+	TESForm* pEditorLocForm;
+	BGSLocation* pEditorLocation;
 	AIProcess* loadedData;
 
 	bool Actor_CalculateCachedOwnerIsNPC();
@@ -10499,9 +10531,10 @@ struct Object2
     TESRace* m268;
 };
 
+class MiddleLowProcessData;
 struct AIProcess
 {
-    void* pMiddleLow;
+    MiddleLowProcessData* pMiddleLow;
 };
 
 extern "C"
@@ -11891,9 +11924,10 @@ struct Params {
     float maxValue;
 };
 
+class TESRace;
 struct Actor {
     uint8_t unk000[0x418];
-    void* pRace;
+    TESRace* pRace;
     bool ComputeCurrentMaxSpeeds(void* out);
 };
 
@@ -12009,13 +12043,14 @@ public:
     uint64_t    unkd0[11];
 };
 
+class AIProcess;
 class Actor : public StateFront, public StateBase
 {
 public:
     bool Actor_SetFlyState(uint32_t state);
 
     uint64_t    unk138[57];
-    void*       pCurrentProcess;         // +0x300
+    AIProcess*       pCurrentProcess;         // +0x300
     uint64_t    unk308[34];
     TESRace*  race;            // +0x418
 };
@@ -12333,9 +12368,10 @@ bool Actor::GetTurning() const {
 namespace ns_Actor_GetHadTimeToFindPathErrors {
 extern "C" void* IMovementQueryStaticAvoider_TypeString;
 
+class MovementControllerNPC;
 struct Actor {
     uint8_t unk00[0x318];
-    void* spMovementController;
+    MovementControllerNPC* spMovementController;
 };
 
 extern "C" bool Actor_GetHadTimeToFindPathErrors(Actor* self)
@@ -13801,11 +13837,13 @@ namespace ns_Actor_HasKeywordHelper {
 extern "C" void* ExtraDataList_GetInstanceData(void* self);
 extern "C" bool TESObjectREFR_HasKeywordHelper(void* self, void* a, void* b);
 
+class ExtraDataList;
+class TESRace;
 struct Actor {
     uint8_t unk00[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     uint8_t unk108[0x310];
-    void* pRace;
+    TESRace* pRace;
 };
 
 extern "C" bool Actor_HasKeywordHelper(Actor* self, void* a, void* b)
@@ -15745,10 +15783,11 @@ extern bool bFeedbackToGraphFromCharacterControllerS_uValue_str;
 
 extern bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(void* object);
 
+class AIProcess;
 struct Actor
 {
     uint8_t unknown000[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 bool Actor_ComputeMotionFeedbackSpeedAndDirection(Actor* object)

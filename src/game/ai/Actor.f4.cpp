@@ -3615,11 +3615,12 @@ public:
     virtual bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& arManager) const;
 };
 
+class TESWaterForm;
 struct LOADED_REF_DATA
 {
     void* HandleList;
-    void* m_spData3D;
-    void* pCurrentWaterType;
+    NiAVObject* m_spData3D;
+    TESWaterForm* pCurrentWaterType;
     void* pReserved18;
     uint16_t iFlags;
 };
@@ -5215,6 +5216,7 @@ struct ExtraDataList {
     BSReadWriteLock lock20;
 };
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x48];
     uint8_t sub48[0xb8];
@@ -5222,7 +5224,7 @@ struct Actor {
     uint8_t unk108[0x2c];
     uint32_t flags134;
     uint8_t unk138[0x1c8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern bool IAnimationGraphManagerHolder_HasAnimationGraphManager(void* sub48);
@@ -12472,10 +12474,11 @@ struct BSTObjectArenaScrapAllocBase;
 void BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase* allocator);
 
 // The allocator an arena takes its pages from; set up by the engine's own code.
+class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase {
     BSTObjectArenaScrapAllocBase() { BSTObjectArenaScrapAllocBase_ctor(this); }
 
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 struct NodeArena;
@@ -16733,6 +16736,17 @@ struct ActorValueStorage
 // src: PC_PDB_2019 (Actor: TESObjectREFR at 0, MagicTarget at 110, ActorState at 128, pCurrentProcess at 300,
 // uiFlags at 43c)
 class BGSLocation;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
 public:
@@ -16761,14 +16775,14 @@ public:
     TESForm* pEditorLocForm;                // 2f0
     BGSLocation* pEditorLocation;                  // 2f8
     AIProcess* pCurrentProcess;             // 300
-    void* pActorMover;                      // 308
-    void* pSpeakingAnimArchType;            // 310
-    void* spMovementController;             // 318
-    void* pInitialPackage;                  // 320
-    void* pCombatController;                // 328
-    void* pVendorFaction;                   // 330
+    ActorMover* pActorMover;                      // 308
+    BGSKeyword* pSpeakingAnimArchType;            // 310
+    MovementControllerNPC* spMovementController;             // 318
+    TESPackage* pInitialPackage;                  // 320
+    CombatController* pCombatController;                // 328
+    TESFaction* pVendorFaction;                   // 330
     ActorValueStorage AVStorage;            // 338
-    void* pExclusiveBranch;                 // 370
+    BGSDialogueBranch* pExclusiveBranch;                 // 370
     uint32_t eCriticalStage;                // 378
     uint32_t hDialogueItemTarget;           // 37c
     uint32_t hCurrentCombatTarget;          // 380
@@ -16788,11 +16802,11 @@ public:
     void* AddedSpellsInline;                // 3c0
     void* pMagicCastersA[4];                // 3c8
     void* pSelectedSpell[4];                // 3e8
-    void* pCastPowerItems;                  // 408
+    CastPowerItem* pCastPowerItems;                  // 408
     TESForm* pSelectedPower;                // 410
-    void* pRace;                            // 418
-    void* pPerks;                           // 420
-    void* spBiped;                          // 428
+    TESRace* pRace;                            // 418
+    Perks* pPerks;                           // 420
+    BipedAnim* spBiped;                          // 428
     uint32_t AddingToOrRemovingFromScene;   // 430  BSNonReentrantSpinLock
     uint32_t PerkArrayLockWriter;           // 434  BSReadWriteLock
     uint32_t PerkArrayLockCount;            // 438
@@ -17024,6 +17038,7 @@ public:
 };
 
 // src: PC_PDB_2019 (class Actor, 0x490 bytes; the fields this function uses)
+class BGSLocation;
 class Actor : public TESObjectREFR
 {
 public:
@@ -17035,7 +17050,7 @@ public:
 	NiPoint3 EditorLocCoord;
 	NiPoint3 EditorLocRot;
 	TESForm* pEditorLocForm;
-	void* pEditorLocation;
+	BGSLocation* pEditorLocation;
 	AIProcess* pCurrentProcess;
 };
 
@@ -23653,6 +23668,12 @@ struct AIProcessData {
   unsigned char cProcessLevel;
 };
 
+class ActorMover;
+class TESPackage;
+class TESFaction;
+class CastPowerItem;
+class TESRace;
+class BipedAnim;
 class Actor {
 public:
   virtual void SaveGame(BGSSaveFormBuffer *apSaveGameBuffer);
@@ -23667,12 +23688,12 @@ public:
   float fUpdateTargetTimer;
   char pad2d8[0x300 - 0x2d8];
   AIProcess *pCurrentProcess;
-  void *pActorMover;
+  ActorMover* pActorMover;
   TESForm *pSpeakingAnimArchType;
   MovementControllerNPC *spMovementController;
-  void *pInitialPackage;
+  TESPackage* pInitialPackage;
   CombatController *pCombatController;
-  void *pVendorFaction;
+  TESFaction* pVendorFaction;
   ActorValueStorage AVStorage;
   TESForm *pExclusiveBranch;
   int eCriticalStage;
@@ -23692,11 +23713,11 @@ public:
   AddedSpellArray AddedSpellsA;
   void *pMagicCastersA[4];
   TESForm *pSelectedSpell[4];
-  void *pCastPowerItems;
+  CastPowerItem* pCastPowerItems;
   TESForm *pSelectedPower;
-  void *pRace;
+  TESRace* pRace;
   Perks *pPerks;
-  void *spBiped;
+  BipedAnim* spBiped;
   char locks[0xc];
   unsigned uiFlags;
   unsigned uiMoreFlags;
@@ -25464,12 +25485,13 @@ struct SubObject
     void* field188;
 };
 
+class Perks;
 struct Actor
 {
     char unk00[0xe0];
     SubObject* data_pObjectReference;
     char unke8[0x338];
-    void* pPerks;
+    Perks* pPerks;
     char unk428[0xc];
     BSReadWriteLock PerkArrayLock;
     void ForEachPerk(void* value);
@@ -28039,10 +28061,11 @@ struct Mover;
 struct Ref;
 bool BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(AvoidArray* p);
 
+class AIProcess;
 struct Actor
 {
     char Unk000[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     bool SetPathfindingGoal(const Ref& aspPathingRequest);
 };
 
@@ -30791,12 +30814,16 @@ struct ContextScope {
     uint32_t saved;
 };
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
+class TESPackage;
 struct AIProcess {
-    void* pMiddleLow;
-    void* pMiddleHigh;
-    void* pHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
     void* CurrentPackage_PackageLock;
-    void* CurrentPackage_pPackage;
+    TESPackage* CurrentPackage_pPackage;
 };
 
 struct Unknown_Part;

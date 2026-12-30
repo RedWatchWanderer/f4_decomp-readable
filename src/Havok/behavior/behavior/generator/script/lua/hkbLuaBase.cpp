@@ -358,9 +358,10 @@ struct LuaOptions
     hkbContext* m10; // +0x10
 };
 
+class hkbCharacter;
 struct hkbContext
 {
-    void* m_character; // +0x0
+    hkbCharacter* m_character; // +0x0
 };
 
 void hkbCharacter_getLuaState(void*);

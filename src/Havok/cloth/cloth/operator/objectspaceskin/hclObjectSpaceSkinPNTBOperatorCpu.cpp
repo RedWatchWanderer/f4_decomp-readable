@@ -353,10 +353,11 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
+class hkMatrix4f;
 struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* m_transforms_m_data;
+    hkMatrix4f* m_transforms_m_data;
     int32_t count;
 };
 
@@ -454,10 +455,11 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
+class hkMatrix4f;
 struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* m_transforms_m_data;
+    hkMatrix4f* m_transforms_m_data;
     int32_t count;
 };
 
@@ -555,10 +557,11 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
+class hkMatrix4f;
 struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* m_transforms_m_data;
+    hkMatrix4f* m_transforms_m_data;
     int32_t count;
 };
 
@@ -656,10 +659,11 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
+class hkMatrix4f;
 struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* m_transforms_m_data;
+    hkMatrix4f* m_transforms_m_data;
     int32_t count;
 };
 
@@ -757,10 +761,11 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
+class hkMatrix4f;
 struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* m_transforms_m_data;
+    hkMatrix4f* m_transforms_m_data;
     int32_t count;
 };
 
@@ -858,10 +863,11 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
+class hkMatrix4f;
 struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* m_transforms_m_data;
+    hkMatrix4f* m_transforms_m_data;
     int32_t count;
 };
 
@@ -959,10 +965,11 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
+class hkMatrix4f;
 struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* m_transforms_m_data;
+    hkMatrix4f* m_transforms_m_data;
     int32_t count;
 };
 
@@ -1061,10 +1068,11 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
+class hkMatrix4f;
 struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* m_transforms_m_data;
+    hkMatrix4f* m_transforms_m_data;
     int32_t count;
 };
 
@@ -1163,10 +1171,11 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
+class hkMatrix4f;
 struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* m_transforms_m_data;
+    hkMatrix4f* m_transforms_m_data;
     int32_t count;
 };
 
@@ -1265,10 +1274,11 @@ struct HeapTable {
     void (*release)(Heap* heap, void* memory, uint32_t size);
 };
 
+class hkMatrix4f;
 struct hclTransformSet {
     uint64_t field_00;
     uint64_t field_08;
-    void* m_transforms_m_data;
+    hkMatrix4f* m_transforms_m_data;
     int32_t count;
 };
 

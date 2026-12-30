@@ -80,13 +80,15 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVNiBSplineFloatInterpolator@@); the two fields this function streams
+class NiBSplineData;
+class NiBSplineBasisData;
 struct NiBSplineFloatInterpolator {
     void* vtable;
     void* unk08;
     void* unk10;
     void* unk18;
-    void* m_spData;
-    void* m_spBasisData;
+    NiBSplineData* m_spData;
+    NiBSplineBasisData* m_spBasisData;
     uint32_t m_fFloatValue;  // 30
     uint32_t m_kFloatCPHandle;  // 34
 };
@@ -160,13 +162,15 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVNiBSplineFloatInterpolator@@); the two fields this function streams
+class NiBSplineData;
+class NiBSplineBasisData;
 struct NiBSplineFloatInterpolator {
     void* vtable;
     void* unk08;
     void* unk10;
     void* unk18;
-    void* m_spData;
-    void* m_spBasisData;
+    NiBSplineData* m_spData;
+    NiBSplineBasisData* m_spBasisData;
     uint32_t m_fFloatValue;  // 30
     uint32_t m_kFloatCPHandle;  // 34
 };

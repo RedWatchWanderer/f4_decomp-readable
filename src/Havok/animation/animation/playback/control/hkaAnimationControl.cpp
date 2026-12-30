@@ -86,6 +86,7 @@ void hkaAnimationControl_samplePartialTracks(const hkaDefaultAnimationControl* o
 namespace ns_hkaAnimationControl_setAnimationBinding {
 struct hkaAnimationControl;
 
+class hkaAnimationBinding;
 struct hkaAnimationControl
 {
     char pad0[0x38];
@@ -170,6 +171,7 @@ struct Array
 };
 
 // The listener owner: its listener array at +0x40.
+class hkaAnimationBinding;
 struct hkaAnimationControl
 {
     void* unk00;
@@ -179,7 +181,7 @@ struct hkaAnimationControl
     void* unk20;
     void* m_floatTrackWeights_m_data;
     void* unk30;
-    void* m_binding;
+    hkaAnimationBinding* m_binding;
     Array m_listeners;  // 40
     float m_motionTrackWeight;    // 50
     void addAnimationControlListener(void* listener);

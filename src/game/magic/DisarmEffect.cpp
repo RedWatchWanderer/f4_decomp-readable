@@ -432,12 +432,13 @@ namespace ns_DisarmEffect_Update {
 struct DisarmEffect;
 struct Object2;
 
+class MagicTarget;
 struct DisarmEffect
 {
     uint8_t pad0[0x38];
     uint32_t hCaster;
     uint8_t pad3c[0x1c];
-    void* pTarget;
+    MagicTarget* pTarget;
 };
 
 struct Object2

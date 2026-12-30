@@ -3023,9 +3023,10 @@ template bool BSTArray<uint32_t, BSScrapArrayAllocator>::Insert(uint32_t aiIndex
 // @f4 0x141ae5480
 namespace ns_SoundMessageList_IsEmpty {
 // src: reasoned; two pointers
+class BSSoundMessage;
 struct SoundMessageList {
-    void* pHead;   // 00
-    void* pTail;  // 08
+    BSSoundMessage* pHead;   // 00
+    BSSoundMessage* pTail;  // 08
     bool IsEmpty() const;
 };
 

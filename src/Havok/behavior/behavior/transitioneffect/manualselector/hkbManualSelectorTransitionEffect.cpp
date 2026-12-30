@@ -235,10 +235,11 @@ void hkbManualSelectorTransitionEffect::activate(const hkbContext& context)
 namespace ns_hkbManualSelectorTransitionEffect_deactivate {
 struct hkbManualSelectorTransitionEffect;
 
+class hkbTransitionEffect;
 struct hkbManualSelectorTransitionEffect
 {
     uint8_t pad0[0xd0];
-    void* m_currentTransitionEffect; // +0xd0
+    hkbTransitionEffect* m_currentTransitionEffect; // +0xd0
 };
 
 
@@ -479,11 +480,13 @@ struct TlsBlock {
     Allocator* allocator;
 };
 
+class hkbGeneratorSyncInfo;
+class hkbTransitionEffect;
 struct hkbManualSelectorTransitionEffect {
     char unk00[0x78];
     void* m_syncInfo;
     char unk80[0x50];
-    void* m_currentTransitionEffect;
+    hkbTransitionEffect* m_currentTransitionEffect;
 };
 
 struct Cached {
@@ -590,6 +593,7 @@ bool hkbManualSelectorTransitionEffect::isDone()
 namespace ns_hkbManualSelectorTransitionEffect_setParentStateMachine {
 struct hkbManualSelectorTransitionEffect;
 
+class hkbStateMachine;
 struct hkbManualSelectorTransitionEffect
 {
     uint8_t pad0[0xd8];
@@ -610,9 +614,10 @@ struct Vtable {
     float (*unkf8)(void* self);
 };
 
+class hkbTransitionEffect;
 struct hkbManualSelectorTransitionEffect {
     uint8_t pad0[0xd0];
-    void* m_currentTransitionEffect;
+    hkbTransitionEffect* m_currentTransitionEffect;
 };
 
 float hkbManualSelectorTransitionEffect_getFromGeneratorBlendOutTime(hkbManualSelectorTransitionEffect* self) {
@@ -632,9 +637,10 @@ struct Vtable {
     float (*unk100)(void* self);
 };
 
+class hkbTransitionEffect;
 struct hkbManualSelectorTransitionEffect {
     uint8_t pad0[0xd0];
-    void* m_currentTransitionEffect;
+    hkbTransitionEffect* m_currentTransitionEffect;
 };
 
 float hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime(hkbManualSelectorTransitionEffect* self) {
@@ -651,6 +657,7 @@ float hkbManualSelectorTransitionEffect_getToGeneratorBlendInTime(hkbManualSelec
 namespace ns_hkbManualSelectorTransitionEffect_computePatchedBindings {
 struct hkbManualSelectorTransitionEffect;
 
+class hkbBehaviorGraph;
 struct hkbManualSelectorTransitionEffect
 {
     uint8_t pad0[0xe0];

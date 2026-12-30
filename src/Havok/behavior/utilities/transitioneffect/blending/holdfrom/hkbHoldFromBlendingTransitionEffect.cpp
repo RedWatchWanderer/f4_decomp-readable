@@ -11,14 +11,16 @@
 namespace ns_hkbHoldFromBlendingTransitionEffect_ctor {
 struct hkbHoldFromBlendingTransitionEffect;
 
+class hkQsTransformf;
+class hkaSkeleton;
 struct hkbHoldFromBlendingTransitionEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
-    void* m_heldFromPose; // +0x140
+    hkQsTransformf* m_heldFromPose; // +0x140
     int m_heldFromPoseSize; // +0x148
     uint8_t pad14c[0x34];
-    void* m_heldFromSkeleton; // +0x180
+    hkaSkeleton* m_heldFromSkeleton; // +0x180
 };
 
 extern unsigned char hkbHoldFromBlendingTransitionEffect_vftable[];
@@ -39,14 +41,16 @@ void* hkbHoldFromBlendingTransitionEffect_ctor(hkbHoldFromBlendingTransitionEffe
 namespace ns_hkbHoldFromBlendingTransitionEffect_ctor_2 {
 struct hkbHoldFromBlendingTransitionEffect;
 
+class hkQsTransformf;
+class hkaSkeleton;
 struct hkbHoldFromBlendingTransitionEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
-    void* m_heldFromPose; // +0x140
+    hkQsTransformf* m_heldFromPose; // +0x140
     int m_heldFromPoseSize; // +0x148
     uint8_t pad14c[0x34];
-    void* m_heldFromSkeleton; // +0x180
+    hkaSkeleton* m_heldFromSkeleton; // +0x180
 };
 
 extern unsigned char hkbHoldFromBlendingTransitionEffect_vftable[];
@@ -67,10 +71,11 @@ void* hkbHoldFromBlendingTransitionEffect_ctor_2(hkbHoldFromBlendingTransitionEf
 namespace ns_hkbHoldFromBlendingTransitionEffect_activate {
 struct hkbHoldFromBlendingTransitionEffect;
 
+class hkaSkeleton;
 struct hkbHoldFromBlendingTransitionEffect
 {
     uint8_t pad0[0x180];
-    void* m_heldFromSkeleton; // +0x180
+    hkaSkeleton* m_heldFromSkeleton; // +0x180
 };
 
 void hkbBlendingTransitionEffect_activate(void*);

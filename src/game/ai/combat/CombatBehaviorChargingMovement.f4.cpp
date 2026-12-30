@@ -799,7 +799,7 @@ public:
     CombatState* pUnknown048;
     CombatInventory* pUnknown050;
     CombatBlackboard* pUnknown058;
-    void* pUnknown060;
+    CombatBehaviorController* pUnknown060;
     BSPointerHandle<Actor> hAttacker;         // +0x068
     BSPointerHandle<Actor> hTarget;           // +0x06c
     void* pUnknown070;

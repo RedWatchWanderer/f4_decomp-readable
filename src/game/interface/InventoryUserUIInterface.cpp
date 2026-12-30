@@ -1045,8 +1045,9 @@ namespace ns_InventoryUserUIUtils_IsValidItem_uint {
 class PairCheckValue;
 
 // src: reasoned name. An object with two pointers that must both be set.
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;   // 00
+    TESBoundObject* pObject;   // 00
     void* spStackData;  // 08
 };
 
@@ -2631,8 +2632,9 @@ namespace ns_InventoryUserUIInterface_lambda_e104b686_helper_func_cdecl {
 class PairCheckValue;
 
 // src: reasoned name. An object with two pointers that must both be set.
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;   // 00
+    TESBoundObject* pObject;   // 00
     void* spStackData;  // 08
 };
 
@@ -2709,12 +2711,13 @@ class CheckedValue;
 CheckedValue* BGSInventoryItem_GetStackAt(void* pair);  // the value the pair stands for
 
 // src: reasoned name. A pair of required pointers checked against a value.
+class TESBoundObject;
 class BGSInventoryItem {
 public:
     bool InventoryUserUIUtils_IsValidItem_Stack(CheckedValue* value);  // whether the pair accepts the value
     bool InventoryUserUIInterface_lambda_05892305_helper_func_cdecl();
 
-    void* pObject;   // 00
+    TESBoundObject* pObject;   // 00
     void* spStackData;  // 08
 };
 
@@ -5775,15 +5778,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -5833,15 +5837,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -6395,8 +6400,9 @@ struct Lambda {
 	const ItemFunctor& functor;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-	void* pObject;
+	TESBoundObject* pObject;
 	Stack* spStackData;
 };
 
@@ -6482,9 +6488,10 @@ struct Lambda
     const DropCapture& drop;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
@@ -6559,8 +6566,9 @@ struct Lambda {
 	const ItemFunctor& functor;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-	void* pObject;
+	TESBoundObject* pObject;
 	Stack* spStackData;
 };
 

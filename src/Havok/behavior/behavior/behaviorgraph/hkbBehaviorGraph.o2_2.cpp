@@ -446,9 +446,10 @@ struct Object3
     int8_t m3c;
 };
 
+class hkbCharacter;
 struct hkbContext
 {
-    void* m_character;
+    hkbCharacter* m_character;
     uint8_t pad8[0x8];
     void* m_behavior;
 };

@@ -638,13 +638,15 @@ struct GlobalObject {
 };
 
 // The object being attached / detached.  src: reasoned name
+class TESWeather;
+class TESRegion;
 struct Sky {
     uint8_t  pad000[0x48];
-    void*    pCurrentWeather;   // +0x48  current attachment
-    void*    pLastWeather;   // +0x50
+    TESWeather*    pCurrentWeather;   // +0x48  current attachment
+    TESWeather*    pLastWeather;   // +0x50
     void*    pDefaultWeather;   // +0x58
     void*    pOverrideWeather;   // +0x60
-    void*    pCurrentRegion;   // +0x68
+    TESRegion*    pCurrentRegion;   // +0x68
     uint8_t  pad070[0x2f0];
     uint32_t fCurrentWeatherPct;  // +0x360
     uint8_t  pad364[0x2c];
@@ -2407,11 +2409,12 @@ struct ReferenceEffect;
 struct Object3;
 struct Clouds;
 
+class TESWeather;
 struct Sky
 {
     uint8_t pad0[0x48];
-    void* pCurrentWeather;
-    void* pLastWeather;
+    TESWeather* pCurrentWeather;
+    TESWeather* pLastWeather;
     uint8_t pad58[0x30];
     Clouds* pClouds;
     uint8_t pad90[0x2dc];
@@ -3520,6 +3523,7 @@ float Calendar_GetHour(void* object);
 extern Unknown_Singleton* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 
+class TESWeather;
 class Sky {
 public:
     void Sky_PerformWeatherStateOp(uint32_t flag);
@@ -3538,9 +3542,9 @@ public:
     uint64_t unk38;
     uint64_t pCurrentClimate;
     void* pCurrentWeather;
-    void* pLastWeather;
+    TESWeather* pLastWeather;
     void* pDefaultWeather;
-    void* pOverrideWeather;
+    TESWeather* pOverrideWeather;
     uint64_t pCurrentRegion;
     uint64_t pAtmosphere;
     uint64_t pStars;
@@ -5132,9 +5136,10 @@ namespace ns_BGSSaveLoadScrapBuffer_CopyBuffer {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t destinationSize, const void* source, size_t count);
 
 // A heap-backed byte buffer: data, owning heap, capacity.
+class ScrapHeap;
 struct BGSSaveLoadScrapBuffer {
     void* pBuffer;         // 00
-    void* pScrapHeap;         // 08
+    ScrapHeap* pScrapHeap;         // 08
     uint32_t uiSize;  // 10
 
     void BGSSaveLoadScrapBuffer_CopyBuffer(const void* source, uint32_t size);
@@ -5268,9 +5273,10 @@ void* BGSSaveGameBuffer_GetBuffer(UnkObject* self) {
 
 // @f4 0x140658140
 namespace ns_Sky_GetClouds {
+class Clouds;
 struct Sky {
     char m_pad_0x0[0x88];
-    void* pClouds;
+    Clouds* pClouds;
     void* GetClouds();
 };
 
@@ -5714,9 +5720,10 @@ namespace ns_BGSSaveLoadScrapBuffer_SetBufferSize {
 extern "C" void ScrapHeap_Deallocate(void* allocator, void* data);
 extern "C" void BGSSaveLoadScrapBuffer_AllocateBuffer(void* self, uint32_t count);
 
+class ScrapHeap;
 struct BGSSaveLoadScrapBuffer {
     void* pBuffer;
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     uint32_t uiSize;
 };
 

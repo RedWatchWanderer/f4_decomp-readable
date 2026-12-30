@@ -378,16 +378,17 @@ struct Object5;
 struct Object6;
 struct hkbGeneratorSyncInfo;
 
+class hkbBehaviorGraph;
 struct hkbContext
 {
     hkbCharacter* m_character; // +0x0
-    void* m_rootBehavior; // +0x8
+    hkbBehaviorGraph* m_rootBehavior; // +0x8
 };
 
 struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m_behaviorGraph; // +0x80
+    hkbBehaviorGraph* m_behaviorGraph; // +0x80
 };
 
 struct hkbBehaviorReferenceGenerator

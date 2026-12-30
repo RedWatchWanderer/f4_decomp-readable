@@ -78,6 +78,7 @@ namespace ns_MovementHandlerArbiter_dtor {
 struct MovementHandlerArbiter;
 struct NiNode;
 
+class IMovementControllerRegisterInterface;
 struct MovementHandlerArbiter
 {
     void* m0; // +0x0
@@ -86,7 +87,7 @@ struct MovementHandlerArbiter
     uint8_t pad50[0x8];
     int pAgentsA_iSize; // +0x58
     uint8_t pad5c[0x4];
-    void* pRegisterInterface; // +0x60
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x60
     NiNode* spDebugGeometry; // +0x68
 };
 
@@ -206,6 +207,7 @@ bool MovementHandlerArbiter_QClassArbiterSaveType()
 
 // @f4 0x1424e7f10
 namespace ns_MovementHandlerArbiter_RegisterWithController {
+class IMovementControllerRegisterInterface;
 struct MovementHandlerArbiter {
     uint64_t unk00;
     uint64_t unk08;
@@ -229,9 +231,10 @@ void MovementHandlerArbiter_RegisterWithController(MovementHandlerArbiter* self,
 
 // @f4 0x1424e7f20
 namespace ns_MovementHandlerArbiter_UnregisterWithController {
+class IMovementControllerRegisterInterface;
 struct MovementHandlerArbiter {
     char m_pad_0x0[0x60];
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 void MovementHandlerArbiter_UnregisterWithController(MovementHandlerArbiter* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }

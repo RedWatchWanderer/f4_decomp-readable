@@ -1992,12 +1992,13 @@ uint32_t BSEffectShaderData_QBaseTextureProjectedUVs(const void* self)
 
 // @f4 0x1427d01f0
 namespace ns_BSEffectShaderData_QBlockOutTexture {
+class NiTexture;
 struct BSEffectShaderData {
     uint64_t unk00;
     uint64_t pNodeFilterFunction;
     uint64_t spBaseTexture;
     uint64_t spPaletteTexture;
-    void* spBlockOutTexture;
+    NiTexture* spBlockOutTexture;
     void* QBlockOutTexture();
 };
 
@@ -2020,9 +2021,10 @@ uint32_t BSShaderAccumulator_QDepthPassIndex(const void *object) {
 
 // @f4 0x1427d0220
 namespace ns_BSLightingShaderMaterialEnvmap_QEnvTexture {
+class NiTexture;
 struct BSLightingShaderMaterialEnvmap {
     char m_pad_0x0[0xc0];
-    void* spEnvTexture;
+    NiTexture* spEnvTexture;
     void* QEnvTexture();
 };
 
@@ -2231,6 +2233,7 @@ uint32_t BSShaderAccumulator_QZPrePass(const void* self)
 namespace ns_BSLightingShaderProperty_ReplaceEmitColor {
 struct BSLightingShaderProperty;
 
+class NiColor;
 struct BSLightingShaderProperty
 {
     uint8_t pad0[0x30];

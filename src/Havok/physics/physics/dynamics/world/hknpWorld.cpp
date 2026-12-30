@@ -3182,6 +3182,10 @@ struct hknpClosestPointsQuery
 };
 
 // The per-shape context of the query (0x60 bytes).
+class hknpBody;
+class hknpShape;
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -3192,12 +3196,12 @@ struct hknpShapeQueryInfo
         unk30 = other.unk30;
     }
 
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    hknpBody* unk00;                // 0x00
+    hknpShape* unk08;                // 0x08
+    hknpShape* unk10;                // 0x10
     hknpShapeKeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
+    hkTransformf* unk20;                // 0x20
+    hknpShapeKeyMask* unk28;                // 0x28
     int unk30;                  // 0x30
     int unk34;                  // 0x34
     int unk38;                  // 0x38
@@ -22613,11 +22617,13 @@ void hkSecondaryCommandDispatcher::print(hkCommand const& command, hkOstream& st
 namespace ns_hknpPostCollideTask_process {
 struct hknpPostCollideTask;
 
+class hknpWorld;
+class hknpSolverData;
 struct hknpPostCollideTask
 {
     uint8_t pad0[0x10];
-    void* m_world; // +0x10
-    void* m_solverData; // +0x18
+    hknpWorld* m_world; // +0x10
+    hknpSolverData* m_solverData; // +0x18
 };
 
 void hknpWorldEx_postCollide(void*, void*);
@@ -22632,11 +22638,13 @@ void hknpPostCollideTask_process(hknpPostCollideTask* apArg1)
 namespace ns_hknpPostSolveTask_process {
 struct hknpPostSolveTask;
 
+class hknpWorld;
+class hknpSolverData;
 struct hknpPostSolveTask
 {
     uint8_t pad0[0x10];
-    void* m_world; // +0x10
-    void* m_solverData; // +0x18
+    hknpWorld* m_world; // +0x10
+    hknpSolverData* m_solverData; // +0x18
 };
 
 void hknpWorldEx_postSolve(void*, void*);

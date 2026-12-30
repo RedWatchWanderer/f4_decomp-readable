@@ -2217,10 +2217,11 @@ struct ReferenceDispatch
     SceneNode* (*getSceneNode)(TESObjectREFR* reference, bool firstPerson);
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     const ReferenceDispatch* dispatch;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -4242,6 +4243,7 @@ struct PointLightData
 };
 
 
+class NiCamera;
 struct NiUpdateData
 {
 	float fTime;
@@ -4925,10 +4927,11 @@ struct ReferenceCount
     }
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* operations;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -5118,6 +5121,7 @@ public:
 };
 
 // src: RTTI
+class NiBinaryStream;
 class ConsoleData : public UIMessage
 {
 public:
@@ -11692,10 +11696,11 @@ uint32_t BSPortalGraph::BSPortalGraph_ForEachAlwaysRenderChild_lambda_bd2d5454(v
 
 // @f4 0x14053f2d0
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc {
+class TESFileArray;
 struct TESObjectCELL
 {
     void* vtable_00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
@@ -11742,10 +11747,11 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0b13e2fc(GridC
 
 // @f4 0x14053f380
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_573b1479 {
+class TESFileArray;
 struct TESObjectCELL
 {
     void* vtable_00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
@@ -11900,9 +11906,10 @@ struct Stack
     uint32_t uiCount;             // 0x20
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* first;                // 0x00
+    TESBoundObject* first;                // 0x00
     Stack* spStackData;       // 0x08
 };
 
@@ -11910,7 +11917,7 @@ struct ContainerObject
 {
     uint32_t i_count;             // 0x00
     uint32_t pad04;
-    void* first;                // 0x08
+    TESBoundObject* first;                // 0x08
 };
 
 struct Visitor
@@ -12824,9 +12831,10 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
+class GridCellArray;
 struct TES {
     char pad[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
@@ -12862,9 +12870,10 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
+class GridCellArray;
 struct TES {
     char pad[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
@@ -12900,9 +12909,10 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
+class GridCellArray;
 struct TES {
     char pad[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 

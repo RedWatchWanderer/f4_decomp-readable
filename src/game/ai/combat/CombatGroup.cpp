@@ -1152,9 +1152,10 @@ int CombatGroupDetectionListener_DetectionUpdated(__int64 obj, __int64 obj2)
 
 // @f4 0x141024fb0
 namespace ns_CombatGroupDetectionListener_ClearCombatGroup {
+class CombatGroup;
 struct CombatGroupDetectionListener {
     void* f000; void* f008;
-    void* pCombatGroup;
+    CombatGroup* pCombatGroup;
 };
 
 // src: reasoned - field accessor at offset 0x10
@@ -1393,9 +1394,10 @@ struct AITimer {
   AITimer() : started(-FLT_MAX), duration(-FLT_MAX) {}
   void start(float interval) { started = AITimer_fTimer; duration = interval; }
 };
+class TESForm;
 struct BGSWorldLocation {
   NiPoint3 point;
-  void *world;
+  TESForm* world;
   BGSWorldLocation() : point(NiPoint3_ZERO), world(0) {}
 };
 struct BSReadWriteLock;
@@ -3163,6 +3165,7 @@ extern float real_ff7fffff;
 extern float fCombatSearchLocationAttackHitRadius_uValue_str;
 
 
+class TESForm;
 struct BGSWorldLocation
 {
     NiPoint3 Loc;
@@ -7352,12 +7355,13 @@ int CombatGroup_lambda_9773eb97_helper_func_cdecl(void* apArg1)
 
 // @f4 0x141032050
 namespace ns_CombatGroup_lambda_69579594_operator_call {
+class TESForm;
 struct BGSWorldLocation
 {
     float Point_x;
     float Point_y;
     float Point_z;
-    const void* pSpace;
+    const TESForm* pSpace;
 };
 
 struct NiPoint3
@@ -9290,9 +9294,10 @@ struct NiPoint3 {
 };
 
 // A position in a worldspace or cell.  src: PC_PDB_2019 (BGSWorldLocation layout)
+class TESForm;
 struct BGSWorldLocation {
     NiPoint3 Point;
-    void* pSpace;
+    TESForm* pSpace;
 };
 
 // A place a combat group searches.  src: PC_PDB_2019 (CombatSearchLocation layout)

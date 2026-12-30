@@ -61,12 +61,13 @@ void TES::InitVars()
 
 // @f4 0x1400f5320
 namespace ns_TES_GetCurrentCell {
+class TESObjectCELL;
 struct TES {
     char pad00[0x48];
     int32_t iCurrentGridX;         // 48
     int32_t iCurrentGridY;         // 4c
     char pad50[8];
-    void* pInteriorCell;      // 58
+    TESObjectCELL* pInteriorCell;      // 58
     void* TES_GetCurrentCell();
 };
 
@@ -818,16 +819,19 @@ void BSJobs_JobList_AddJob(TaskQueue* queue, void (*callback)(), void* data, voi
 void UpdateManagedNodesJob();
 void FOCollisionListener_DealObjectDamage(void* manager);
 
+class GridCellArray;
+class TESObjectCELL;
+class TESWorldSpace;
 struct TES
 {
     uint8_t unk00[0x18];
-    void* pGridCellA;                // 18
+    GridCellArray* pGridCellA;                // 18
     uint8_t unk20[0x58 - 0x20];
-    void* pInteriorCell;            // 58
+    TESObjectCELL* pInteriorCell;            // 58
     uint8_t unk60[0x98 - 0x60];
     Sky* camera;    // 98
     uint8_t unkA0[0xd8 - 0xa0];
-    void* pWorldSpace;                // D8
+    TESWorldSpace* pWorldSpace;                // D8
 
     void TES_UpdateCellAnimations(TaskQueue* queue);
 };
@@ -881,15 +885,18 @@ extern "C" void TESDataHandler_UnloadCell_TESObjectCELL(void* self, void* cell);
 extern "C" void TES_FreeInteriorBuffer(void* self, uint8_t a);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
+class GridCellArray;
+class TESObjectCELL;
+class TESWorldSpace;
 struct TES {
     uint8_t unk00[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     uint8_t unk20[0x38];
-    void* pInteriorCell;
+    TESObjectCELL* pInteriorCell;
     uint8_t unk60[0x62];
     uint8_t bFadeWhenLoading;
     uint8_t unk_c3[0x15];
-    void* pWorldSpace;
+    TESWorldSpace* pWorldSpace;
 };
 
 extern "C" void TES_ClearAllCells(TES* self, uint8_t a, uint8_t b)
@@ -1274,11 +1281,12 @@ struct GridCellArray {
 };
 
 // The object torn down here.  src: reasoned name
+class TESObjectCELL;
 struct TES {
     uint8_t    pad000[0x18];
     GridCellArray* pGridCellA;   // +0x18
     uint8_t    pad020[0x38];
-    void*      pInteriorCell;   // +0x58
+    TESObjectCELL*      pInteriorCell;   // +0x58
     void DetachAllCells();
 };
 
@@ -1385,15 +1393,17 @@ GridCell* TES::FindFirstGridCellWithWater()
 namespace ns_TES_GetGridCellCell {
 struct Cell;
 
+class GridCellArray;
+class TESWorldSpace;
 struct TES
 {
     char pad00[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     char pad20[0x28];
     int32_t iCurrentGridX;
     int32_t iCurrentGridY;
     char pad50[0x88];
-    void* pWorldSpace;
+    TESWorldSpace* pWorldSpace;
 };
 
 extern int32_t uGridsToLoad_uValue_str;
@@ -1802,16 +1812,24 @@ struct RunAnimationsParams {
 
 struct Target;
 
+class GridCellArray;
+class NiNode;
+class NiDirectionalLight;
+class NiFogProperty;
+class TESRegion;
+class Sky;
+class ImageSpaceModifierInstance;
+class TESWorldSpace;
 struct TES {
     void* unk00;
     void* unk08;
     void* pGridDistantA;
-    void* pGridCellA;
-    void* pObjRoot;
-    void* pLODLandRoot;
-    void* pObjLODWaterRoot;
-    void* pObjLight;
-    void* pObjFog;
+    GridCellArray* pGridCellA;
+    NiNode* pObjRoot;
+    NiNode* pLODLandRoot;
+    NiNode* pObjLODWaterRoot;
+    NiDirectionalLight* pObjLight;
+    NiFogProperty* pObjFog;
     void* unk48;
     void* unk50;
     Target* pInteriorCell;
@@ -1821,16 +1839,16 @@ struct TES {
     void* unk78;
     void* pfnTACCallbackFunc;
     void* pTACCallbackData;
-    void* pTACRegionFilter;
-    void* pSky;
-    void* listActiveImageSpaceModifiers_m_item;
+    TESRegion* pTACRegionFilter;
+    Sky* pSky;
+    ImageSpaceModifierInstance* listActiveImageSpaceModifiers_m_item;
     void* listActiveImageSpaceModifiers_m_pkNext;
     void* unkb0;
     void* CellCaptureStartTime;
     void* unkc0;
     void* unkc8;
     void* unkd0;
-    void* pWorldSpace;
+    TESWorldSpace* pWorldSpace;
     void RunAnimations(RunAnimationsParams* data);
 };
 
@@ -1872,6 +1890,7 @@ struct TESObjectCELL {
     uint16_t sCellFlags;
 };
 
+class BGSLightingTemplate;
 struct Sky {
     uint8_t unk00[0x28];
     void* target;
@@ -2232,12 +2251,14 @@ void TES_ResumeMasterFileLoads()
 namespace ns_TES_LoadAllGrass {
 // The grid the scan walks: it holds the centre cell (unk48 column, unk4C row),
 // a lookup table at unk18 and an optional secondary grid at unkD8.
+class GridCellArray;
+class TESWorldSpace;
 struct TES
 {
     void* unk00;      // 0x00
     void* unk08;      // 0x08
     void* pGridDistantA;      // 0x10
-    void* pGridCellA;      // 0x18
+    GridCellArray* pGridCellA;      // 0x18
     uint64_t pObjRoot;   // 0x20
     uint64_t pLODLandRoot;   // 0x28
     uint64_t pObjLODWaterRoot;   // 0x30
@@ -2262,7 +2283,7 @@ struct TES
     uint64_t unkC0;   // 0xc0
     uint64_t unkC8;   // 0xc8
     uint64_t unkD0;   // 0xd0
-    void* pWorldSpace;      // 0xd8
+    TESWorldSpace* pWorldSpace;      // 0xd8
     void LoadAllGrass();
 };
 
@@ -2306,12 +2327,14 @@ void TES::LoadAllGrass()
 namespace ns_TES_RemoveAllGrass {
 // The grid the scan walks: it holds the centre cell (unk48 column, unk4C row),
 // a lookup table at unk18 and an optional secondary grid at unkD8.
+class GridCellArray;
+class TESWorldSpace;
 struct TES
 {
     void* unk00;      // 0x00
     void* unk08;      // 0x08
     void* pGridDistantA;      // 0x10
-    void* pGridCellA;      // 0x18
+    GridCellArray* pGridCellA;      // 0x18
     uint64_t pObjRoot;   // 0x20
     uint64_t pLODLandRoot;   // 0x28
     uint64_t pObjLODWaterRoot;   // 0x30
@@ -2336,7 +2359,7 @@ struct TES
     uint64_t unkC0;   // 0xc0
     uint64_t unkC8;   // 0xc8
     uint64_t unkD0;   // 0xd0
-    void* pWorldSpace;      // 0xd8
+    TESWorldSpace* pWorldSpace;      // 0xd8
     void RemoveAllGrass();
 };
 
@@ -3337,9 +3360,10 @@ void TES::MoveToEndOfExteriorBuffer(TESObjectCELL* apCell)
 
 // @f4 0x1400fbba0
 namespace ns_TES_RemoveCellFromExteriorBuffer {
+class GridCellArray;
 struct TES {
     char pad_00[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     char pad_20[0x48];
     void** pExteriorBuffer;
     void RemoveCellFromExteriorBuffer(void* item, bool notify);
@@ -3481,12 +3505,13 @@ namespace ns_TES_Pick {
 class Entry;
 class Arg;
 
+class GridCellArray;
 class TES
 {
 public:
     Entry* entry000;
     uint8_t unknown008[0x10];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     uint8_t unknown020[0x38];
     Entry* pInteriorCell;
 public:
@@ -3518,12 +3543,13 @@ namespace ns_TES_Pick_bool {
 class Entry;
 class Arg;
 
+class GridCellArray;
 class TES
 {
 public:
     Entry* entry000;
     uint8_t unknown008[0x10];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     uint8_t unknown020[0x38];
     Entry* pInteriorCell;
 public:
@@ -4229,6 +4255,7 @@ inline void RefreshObject(TESObjectCELL* object)
         TESObjectCELL_QueueReferences(object, false);
 }
 
+class TESWorldSpace;
 struct TES
 {
     uint8_t unk00[0x18];
@@ -4236,7 +4263,7 @@ struct TES
     uint8_t unk20[0x58 - 0x20];
     TESObjectCELL* pInteriorCell;      // 58
     uint8_t unk60[0xd8 - 0x60];
-    void* pWorldSpace;                // D8
+    TESWorldSpace* pWorldSpace;                // D8
 
     void TES_QueueReferencesForAttachedCells();
 };
@@ -4664,6 +4691,7 @@ void TES::SetAllowUnusedPurge(unsigned char v) { bAllowUnusedPurge = v; }
 
 // @f4 0x1400fde70
 namespace ns_TES_GetNavMeshInfoMap {
+class NavMeshInfoMap;
 struct TES {
     void* TES_GetNavMeshInfoMap();
     uint8_t pad0[0x128];
@@ -4956,15 +4984,18 @@ struct NiCamera {
     float scale;
 };
 
+class GridCellArray;
+class TESObjectCELL;
+class TESWorldSpace;
 struct TES {
     uint8_t data00[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     uint8_t data20[0x38];
-    void* pInteriorCell;
+    TESObjectCELL* pInteriorCell;
     uint8_t data60[0x63];
     bool bForceUpdateMultiBoundExterior;
     uint8_t datac4[0x14];
-    void* pWorldSpace;
+    TESWorldSpace* pWorldSpace;
     void UpdateMultiBoundVisibility(BSCullingProcess* body);
 };
 
@@ -5451,7 +5482,7 @@ extern "C" void TESObjectREFR_RemoveMasterParticleAddonNodes(void* self);
 
 struct NiNode {
     uint8_t unk00[0x28];
-    void* m_pkParent;
+    NiNode* m_pkParent;
 };
 
 struct Req {
@@ -5553,9 +5584,10 @@ int TES_GetLODMult(Form* form)
 namespace ns_TES_InitDistantTextureBlending {
 extern uint32_t uGridsToLoad_uValue_str;
 
+class GridCellArray;
 struct TES {
     uint8_t pad0[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     void InitDistantTextureBlending();
 };
 
@@ -6778,9 +6810,10 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern "C" void GridCellArray_EnableQueuedCellAttachDetach(void* self, uint8_t flag);
 extern "C" void TESObjectLAND_ClearLandShaderBuffers();
 
+class GridCellArray;
 struct TES {
     uint8_t unk00[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
 };
 
 extern "C" void TES_DetachGridCells(TES* self)
@@ -7480,12 +7513,13 @@ struct CellScene
     uint16_t childLimit;
 };
 
+class TESWorldSpace;
 struct TES
 {
     unsigned char gridState[0x18];
     GridCellArray* pGridCellA;
     unsigned char worldState[0xb8];
-    void* pWorldSpace;
+    TESWorldSpace* pWorldSpace;
     void UpdateEdgeCellVisibility();
 };
 
@@ -7915,16 +7949,18 @@ struct GridCellArray {
     virtual void DetachAll() = 0;
 };
 
+class TESObjectCELL;
+class TESWorldSpace;
 struct TES {
     uint8_t unk00[0x18];
     GridCellArray* pGridCellA;
     uint8_t unk20[0x38];
-    void* pInteriorCell;
+    TESObjectCELL* pInteriorCell;
     void** pInteriorBuffer;
     uint8_t unk68[0x5a];
     uint8_t bFadeWhenLoading;
     uint8_t unkC3[0x15];
-    void* pWorldSpace;
+    TESWorldSpace* pWorldSpace;
 };
 
 struct Context {
@@ -9377,10 +9413,11 @@ uint32_t GridCellArray_ForEachAttachedCell_FilterReferencesOfBaseObject_FindClos
 
 // @f4 0x140102c30
 namespace ns_GridCellArray_ForEachAttachedCell_GatherQueuedRefFunctor {
+class TESFileArray;
 struct TESObjectCELL
 {
     void* vtable_00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;

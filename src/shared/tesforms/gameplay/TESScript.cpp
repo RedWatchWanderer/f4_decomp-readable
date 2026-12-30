@@ -287,6 +287,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) thro
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 // src: reasoned names from the record's key, initial state, and list links.
+class TESForm;
 struct ACTION_OBJECT {
     const void* pForm;
     uint32_t iFlags;
@@ -300,8 +301,9 @@ struct RegistrationNode {
 };
 
 // src: reasoned name for an object with a lazily allocated registration list.
+class Script;
 struct ScriptLocals {
-    void* m_pMasterScript;
+    Script* m_pMasterScript;
     void* registrationData;
     RegistrationNode* m_pActionList;
 };
@@ -552,6 +554,7 @@ extern "C" void ScriptLocals_ClearVariableList(void* pObject);
 extern "C" void* Script_CreateLocalList(void* pObject);
 
 // The object being initialised.  src: reasoned name
+class Script;
 struct ScriptLocals {
     void* m_pMasterScript;   // +0x00
     uint8_t m_pad008[0x10];
@@ -585,9 +588,10 @@ struct ValueLink
     ValueLink* next;
 };
 
+class Script;
 struct ScriptLocals
 {
-    void* m_pMasterScript;
+    Script* m_pMasterScript;
     uint64_t unknown08;
     uint64_t m_pActionList;
     ValueLink* m_pLocalList;
@@ -1944,9 +1948,10 @@ BSSimpleList<SCRIPT_LOCAL*>* Script_CreateLocalList(Script* thisPtr)
 // @f4 0x1404e25e0
 namespace ns_Script_Run {
 struct Script;
+class TESForm;
 struct SCRIPT_REFERENCED_OBJECT {
   char header[0x10];
-  void *pForm;
+  TESForm* pForm;
   unsigned uiVariableID;
 };
 struct VariableNode {
@@ -4477,9 +4482,10 @@ struct BSString {
 };
 
 // A named entry: the name string, a pointer and a 32-bit value.
+class TESForm;
 struct SCRIPT_REFERENCED_OBJECT {
     BSString name;
-    void* pForm;
+    TESForm* pForm;
     uint32_t uiVariableID;
 
     SCRIPT_REFERENCED_OBJECT* SCRIPT_REFERENCED_OBJECT_ctor(const SCRIPT_REFERENCED_OBJECT& other);
@@ -5762,6 +5768,7 @@ void BSCriticalSection_Leave(void)
 
 // @f4 0x1404e6a40
 namespace ns_Script_QParentQuest {
+class TESQuest;
 struct Script {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -5774,7 +5781,7 @@ struct Script {
     uint64_t m_data;
     uint64_t unk48;
     uint64_t unk50;
-    void* pParentQuest;
+    TESQuest* pParentQuest;
     void* QParentQuest();
 };
 

@@ -149,6 +149,8 @@ struct ViewOwner {
     int Mode() const { return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x1238); }
 };
 
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 struct VATSMenu {
     void VATSMenu_HandleEvent_ButtonEvent(InputEvent* event);
 
@@ -170,8 +172,8 @@ struct VATSMenu {
     void* ShaderFXObjectsA_pBuffer;
     void* unk78;
     void* unk80;
-    void* pFilterHolder;
-    void* pButtonHintBar_mc;
+    BSGFxShaderFXTarget* pFilterHolder;
+    ButtonHintBar* pButtonHintBar_mc;
     void* CachedColorFXInfosA_pBuffer;
     void* unka0;
     void* unka8;

@@ -126,6 +126,7 @@ public:
 void CombatController_AddAimController(void* owner, void* self);
 
 // src: RTTI (vtable ??_7CombatAimController@@6B@)
+class CombatController;
 class CombatAimController : public NiRefObject
 {
 public:
@@ -1306,8 +1307,8 @@ public:
     void* pUnk98;   // 0x98
     void* pUnka0;   // 0xa0
     void* pUnka8;   // 0xa8
-    void* pUnkb0;   // 0xb0
-    void* pUnkb8;   // 0xb8
+    CombatAimController* pUnkb0;   // 0xb0
+    CombatAimController* pUnkb8;   // 0xb8
     void* pUnkc0;   // 0xc0
     void* pUnkc8;   // 0xc8
     void* pUnkd0;   // 0xd0
@@ -1408,7 +1409,7 @@ public:
     void* pUnk98;   // 0x98
     void* pUnka0;   // 0xa0
     void* pUnka8;   // 0xa8
-    void* pUnkb0;   // 0xb0
+    EnchantmentItem* pUnkb0;   // 0xb0
     void* pUnkb8;   // 0xb8
     void* pUnkc0;   // 0xc0
     void* pUnkc8;   // 0xc8
@@ -1418,7 +1419,7 @@ public:
     BGSSoundDescriptorForm* pUnke8;   // 0xe8
     BGSImpactDataSet* pUnkf0;   // 0xf0
     TESBoundObject* pUnkf8;   // 0xf8
-    void* pUnk100;   // 0x100
+    BGSProjectile* pUnk100;   // 0x100
     void* pUnk108;   // 0x108
     void* pUnk110;   // 0x110
     void* pUnk118;   // 0x118
@@ -1454,7 +1455,7 @@ public:
     void* pUnka0;   // 0xa0
     void* pUnka8;   // 0xa8
     void* pUnkb0;   // 0xb0
-    void* pUnkb8;   // 0xb8
+    DestructibleObjectData* pUnkb8;   // 0xb8
     void* pUnkc0;   // 0xc0
     void* pUnkc8;   // 0xc8
     TESObjectLIGH* pUnkd0;   // 0xd0

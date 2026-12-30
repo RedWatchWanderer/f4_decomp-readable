@@ -149,10 +149,11 @@ struct ReleaseArgs
 void BSMusicEvent_ProcessEvent(ReleaseArgs* args);
 
 // Object whose owned pointer is cleared by this function.
+class BGSMusicType;
 struct BGSPlayerMusicChanger
 {
     char reserved[0x18];
-    void* pLastCellMusic;    // +0x18
+    BGSMusicType* pLastCellMusic;    // +0x18
     void Revert();
 };
 
@@ -196,6 +197,7 @@ extern "C" uint8_t str_empty;
 extern "C" uint8_t BGSMusicType_RTTI_Type_Descriptor;
 extern "C" uint8_t TESForm_RTTI_Type_Descriptor;
 
+class BGSMusicType;
 struct BGSPlayerMusicChanger {
     uint8_t unk00[0x18];
     void* pLastCellMusic;

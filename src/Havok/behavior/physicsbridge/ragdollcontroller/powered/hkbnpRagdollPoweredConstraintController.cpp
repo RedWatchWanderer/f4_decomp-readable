@@ -34,10 +34,11 @@ struct AllocatorVtable
     virtual void* unk08(uint32_t size);
 };
 
+class hknpRagdoll;
 struct hkbnpRagdollInterface
 {
     char pad00[0x18];
-    void* m_ragdoll;
+    hknpRagdoll* m_ragdoll;
 };
 
 struct hkbnpRagdollPoweredConstraintController

@@ -179,6 +179,7 @@ inline BSPointerHandle<Actor> MakeActorHandle(Actor* apActor)
 
 struct ActorKnowledgeEntry;
 
+class DetectionState;
 class ActorKnowledge : public NiRefObject
 {
 public:
@@ -189,7 +190,7 @@ public:
     unsigned int uiUnk18;
     float fUnk1C;
     float fUnk20;
-    void* pUnk28;
+    DetectionState* pUnk28;
     BSTArray<ActorKnowledgeEntry*, BSTArrayHeapAllocator> kEntries;   // +0x30
     unsigned int uiUnk48;
     float fUnk4C;

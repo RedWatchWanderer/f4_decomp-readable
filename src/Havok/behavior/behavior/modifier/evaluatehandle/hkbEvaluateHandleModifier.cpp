@@ -20,13 +20,15 @@
 namespace ns_hkbEvaluateHandleModifier_ctor {
 struct hkbEvaluateHandleModifier;
 
+class hkbHandle;
+class hkReferencedObject;
 struct hkbEvaluateHandleModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x48];
     unsigned char m_enable; // +0x50
     uint8_t pad51[0x7];
-    void* m_handle; // +0x58
+    hkbHandle* m_handle; // +0x58
     __m128 m60; // +0x60
     __m128 m70; // +0x70
     unsigned char m_isValidOut; // +0x80
@@ -38,7 +40,7 @@ struct hkbEvaluateHandleModifier
     void* m90; // +0x90
     unsigned int m_oldHandle_m_memSizeAndRefCount; // +0x98
     uint8_t pad9c[0xc];
-    void* m_oldHandle_m_rigidBody; // +0xa8
+    hkReferencedObject* m_oldHandle_m_rigidBody; // +0xa8
 };
 
 

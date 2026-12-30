@@ -109,11 +109,12 @@ namespace ns_QueuedPromoteReferencesTask_Run {
 extern uint8_t BSResource_IEntryDB_bPrimaryLoadingThreadActive;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
+class TESForm;
 struct QueuedPromoteReferencesTask {
     uint8_t unk00[0x40];
     uint8_t unk40[0x18];
     uint8_t unk58[0x18];
-    void* pOwner;
+    TESForm* pOwner;
 };
 
 bool BSResource_IEntryDB_QIsPrimaryLoadingThread();

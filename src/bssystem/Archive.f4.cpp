@@ -678,8 +678,9 @@ void ArchiveManager::AddToFileList(BSSimpleList<char const *> *apFileNameList,
 
 // @f4 0x141b5bc50
 namespace ns_ArchiveManager_GetRandomFileNameForDirectory {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
-  void *CriticalSection_DebugInfo;
+  _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
   long lockCount, recursionCount;
   void *owningThread, *CriticalSection_LockSemaphore;
   size_t CriticalSection_SpinCount;

@@ -14,12 +14,14 @@
 namespace ns_hkbLayer_ctor {
 struct hkbLayer;
 
+class hkbVariableBindingSet;
+class hkbBoneWeightArray;
 struct hkbLayer
 {
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m_variableBindingSet; // +0x10
+    hkbVariableBindingSet* m_variableBindingSet; // +0x10
     void* m_cachedBindables_m_data; // +0x18
     int m_cachedBindables_m_size; // +0x20
     unsigned int m_cachedBindables_m_capacityAndFlags; // +0x24
@@ -28,7 +30,7 @@ struct hkbLayer
     void* __restrict m30; // +0x30
     int m_weight; // +0x38
     uint8_t pad3c[0x4];
-    void* m_boneWeights; // +0x40
+    hkbBoneWeightArray* m_boneWeights; // +0x40
     void* m48; // +0x48
     __int64 m50; // +0x50
     uint8_t m_onByDefault;
@@ -62,11 +64,12 @@ hkbLayer* hkbLayer_ctor(hkbLayer* apArg1)
 namespace ns_hkbLayer_dtor {
 struct hkbLayer;
 
+class hkbBoneWeightArray;
 struct hkbLayer
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    void* m_boneWeights; // +0x40
+    hkbBoneWeightArray* m_boneWeights; // +0x40
 };
 
 extern unsigned char hkbLayer_vftable[];

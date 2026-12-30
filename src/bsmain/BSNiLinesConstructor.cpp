@@ -85,11 +85,13 @@ namespace ns_BSNiLinesConstructor_dtor {
 struct BSNiLinesConstructor;
 struct NiNode;
 
+class NiPoint3;
+class NiColorA;
 struct BSNiLinesConstructor
 {
     uint8_t pad0[0x8];
-    void* pVertexArray; // +0x8
-    void* pColorArray; // +0x10
+    NiPoint3* pVertexArray; // +0x8
+    NiColorA* pColorArray; // +0x10
     void* pBoolArray; // +0x18
     NiNode* spParentNode; // +0x20
 };
@@ -265,12 +267,14 @@ struct Object4;
 struct Object5;
 struct NiNode;
 
+class NiPoint3;
+class NiColorA;
 struct BSNiLinesConstructor
 {
     uint32_t uiVertexCount;
     uint8_t pad4[0x4];
-    void* pVertexArray;
-    void* pColorArray;
+    NiPoint3* pVertexArray;
+    NiColorA* pColorArray;
     void* pBoolArray;
     NiNode* spParentNode;
 };

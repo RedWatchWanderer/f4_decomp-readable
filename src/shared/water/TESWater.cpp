@@ -662,11 +662,12 @@ void TESWaterDisplacement_SetPosition(TESWaterDisplacement* self, const NiPoint3
 namespace ns_TESWaterDisplacement_SetStencilBit {
 extern "C" uint32_t TESWaterDisplacement_uiCurrentStencilBit;
 
+class NiAVObject;
 struct TESWaterDisplacement {
     uint8_t unk00[0x24];
     int uiStencilBit;
     uint8_t unk28[0x8];
-    void* spDisplacementGeometry;
+    NiAVObject* spDisplacementGeometry;
 };
 
 struct Vtbl {
@@ -1480,9 +1481,10 @@ void TESWaterSystem::DisplayWater(bool abVisible, bool abLOD, bool abInverseCull
 
 // @f4 0x1407df720
 namespace ns_TESWaterSystem_GetWaterRoot {
+class NiNode;
 struct TESWaterSystem {
     char m_pad_0x0[0x88];
-    void* spWaterRoot;
+    NiNode* spWaterRoot;
     void* GetWaterRoot();
 };
 
@@ -1523,6 +1525,7 @@ extern "C" void TESWaterSystem_ClearWaterRoot(TESWaterSystem* self)
 
 // @f4 0x1407df7a0
 namespace ns_TESWaterSystem_SetCurrentWaterType {
+class TESWaterForm;
 struct TESWaterSystem {
     char m_pad_0x0[0x90];
     void* pCurrentWaterType;
@@ -2074,10 +2077,11 @@ TESWaterReflections* TESWaterSystem::FindWaterReflectionCubeMap(bool alt)
 
 // @f4 0x1407dff50
 namespace ns_TESWaterSystem_FindWaterNormals {
+class TESWaterForm;
 struct TESWaterNormals
 {
     uint8_t unknown000[0x18];
-    void* pWaterType;
+    TESWaterForm* pWaterType;
 };
 
 struct TESWaterSystem
@@ -2283,13 +2287,15 @@ extern void* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 }
 
 // Object whose field at 0x28 is handed to the virtual dispatch below.
+class NiTimeController;
+class NiExtraDataContainer;
 struct NiAVObject {
     void* reserved00;
     void* reserved08;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;  // +0x28
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;  // +0x28
 };
 
 // Polymorphic interface; dispatch occupies virtual slot 61 (+0x1e8).
@@ -3263,18 +3269,23 @@ struct hknpShapeKeyPath
 };
 
 // The query being run (0x38 bytes).
+class hknpCollisionFilter;
+class hknpShape;
+class hknpBody;
 struct hknpClosestPointsQuery
 {
-    void* unk00;                // 0x00
+    hknpCollisionFilter* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
     void* unk18;                // 0x18
     void* shape;                // 0x20
     void* unk28;                // 0x28
-    void* unk30;                // 0x30
+    hknpBody* unk30;                // 0x30
 };
 
 // The per-shape context of the query (0x60 bytes).
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -3285,12 +3296,12 @@ struct hknpShapeQueryInfo
         unk30 = other.unk30;
     }
 
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    hknpBody* unk00;                // 0x00
+    hknpShape* unk08;                // 0x08
+    hknpShape* unk10;                // 0x10
     hknpShapeKeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
+    hkTransformf* unk20;                // 0x20
+    hknpShapeKeyMask* unk28;                // 0x28
     int unk30;                  // 0x30
     int unk34;                  // 0x34
     int unk38;                  // 0x38
@@ -7452,9 +7463,10 @@ float TESWaterForm::TESWaterForm_QNoiseWindSpeed2()
 
 // @f4 0x1407e5930
 namespace ns_BSPortalSharedNode_QPortal {
+class BSPortal;
 struct BSPortalSharedNode {
     char m_pad_0x0[0x158];
-    void* pPortal;
+    BSPortal* pPortal;
     void* QPortal();
 };
 
@@ -7585,6 +7597,7 @@ uint8_t BSCompoundFrustum::BSCompoundFrustum_QSkipViewFrustum()
 
 // @f4 0x1407e5960
 namespace ns_BSWaterShaderMaterial_QStaticReflectionTexture {
+class NiTexture;
 struct BSWaterShaderMaterial {
     uint64_t unk00;
     uint64_t unk08;
@@ -7593,7 +7606,7 @@ struct BSWaterShaderMaterial {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    void* spStaticReflectionMap;
+    NiTexture* spStaticReflectionMap;
     void* QStaticReflectionTexture();
 };
 
@@ -7772,9 +7785,10 @@ uint8_t BSPortalGraphEntry::BSPortalGraphEntry_QVisibleUnboundSpace()
 
 // @f4 0x1407e59c0
 namespace ns_TESWaterForm_QWaterMaterial {
+class BSWaterShaderMaterial;
 struct TESWaterForm {
     char m_pad_0x0[0x1f8];
-    void* pWaterShaderMaterial;
+    BSWaterShaderMaterial* pWaterShaderMaterial;
     void* QWaterMaterial();
 };
 
@@ -7783,6 +7797,7 @@ void* TESWaterForm::QWaterMaterial() { return pWaterShaderMaterial; }
 
 // @f4 0x1407e59d0
 namespace ns_BSWaterShaderProperty_QWaterShaderMaterial_TESWater {
+class BSShaderMaterial;
 struct BSWaterShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
@@ -7795,7 +7810,7 @@ struct BSWaterShaderProperty {
     uint64_t kDebugRenderPassList;
     uint64_t pFadeNode;
     uint64_t pEffectData;
-    void* pMaterial;
+    BSShaderMaterial* pMaterial;
     void* QWaterShaderMaterial();
 };
 

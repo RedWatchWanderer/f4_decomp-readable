@@ -2156,14 +2156,17 @@ class AIProcess;
 BSReadWriteLock* AIProcess_QKnowledgeLock() throw();
 KnowledgeArray* AIProcess_QKnowledgeArray(AIProcess* apProcess) throw();
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
     void AIProcess_ForEachActorKnowledge_GuardUtils_FindActorToWarn(FindActorToWarn& arFunctor);   // ForEachActorKnowledge<LockUtils::FindActorToWarn>
 
-    void* pMiddleLow;
-    void* pMiddleHigh;
-    void* pHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
 };
 
 // addr: 0x1406e93f0
@@ -3085,11 +3088,12 @@ void* FindActorToWarn::QActorToWarn() {
 
 // @f4 0x1406e3c90
 namespace ns_BGSProcedureGuardExecState_QAttackImmediatelyArea {
+class IAIWorldLocation;
 struct BGSProcedureGuardExecState {
     uint64_t unk00;
     uint64_t pWarnOnlyArea;
     uint64_t pWarnAndAttackArea;
-    void* pAttackImmediatelyArea;
+    IAIWorldLocation* pAttackImmediatelyArea;
     void* QAttackImmediatelyArea();
 };
 
@@ -3297,10 +3301,11 @@ void* BGSProcedureTyped_BGSProcedureBase_kProcedureGuardParamTypes_QTypeS()
 
 // @f4 0x1406e3db0
 namespace ns_BGSProcedureGuardExecState_QWarnAndAttackArea {
+class IAIWorldLocation;
 struct BGSProcedureGuardExecState {
     uint64_t unk00;
     uint64_t pWarnOnlyArea;
-    void* pWarnAndAttackArea;
+    IAIWorldLocation* pWarnAndAttackArea;
     void* QWarnAndAttackArea();
 };
 
@@ -3311,9 +3316,10 @@ void* BGSProcedureGuardExecState::QWarnAndAttackArea() {
 
 // @f4 0x1406e3dc0
 namespace ns_BGSProcedureGuardExecState_QWarnOnlyArea {
+class IAIWorldLocation;
 struct BGSProcedureGuardExecState {
     uint64_t unk00;
-    void* pWarnOnlyArea;
+    IAIWorldLocation* pWarnOnlyArea;
     void* QWarnOnlyArea();
 };
 

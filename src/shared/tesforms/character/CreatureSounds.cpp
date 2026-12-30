@@ -542,10 +542,12 @@ uint32_t KeywordEntryArray::BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_ForEac
 // @f4 0x1405a2170
 namespace ns_BSTArray_CREATURE_SOUND_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
+class BGSSoundDescriptorForm;
+class BGSKeyword;
 struct CREATURE_SOUND
 {
-    void* pSound;
-    void* pFilterKeyword;
+    BGSSoundDescriptorForm* pSound;
+    BGSKeyword* pFilterKeyword;
 };
 
 // BSTArray<PairEntry, BSTArrayHeapAllocator>

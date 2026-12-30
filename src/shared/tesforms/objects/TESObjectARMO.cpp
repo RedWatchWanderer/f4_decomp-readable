@@ -4380,10 +4380,11 @@ struct FormFilter
     void* result;
 };
 
+class BSExtraData;
 struct BGSObjectInstanceExtra
 {
     void* owner;
-    void* pNext;
+    BSExtraData* pNext;
     void* metadata;
     FormBlock* pValues;
 };

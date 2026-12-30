@@ -68,8 +68,9 @@ struct Info {
     uint32_t flags;
 };
 
+class BGSHazard;
 struct SpawnData {
-    void* pHazard;
+    BGSHazard* pHazard;
     uint8_t unk08[0x38];
     float fDuration;
     float fRadius;
@@ -660,6 +661,7 @@ struct LocalTESObjectREFR
 };
 
 // Hazard
+class BGSHazard;
 struct Hazard : LocalTESObjectREFR
 {
     RHandle hHazardDBHandle;            // 0x110
@@ -669,7 +671,7 @@ struct Hazard : LocalTESObjectREFR
     float fTargetTimer;                 // 0x124
     float fRadius;                      // 0x128
     float fMagnitude;                   // 0x12c
-    void* pHazard;                      // 0x130
+    BGSHazard* pHazard;                      // 0x130
     LocalNiPointer spLight;        // 0x138
 
     void Hazard_dtor();
@@ -721,6 +723,7 @@ public:
 };
 
 // src: RTTI (.?AVHazard@@, a TESObjectREFR); fields from this function; slot 140 gives its 3D node
+class TESObjectCELL;
 class Hazard {
 public:
     virtual void v000();
@@ -866,7 +869,7 @@ public:
     virtual NiAVObject* v140();
 
     uint8_t unk008[0xb0];
-    void* pParentCell;          // B8 (its cell data)
+    TESObjectCELL* pParentCell;          // B8 (its cell data)
     uint8_t unk0C0[0x80];
     uint8_t sound[8];     // 140 (a BSSoundHandle)
 };

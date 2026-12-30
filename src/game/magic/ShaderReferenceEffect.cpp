@@ -1500,12 +1500,13 @@ void ShaderReferenceEffect_RequestTexture(SRE1830_Owner* self, SRE1830_TexForm* 
 namespace ns_ShaderReferenceEffect_RequestTextures {
 extern "C" void ShaderReferenceEffect_RequestTexture(void* self, void* a, void* b, uint8_t flag);
 
+class TESEffectShader;
 struct ShaderReferenceEffect {
     uint8_t unk00[0xd0];
     uint8_t unk_d0[8];
     uint8_t unk_d8[8];
     uint8_t unk_e0[0x10];
-    void* pEffectData;
+    TESEffectShader* pEffectData;
 };
 
 extern "C" void ShaderReferenceEffect_RequestTextures(ShaderReferenceEffect* self)

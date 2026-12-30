@@ -983,6 +983,7 @@ struct Object2;
 struct Object3;
 
 class hkbAssetLoader;
+class hkbScriptAssetLoader;
 struct hkbProjectAssetManager
 {
     void init(void* assetLoader, void* physicsInterface, unsigned char assetManagementMode);

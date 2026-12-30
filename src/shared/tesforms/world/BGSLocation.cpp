@@ -5004,6 +5004,7 @@ struct Entry {
     uint32_t count;
 };
 
+class BGSLocationRefType;
 struct SpecialRefData {
     void* pType;
     uint32_t RefData_iRefID;

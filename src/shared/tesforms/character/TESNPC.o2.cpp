@@ -2308,9 +2308,10 @@ AIProcess_GetEditorActorPackage_Part* AIProcess_GetEditorActorPackage_Owner::AIP
 
 // @f4 0x1405cfdf0
 namespace ns_TESNPC_GetFarSkin {
+class TESObjectARMO;
 struct TESNPC {
     char m_pad_0x0[0x2a0];
-    void* pFarSkin;
+    TESObjectARMO* pFarSkin;
     void* GetFarSkin();
 };
 
@@ -2815,13 +2816,14 @@ Entry* BSTScatterTableKernel_GetOccupied_BGSCharacterMorph(Entry* a_begin, Entry
 
 // @f4 0x1405d01d0
 namespace ns_NiAVObject_GetParent_TESNPC {
+class NiNode;
 struct NiAVObject {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_kName;
     uint64_t m_spControllers;
     uint64_t pExtra;
-    void* m_pkParent;
+    NiNode* m_pkParent;
     void* GetParent();
 };
 
@@ -5629,6 +5631,7 @@ void BSFlattenedBoneTree::BSFlattenedBoneTree_SetBoneRotate(int index, const NiM
 
 // @f4 0x1405d3570
 namespace ns_PlayerCharacter_SetCharGenRace {
+class TESRace;
 struct PlayerCharacter {
     char m_pad_0x0[0xd10];
     void* pCharGenRace;
@@ -5655,6 +5658,7 @@ void TESActorBase::SetCombatStyle()
 
 // @f4 0x1405d3590
 namespace ns_TESNPC_SetCrimeFaction {
+class TESFaction;
 struct TESNPC {
     char m_pad_0x0[0x2c8];
     void* pCrimeFaction;
@@ -5745,6 +5749,7 @@ void BGSTypedKeywordValue_2_SetKeyword(Object* apThis, unsigned __int64 auiArg1)
 
 // @f4 0x1405d3640
 namespace ns_TESNPC_SetObjectVoiceType {
+class BGSVoiceType;
 struct TESNPC {
     char m_pad_0x0[0x90];
     void* pVoiceType;

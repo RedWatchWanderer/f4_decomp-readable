@@ -186,6 +186,8 @@ struct Stack {
     unsigned int uiCount;
 };
 
+class ExtraDataList;
+class TESBoundObject;
 class CookingMenu {
 public:
     virtual void Slot0();
@@ -216,7 +218,7 @@ public:
     virtual CraftingEntry* CurrentEntry();
 
     char viewData[0x450];
-    void* spExtraDataList;
+    ExtraDataList* spExtraDataList;
     char reserved[0xe8];
     void* ModdedInventoryItem_pObject;
     Stack* ModdedInventoryItem_spStackData;
@@ -279,6 +281,8 @@ void BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCo
 void Inventory3DManager_UnloadInventoryItem(void* list);                    // clears the menu's item list
 
 // src: RTTI (.?AVCookingMenu@@, a GameMenuBase); fields from this function, slot 46 used here
+class ExtraDataList;
+class TESBoundObject;
 class CookingMenu {
 public:
     virtual void Slot00();
@@ -331,9 +335,9 @@ public:
 
     uint8_t unk008[0x110 - 0x8];
     uint8_t itemList[0x348];       // 110
-    void* spExtraDataList;                  // 458
+    ExtraDataList* spExtraDataList;                  // 458
     uint8_t unk460[0x548 - 0x460];
-    void* ModdedInventoryItem_pObject;                  // 548
+    TESBoundObject* ModdedInventoryItem_pObject;                  // 548
     Stack* ModdedInventoryItem_spStackData;    // 550
     uint8_t unk558[0x829 - 0x558];
     bool bSelectedValidRecipe;                   // 829
@@ -2547,9 +2551,10 @@ bool ExamineMenu_QIgnoreRank(const CookingMenu*)
 
 // @f4 0x140b14830
 namespace ns_WorkbenchMenuBase_QWorkbenchRef {
+class TESObjectREFR;
 struct WorkbenchMenuBase {
     char m_pad_0x0[0x2f8];
-    void* spWorkbenchRef;
+    TESObjectREFR* spWorkbenchRef;
     void* QWorkbenchRef();
 };
 

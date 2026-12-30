@@ -43,6 +43,8 @@ struct AddonNodeData
     uint32_t lock;
 };
 
+class BGSSoundDescriptorForm;
+class TESObjectLIGH;
 struct BGSAddonNode
 {
     void* vtableTESBoundObject;         // 00
@@ -53,8 +55,8 @@ struct BGSAddonNode
     uint8_t unk70[0xa8 - 0x70];         // 70
     int32_t iIndex;                      // a8
     uint32_t padAC;                     // ac
-    void* pSound;                        // b0
-    void* pLight;                    // b8
+    BGSSoundDescriptorForm* pSound;                        // b0
+    TESObjectLIGH* pLight;                    // b8
     AddonNodeData Data;   // c0
 };
 

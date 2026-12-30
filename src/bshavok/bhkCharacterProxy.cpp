@@ -17,13 +17,14 @@
 namespace ns_hknpBSCharacterProxy_dtor {
 struct hknpBSCharacterProxy;
 
+class hknpWorld;
 struct hknpBSCharacterProxy
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
     int m_bodyId; // +0x30
     uint8_t pad34[0x4];
-    void* m_world; // +0x38
+    hknpWorld* m_world; // +0x38
     uint8_t pad40[0xf8];
     unsigned char m_subscribedToWorld; // +0x138
 };

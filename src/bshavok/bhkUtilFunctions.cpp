@@ -291,10 +291,11 @@ unsigned int bhkUtilFunctions::GetMaterialForShape(const hknpShape* apShape, uns
 namespace ns_bhkUtilFunctions_SyncInstanceTo3d {
 extern __declspec(thread) char bhkAutoWorldMark_UseEmptyMarks;
 
+class hknpBSWorld;
 struct bhkWorld
 {
     char pad00[0x60];
-    void* spWorldNP;               // 0x60
+    hknpBSWorld* spWorldNP;               // 0x60
 };
 
 void hknpBSWorld_markForWrite(void* target);

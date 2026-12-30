@@ -230,6 +230,7 @@ struct OBJ_BOOK {
     void Clear() { value00 = 0; uTeaches = 0; value10 = 0; }
 };
 
+class TESObjectSTAT;
 struct TESObjectBOOK {
     void* vtable;                 // 0x00
     unsigned long long unk08;
@@ -260,7 +261,7 @@ struct TESObjectBOOK {
     PartType part140;
     Part part160;
     OBJ_BOOK values170;          // 0x170
-    void* pInventoryModel;               // 0x188
+    TESObjectSTAT* pInventoryModel;               // 0x188
     TESDescription part190;        // 0x190
 
     void TESBoundObject_ctor();

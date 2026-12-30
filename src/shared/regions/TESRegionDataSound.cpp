@@ -103,10 +103,11 @@ struct SoundArray {
     BSTArrayBase base;             // +0x10
 };
 
+class BGSMusicType;
 struct TESRegionDataSound {
     void* vtable;                  // +0x00
     uint64_t baseField08;          // +0x08
-    void* pMusicType;              // +0x10
+    BGSMusicType* pMusicType;              // +0x10
     SoundArray SoundsA;  // +0x18
 };
 

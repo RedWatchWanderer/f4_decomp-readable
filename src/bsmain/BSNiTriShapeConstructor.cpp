@@ -17,6 +17,8 @@
 namespace ns_BSNiTriShapeConstructor_ctor {
 
 
+class NiPoint3;
+class NiColorA;
 struct BSNiTriShapeConstructor {
     RefCounted *spParentNode;
     void *pVertexArray;
@@ -138,10 +140,12 @@ void BSNiTriShapeConstructor::AddTriangles(uint32_t count, const Source* source,
 
 // @f4 0x141d03100
 namespace ns_BSNiTriShapeConstructor_AddTriangles_uint_ushort {
+class NiPoint3;
+class NiColorA;
 struct BSNiTriShapeConstructor {
     uint64_t spParentNode;
-    void* pVertexArray;
-    void* pColorArray;
+    NiPoint3* pVertexArray;
+    NiColorA* pColorArray;
     uint16_t* pIndicesArray;
     uint32_t uiVertexCount;
     uint32_t uiIndicesCount;
@@ -233,11 +237,14 @@ struct Obj1;
 struct Obj2;
 struct Obj3;
 
+class NiNode;
+class NiPoint3;
+class NiColorA;
 struct BSNiTriShapeConstructor
 {
-    void* spParentNode;
-    void* pVertexArray;
-    void* pColorArray;
+    NiNode* spParentNode;
+    NiPoint3* pVertexArray;
+    NiColorA* pColorArray;
     void* pIndicesArray;
     uint32_t uiVertexCount;
     uint32_t uiIndicesCount;

@@ -176,12 +176,13 @@ extern "C" void ImageSpaceModifierInstanceForm_IsExpired(ImageSpaceModifierInsta
 namespace ns_ImageSpaceModifierInstanceForm_PrintInfo {
 extern "C" int BSsprintf_char_uint64(char* buffer, uint64_t size, const char* format, ...);
 
+class TESImageSpaceModifier;
 struct ImageSpaceModifierInstanceForm {
     uint8_t unk00[0x10];
     float fStrength;
     uint8_t unk14[0x14];
-    void* pImageSpaceMod;
-    void* pLastImageSpaceMod;
+    TESImageSpaceModifier* pImageSpaceMod;
+    TESImageSpaceModifier* pLastImageSpaceMod;
 };
 
 extern "C" int ImageSpaceModifierInstanceForm_PrintInfo(ImageSpaceModifierInstanceForm* self, char* buffer)

@@ -1305,8 +1305,9 @@ void MultiCellVisibilityData::UnregisterDynamicObject(NiAVObject* ap3D) {
 
 // @f4 0x1427af6c0
 namespace ns_BSPrecomputedVisibility_MultiCellVisibilityData_Update {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION {
-  void *DebugInfo;
+  _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
   long count, recursion;
   void *OwningThread;
   void *LockSemaphore;

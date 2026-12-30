@@ -1215,9 +1215,10 @@ void* ConcreteFormFactory_BGSExplosion_90_GetFormName(UnkObject* self) {
 
 // @f4 0x1402ee320
 namespace ns_BGSExplosion_GetImpactDataSet {
+class BGSImpactDataSet;
 struct BGSExplosion {
     char m_pad_0x0[0xf0];
-    void* Data_pImpactDataSet;
+    BGSImpactDataSet* Data_pImpactDataSet;
     void* GetImpactDataSet();
 };
 

@@ -100,6 +100,7 @@ namespace ns_hkbCustomTestGeneratorComplexTypes_ctor {
 struct hkbCustomTestGeneratorComplexTypes;
 struct Object2;
 
+class hkReferencedObject;
 struct hkbCustomTestGeneratorComplexTypes
 {
     void* m0; // +0x0
@@ -1337,11 +1338,13 @@ void hkbCustomTestGeneratorAnnotatedTypes_dtor(hkbCustomTestGeneratorAnnotatedTy
 namespace ns_hkbCustomTestGeneratorBoneTypes_dtor {
 struct hkbCustomTestGeneratorBoneTypes;
 
+class hkbBoneWeightArray;
+class hkbBoneIndexArray;
 struct hkbCustomTestGeneratorBoneTypes
 {
     uint8_t pad0[0x5a8];
-    void* m_boneWeightArray; // +0x5a8
-    void* m_boneIndexArray; // +0x5b0
+    hkbBoneWeightArray* m_boneWeightArray; // +0x5a8
+    hkbBoneIndexArray* m_boneIndexArray; // +0x5b0
 };
 
 void hkbCustomTestGeneratorNestedTypes_dtor(hkbCustomTestGeneratorBoneTypes*);

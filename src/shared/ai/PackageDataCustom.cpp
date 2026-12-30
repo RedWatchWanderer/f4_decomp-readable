@@ -495,12 +495,14 @@ void TESCustomPackageData::InitItem(TESForm* apOwner)
 
 // @f4 0x140720520
 namespace ns_TESCustomPackageData_GetProcedureTree {
+class IProcedureTreeItem;
+class TESPackage;
 struct TESCustomPackageData
 {
     char reserved00[0x20];
-    void* pProcedureTree;
+    IProcedureTreeItem* pProcedureTree;
     char reserved28[8];
-    void* pTemplateParent;
+    TESPackage* pTemplateParent;
 };
 
 TESCustomPackageData* TESPackage_GetCustomPackageData(void* link);
@@ -544,11 +546,12 @@ extern "C" unsigned char BGSPackageDataList_GetUIDForData(void* aSub, void* a2, 
 extern "C" void BGSPackageDataNameMap_SetName(void* aTarget, unsigned char aValue, void* a3);
 
 // The owner.  src: reasoned name
+class BGSPackageDataNameMap;
 struct TESCustomPackageData
 {
     char pad000[0x08];
     char m_sub08[0x20];  // 0x08
-    void* spNameMap;         // 0x28
+    BGSPackageDataNameMap* spNameMap;         // 0x28
     void SetName(void* apPackData, void* acName);
 };
 
@@ -570,9 +573,10 @@ void TESCustomPackageData::SetName(void* apPackData, void* acName)
 namespace ns_TESCustomPackageData_IsVersionCurrent {
 extern "C" void* TESPackage_GetCustomPackageData(void* self);
 
+class TESPackage;
 struct TESCustomPackageData {
     uint8_t unk00[0x30];
-    void* pTemplateParent;
+    TESPackage* pTemplateParent;
     uint16_t iVersion;
 };
 
@@ -2236,11 +2240,12 @@ struct BSFixedString {
 };
 
 // The flee procedure holder.
+class TESPackage;
 struct TESCustomPackageData {
     char unk00[0x20];               // 00
     F18E0Procedure* pProcedureTree;      // 20
     char unk28[0x08];               // 28
-    void* pTemplateParent;                    // 30
+    TESPackage* pTemplateParent;                    // 30
     uint16_t iVersion;                 // 38
     void BuildFleeProcedureTree();
 };

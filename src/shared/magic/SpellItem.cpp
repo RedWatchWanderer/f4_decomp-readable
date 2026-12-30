@@ -265,9 +265,10 @@ void SpellItem::InitItemImpl()
 
 // @f4 0x14007d680
 namespace ns_SpellItem_GetMenuDisplayObject {
+class TESFileArray;
 struct SpellItem {
     uint64_t unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
 };
 
 void* SpellItem_GetMenuDisplayObject(SpellItem* self) {

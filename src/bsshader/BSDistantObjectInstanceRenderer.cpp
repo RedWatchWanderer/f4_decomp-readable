@@ -44,6 +44,7 @@ struct ScopedMemoryContext {
     uint32_t saved;
 };
 
+class BSLightingShaderMaterial;
 class BSDistantObjectInstanceRenderer {
 public:
     BSDistantObjectInstanceRenderer();
@@ -903,6 +904,7 @@ extern "C" void* BSRenderPass_ctor(void* ptr);
 extern "C" void* BSShaderManager_St_spClipVolumeGeom_m_pObject;
 extern "C" void* BSDFPrePassShader_pInstance;
 
+class BSRenderPass;
 struct BSDistantObjectInstanceRenderer {
     uint8_t unk00[0x20];
     void* pPass;

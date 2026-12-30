@@ -412,6 +412,7 @@ void NiControllerSequence::Update(float fTime, bool bUpdateInterpolators)
 // @f4 0x141c157b0
 namespace ns_NiControllerSequence_Deactivate {
 // src: RTTI (.?AVNiControllerSequence@@); fields from this function, state values and the frequency, offset and partner names from the modding community (Gamebryo), the rest reasoned
+class NiTextKeyExtraData;
 struct NiControllerSequence {
     void* vtable;
     void* unk08;
@@ -420,7 +421,7 @@ struct NiControllerSequence {
     void* m_pkInterpArray;
     void* m_pkIDTagArray;
     void* unk30;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
     uint32_t m_eCycleType;
     float m_fFrequency;                     // 44
     void* unk48;
@@ -434,7 +435,7 @@ struct NiControllerSequence {
     float m_fEndTime;                   // 74
     float m_fDestFrame;                // 78 (reset to -FLT_MAX)
     uint32_t unk7C;
-    void* m_pkPartnerSequence;                         // 80
+    NiControllerSequence* m_pkPartnerSequence;                         // 80
 };
 
 void NiControllerManager_StopTransSourceSequence(NiControllerSequence* sequence, float time);  // the partner sequence's matching step

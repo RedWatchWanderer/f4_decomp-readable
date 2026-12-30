@@ -3560,9 +3560,11 @@ struct hkcdTreeQueries {
     static void unary(const TreeType& tree, Stack& stack, Wrapper& wrapper);
 };
 
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
-    void* m_dispatcher;
-    void* m_shapeTagCodec;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
+    hknpShapeTagCodec* m_shapeTagCodec;
 };
 
 struct hknpAabbQuery {
@@ -3580,9 +3582,10 @@ struct hknpStaticCompoundShape {
     hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     char pad0[0x28];
-    void* m_shapeKeyMask;
+    hknpShapeKeyMask* m_shapeKeyMask;
 };
 
 typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverlaps<1, hkArray<hkUint32> > QueryType;
@@ -3706,9 +3709,11 @@ struct hkcdTreeQueries {
     static void unary(const TreeType& tree, Stack& stack, Wrapper& wrapper);
 };
 
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
-    void* m_dispatcher;
-    void* m_shapeTagCodec;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
+    hknpShapeTagCodec* m_shapeTagCodec;
 };
 
 struct hknpAabbQuery {
@@ -3726,9 +3731,10 @@ struct hknpStaticCompoundShape {
     hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     char pad0[0x28];
-    void* m_shapeKeyMask;
+    hknpShapeKeyMask* m_shapeKeyMask;
 };
 
 typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverlaps<1, hknpCollisionQueryCollector > QueryType;
@@ -3852,9 +3858,11 @@ struct hkcdTreeQueries {
     static void unary(const TreeType& tree, Stack& stack, Wrapper& wrapper);
 };
 
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
-    void* m_dispatcher;
-    void* m_shapeTagCodec;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
+    hknpShapeTagCodec* m_shapeTagCodec;
 };
 
 struct hknpAabbQuery {
@@ -3872,9 +3880,10 @@ struct hknpStaticCompoundShape {
     hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     char pad0[0x28];
-    void* m_shapeKeyMask;
+    hknpShapeKeyMask* m_shapeKeyMask;
 };
 
 typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverlaps<0, hkArray<hkUint32> > QueryType;
@@ -3998,9 +4007,11 @@ struct hkcdTreeQueries {
     static void unary(const TreeType& tree, Stack& stack, Wrapper& wrapper);
 };
 
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
-    void* m_dispatcher;
-    void* m_shapeTagCodec;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
+    hknpShapeTagCodec* m_shapeTagCodec;
 };
 
 struct hknpAabbQuery {
@@ -4018,9 +4029,10 @@ struct hknpStaticCompoundShape {
     hknpStaticCompoundShapeData* m_boundingVolumeData;
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     char pad0[0x28];
-    void* m_shapeKeyMask;
+    hknpShapeKeyMask* m_shapeKeyMask;
 };
 
 typedef hknpCompoundShapeInternals<hknpStaticCompoundShapeInternals>::AabbOverlaps<0, hknpCollisionQueryCollector > QueryType;

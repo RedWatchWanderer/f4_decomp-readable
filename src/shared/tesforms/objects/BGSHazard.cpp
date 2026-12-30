@@ -1167,9 +1167,10 @@ OBJECT_TYPE GetBGSHazardFactoryObjectType(const IFormFactory*)
 
 // @f4 0x1402ef730
 namespace ns_BGSHazard_QImpactDataSet {
+class BGSImpactDataSet;
 struct BGSHazard {
     char m_pad_0x0[0xe8];
-    void* Data_pImpactDataSet;
+    BGSImpactDataSet* Data_pImpactDataSet;
     void* QImpactDataSet();
 };
 

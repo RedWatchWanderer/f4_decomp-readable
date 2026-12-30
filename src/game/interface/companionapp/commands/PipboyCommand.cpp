@@ -117,6 +117,7 @@ void MemoryManager_UpdateInitState(void* heap, int* state);
 void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, bool aligned);
 void* PipboyCommandResult_ctor(void* mem, uint32_t count, uint64_t a, uint64_t b);
 
+class PipboyCommandResult;
 struct PipboyCommand {
     virtual void unk00();
     virtual void Init();

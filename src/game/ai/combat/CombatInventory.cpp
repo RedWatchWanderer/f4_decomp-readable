@@ -1144,8 +1144,9 @@ struct CombatEquipment {
 };
 void CombatEquipment_Clear(CombatEquipment* self);
 
+class CombatController;
 struct CombatInventory {
-    void* pCombatController;
+    CombatController* pCombatController;
     PtrArray lists[7];
     void* PrimaryItemArray_pBuffer;
     void* unk0B8;
@@ -1954,6 +1955,7 @@ struct Entry
     Flags flags;
 };
 
+class BGSEquipSlot;
 struct CombatInventoryItemSlot
 {
     void* pEquipSlot;
@@ -2181,8 +2183,9 @@ struct ItemMap {
     void* entries;
 };
 struct CombatEquipment { Array<InventoryItem*> items; Array<Record> records; };
+class CombatController;
 struct CombatInventory {
-    void* pCombatController;
+    CombatController* pCombatController;
     Array<InventoryItem*> equipment[7];
     Array<Record> records;
     Array<Form*> forms;
@@ -3691,9 +3694,10 @@ uint64_t CombatInventoryResourceManager_ctor(uint64_t self, uint64_t apOwner, ui
 namespace ns_CombatInventoryResourceManager_CheckResource {
 extern "C" void* CombatInventoryResourceManager_GetActorValueEntry(void* self, void* a, void* b);
 
+class CombatInventory;
 struct CombatInventoryResourceManager {
     uint8_t unk00[0x28];
-    void* pInventory;
+    CombatInventory* pInventory;
     float fRequiredMult;
     float fRegenTime;
 };
@@ -5806,6 +5810,7 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
     void* pObject;
     Stack* spStackData;
@@ -5886,11 +5891,12 @@ struct VisitArgs
 	VisitExtra*  extra;   // 10
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
 	void BGSInventoryItem_ForEachStack_lambda_26edd084(VisitArgs& a_args);
 
-	void*     pObject;  // 00
+	TESBoundObject*     pObject;  // 00
 	Stack* sub;      // 08
 };
 
@@ -5904,7 +5910,7 @@ struct ContainerObject
 {
 	uint32_t count;  // 00
 	uint32_t pad04;  // 04
-	void*    pObj;  // 08
+	TESBoundObject*    pObj;  // 08
 };
 
 // src: reasoned - for every item: make it current on the target (count at least 1), then let the target visit it.
@@ -6470,9 +6476,11 @@ BSContainer::ForEachResult BGSEquipSlot::ForEachSlot(const SlotFunctor& arFuncto
 
 // @f4 0x1410487f0
 namespace ns_BGSInventoryItem_ForEachStack_lambda_50067714 {
+class TESForm;
+class TBO_InstanceData;
 struct BGSObjectInstance {
-    void* pObject;
-    void* spInstanceData;                  // 0x08
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;                  // 0x08
 };
 
 struct Object;
@@ -6531,8 +6539,9 @@ add:
     }
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;       // 0x08
 
     int BGSInventoryItem_ForEachStack_lambda_50067714(Visitor* v);
@@ -8367,8 +8376,9 @@ void BSTSmallArray_BSTTuple_float_CombatInventoryItem_128_dtor(Object* object)
 
 // @f4 0x14104a680
 namespace ns_CombatInventoryResourceManager_dtor {
+class ScrapHeap;
 struct CombatInventoryResourceManager {
-    void* ActorValueArray_pScrapHeap;
+    ScrapHeap* ActorValueArray_pScrapHeap;
     void* ActorValueArray_pBuffer;
     uint32_t ActorValueArray_uiAllocSize;
     uint32_t unknown014;
@@ -8454,8 +8464,9 @@ void CombatMagicItemData::CombatMagicItemData_dtor()
 
 // @f4 0x14104a730
 namespace ns_CombatSortedInventoryItemArray_dtor {
+class ScrapHeap;
 struct CombatSortedInventoryItemArray {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
     uint32_t unknown014;
@@ -9625,10 +9636,12 @@ PairEntry* BSTScatterTableKernel_GetAt_CombatInventory_2(PairTable* table, PairE
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSObjectInstance_uint {
 void BSCRC32_GenerateCRC(unsigned int* hash, const void* data, unsigned int size, unsigned int seed);
 
+class TESForm;
+class TBO_InstanceData;
 struct BGSObjectInstance
 {
-    void* pObject;
-    void* spInstanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 struct Entry_BSTScatterTableBase_GetAtImpl_BGSObjectInstance_uint
@@ -10957,9 +10970,11 @@ template BSTArrayIterator<NiPointer<CombatInventoryItem> > BSTArray<NiPointer<Co
 
 // @f4 0x14104cbe0
 namespace ns_BSTArray_BGSObjectInstance_BSTArrayHeapAllocator_RemoveAt {
+class TESForm;
+class TBO_InstanceData;
 struct BGSObjectInstance {
-    void* pObject;
-    void* spInstanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 struct Iterator {
@@ -11113,10 +11128,11 @@ void PointerArray::BSTArray_NiPointer_CombatInventoryItem_BSTArrayHeapAllocator_
 
 // @f4 0x14104ce00
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSObjectInstance {
+class TBO_InstanceData;
 struct BGSObjectInstance
 {
     uint64_t pObject;
-    const void* spInstanceData;
+    const TBO_InstanceData* spInstanceData;
 };
 
 struct CacheEntry;

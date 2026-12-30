@@ -374,9 +374,10 @@ extern "C" float BSRandom_FloatNeg1To1();
 extern "C" void TESNPC_SetBodyMorphRegionValue(void* self, uint32_t a, float b);
 extern "C" void BGSChargenUtils_RandomizeFacialBoneRegions(void* self);
 
+class TESNPC;
 struct BGSChargenUtils {
     uint8_t unk00[0x60];
-    void* pTargetNPC;
+    TESNPC* pTargetNPC;
     uint8_t unk68[0x516 - 0x68];
     uint8_t bNeedsBodyUpdate;
 };
@@ -418,9 +419,10 @@ extern "C" void BGSChargenUtils_ResetHead(void* self);
 extern "C" void TESNPC_SetBodyMorphRegionValue(void* self, uint32_t index, float value);
 extern "C" void BGSChargenUtils_ResetFacialBoneRegions(void* self);
 
+class TESNPC;
 struct BGSChargenUtils {
     uint8_t unk00[0x60];
-    void* pTargetNPC;
+    TESNPC* pTargetNPC;
     uint8_t unk68[0x516 - 0x68];
     uint8_t bNeedsBodyUpdate;
 };
@@ -503,9 +505,10 @@ void BGSChargenUtils::CopyFromCharacterPreset(uint32_t index)
 
 // @f4 0x140cacdb0
 namespace ns_BGSChargenUtils_CopyToActor {
+class TESNPC;
 struct BGSChargenUtils {
     char m_pad_0[0x60];
-    void* pTargetNPC;
+    TESNPC* pTargetNPC;
     void CopyToActor(unsigned __int64 a);
 };
 
@@ -961,9 +964,10 @@ namespace ns_BGSChargenUtils_RandomizeBodyMorphRegions {
 extern "C" float BSRandom_FloatNeg1To1();
 extern "C" void TESNPC_SetBodyMorphRegionValue(void* self, uint32_t index, float value);
 
+class TESNPC;
 struct BGSChargenUtils {
     uint8_t unk00[0x60];
-    void* pTargetNPC;
+    TESNPC* pTargetNPC;
     uint8_t unk68[0x516 - 0x68];
     uint8_t bNeedsBodyUpdate;
 };
@@ -995,9 +999,10 @@ extern "C" void BGSChargenUtils_RandomizeBodyMorphRegions(BGSChargenUtils* self)
 namespace ns_BGSChargenUtils_GetHairColorDefaultIndex {
 extern "C" int TESActorBase_GetSex(void* self);
 
+class TESNPC;
 struct BGSChargenUtils {
     uint8_t unk00[0x60];
-    void* pTargetNPC;
+    TESNPC* pTargetNPC;
     uint8_t unk68[0x10];
     void** HairColorsA_pBuffer;
     uint8_t unk80[8];
@@ -1327,9 +1332,10 @@ struct ContainerEntry {
     uint32_t count;
 };
 
+class TESNPC;
 struct BGSChargenUtils {
     uint8_t unk00[0x60];
-    void* pTargetNPC;
+    TESNPC* pTargetNPC;
 };
 
 void* TESNPC_GetHeadPart_2(void* owner, int index);
@@ -12706,9 +12712,30 @@ struct SlotArray {
     SlotEntry* entries;
 };
 
+class TESFileArray;
+class BGSTransform;
+class TESLevItem;
+class BGSVoiceType;
+class TESForm;
+class TESGlobal;
+class TESPackage;
+class DestructibleObjectData;
+class TESObjectARMO;
+class BGSAttackDataMap;
+class PerkRankData;
+class TESRace;
+class BGSListForm;
+class BGSLocationRefType;
+class BGSTerminal;
+class TESClass;
+class TESCombatStyle;
+class CreatureSounds;
+class TESFurniture;
+class BGSOutfit;
+class TESFaction;
 struct TESNPC {
     void* unk000;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk010;
     void* unk018;
     void* unk020;
@@ -12718,18 +12745,18 @@ struct TESNPC {
     void* unk040;
     void* unk048;
     void* unk050;
-    void* PreviewTransform_pTransform;
+    BGSTransform* PreviewTransform_pTransform;
     void* SoundTagComponent;
     void* unk068;
     void* unk070;
     void* unk078;
     void* unk080;
-    void* pDeathItem;
-    void* pVoiceType;
-    void* pBaseTemplateForm;
+    TESLevItem* pDeathItem;
+    BGSVoiceType* pVoiceType;
+    TESForm* pBaseTemplateForm;
     void* ppTemplateFormA;
-    void* pLegendChance;
-    void* pLegendTemplate;
+    TESGlobal* pLegendChance;
+    TESForm* pLegendTemplate;
     void* FactionsA_pBuffer;
     void* unk0C0;
     void* unk0C8;
@@ -12741,62 +12768,62 @@ struct TESNPC {
     void* unk0F8;
     void* unk100;
     void* unk108;
-    void* AIPackList_listPackages_m_item;
+    TESPackage* AIPackList_listPackages_m_item;
     void* AIPackList_listPackages_m_pkNext;
     void* unk120;
     void* strFullName;
     void* unk130;
     void* unk138;
-    void* pData;
+    DestructibleObjectData* pData;
     void* unk148;
-    void* pFormSkin;
+    TESObjectARMO* pFormSkin;
     void* unk158;
     void* unk160;
     void* pKeywordsA;
     void* unk170;
     void* unk178;
-    void* spAttackDataMap;
+    BGSAttackDataMap* spAttackDataMap;
     void* unk188;
-    void* pPerksA;
+    PerkRankData* pPerksA;
     void* unk198;
     void* unk1A0;
     void* pProperties;
     void* unk1B0;
-    void* pFormRace;
+    TESRace* pFormRace;
     void* unk1C0;
-    void* pSpectatorOverRidePackList;
-    void* pObserveCorpseOverRidePackList;
-    void* pGuardWarnOverRidePackList;
-    void* pEnterCombatOverRidePackList;
-    void* pFollowerCommandPackList;
-    void* pElevatorOverRidePackList;
+    BGSListForm* pSpectatorOverRidePackList;
+    BGSListForm* pObserveCorpseOverRidePackList;
+    BGSListForm* pGuardWarnOverRidePackList;
+    BGSListForm* pEnterCombatOverRidePackList;
+    BGSListForm* pFollowerCommandPackList;
+    BGSListForm* pElevatorOverRidePackList;
     void* unk1F8;
-    void* pForcedType;
+    BGSLocationRefType* pForcedType;
     void* unk208;
-    void* pTerminal;
+    BGSTerminal* pTerminal;
     void* unk218;
     void* unk220;
     void* AttachParents_pArray;
     void* unk230;
     void* data;
-    void* pCl;
+    TESClass* pCl;
     void* pHeadRelatedData;
-    void* pGiftFilter;
-    void* pCombatStyle;
+    BGSListForm* pGiftFilter;
+    TESCombatStyle* pCombatStyle;
     void* unk260;
-    void* pOriginalRace;
-    void* pFaceNPC;
+    TESRace* pOriginalRace;
+    TESNPC* pFaceNPC;
     void* unk278;
     void* unk280;
     void* unk288;
-    void* pSoundCreature;
+    CreatureSounds* pSoundCreature;
     void* ShortName;
-    void* pFarSkin;
-    void* pPowerArmorFurn;
-    void* pDefOutfit;
-    void* pSleepOutfit;
-    void* pDefaultPackList;
-    void* pCrimeFaction;
+    TESObjectARMO* pFarSkin;
+    TESFurniture* pPowerArmorFurn;
+    BGSOutfit* pDefOutfit;
+    BGSOutfit* pSleepOutfit;
+    BGSListForm* pDefaultPackList;
+    TESFaction* pCrimeFaction;
     void* pHeadPartsA;
     void* pMorphRegionSliderValuesA;
     void* pFacialBoneRegionSliderValues;

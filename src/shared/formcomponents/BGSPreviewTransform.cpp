@@ -87,8 +87,9 @@ struct BaseFormComponent {
     virtual uint32_t GetComponentType() const;
 };
 
+class BGSTransform;
 struct BGSPreviewTransform : BaseFormComponent {
-    void* pTransform;
+    BGSTransform* pTransform;
     void BGSPreviewTransform_CopyComponent_TESForm(const BaseFormComponent* source);
 };
 

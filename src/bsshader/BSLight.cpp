@@ -941,14 +941,18 @@ struct BSShaderPropertyLightData {
     void* value;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 struct BSFadeNode {
     void* unk00;
     uint32_t m_uiRefCount;
     uint32_t unk0c;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -975,7 +979,7 @@ struct BSFadeNode {
     void* unke8;
     void* unkf0;
     void* unkf8;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     void* m_uFlags;
     void* uiUserData;
     void* unk118;
@@ -1352,9 +1356,10 @@ bool BSShaderManager_QGarbageCollectorCallbackSet()
 
 // @f4 0x14285f2e0
 namespace ns_BSDFLightShader_QHemisphereShape {
+class BSGeometry;
 struct BSDFLightShader {
     char m_pad_0x0[0x130];
-    void* spHemisphereShape;
+    BSGeometry* spHemisphereShape;
     void* QHemisphereShape();
 };
 

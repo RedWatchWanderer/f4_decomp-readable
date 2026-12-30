@@ -621,9 +621,10 @@ extern "C" void TESCondition_Copy(void* aOut, const void* aIn, int aFlags);
 extern "C" void TESCondition_dtor(void* aValue);
 
 // The 8-byte value.  src: reasoned name
+class TESConditionItem;
 struct TESCondition
 {
-    void* pHead;   // 0x00
+    TESConditionItem* pHead;   // 0x00
 };
 
 // The object.  src: reasoned name

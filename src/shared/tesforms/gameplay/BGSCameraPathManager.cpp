@@ -272,10 +272,11 @@ void BGSCameraPathManager::AddLoadedPath(BGSCameraPath* apPath)
 
 // @f4 0x1404a2010
 namespace ns_BGSCameraPathManager_InitLoadedPaths {
+class TESFileArray;
 struct BGSCameraPath
 {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
 
     bool IsInitialized() const

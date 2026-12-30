@@ -98,13 +98,17 @@ struct ShadowMapData {
 };
 
 // src: reasoned layout. The light's shadow parameters (the range at +0x138).
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 struct NiLight {
     void* unk000;
     void* unk008;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -131,7 +135,7 @@ struct NiLight {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     void* m_uFlags;
     void* uiUserData;
     void* unk118;

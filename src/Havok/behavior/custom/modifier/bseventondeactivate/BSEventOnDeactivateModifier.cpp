@@ -11,6 +11,7 @@
 namespace ns_BSEventOnDeactivateModifier_ctor {
 struct BSEventOnDeactivateModifier;
 
+class hkbEventPayload;
 struct BSEventOnDeactivateModifier
 {
     void* m0; // +0x0
@@ -21,7 +22,7 @@ struct BSEventOnDeactivateModifier
     uint8_t pad51[0x7];
     unsigned int m_event_m_id; // +0x58
     uint8_t pad5c[0x4];
-    void* m_event_m_payload; // +0x60
+    hkbEventPayload* m_event_m_payload; // +0x60
 };
 
 extern unsigned char BSEventOnDeactivateModifier_vftable[];

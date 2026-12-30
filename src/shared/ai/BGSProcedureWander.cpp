@@ -347,10 +347,11 @@ struct ExecState
     unsigned char m_flag;
 };
 
+class TESQuest;
 struct BGSProcessParams
 {
     void* rProcessingActor;
-    void* pQuest;
+    TESQuest* pQuest;
     void* PackageData;
 };
 

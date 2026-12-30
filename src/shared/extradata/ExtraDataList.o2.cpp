@@ -463,10 +463,11 @@ struct TESObjectREFR;
 struct Object2;
 struct Object3;
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t pad0[0x100];
-    void* spExtraList; // +0x100
+    ExtraDataList* spExtraList; // +0x100
 };
 
 struct Object2
@@ -2126,16 +2127,18 @@ struct ExtraDataStore;
 void ExtraDataList_RemoveExtra_uchar(ExtraDataStore* a_store, unsigned char a_type);
 
 // The object whose flags decide whether one more type is cleared (earlier fields not known here).
+class ScrapHeap;
+class TESForm;
 struct BGSLoadFormBuffer
 {
 	void* unk00;
 	void* Buffer_pBuffer;
-	void* Buffer_pScrapHeap;
+	ScrapHeap* Buffer_pScrapHeap;
 	void* unk18;
 	void* unk20;
 	void* unk28;
 	void* unk30;
-	void* pForm;
+	TESForm* pForm;
 	unsigned int iChangeFlags;
 	unsigned int iOldChangeFlags;
 };
@@ -2263,9 +2266,10 @@ namespace ns_ExtraEditorID_ctor {
 extern "C" char ExtraEditorID_vftable[];
 extern "C" void BSFixedString_ctor_char(void* p);
 
+class BSExtraData;
 struct ExtraEditorID {
     void* vtbl;    // +0
-    void* pNext;      // +8
+    BSExtraData* pNext;      // +8
     uint16_t usFlags;  // +0x10
     uint8_t cEtype;  // +0x12
     char pad[5];   // +0x13
@@ -2344,10 +2348,11 @@ extern const void* ExtraPrimitive_vftable;
 extern const void* BSExtraData_vftable;
 
 // ExtraPrimitive's layout: BSExtraData (vtable, next, type) then the owned primitive at +0x18.
+class BSExtraData;
 struct ExtraPrimitive
 {
 	const void* m_vtable;
-	void* pNext;
+	BSExtraData* pNext;
 	void* m_type;
 	BGSPrimitive* m_primitive;
 
@@ -8132,10 +8137,11 @@ struct ExtraArray104
 };
 
 // ExtraCulledBone's layout: BSExtraData (vtable, next, flags, type) then a BSTArray at +0x18.
+class BSExtraData;
 struct ExtraCulledBone
 {
 	const void*           m_vtable;     // 00
-	void*                 pNext;       // 08
+	BSExtraData*                 pNext;       // 08
 	uint16_t              usFlags;      // 10
 	uint8_t               cEtype;       // 12
 	ExtraArray104         m_array;      // 18
@@ -8320,9 +8326,10 @@ namespace ns_ExtraPreVisRefs_ctor {
 extern "C" char ExtraPreVisRefs_vftable[];
 extern "C" void BSTScatterTableBase_ctor_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* p);
 
+class BSExtraData;
 struct ExtraPreVisRefs {
     void* vtbl;    // +0
-    void* pNext;      // +8
+    BSExtraData* pNext;      // +8
     uint16_t usFlags;  // +0x10
     uint8_t cEtype;  // +0x12
     char pad[0xd]; // +0x13
@@ -8506,6 +8513,7 @@ ExtraWaterLightRefs::ExtraWaterLightRefs() : BSExtraData(0x80) {}
 // @f4 0x1400aa3e0
 namespace ns_FACTION_RANK_ctor {
 // A pointer at +0x0 and an 8-bit value at +0x8.
+class TESFaction;
 struct FACTION_RANK
 {
 	void* pFaction;       // 00

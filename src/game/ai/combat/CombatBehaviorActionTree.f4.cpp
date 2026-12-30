@@ -594,8 +594,8 @@ public:
     uint32_t uiStackPosition;
     uint32_t pad124;
     CombatBehaviorStack::ObjectPtr ContextPtr; // +0x128
-    const void* pCurrentNode;
-    const void* pPreviousNode;
+    const CombatBehaviorTreeNode* pCurrentNode;
+    const CombatBehaviorTreeNode* pPreviousNode;
     uint32_t eStatus; // +0x148
 };
 

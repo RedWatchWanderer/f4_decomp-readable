@@ -19,6 +19,7 @@
 namespace ns_MovementHandlerAgentStorePlannerOutput_ctor {
 struct MovementHandlerAgentStorePlannerOutput;
 
+class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentStorePlannerOutput
 {
     void* m0; // +0x0
@@ -36,7 +37,7 @@ struct MovementHandlerAgentStorePlannerOutput
     float State_Angle_y; // +0x54
     float State_Angle_z; // +0x58
     uint8_t pad5c[0x4];
-    void* pRegisterInterface; // +0x60
+    IMovementControllerRegisterInterface* pRegisterInterface; // +0x60
 };
 
 extern float NiPoint3_ZERO;

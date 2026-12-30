@@ -2035,6 +2035,7 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* pDefLootBag;
 
+class TESObjectREFR;
 struct PlayerCharacter {
     uint8_t unk00[0xd80];
     void* pWeaponAmmoRef;
@@ -2454,9 +2455,10 @@ extern "C" bool PlayerCharacter_GetCannibal(PlayerCharacter_GetCannibal_Struct* 
 
 // @f4 0x140e99d50
 namespace ns_PlayerCharacter_GetVampireFeed {
+class AIProcess;
 struct PlayerCharacter {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     uint8_t unk308[0xaf5];
     uint8_t b0dfd;
     uint8_t b0dfe;
@@ -2493,6 +2495,8 @@ struct Object2
     unsigned char m88; // +0x88
 };
 
+class AIProcess;
+class TESObjectREFR;
 struct PlayerCharacter
 {
     virtual void vf0();
@@ -2747,7 +2751,7 @@ struct PlayerCharacter
     virtual void InitiateGetUpPackage();
     virtual void* PutCreatedPackage(Object4*, int, unsigned char, unsigned char);
     uint8_t pad8[0x2f8];
-    void* pCurrentProcess; // +0x300
+    AIProcess* pCurrentProcess; // +0x300
     uint8_t pad308[0xa28];
     void* pWalkThroughDoor; // +0xd30
     uint8_t padd38[0xc6];
@@ -3484,10 +3488,11 @@ struct Config
 };
 
 
+class TESObjectREFR;
 struct PlayerCharacter
 {
     uint8_t unk000[0xd80];
-    void* pWeaponAmmoRef;
+    TESObjectREFR* pWeaponAmmoRef;
     int32_t EquippingAmmoCount;
 };
 
@@ -3999,6 +4004,7 @@ extern "C" void MemoryLevelManager_EndMemoryFree(void* self, void* flags);
 extern "C" void* pPlayer_2;
 extern "C" void* tes_2;
 
+class TESObjectCELL;
 struct PlayerCharacter {
     uint8_t unk00[0xb8];
     void* pParentCell;
@@ -5062,11 +5068,12 @@ struct SelfVtbl
 };
 
 // The object.  src: reasoned name
+class NiNode;
 struct PlayerCharacter
 {
     SelfVtbl* m_pVtbl;  // 0x00
     char pad008[0xb70];
-    void* sp1stPerson3D;       // 0xb78
+    NiNode* sp1stPerson3D;       // 0xb78
 };
 
 // Returns the current input target.  src: reasoned name
@@ -6145,10 +6152,11 @@ const BSTSmartPointer<BipedAnim>& PlayerCharacter::GetBiped(bool firstPerson) co
 
 // @f4 0x140ea0ca0
 namespace ns_PlayerCharacter_Is1stPersonBiped {
+class BipedAnim;
 struct PlayerCharacter
 {
     uint8_t unk00[0xb70];
-    void* sp1stPersonBipedAnim;
+    BipedAnim* sp1stPersonBipedAnim;
 };
 
 extern "C" bool PlayerCharacter_Is1stPersonBiped(PlayerCharacter* self, void** other)
@@ -6482,10 +6490,12 @@ extern char str_empty[];
 extern char str_s_s_11[];
 extern void* DefaultMessageBoxCallback_vftable[];
 
+class BGSInventoryList;
+class AlchemyItem;
 struct PlayerCharacter
 {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
     uint8_t unk100[0xb00];
     void* pPendingPoison;
     void CheckPoisonWeapon(void* argument);
@@ -7583,6 +7593,7 @@ struct PlayerCharacter;
 struct Object2;
 struct Object3;
 
+class AIProcess;
 struct PlayerCharacter
 {
     virtual void vf0();
@@ -8006,6 +8017,7 @@ bool PlayerCharacter::IsActorFollowingEscortingPlayer(Actor* apActor)
 
 // @f4 0x140ea2270
 namespace ns_PlayerCharacter_IsActorFollowingPlayer {
+class AIProcess;
 class Actor
 {
 public:
@@ -8209,7 +8221,7 @@ public:
     char pad134[0x2d0 - 0x134];
     uint32_t m_uFlags;
     char pad2d4[0x300 - 0x2d4];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 
     bool IsFlag10() const { return (iFormFlags >> 11) & 1; }
     bool IsFlag2d0() const { return (m_uFlags >> 31) & 1; }
@@ -9567,10 +9579,11 @@ struct GlobalSettings
     uint32_t count1e0;
 };
 
+class MagicTarget;
 struct ActiveEffect
 {
     uint8_t unk00[0x58];
-    void* pTarget;
+    MagicTarget* pTarget;
 };
 
 void* MagicTarget_GetTargetAsActor(void* object);
@@ -11059,11 +11072,12 @@ extern "C" void TeleportPath_Clear(void* self);
 extern "C" void* CustomMarkerUpdate_QEventSource();
 extern "C" void BSTEventSource_CustomMarkerUpdate_Event_Notify(void* self, void* out);
 
+class TeleportPath;
 struct PlayerCharacter {
     uint8_t unk00[0xd90];
     uint32_t hLastUsedPowerArmor;
     uint8_t unk0d94[0x4];
-    void* pLastUsedPowerArmorMarkerPath;
+    TeleportPath* pLastUsedPowerArmorMarkerPath;
 };
 
 extern "C" void PlayerCharacter_RemoveLastUsedPowerArmor(PlayerCharacter* self)
@@ -19472,10 +19486,11 @@ struct Actor
     LinkedHandle TESObjectREFR_GetHandle();
 };
 
+class TESPackage;
 struct AIProcess
 {
     uint8_t unk00[0x20];
-    void* CurrentPackage_pPackage;           // 20
+    TESPackage* CurrentPackage_pPackage;           // 20
 
     void AIProcess_CalculateIgnoreCombatState(Actor* reference, void* data);
 };
@@ -19601,6 +19616,7 @@ namespace ns_PlayerCharacter_SetCurrentCommandTarget {
 extern "C" void BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(void* self, void** out);
 extern "C" uint32_t PlayerCharacter_EvaluateForCommandType(void* self, void* a, void* b);
 
+class TESObjectREFR;
 struct PlayerCharacter {
     uint8_t unk00[0xb1c];
     uint8_t unk_b1c[0x20c];
@@ -22701,9 +22717,10 @@ struct PlayerItemForm {
 };
 
 // src: RTTI (.?AVPlayerCharacter@@); fields from this function
+class TESObjectWEAP;
 struct PlayerCharacter {
     uint8_t unk000[0xda0];
-    void* pLastUsedThrownWeapon;   // DA0 (cleared for kinds 10 and 11 of type 0x2B)
+    TESObjectWEAP* pLastUsedThrownWeapon;   // DA0 (cleared for kinds 10 and 11 of type 0x2B)
 };
 
 bool Actor_AddWornItem(PlayerCharacter* player, PlayerItemForm* form, PlayerSharedPointer data, void* extra,
@@ -23270,9 +23287,10 @@ uint64_t PlayerCharacter_TogglePipboyLight(uint64_t self)
 
 // @f4 0x140eb93f0
 namespace ns_PlayerCharacter_IsPipboyLightOn {
+class BSLight;
 struct PlayerCharacter {
     char m_pad_0x0[0xc38];
-    void* spPipboyLight;
+    BSLight* spPipboyLight;
     bool IsPipboyLightOn();
 };
 

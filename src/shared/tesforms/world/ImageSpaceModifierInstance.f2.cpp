@@ -162,12 +162,13 @@ struct NiPoint2
 };
 
 // The updated object.  src: reasoned name
+class NiAVObject;
 struct ImageSpaceModifierInstanceDOF
 {
     uint8_t m_auUnk000[0x10];
     float fStrength;          // 0x10
     uint32_t m_uiPad14;      // 0x14
-    void* spTarget;           // 0x18
+    NiAVObject* spTarget;           // 0x18
     uint8_t m_auUnk020[0x10];// 0x20
     uint8_t m_kAt30[0x34];   // 0x30
     uint32_t m_ui64;         // 0x64

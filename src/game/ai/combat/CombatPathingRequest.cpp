@@ -446,11 +446,12 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class BSPathingSolution;
 struct CombatPathingRequest {
     uint8_t unk00[0x144];
     uint32_t Flags;
     uint8_t unk148[0x18];
-    void* spUpdatingPath;
+    BSPathingSolution* spUpdatingPath;
 };
 
 struct RefCounted {
@@ -833,40 +834,45 @@ struct CombatPathingSearchArea {
     ItemArray ShapeArray;    // 10
 };
 
+class BSNavmeshInfo;
+class BSPathingCell;
+class BSPathingAvoidNodeArray;
+class BSPathingLockData;
+class IMovementParameters;
 struct CombatPathingRequest {
     void* unk000;
     void* unk008;
     void* unk010;
     void* unk018;
-    void* Start_Location_pNavMesh;
+    BSNavmeshInfo* Start_Location_pNavMesh;
     void* Start_Location_pNavMeshes;
-    void* Start_Location_spCell;
+    BSPathingCell* Start_Location_spCell;
     void* unk038;
     void* unk040;
     void* unk048;
     void* unk050;
     void* unk058;
     void* unk060;
-    void* Goal_Location_pNavMesh;
+    BSNavmeshInfo* Goal_Location_pNavMesh;
     void* Goal_Location_pNavMeshes;
-    void* Goal_Location_spCell;
+    BSPathingCell* Goal_Location_spCell;
     void* unk080;
     void* unk088;
     void* unk090;
-    void* Restrictions_spAvoidNodeArray;
+    BSPathingAvoidNodeArray* Restrictions_spAvoidNodeArray;
     void* unk0a0;
     void* unk0a8;
     void* unk0b0;
     void* unk0b8;
     void* unk0c0;
     void* unk0c8;
-    void* ActorAttributes_spLockData;
+    BSPathingLockData* ActorAttributes_spLockData;
     void* unk0d8;
     void* unk0e0;
     void* ActorAvoidanceParameters_Actors_ExtendedBuffer_Core_Buffer;
     void* unk0f0;
     void* unk0f8;
-    void* spDefaultParameters;
+    IMovementParameters* spDefaultParameters;
     void* unk108;
     void* unk110;
     void* unk118;

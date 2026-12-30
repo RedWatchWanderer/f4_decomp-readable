@@ -363,9 +363,10 @@ struct ProcedureContext {
     void* field10;
 };
 
+class TESQuest;
 struct BGSPackageDataValidationContext {
     void* rUser;
-    void* pQuest;
+    TESQuest* pQuest;
 };
 
 struct ProcedureEntry {
@@ -587,6 +588,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
+class BGSPackageFlagOverrides;
 struct BGSProcedureBase
 {
     uint64_t unk00[6];

@@ -530,9 +530,10 @@ void ValueModifierEffect_Update(ParalysisEffect *node);
 Resolver *MagicTarget_GetTargetAsActor(void *context);
 void ActiveEffect_Dispel(ParalysisEffect *node, bool flag);
 
+class MagicTarget;
 struct ParalysisEffect {
     uint8_t unk00[0x58];
-    void *pTarget;
+    MagicTarget* pTarget;
 };
 
 void ParalysisEffect_Update(ParalysisEffect *node)

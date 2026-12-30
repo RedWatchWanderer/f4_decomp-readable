@@ -71,11 +71,12 @@ hkcdPlanarSolid::hkcdPlanarSolid(NodeStorage* nodeStorage, hkHandle<unsigned int
 namespace ns_hkcdPlanarSolid_ctor_hkFinishLoadedObjectFlag {
 struct hkcdPlanarSolid;
 
+class hkcdPlanarEntityDebugger;
 struct hkcdPlanarSolid
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_debugger; // +0x10
+    hkcdPlanarEntityDebugger* m_debugger; // +0x10
 };
 
 extern unsigned char hkcdPlanarSolid_vftable[];

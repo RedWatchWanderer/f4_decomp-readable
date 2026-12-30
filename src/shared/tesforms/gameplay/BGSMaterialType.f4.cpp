@@ -142,12 +142,13 @@ public:
     virtual void Reset();
 };
 
+class BGSImpactDataSet;
 struct BGSMaterialType {
     uint8_t unk00[0x20];
     TESModel BreakableFXModel;
     uint8_t unk28[0x28];
-    void* pParentType;
-    void* pHavokImpactDataSet;
+    BGSMaterialType* pParentType;
+    BGSImpactDataSet* pHavokImpactDataSet;
     BSFixedString MaterialName;
     uint32_t uiMaterialID;
     NiPoint3 position;

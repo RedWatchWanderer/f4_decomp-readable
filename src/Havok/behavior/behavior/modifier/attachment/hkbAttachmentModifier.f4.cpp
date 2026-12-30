@@ -306,7 +306,7 @@ struct hkbAttachmentTargets {
 };
 
 struct hkbAttachmentInstance {
-  void *m_setup;
+  hkbAttachmentSetup* m_setup;
   hkbAttachmentTargets m_targets;
 };
 class hkbAttachmentSetup : public hkReferencedObject {

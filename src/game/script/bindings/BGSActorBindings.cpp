@@ -1042,11 +1042,13 @@ void GameScript_mem_Actor_ClearExtraArrows(void* apArg1, void* apArg2, void* apA
 
 // @f4 0x141387f20
 namespace ns_GameScript_mem_Actor_ClearLookAt {
+class ExtraDataList;
+class AIProcess;
 struct Actor {
     uint8_t unknown0[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     uint8_t unknown108[0x1f8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 extern int BSUntypedPointerHandle_21_5_hNull;
 void ExtraDataList_SetHeadTrackTargetExtra(void* a, int* v);
@@ -2244,10 +2246,11 @@ public:
 
 }
 
+class AIProcess;
 struct Actor
 {
     uint8_t pad00[0x300];
-    void* pCurrentProcess;               // 0x300
+    AIProcess* pCurrentProcess;               // 0x300
 };
 
 int Actor_RequestDetectionLevel(Actor* a, Actor* b, int mode);
@@ -4072,12 +4075,13 @@ struct VirtualMachine {
 
 struct HandlerOwner;
 
+class AIProcess;
 struct Actor {
     void** vtable;
     uint8_t pad_0008[0x128];
     uint32_t flags_130;
     uint8_t pad_134[0x1cc];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern float real_bf800000;

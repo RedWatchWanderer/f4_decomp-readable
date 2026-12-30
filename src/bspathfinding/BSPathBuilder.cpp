@@ -339,11 +339,13 @@ struct RefCounted2 {
     volatile long refCount;
 };
 
+class BSPathingRequest;
+class BSPathingSolution;
 struct BSPathBuilder {
     void* vtable;
     uint8_t unk08[0x30];
-    void* spRequest;
-    void* spSolution;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spSolution;
 };
 
 extern "C" void BSPathBuilder_dtor(BSPathBuilder* self)
@@ -588,11 +590,13 @@ int BSPathBuilder::UpdatePathMoveToHigh(int apArg2)
 // @f4 0x142522140
 namespace ns_BSPathBuilder_BuildHighLevelPath {
 
+class BSNavmeshInfo;
+class BSPathingCell;
 struct BSPathingLocation {
     float position[3];
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     uint16_t usTriangle;
     uint8_t flags, status;
 };
@@ -1417,6 +1421,7 @@ public:
 };
 
 // A point on a navmesh.  src: PC_PDB_2019 BSPathingLocation
+class BSPathingCell;
 struct BSPathingLocation {
     float Location_x;
     float Location_y;
@@ -1424,7 +1429,7 @@ struct BSPathingLocation {
     uint32_t unk0c;
     const BSNavmeshInfo* pNavMesh;
     void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     uint16_t usTriangle;
     uint8_t uiFlags;
     uint8_t uiClientData;

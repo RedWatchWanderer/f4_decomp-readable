@@ -23,13 +23,17 @@ namespace ns_BSTreeNode_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
 struct Clone;
 struct ArrayState {void* field0;void* field8;void* field10;void BSTArray_CopyTo_NiAVObject(ArrayState*);};
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 struct BSTreeNode {
 void* field0;
 void* field8;
 void* m_kName;
-void* m_spControllers;
-void* pExtra;
-void* m_pkParent;
+NiTimeController* m_spControllers;
+NiExtraDataContainer* pExtra;
+NiNode* m_pkParent;
 void* field30;
 void* field38;
 void* field40;
@@ -56,7 +60,7 @@ void* fielde0;
 void* fielde8;
 void* fieldf0;
 void* fieldf8;
-void* m_spCollisionObject;
+NiCollisionObject* m_spCollisionObject;
 void* m_uFlags;
 void* uiUserData;
 void* field118;
@@ -930,10 +934,11 @@ struct NiAVObject
     virtual NiNode* AsNode();
 };
 
+class NiCollisionObject;
 struct NiNode : NiAVObject
 {
     unsigned char objectState[0xf8];
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     unsigned char nodeState[0x20];
     NiAVObject** m_kChildren_m_pBase;
     uint16_t m_kChildren_m_usMaxSize;

@@ -288,6 +288,7 @@ public:
   char pad0[0x28];
   static void LoadModelChunk(TESModel *, TESFile *);
 };
+class BGSMaterialSwap;
 class BGSModelMaterialSwap : public TESModel {
 public:
   void *pMaterialSwap;

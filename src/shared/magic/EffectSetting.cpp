@@ -1128,11 +1128,12 @@ struct Other {
     void* field20;
 };
 
+class ActorValueInfo;
 struct EffectSetting {
     char pad[0x78];
     Other* data_pAssociatedForm;
     char pad2[8];
-    void* data_pResistVariable;
+    ActorValueInfo* data_pResistVariable;
     char pad3[0x40];
     int data_eArchetype;
     void* GetResistanceVariable();
@@ -1324,14 +1325,15 @@ const char* EffectSetting_GetObjectTypeName(const void* effectSetting)
 namespace ns_EffectSetting_GetImpactData {
 extern "C" void* BGSImpactDataSet_GetImpactData_uint(void* a, unsigned int b);
 
+class BGSImpactDataSet;
 struct BGSDualCastData {
     char pad[0x88];
-    void* Data_pImpactDataSet;
+    BGSImpactDataSet* Data_pImpactDataSet;
 };
 
 struct EffectSetting {
     char pad[0x110];
-    void* data_pImpactDataSet;
+    BGSImpactDataSet* data_pImpactDataSet;
     char pad2[8];
     BGSDualCastData* data_pDualCastData;
     void* GetImpactData(bool useAlt, unsigned int c);
@@ -1518,14 +1520,15 @@ void EffectSetting::SetSound(MagicSystem::SoundID aeID, BGSSoundDescriptorForm* 
 
 // @f4 0x14006fea0
 namespace ns_EffectSetting_GetProjectile {
+class BGSProjectile;
 struct BGSDualCastData {
     char pad[0x68];
-    void* Data_pProjectile;
+    BGSProjectile* Data_pProjectile;
 };
 
 struct EffectSetting {
     char pad[0xe0];
-    void* data_pProjectileBase;
+    BGSProjectile* data_pProjectileBase;
     char pad2[0x38];
     BGSDualCastData* data_pDualCastData;
     void* GetProjectile(bool useAlt);
@@ -1548,14 +1551,15 @@ void* EffectSetting::GetProjectile(bool useAlt)
 
 // @f4 0x14006fed0
 namespace ns_EffectSetting_GetExplosion {
+class BGSExplosion;
 struct BGSDualCastData {
     char pad[0x70];
-    void* Data_pExplosion;
+    BGSExplosion* Data_pExplosion;
 };
 
 struct EffectSetting {
     char pad[0xe8];
-    void* data_pExplosion;
+    BGSExplosion* data_pExplosion;
     char pad2[0x30];
     BGSDualCastData* data_pDualCastData;
     void* GetExplosion(bool useAlt);
@@ -1578,19 +1582,20 @@ void* EffectSetting::GetExplosion(bool useAlt)
 
 // @f4 0x14006ff00
 namespace ns_EffectSetting_GetEffectShader {
+class TESEffectShader;
 struct BGSReferenceEffect {
     char pad[0x28];
-    void* tData_pEffectShader;
+    TESEffectShader* tData_pEffectShader;
 };
 
 struct BGSDualCastData {
     char pad[0x78];
-    void* Data_pEffectShader;
+    TESEffectShader* Data_pEffectShader;
 };
 
 struct EffectSetting {
     char pad[0xa8];
-    void* data_pEffectShader;
+    TESEffectShader* data_pEffectShader;
     char pad2[0x70];
     BGSDualCastData* data_pDualCastData;
     char pad3[0x10];
@@ -1619,19 +1624,20 @@ void* EffectSetting::GetEffectShader(bool useAlt)
 
 // @f4 0x14006ff40
 namespace ns_EffectSetting_GetHitEffectArt {
+class BGSArtObject;
 struct BGSReferenceEffect {
     char pad[0x20];
-    void* tData_pArtObject;
+    BGSArtObject* tData_pArtObject;
 };
 
 struct BGSDualCastData {
     char pad[0x80];
-    void* Data_pHitEffectArt;
+    BGSArtObject* Data_pHitEffectArt;
 };
 
 struct EffectSetting {
     char pad[0x108];
-    void* data_pHitEffectArt;
+    BGSArtObject* data_pHitEffectArt;
     char pad2[0x10];
     BGSDualCastData* data_pDualCastData;
     char pad3[0x10];
@@ -1660,14 +1666,15 @@ void* EffectSetting::GetHitEffectArt(bool useAlt)
 
 // @f4 0x14006ff80
 namespace ns_EffectSetting_GetImpactDataSet {
+class BGSImpactDataSet;
 struct BGSDualCastData {
     char pad[0x88];
-    void* Data_pImpactDataSet;
+    BGSImpactDataSet* Data_pImpactDataSet;
 };
 
 struct EffectSetting {
     char pad[0x110];
-    void* data_pImpactDataSet;
+    BGSImpactDataSet* data_pImpactDataSet;
     char pad2[8];
     BGSDualCastData* data_pDualCastData;
     void* GetImpactDataSet(bool useAlt);
@@ -1739,9 +1746,10 @@ bool EffectSetting_IsHitEffectArtScaleOverridden(const ObjectReference* referenc
 
 // @f4 0x140070010
 namespace ns_EffectSetting_IsProjectileScaleOverridden {
+class BGSProjectile;
 struct BGSDualCastData {
     char pad[0x68];
-    void* Data_pProjectile;
+    BGSProjectile* Data_pProjectile;
     char pad2[0x20];
     unsigned int Data_uiFlags;
 };
@@ -1769,9 +1777,10 @@ bool EffectSetting::IsProjectileScaleOverridden()
 
 // @f4 0x140070040
 namespace ns_EffectSetting_IsExplosionScaleOverridden {
+class BGSExplosion;
 struct BGSDualCastData {
     char pad[0x70];
-    void* Data_pExplosion;
+    BGSExplosion* Data_pExplosion;
     char pad2[0x18];
     unsigned int Data_uiFlags;
 };

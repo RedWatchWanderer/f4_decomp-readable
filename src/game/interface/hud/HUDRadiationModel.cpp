@@ -77,9 +77,10 @@ struct PlayerRadiationDamageData;
 struct Object2;
 struct Object3;
 
+class ActiveEffect;
 struct PlayerRadiationDamageData
 {
-    void* spEffect; // +0x0
+    ActiveEffect* spEffect; // +0x0
     bool IsRadsEffect();
 };
 

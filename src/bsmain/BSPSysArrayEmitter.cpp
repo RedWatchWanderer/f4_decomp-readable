@@ -326,6 +326,7 @@ NiObject* BSPSysArrayEmitter::CreateObject()
 
 // @f4 0x141cc1a40
 namespace ns_BSPSysArrayEmitter_SetEmitterObj {
+class NiAVObject;
 struct BSPSysArrayEmitter
 {
     unsigned __int64 field00, field08, field10, field18, field20, field28, field30, field38, field40, field48, field50, field58, field60, field68;

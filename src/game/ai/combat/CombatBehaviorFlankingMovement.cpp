@@ -244,11 +244,15 @@ void CombatBehaviorContextFlankingMovement::CombatBehaviorContextFlankingMovemen
 namespace ns_CombatBehaviorFlank_SaveGame {
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* value);
 
+class CombatPath;
+class CombatDisableAimController;
+class CombatTargetLocationSearch;
+class CombatTargetLocationSearchResult;
 struct CombatBehaviorFlank {
-    void* spPath;
-    void* spAimController;
-    void* spTargetLocationSearch;
-    void* spTargetLocationSearchResult;
+    CombatPath* spPath;
+    CombatDisableAimController* spAimController;
+    CombatTargetLocationSearch* spTargetLocationSearch;
+    CombatTargetLocationSearchResult* spTargetLocationSearchResult;
 };
 
 extern "C" void CombatBehaviorFlank_SaveGame(CombatBehaviorFlank* self, void* out)
@@ -351,6 +355,10 @@ void CollectValues(CollectSource* self, Collector* collector)
 namespace ns_CombatBehaviorChase_LoadGame {
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
 
+class CombatPath;
+class CombatTargetLocationSearch;
+class CombatTargetLocationSearchResult;
+class CombatTrackTargetAimController;
 struct CombatBehaviorChase {
     void* spPath;
     void* spTargetLocationSearch;
@@ -1365,17 +1373,20 @@ class CombatPathingGoalPolicyFlank;
 void CombatPathingGoalPolicyFindTargetLocation_LoadGame(CombatPathingGoalPolicyFlank* a_object, LoadSource* a_source);
 
 // Loads the first part through CombatPathingGoalPolicyFindTargetLocation_LoadGame, then the object pointer at +0x30 from the source.
+class CombatNavmeshSearch;
+class BSNavmesh;
+class CombatTargetLocationSearch;
 class CombatPathingGoalPolicyFlank
 {
 public:
 	void CombatPathingGoalPolicyFlank_LoadGame(LoadSource* a_source);
 
-	void*                  pSearch;     // 00
-	void*                  Goal_pNavMesh;     // 08
+	CombatNavmeshSearch*                  pSearch;     // 00
+	BSNavmesh*                  Goal_pNavMesh;     // 08
 	void*                  unk10;     // 10
 	void*                  unk18;     // 18
 	void*                  unk20;     // 20
-	void*                  spTargetLocationSearch;     // 28
+	CombatTargetLocationSearch*                  spTargetLocationSearch;     // 28
 	NiPointer<NiRefObject> m_object;  // 30
 };
 
@@ -1682,8 +1693,9 @@ struct RefPointer {
     }
 };
 
+class CombatNavmeshSearch;
 struct CombatPathingSearchPolicyFlank {
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     uint64_t pRequest;
     uint64_t field10;
     RefPointer spSearchData;
@@ -1830,9 +1842,10 @@ struct RecordWriter;
 
 void BGSLoadGameBuffer_LoadDataEndian(RecordWriter* writer, const void* value, uint32_t bytes, uint32_t elementSize);
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyFlankDistant
 {
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     Point3 start;
     Point3 end;
     float radius;
@@ -14060,10 +14073,12 @@ struct MemberAt30
 void BSTScatterTableBase_dtor_BSTTuple_uchar(MemberAt30* a_member);
 
 // Tears down the member at +0x30 through BSTScatterTableBase_dtor_BSTTuple_uchar, then releases the pointers at +0x20 and +0x18.
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyDistract
 {
-	void*                  pSearch;     // 00
-	void*                  pRequest;     // 08
+	CombatNavmeshSearch*                  pSearch;     // 00
+	CombatPathingRequest*                  pRequest;     // 08
 	void*                  unk10;     // 10
 	NiPointer<NiRefObject> m_first;   // 18
 	NiPointer<NiRefObject> m_second;  // 20
@@ -14106,10 +14121,12 @@ struct MemberAt30
 void BSTScatterTableBase_dtor_BSTTuple_uchar(MemberAt30* a_member);
 
 // Tears down the member at +0x30 through BSTScatterTableBase_dtor_BSTTuple_uchar, then releases the pointers at +0x20 and +0x18.
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyFlank
 {
-	void*                  pSearch;     // 00
-	void*                  pRequest;     // 08
+	CombatNavmeshSearch*                  pSearch;     // 00
+	CombatPathingRequest*                  pRequest;     // 08
 	void*                  unk10;     // 10
 	NiPointer<NiRefObject> m_first;   // 18
 	NiPointer<NiRefObject> m_second;  // 20

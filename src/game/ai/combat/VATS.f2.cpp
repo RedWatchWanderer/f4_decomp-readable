@@ -49,11 +49,12 @@ struct NiPoint3 {
     float z;
 };
 
+class BGSCameraShot;
 struct VATSCameraContext {
     uint64_t pForceCameraPath;
     uint64_t pCameraPath;
     uint64_t pCameraList;
-    void* pCamera;
+    BGSCameraShot* pCamera;
 };
 
 struct Actor {

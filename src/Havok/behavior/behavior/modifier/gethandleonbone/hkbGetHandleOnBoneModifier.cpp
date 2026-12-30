@@ -80,11 +80,12 @@ uint64_t * hkbGetHandleOnBoneModifier_ctor(uint64_t *self,int64_t mod)
 namespace ns_hkbGetHandleOnBoneModifier_dtor {
 struct hkbGetHandleOnBoneModifier;
 
+class hkbHandle;
 struct hkbGetHandleOnBoneModifier
 {
     void* m0; // +0x0
     uint8_t pad8[0x50];
-    void* m_handleOut; // +0x58
+    hkbHandle* m_handleOut; // +0x58
     unsigned char m60; // +0x60
 };
 

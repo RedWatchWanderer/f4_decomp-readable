@@ -37,10 +37,11 @@ extern "C" int32_t* bhkPhysicsSystem_GetBodyId(void* object, int32_t* value, uin
 extern "C" void hknpWorld_getBodyAabb(void* object, int32_t value, void* argument);
 
 // The object holding the lookup table.  src: reasoned name
+class bhkPhysicsSystem;
 struct bhkNPCollisionObject
 {
     uint8_t m_auGap00[0x20];
-    void* spSystem;    // 0x20
+    bhkPhysicsSystem* spSystem;    // 0x20
     uint32_t uiSystemBodyIdx; // 0x28
     bool GetAabb(void* argument);
 };
@@ -95,12 +96,14 @@ struct Owner {
     uint8_t pad[1];
 };
 
+class NiAVObject;
+class bhkPhysicsSystem;
 struct bhkNPCollisionObject {
     void* unused0;
     void* unused1;
-    void* m_pkSceneObject;
+    NiAVObject* m_pkSceneObject;
     void* unused3;
-    void* spSystem;
+    bhkPhysicsSystem* spSystem;
     uint32_t uiSystemBodyIdx;
     bool RemoveProperty(uint16_t flags);
 };

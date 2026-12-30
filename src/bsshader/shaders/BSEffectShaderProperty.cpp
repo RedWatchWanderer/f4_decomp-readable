@@ -1452,9 +1452,10 @@ const NiRTTI* BSEffectShaderProperty::GetRTTI() const
 
 // @f4 0x1427cc040
 namespace ns_BSShaderAccumulator_GetShadowSceneNode {
+class ShadowSceneNode;
 struct BSShaderAccumulator {
     char m_pad_0x0[0x558];
-    void* pActiveShadowSceneNode;
+    ShadowSceneNode* pActiveShadowSceneNode;
     void* GetShadowSceneNode();
 };
 

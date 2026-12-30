@@ -571,9 +571,10 @@ extern "C" void TESObjectREFR_ResetAnimation(void* self);
 extern "C" bool ExtraDataList_RemoveSavedAnimation(void* extraDataList);
 extern "C" bool ExtraDataList_RemoveSavedHavokData(void* extraDataList);
 
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" bool Script_Reset3DStateFunction(void* a, void* b, TESObjectREFR* self)
@@ -4483,10 +4484,11 @@ struct ReferenceCounter
     }
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* operations;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -5217,12 +5219,13 @@ struct BGSDestructibleObjectForm
 };
 
 // The object being updated: a flag byte at 0x13 and the lookup key at 0xe0.
+class TESBoundObject;
 struct TESObjectREFR
 {
     uint8_t header[0x13];
     uint8_t flags13;  // 0x13
     uint8_t pad14[0xcc];
-    void* data_pObjectReference;   // 0xe0
+    TESBoundObject* data_pObjectReference;   // 0xe0
 };
 
 bool Script_ParseParameters(void* context, void* source, void* extra, TESObjectREFR* object, void* arg4, void* arg5, void* arg6, int* result);
@@ -5459,6 +5462,7 @@ struct TargetVTable {
     void (*invoke)(void* self, int arg);
 };
 
+class TESObjectCELL;
 struct TESObjectREFR {
     TargetVTable* vtbl;
     unsigned char unk08;
@@ -5637,7 +5641,7 @@ struct TESObjectREFR {
     unsigned char unkb5;
     unsigned char unkb6;
     unsigned char unkb7;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
 };
 
 bool Script_ResetInventoryFunction(void* a, void* b, TESObjectREFR* obj, void* d) {

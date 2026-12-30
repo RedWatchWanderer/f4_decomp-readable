@@ -215,7 +215,7 @@ public:
     TBO_InstanceData* spInstanceData;   // 0x60
     SpellItem* pCriticalEffect;   // 0x68
     SpellItem* pHitEffect;   // 0x70
-    void* spVATSCommand;   // 0x78
+    VATSCommand* spVATSCommand;   // 0x78
     const TESAmmo* pAmmo;   // 0x80
     void* pDamageTypesA;   // 0x88
     float fHealthDamage;   // 0x90
@@ -614,6 +614,11 @@ struct RefCountedObject {
     volatile long refCount;  // +8
 };
 
+class Projectile;
+class BSLight;
+class TESObjectREFR;
+class Actor;
+class VATSCommand;
 struct VATS {
     void* weaponFiredVtable;          // 0x00
     void* projectileBeginVtable;      // 0x08
@@ -627,17 +632,17 @@ struct VATS {
     char pad3c[0x0c];                 // 0x3c
     void* rCameraContext;              // 0x48
     char pad50[8];                    // 0x50
-    void* spFirstProjectile;            // 0x58
-    void* spLastProjectile;             // 0x60
+    Projectile* spFirstProjectile;            // 0x58
+    Projectile* spLastProjectile;             // 0x60
     char pad68[0x10];                 // 0x68
-    void* spVATSLight;                  // 0x78
+    BSLight* spVATSLight;                  // 0x78
     char pad80[0x10];                 // 0x80
-    void* spVATSTarget;                 // 0x90
-    void* spVATSAttacker;               // 0x98
-    void* spStranger;                   // 0xa0
-    void* spPredictionProjectile;       // 0xa8
-    void* spReloadCommand;              // 0xb0
-    void* spSightedCommand;             // 0xb8
+    TESObjectREFR* spVATSTarget;                 // 0x90
+    Actor* spVATSAttacker;               // 0x98
+    Actor* spStranger;                   // 0xa0
+    Projectile* spPredictionProjectile;       // 0xa8
+    VATSCommand* spReloadCommand;              // 0xb0
+    VATSCommand* spSightedCommand;             // 0xb8
 };
 
 // src: PC_PDB_2019 0x140fdfd00 - real name VATS::~VATS
@@ -2200,14 +2205,16 @@ inline void ItemArray::Clear() throw()
     }
 }
 
+class TESIdleForm;
+class Actor;
 struct VATS
 {
     char pad00[0x28];
     ItemArray items;      // 0x28
     char pad40[0x30];
-    void* pMeleeAttack;                  // 0x70
+    TESIdleForm* pMeleeAttack;                  // 0x70
     char pad78[0x20];
-    void* spVATSAttacker;                   // 0x98
+    Actor* spVATSAttacker;                   // 0x98
     char pada0[0x10];
     VATSCommand* holderB;      // 0xb0
     VATSCommand* holderA;      // 0xb8
@@ -2245,11 +2252,13 @@ void VATS::VATS_ClearCommandList()
 
 // @f4 0x140fe3f80
 namespace ns_VATS_GetCurrentCamera {
+class BGSCameraPath;
+class BGSCameraShot;
 struct VATSCameraContext {
-    void* pForceCameraPath;
-    void* pCameraPath;
+    BGSCameraPath* pForceCameraPath;
+    BGSCameraPath* pCameraPath;
     void* pCameraList;
-    void* pCamera;
+    BGSCameraShot* pCamera;
 };
 
 struct VATS {
@@ -6210,12 +6219,13 @@ struct VATSCameraContext_ctor_Ptr
 };
 
 // Reasoned: the VATS camera state, reset when VATS ends.
+class BGSCameraPath;
 struct VATSCameraContext
 {
     VATSCameraContext* VATSCameraContext_ctor();
     void VATSCameraContext_ClearContext(); // finishes the reset
 
-    void*   pForceCameraPath;        // 0x00
+    BGSCameraPath*   pForceCameraPath;        // 0x00
     uint8_t unk08[0x30];
     VATSCameraContext_ctor_Ptr target;    // 0x38
     VATSCameraContext_ctor_Ptr secondary; // 0x40
@@ -7194,10 +7204,11 @@ extern "C" void UIUtils_PlayMenuSound_char(const char* name);
 extern "C" void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* ptr);
 extern "C" void VATSCameraContext_ClearContext(void* self);
 
+class VATSCommand;
 struct VATSCameraContext {
     uint8_t unk00[0x38];
-    void* spCameraCommand;
-    void* spPreviousCommand;
+    VATSCommand* spCameraCommand;
+    VATSCommand* spPreviousCommand;
     uint8_t unk48[0x24];
     uint8_t bCalculateHitFrame;
     uint8_t bForce1stPerson;

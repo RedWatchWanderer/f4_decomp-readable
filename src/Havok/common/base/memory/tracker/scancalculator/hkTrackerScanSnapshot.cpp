@@ -389,7 +389,7 @@ struct hkTrackerScanSnapshot : public hkReferencedObject
     hkMemorySnapshot m_rawSnapshot;
     hkArray<void*, hkContainerHeapAllocator> m_references;
     hkFreeList m_blockFreeList;
-    void* m_layoutCalc;
+    hkTrackerLayoutCalculator* m_layoutCalc;
     PointerMap m_traceMap;
     hkArray<char, hkContainerHeapAllocator> m_traceText;
     hkArray<char, hkContainerHeapAllocator> m_typeText;

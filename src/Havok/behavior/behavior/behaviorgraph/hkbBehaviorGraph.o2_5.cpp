@@ -794,14 +794,17 @@ struct hkbNodeInfo {
 };
 struct hkbSyncVariableSetup { void hkbSyncVariableSetup_setCurrentBehavior(hkbBehaviorGraph*); };
 struct hkbCharacter { char state[0x80]; hkbBehaviorGraph* behavior; };
+class hkbEventQueue;
+class hkbSharedEventQueue;
+class hkbGeneratorOutputListener;
 struct hkbContext {
     hkbCharacter* character;
     hkbBehaviorGraph* rootBehavior;
     hkbBehaviorGraph* currentBehavior;
     void* m_nodeToIndexMap;
-    void* m_eventQueue;
-    void* m_sharedEventQueue;
-    void* m_generatorOutputListener;
+    hkbEventQueue* m_eventQueue;
+    hkbSharedEventQueue* m_sharedEventQueue;
+    hkbGeneratorOutputListener* m_generatorOutputListener;
     hkbSyncVariableSetup* setup;
     void SetBehavior(hkbBehaviorGraph* graph) { currentBehavior = graph; setup->hkbSyncVariableSetup_setCurrentBehavior(graph); }
     hkbBehaviorGraph* GetRoot() const { return rootBehavior ? rootBehavior : character->behavior; }
@@ -842,27 +845,32 @@ struct hkbNode {
 };
 struct Result { int value; Result(const Result& other) : value(other.value) {} };
 struct Map { Result hkMapBase_remove_uint64_hkMapOperations(hkbNode*); };
+class hkPseudoRandomGenerator;
+class hkbBehaviorGraphData;
+class hkbSymbolIdMap;
+class hkbVariableValueSet;
+class hkbNodePartitionInfo;
 struct hkbBehaviorGraph : hkbNode {
     char generatorData[0x40];
     Array<uint16_t> uniqueIds;
     Map* m_idToStateMachineTemplateMap;
     Array<int> mirroredExternalIdMap;
-    void* m_pseudoRandomGenerator;
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;
     hkbNode* m_rootGenerator;
-    void* m_data;
+    hkbBehaviorGraphData* m_data;
     hkbBehaviorGraph* m_template;
     hkbNode* m_rootGeneratorClone;
     Array<hkbNodeInfo*>* m_activeNodes;
     void* m_globalTransitionData;
-    void* m_eventIdMap;
-    void* m_attributeIdMap;
-    void* m_variableIdMap;
-    void* m_characterPropertyIdMap;
-    void* m_variableValueSet;
+    hkbSymbolIdMap* m_eventIdMap;
+    hkbSymbolIdMap* m_attributeIdMap;
+    hkbSymbolIdMap* m_variableIdMap;
+    hkbSymbolIdMap* m_characterPropertyIdMap;
+    hkbVariableValueSet* m_variableValueSet;
     Map* m_nodeTemplateToCloneMap;
     Map* m_stateListenerTemplateToCloneMap;
     Array<hkbNode*> recentlyCreated;
-    void* m_nodePartitionInfo;
+    hkbNodePartitionInfo* m_nodePartitionInfo;
     int m_numIntermediateOutputs;
     Array<short> intermediateOutputSizes;
     Array<void*> jobs;

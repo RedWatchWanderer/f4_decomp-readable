@@ -173,9 +173,10 @@ public:
 };
 
 // What runs a procedure: the actor at +0x00 and the package data at +0x10.
+class TESQuest;
 struct BGSProcessParams {
     Actor* rProcessingActor;      // 00
-    void* pQuest;       // 08
+    TESQuest* pQuest;       // 08
     void* PackageData;     // 10
 };
 

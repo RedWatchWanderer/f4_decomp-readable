@@ -564,13 +564,14 @@ namespace ns_CombatBehaviorTreeRootNode_Enter {
 struct CombatBehaviorThread;
 struct Object2;
 
+class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     void* Stack_pBuffer; // +0x0
     uint8_t pad8[0x4];
     int32_t Stack_uiSize; // +0xc
     uint8_t pad10[0x130];
-    void* pPreviousNode; // +0x140
+    CombatBehaviorTreeNode* pPreviousNode; // +0x140
 };
 
 struct Object2

@@ -133,6 +133,8 @@ struct MenuEventSinkPart
 };
 
 // The menu's layout as this constructor writes it.
+class BSGFxShaderFXTarget;
+class ButtonHintBar;
 struct CreationClubMenu
 {
     const void* const* vtable;            // 0x00
@@ -149,7 +151,7 @@ struct CreationClubMenu
     uint32_t eInputContext;                // 0x68
     MenuPanelArray ShaderFXObjectsA;                // 0x70
     void* pFilterHolder;                  // 0x88
-    void* pButtonHintBar_mc;
+    ButtonHintBar* pButtonHintBar_mc;
     void* CachedColorFXInfosA_pBuffer;
     void* unka0;
     void* unka8;

@@ -82,13 +82,14 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVBSPSysLODModifier@@); the fields this function streams
+class NiParticleSystem;
 struct BSPSysLODModifier {
     void* vtable;
     void* unk08;
     void* m_kName;
     uint32_t m_uiOrder;  // 18
     uint32_t unk1C;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     void* unk28;
     uint32_t fBeginLODDist;  // 30
     uint32_t fEndLODDist;  // 34
@@ -168,12 +169,13 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVBSPSysLODModifier@@); the fields this function streams
+class NiParticleSystem;
 struct BSPSysLODModifier {
     void* vtable;
     void* unk08;
     void* m_kName;
     void* unk18;
-    void* m_pkTarget;
+    NiParticleSystem* m_pkTarget;
     void* unk28;
     uint32_t fBeginLODDist;  // 30
     uint32_t fEndLODDist;  // 34

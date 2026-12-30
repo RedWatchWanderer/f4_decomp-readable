@@ -4,6 +4,7 @@
 #include <intrin.h>
 
 // @f4 0x1428844e0
+class NiCamera;
 struct BSFadeNodeCuller {
     uint64_t unk00;
     uint64_t unk08;

@@ -1331,7 +1331,7 @@ bool BGSScene_QPlayerDialogueScene(void* object);
 struct BGSScene
 {
     uint8_t unk00[0xB0];
-    void* pTemplateScene;
+    BGSScene* pTemplateScene;
     uint32_t uiFlags;
     uint32_t QAllowDialogueCamera();
 };

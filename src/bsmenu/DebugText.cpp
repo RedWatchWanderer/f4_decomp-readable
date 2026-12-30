@@ -783,12 +783,13 @@ struct NiExtraDataContainer
     BSReadWriteLock Lock;
 };
 
+class NiTimeController;
 struct NiNode
 {
     void* dispatch;
     void* name;
     void* m_kName;
-    void* m_spControllers;
+    NiTimeController* m_spControllers;
     NiExtraDataContainer* pExtra;
 
     uint32_t ChildCount() const

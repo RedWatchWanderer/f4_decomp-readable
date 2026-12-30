@@ -374,11 +374,13 @@ struct Functor {
     void* alloc;
 };
 
+class BSPathingRequest;
+class BSPathingSolution;
 struct BSActorPathingMessage {
     uint32_t msgType;
     uint32_t m_o04;
-    void* spRequest;
-    void* spSolution;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spSolution;
 };
 
 uint32_t BSTArray_BSActorPathingMessage_BSTSmallArrayHeapAllocator_24_Add(void* rcx, BSActorPathingMessage* rdx) {

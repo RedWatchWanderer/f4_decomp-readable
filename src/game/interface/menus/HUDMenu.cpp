@@ -2215,10 +2215,11 @@ void* Interface3D_Renderer_GetByName(Object* o);
 void* Interface3D_Renderer_Create(Object* o, uint32_t id, float f, uint32_t flags);
 void Interface3D_Renderer_Disable(void* p);
 
+class NiNode;
 struct PowerArmorGeometry
 {
     char pad00[0xe8];
-    void* spPADashDials;                    // 0xe8
+    NiNode* spPADashDials;                    // 0xe8
     char pad_f0[0x110 - 0xf0];
     Widget* widget110;        // 0x110
     Widget* widget118;        // 0x118

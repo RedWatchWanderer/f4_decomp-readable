@@ -102,8 +102,9 @@ struct RemoveItemData {
 };
 
 
+class TESForm;
 struct BGSObjectInstance {
-    void* pObject;
+    TESForm* pObject;
     TBO_InstanceData* spInstanceData;
 
     ~BGSObjectInstance() {

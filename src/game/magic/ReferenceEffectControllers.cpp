@@ -685,10 +685,11 @@ TESObjectREFR* OwnedController_GetTargetReference(OwnedController* controller)
 
 // @f4 0x140c7d1d0
 namespace ns_OwnedController_GetHitEffectArt {
+class BGSArtObject;
 struct OwnedController {
     uint64_t unk00;
     uint64_t pShader;
-    void* pArt;
+    BGSArtObject* pArt;
 };
 
 void* OwnedController_GetHitEffectArt(OwnedController* self) {
@@ -698,9 +699,10 @@ void* OwnedController_GetHitEffectArt(OwnedController* self) {
 
 // @f4 0x140c7d1e0
 namespace ns_OwnedController_GetHitEffectShader {
+class TESEffectShader;
 struct OwnedController {
     uint64_t unk00;
-    void* pShader;
+    TESEffectShader* pShader;
 };
 
 void* OwnedController_GetHitEffectShader(OwnedController* self) {
@@ -2077,10 +2079,11 @@ WeaponEnchantmentController::WeaponEnchantmentController(void* ownerArg, Actor* 
 
 // @f4 0x140c7ddc0
 namespace ns_WeaponEnchantmentController_GetTargetReference {
+class Actor;
 struct WeaponEnchantmentController {
     uint64_t unk00;
     uint64_t pCaster;
-    void* pTarget;
+    Actor* pTarget;
 };
 
 void* WeaponEnchantmentController_GetTargetReference(WeaponEnchantmentController* self) {
@@ -2090,12 +2093,13 @@ void* WeaponEnchantmentController_GetTargetReference(WeaponEnchantmentController
 
 // @f4 0x140c7ddd0
 namespace ns_WeaponEnchantmentController_GetHitEffectArt {
+class BGSArtObject;
 struct WeaponEnchantmentController {
     uint64_t unk00;
     uint64_t pCaster;
     uint64_t pTarget;
     uint64_t pShader;
-    void* pArt;
+    BGSArtObject* pArt;
 };
 
 void* WeaponEnchantmentController_GetHitEffectArt(WeaponEnchantmentController* self) {
@@ -2105,11 +2109,12 @@ void* WeaponEnchantmentController_GetHitEffectArt(WeaponEnchantmentController* s
 
 // @f4 0x140c7dde0
 namespace ns_WeaponEnchantmentController_GetHitEffectShader {
+class TESEffectShader;
 struct WeaponEnchantmentController {
     uint64_t unk00;
     uint64_t pCaster;
     uint64_t pTarget;
-    void* pShader;
+    TESEffectShader* pShader;
 };
 
 void* WeaponEnchantmentController_GetHitEffectShader(WeaponEnchantmentController* self) {

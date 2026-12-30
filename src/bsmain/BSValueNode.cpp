@@ -443,6 +443,7 @@ public:
 
 // The value node being built: the flag byte at +0x140, the count at +0x144 and
 // the pointer at +0x148.  src: reasoned name
+class NiObject;
 struct BSValueNode {
     void* m_pVtable;        // +0x00
     char pad08[0x138];      // +0x08
@@ -452,7 +453,7 @@ struct BSValueNode {
     };
     char pad141[3];         // +0x141
     uint32_t iValue;  // +0x144
-    void* spReservedObject;      // +0x148
+    NiObject* spReservedObject;      // +0x148
 };
 
 // Initialises the common value part.  src: reasoned name

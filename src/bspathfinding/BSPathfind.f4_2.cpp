@@ -433,9 +433,10 @@ public:
     BSTArray() { BSTArrayBase_ctor(this); }
 };
 
+class MovementMessage;
 struct TrianglePathSplitLocationAndAction {
     unsigned char triangleLocation[32];
-    void* pathData;
+    MovementMessage* pathData;
     TrianglePathSplitLocationAndAction() : pathData(nullptr) {}
 };
 struct SegmentTriangle;

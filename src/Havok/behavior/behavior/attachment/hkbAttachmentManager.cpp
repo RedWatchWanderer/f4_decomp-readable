@@ -863,12 +863,13 @@ void hkDeallocateStack_hkbAttachmentInstance(void* ptr, int n) {
 namespace ns_hkbAttachmentInstance_ctor {
 struct hkbAttachmentInstance;
 
+class hkReferencedObject;
 struct hkbAttachmentInstance
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x67];
-    void* m_constraint; // +0x70
+    hkReferencedObject* m_constraint; // +0x70
 };
 
 void hkbAttachmentTargets_ctor(void*);
@@ -1117,12 +1118,13 @@ struct hkbAttachmentInstance;
 struct Object2;
 struct Object3;
 
+class hkReferencedObject;
 struct hkbAttachmentInstance
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
     uint8_t pad9[0x67];
-    void* m_constraint; // +0x70
+    hkReferencedObject* m_constraint; // +0x70
 };
 
 struct Object2

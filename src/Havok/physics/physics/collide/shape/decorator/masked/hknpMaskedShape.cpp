@@ -730,8 +730,8 @@ class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     const hknpBody* m_body;
-    const void* m_rootShape;
-    const void* m_parentShape;
+    const hknpShape* m_rootShape;
+    const hknpShape* m_parentShape;
     unsigned __int64 m_shapeKeyPath;
     const hkTransformf* m_shapeToWorld;
     const hknpShapeKeyMask* m_shapeKeyMask;

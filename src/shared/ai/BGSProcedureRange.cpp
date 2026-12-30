@@ -586,6 +586,7 @@ struct Subobject128 {
 struct Actor;
 typedef bool (*ObjectPredicate)(Actor*);
 
+class AIProcess;
 struct Actor {
     ObjectPredicate* vtable;
     uint8_t pad08[0x12];
@@ -593,7 +594,7 @@ struct Actor {
     uint8_t pad1B[0x10D];
     Subobject128 subobject;
     uint8_t pad130[0x1D0];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct Reference {
@@ -1760,9 +1761,10 @@ struct BGSProcedureRangeExecState {
     uint32_t unk_b8;
 };
 
+class BSPathingSolution;
 struct MovementMessageUpdateRequestImmediate {
     uint8_t unk00[0x18];
-    void* spPath;
+    BSPathingSolution* spPath;
 };
 
 extern "C" int BGSProcedureRangeExecState_ProcessEvent(BGSProcedureRangeExecState* self, MovementMessageUpdateRequestImmediate* holder)
@@ -8426,8 +8428,9 @@ void** FUN_00000000(const uint8_t* self, void** result)
 namespace ns_BSNavmeshRaycast_FindExitEdge {
 extern "C" int BSNavmesh_FindExitEdge(void* a, uint16_t b, void* c, void* d, void* e);
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeLocation {
-    void* pNavMesh;
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
     char pad[6];
     int iEdgeIndex;
@@ -10182,9 +10185,10 @@ const void* RangeProcedure::BGSProcedureTyped_QExpectedParamTypeName_kProcedureR
 
 // @f4 0x140024a00
 namespace ns_TESObjectREFR_QExtra_BGSProcedureRange {
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk000[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 
     void* TESObjectREFR_QExtra_BGSProcedureRange();
 };

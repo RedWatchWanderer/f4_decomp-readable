@@ -78641,7 +78641,7 @@
 },
 {
 "address":"0x140089300",
-"symbol":"?SetTextData@ExtraDataList@ns_ExtraDataList_SetTextData@@QEAAXPEAVBGSMessage@@PEAVTESQuest@2@I@Z",
+"symbol":"?SetTextData@ExtraDataList@ns_ExtraDataList_SetTextData@@QEAAXPEAVBGSMessage@2@PEAVTESQuest@2@I@Z",
 "size":304
 },
 {

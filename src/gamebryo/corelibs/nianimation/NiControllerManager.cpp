@@ -3222,9 +3222,10 @@ namespace ns_NiControllerManager_PostLinkObject {
 extern "C" void NiObject_PostLinkObject(void* self);
 extern "C" void NiControllerSequence_StoreTargets(void* item, void* arg);
 
+class NiObjectNET;
 struct NiControllerManager {
     uint8_t unk00[0x38];
-    void* m_pkTarget;
+    NiObjectNET* m_pkTarget;
     uint8_t unk40[0x10];
     void** m_kSequenceArray_m_pBase;
     uint8_t unk58[0x2];
@@ -5159,6 +5160,7 @@ int NiTSet_GetSize_NiPointer(const UnknownRecord* record)
 // @f4 0x141c111a0
 namespace ns_NiTimeController_GetTarget {
 // Object whose pointer field at 0x38 is read below; earlier fields are unknown.
+class NiObjectNET;
 class NiTimeController {
 public:
     void* unk00;
@@ -5168,7 +5170,7 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
+    NiObjectNET* m_pkTarget;
 
     void* NiTimeController_GetTarget();
 };

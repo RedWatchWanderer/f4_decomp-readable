@@ -819,9 +819,10 @@ struct LocalizedTextEntry {
     const char* text;
 };
 
+class TESFileArray;
 struct TESTopic {
     uint64_t unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint8_t unk10;
     uint8_t unk11;
     uint16_t typeIndex;
@@ -3597,10 +3598,11 @@ unsigned int InfoTree::QFirstRoot() {
 // @f4 0x14061e560
 namespace ns_BGSDialogueBranch_QFlagIsSet {
 // An object with a 32-bit set of flags at +0x20.
+class TESFileArray;
 struct BGSDialogueBranch
 {
 	void* unk00;           // 00
-	void* SourceFiles;           // 08
+	TESFileArray* SourceFiles;           // 08
 	void* unk10;           // 10
 	void* unk18;           // 18
 	unsigned int uiFlags;  // 20
@@ -3635,9 +3637,10 @@ bool TESTopicInfo_QHasSaidOnceBeforeRepeat_Object::TESTopicInfo_QHasSaidOnceBefo
 // @f4 0x14061e580
 namespace ns_TESTopicInfo_QHasTimeUntilReset {
 // src: reasoned name
+class TESGlobal;
 struct TESTopicInfo {
     char unknown000[0x28];
-    void* pResetGlobal;
+    TESGlobal* pResetGlobal;
     char unknown030[0x16];
     uint16_t m_Data_usTimeUntilReset;
 

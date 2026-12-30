@@ -32,13 +32,15 @@ NiFogProperty* NiFogProperty_ctor(void* storage);
 void NiProperty_CopyMembers(NiFogProperty* source, NiFogProperty* copy, CloningProcess* process);
 void NiObject_CopyMembers(NiFogProperty* source, NiFogProperty* copy, CloningProcess* process);
 
+class NiTimeController;
+class NiExtraDataContainer;
 struct NiFogProperty
 {
     void* dispatch;
     uint64_t referenceState;
     const char* m_kName;
-    void* m_spControllers;
-    void* pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
     uint16_t m_uFlags;
     float m_fDepth;
     float m_kNearColor_r;

@@ -85,10 +85,11 @@ void GameScript_mem_RefCollectionAlias_AddRef(void* vm, uint32_t stackId, BGSRef
 
 // @f4 0x1413b2fa0
 namespace ns_GameScript_mem_RefCollectionAlias_Find {
+class TESQuest;
 struct BGSRefCollectionAlias
 {
     char pad[0x10];
-    void* pOwningQuest;
+    TESQuest* pOwningQuest;
 };
 
 uint32_t TESQuest_FindRefInCollectionAlias(void* target, BGSRefCollectionAlias* source, void* key);
@@ -121,9 +122,10 @@ struct ObjectRef {
     RefCountedBase refBase;
 };
 
+class TESQuest;
 struct BGSRefCollectionAlias {
     uint8_t unk_0000[0x10];
-    void* pOwningQuest;
+    TESQuest* pOwningQuest;
 };
 
 uint32_t TESQuest_GetRefCollectionCount(void* collection, BGSRefCollectionAlias* alias);

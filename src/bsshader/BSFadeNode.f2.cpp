@@ -739,7 +739,7 @@ class NiUpdateData {
 public:
   NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned int uiFlags, uiRenderObjects, uiFadeNodeDepth;
 };
 

@@ -2835,6 +2835,7 @@ struct Stack {
     uint32_t minimum;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
     void* pObject;
     Stack* spStackData;
@@ -2847,7 +2848,7 @@ struct FindRefrObjVisitor {
 
 struct ContainerObject {
     uint32_t i_count;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct Context {

@@ -2201,6 +2201,8 @@ public:
 };
 
 // The object being copied; the class is not identified yet.
+class BGSAimModel;
+class BGSZoomData;
 class TESObjectWEAP {
 public:
     bool IsFlag3Set() const { return (iFormFlags >> 3) & 1; }
@@ -2279,8 +2281,8 @@ public:
     uint64_t WeaponData_pEquipSlot;
     uint64_t WeaponData_pEffect;
     uint64_t WeaponData_pKeywords;
-    void* WeaponData_pAimModel;
-    void* WeaponData_pZoomData;
+    BGSAimModel* WeaponData_pAimModel;
+    BGSZoomData* WeaponData_pZoomData;
     uint64_t WeaponData_pRangedData;
     uint64_t WeaponData_pEnchantments;
     uint64_t WeaponData_pMaterialSwapA;
@@ -2302,7 +2304,7 @@ public:
     uint64_t WeaponData_pResistance;
     uint64_t unk2c8;
     BGSModelMaterialSwap* p1stPersonModel;
-    void* pTemplate;
+    TESObjectWEAP* pTemplate;
     void* pEmbeddedWeaponMod;
 };
 
@@ -15331,13 +15333,14 @@ struct ArrayContainer : ArrayAllocator // src: reasoned
     }
 };
 
+class ActorValueInfo;
 struct BGSEquipSlot // src: reasoned
 {
     uint64_t unk00[4];
     ArrayContainer<BGSEquipSlot*> children;
     uint32_t uiFlags;
     uint32_t unk3C;
-    void* pConditionActorValue;
+    ActorValueInfo* pConditionActorValue;
 
     bool IsEnabled() const
     {

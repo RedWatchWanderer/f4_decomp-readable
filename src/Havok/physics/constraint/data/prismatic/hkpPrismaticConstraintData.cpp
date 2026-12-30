@@ -197,11 +197,12 @@ hkpPrismaticConstraintData::hkpPrismaticConstraintData()
 namespace ns_hkpPrismaticConstraintData_dtor {
 struct hkpPrismaticConstraintData;
 
+class hkpConstraintMotor;
 struct hkpPrismaticConstraintData
 {
     void* m0;
     uint8_t pad8[0xb8];
-    void* m_atoms_m_motor_m_motor;
+    hkpConstraintMotor* m_atoms_m_motor_m_motor;
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -343,6 +344,7 @@ void hkpPrismaticConstraintData_setInBodySpace(Prismatic* self, const __m128* pi
 namespace ns_hkpPrismaticConstraintData_setMotor {
 struct hkpPrismaticConstraintData;
 
+class hkpConstraintMotor;
 struct hkpPrismaticConstraintData
 {
     uint8_t pad0[0xc0];

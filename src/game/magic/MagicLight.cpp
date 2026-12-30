@@ -292,10 +292,13 @@ void MagicLight_dtor(MagicLight* apThis)
 
 // @f4 0x140c6a550
 namespace ns_MagicLight_Transfer_TESObjectREFR {
+class NiNode;
+class TESObjectLIGH;
+class NiLight;
 struct MagicLight {
     void* pParent;
-    void* pLightObject;
-    void* LightData_spLight;
+    TESObjectLIGH* pLightObject;
+    NiLight* LightData_spLight;
 };
 
 
@@ -332,10 +335,12 @@ extern "C" void MagicLight_Transfer_TESObjectREFR(MagicLight* self, void* arg)
 // @f4 0x140c6a5d0
 namespace ns_MagicLight_Transfer_NiAVObject {
 
+class TESObjectLIGH;
+class NiLight;
 struct MagicLight {
     RefCounted* pParent;
-    void* pLightObject;
-    void* LightData_spLight;
+    TESObjectLIGH* pLightObject;
+    NiLight* LightData_spLight;
 };
 
 extern "C" void MagicLight_Transfer_NiAVObject(MagicLight* self, RefCounted* ptr)

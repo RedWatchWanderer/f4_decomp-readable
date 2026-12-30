@@ -2,8 +2,9 @@
 #include "BSTArray.h"
 #include "MemoryManager.h"
 #include "shared/BSTaskManagerTaskCycleComleteEvent.h"
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct _RTL_CRITICAL_SECTION {
-  void *DebugInfo;
+  _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
   long lockCount, recursionCount;
   void *owningThread, *LockSemaphore;
   size_t SpinCount;

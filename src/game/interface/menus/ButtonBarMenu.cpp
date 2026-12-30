@@ -970,9 +970,10 @@ void ButtonBarMenu_SetButtonHintData(LocalOwner* owner, void* data); // kind 0
 void ButtonBarMenu_HideButtons(LocalOwner* owner, void* data); // kind 1
 
 
+class ButtonHintBar;
 struct ButtonBarMenuUpdateEvent
 {
-    void*    pSourceButtonBar; // 0x00
+    ButtonHintBar*    pSourceButtonBar; // 0x00
     uint32_t eEventType; // 0x08
 };
 

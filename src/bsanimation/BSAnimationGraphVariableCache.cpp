@@ -47,6 +47,7 @@ namespace BSAnimationGraphVariableCacheNS
 namespace ns_BSAnimationGraphVariableCache_ctor {
 struct BSAnimationGraphVariableCache;
 
+class BShkbAnimationGraph;
 struct BSAnimationGraphVariableCache
 {
     uint8_t pad0[0x10];
@@ -57,7 +58,7 @@ struct BSAnimationGraphVariableCache
     unsigned char m28; // +0x28
     uint8_t pad29[0x7];
     void* rLock; // +0x30
-    void* spGraphToCacheFor; // +0x38
+    BShkbAnimationGraph* spGraphToCacheFor; // +0x38
 };
 
 struct StackObj20
@@ -548,6 +549,7 @@ void* BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_ctor(Object* apArg1, 
 namespace ns_AnimVariableCacheInfo_ctor {
 struct AnimVariableCacheInfo;
 
+class hkbVariableValue;
 struct AnimVariableCacheInfo
 {
     uint8_t pad0[0x8];

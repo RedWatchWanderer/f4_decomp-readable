@@ -17,10 +17,11 @@ void* hkClassMemberAccessor_ctor_hkClassMember(void* apArg1)
 namespace ns_hkClassMemberAccessor_ctor_hkVariant {
 struct hkVariant;
 
+class hkClass;
 struct hkVariant
 {
     void* m_object; // +0x0
-    void* m_class; // +0x8
+    hkClass* m_class; // +0x8
 };
 
 void hkClassMemberAccessor_connect_hkClass(void*, void*, void*, void*);
@@ -446,9 +447,10 @@ namespace ns_hkClassMemberAccessor_member {
 // addr: 0x141938c70
 // src: FUN
 
+class hkClassMember;
 struct hkClassMemberAccessor {
     void* m_address;
-    const void* m_member;
+    const hkClassMember* m_member;
     hkClassMemberAccessor* member(hkClassMemberAccessor* out, const char* name) const;
 };
 
@@ -540,6 +542,7 @@ void hkClassMemberAccessor_connect_hkClass(hkClassMemberAccessor* result, uint8_
 namespace ns_hkClassAccessor_ctor_hkClass {
 struct hkClassAccessor;
 
+class hkClass;
 struct hkClassAccessor
 {
     void* m_variant_m_object; // +0x0
@@ -560,16 +563,17 @@ namespace ns_hkClassAccessor_ctor_hkVariant {
 struct hkVariant;
 struct hkClassAccessor;
 
+class hkClass;
 struct hkVariant
 {
     void* m_object; // +0x0
-    void* m_class; // +0x8
+    hkClass* m_class; // +0x8
 };
 
 struct hkClassAccessor
 {
     void* m_variant_m_object; // +0x0
-    void* m_variant_m_class; // +0x8
+    hkClass* m_variant_m_class; // +0x8
 };
 
 

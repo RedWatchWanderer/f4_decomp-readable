@@ -109,6 +109,7 @@ struct Object3
     int m2c;
 };
 
+class hkGeometry;
 struct hkDisplayCapsule
 {
     uint8_t pad0[0x10];

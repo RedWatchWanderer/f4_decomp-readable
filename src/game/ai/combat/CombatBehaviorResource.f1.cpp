@@ -19,10 +19,11 @@ struct CombatBehaviorResource {
     volatile long refCount;
 };
 
+class CombatBehaviorThread;
 struct CombatBehaviorAcquireResource {
     CombatBehaviorResource* spResource;
     uint64_t reserved;
-    void* pChildThread;
+    CombatBehaviorThread* pChildThread;
 };
 
 void CombatBehaviorAcquireResource_dtor(CombatBehaviorAcquireResource* self)

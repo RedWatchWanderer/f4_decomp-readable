@@ -10482,8 +10482,9 @@ void dispatchShapeCastQuery_Workshop(Dispatcher* dispatchTable, Context* ctx, Bo
 namespace ns_hkArrayBase_hknpBodyCinfo_expandOne {
 // One 0x60-byte record of the array below.  src: reasoned (the record's
 // constructor at hknpBodyCinfo_ctor initialises these fields).
+class hknpShape;
 struct hknpBodyCinfo {
-    void* m_shape;
+    hknpShape* m_shape;
     uint32_t m_reservedBodyId;
     uint32_t m_motionId;
     uint32_t unk10;

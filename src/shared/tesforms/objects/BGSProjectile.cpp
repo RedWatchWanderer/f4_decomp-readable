@@ -2452,9 +2452,10 @@ bool Projectile_IsFlagSet(char* self, uint64_t mask)
 
 // @f4 0x1402fbbe0
 namespace ns_Projectile_QAmmoSource {
+class TESAmmo;
 struct Projectile {
     char m_pad_0x0[0x248];
-    void* pAmmoSource;
+    TESAmmo* pAmmoSource;
     void* QAmmoSource();
 };
 
@@ -2498,9 +2499,10 @@ float BGSProjectile::QRelaunchInterval() { return Data_fRelaunchInterval; }
 
 // @f4 0x1402fbc20
 namespace ns_Projectile_QSpell {
+class MagicItem;
 struct Projectile {
     char m_pad_0x0[0x1c8];
-    void* pSpell;
+    MagicItem* pSpell;
     void* QSpell();
 };
 
@@ -2509,6 +2511,7 @@ void* Projectile::QSpell() { return pSpell; }
 
 // @f4 0x1402fbc30
 namespace ns_Projectile_SetClonePoolKey {
+class NiAVObject;
 struct Projectile {
     char m_pad_0x0[0x210];
     void* pClonePoolKey;
@@ -2520,6 +2523,7 @@ void Projectile::SetClonePoolKey(void* v) { pClonePoolKey = v; }
 
 // @f4 0x1402fbc40
 namespace ns_BGSProjectile_SetExplosion {
+class BGSExplosion;
 struct BGSProjectile {
     char m_pad_0x0[0xe8];
     void* Data_pExplosionType;

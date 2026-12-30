@@ -501,6 +501,8 @@ extern "C" void* memset_2(void* dest, int value, uint64_t count);
 extern "C" void* NiTMapBase_vftable_ENUM_FORM_ID;
 extern "C" void* BGSSaveLoadStatsMap_vftable;
 
+class MiscSaveStat;
+class BSFile;
 struct BGSSaveLoadStatsMap {
     void* vtable;
     uint32_t m_uiHashSize;
@@ -508,9 +510,9 @@ struct BGSSaveLoadStatsMap {
     void* m_ppkHashTable;
     uint32_t m_kAllocator;
     uint8_t unk1c[4];
-    void* MiscSaveStats_m_item;
+    MiscSaveStat* MiscSaveStats_m_item;
     void* MiscSaveStats_m_pkNext;
-    void* pFile;
+    BSFile* pFile;
     uint32_t uiOutputStats;
 };
 

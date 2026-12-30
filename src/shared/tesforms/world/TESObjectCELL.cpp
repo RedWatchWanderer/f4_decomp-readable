@@ -668,20 +668,22 @@ int TESObjectCELL_CreateDuplicateForm(const TESObjectCELL*)
 namespace ns_TESObjectCELL_InitItemImpl {
 struct TESObjectCELL;
 
+class ScrapHeap;
 struct BGSLoadGameBuffer
 {
     void* const* vtable;
     char* Buffer_pBuffer;
-    void* Buffer_pScrapHeap;
+    ScrapHeap* Buffer_pScrapHeap;
     uint32_t Buffer_uiSize;
     void* loadContext;
 };
 
+class TESForm;
 struct BGSLoadFormData
 {
     void* form;
     uint32_t uiUncompressedSize;
-    void* pForm;
+    TESForm* pForm;
     void* referenceTable;
     uint16_t usFlags;
     uint8_t FormInfo;
@@ -1179,10 +1181,15 @@ struct CellWaterSet
     void* entries;
 };
 
+class TESFileArray;
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 struct TESObjectCELL
 {
     void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -1196,11 +1203,11 @@ struct TESObjectCELL
     uint8_t cCellState;
     bool bAutoWaterLoaded;
     bool bCellDetached;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     float fWaterHeight;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     CellReferenceArray ReferencesA;
     void* spAutoWater;
     CellWaterSet WaterSet;
@@ -1292,14 +1299,17 @@ void SetDwordBitAt10Mask400(uint32_t* fields, bool enabled) {
 
 // @f4 0x1403af4d0
 namespace ns_TESObjectCELL_GetLocation {
+class TESFileArray;
+class TESForm;
+class BGSLocation;
 struct BGSEncounterZone
 {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
-    void* Data_pZoneOwner;
-    void* Data_pLocation;
+    TESForm* Data_pZoneOwner;
+    BGSLocation* Data_pLocation;
 };
 
 struct LOADED_CELL_DATA
@@ -1308,12 +1318,13 @@ struct LOADED_CELL_DATA
     BGSEncounterZone* pEncounterZone;
 };
 
+class ExtraDataList;
 struct TESObjectCELL
 {
     uint64_t unk00[8];
     uint8_t flag40;
     uint8_t unk41[7];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     uint64_t unk50[15];
     void* pWorldSpace;
     LOADED_CELL_DATA* pLoadedData;
@@ -1885,9 +1896,10 @@ extern "C" int ExtraDataList_GetRank(void* self);
 extern "C" void* TESObjectCELL_GetOwner(void* self);
 extern "C" void TESObjectCELL_CheckOwnership(void* a, void* b, uint32_t c);
 
+class ExtraDataList;
 struct TESObjectCELL {
     uint8_t unk00[0x48];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" void TESObjectCELL_IsActorBaseCellOwner(TESObjectCELL* self, void* arg)
@@ -1903,10 +1915,11 @@ extern "C" void TESObjectCELL_IsActorBaseCellOwner(TESObjectCELL* self, void* ar
 
 // @f4 0x1403af940
 namespace ns_TESObjectCELL_CheckOwnership {
+class TESFileArray;
 struct TESForm
 {
     void* virtualFunctions;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -2403,13 +2416,14 @@ struct EXTERIOR_DATA {
     uint32_t MaxHeight;
 };
 
+class BGSLightingTemplate;
 struct TESObjectCELL {
     char pad00[0x40];
     uint8_t flags;     // 40
     char pad41[0x0f];
     EXTERIOR_DATA* pCellData;     // 50
     char pad58[0x80];
-    void* pLightingTemplate;    // d8
+    BGSLightingTemplate* pLightingTemplate;    // d8
     uint32_t TESObjectCELL_GetDataDirectionalZ();
 };
 
@@ -2457,13 +2471,15 @@ extern "C" float BGSLightingTemplate_GetDataDirectionalFade(void* self);
 
 extern "C" float real_3f800000;
 
+class INTERIOR_DATA;
+class BGSLightingTemplate;
 struct TESObjectCELL {
     uint8_t unk00[0x40];
     uint8_t flags40;
     uint8_t unk41[0xf];
     void* pCellData;
     uint8_t unk58[0x80];
-    void* pLightingTemplate;
+    BGSLightingTemplate* pLightingTemplate;
 };
 
 struct Sub {
@@ -2529,13 +2545,14 @@ struct EXTERIOR_DATA {
     uint32_t value;
 };
 
+class BGSLightingTemplate;
 struct TESObjectCELL {
     char pad00[0x40];
     uint8_t flags;     // 40
     char pad41[0x0f];
     EXTERIOR_DATA* pCellData;     // 50
     char pad58[0x80];
-    void* pLightingTemplate;    // d8
+    BGSLightingTemplate* pLightingTemplate;    // d8
     uint32_t TESObjectCELL_GetDataFogNear();
 };
 
@@ -2814,13 +2831,14 @@ struct Value {
     uint32_t value;
 };
 
+class BGSLightingTemplate;
 struct TESObjectCELL {
     char pad00[0x40];
     uint8_t flags;     // 40
     char pad41[0x0f];
     Value* pCellData;     // 50
     char pad58[0x80];
-    void* pLightingTemplate;    // d8
+    BGSLightingTemplate* pLightingTemplate;    // d8
     uint32_t TESObjectCELL_GetDataFogHighNear();
 };
 
@@ -2855,13 +2873,14 @@ struct Value {
     uint32_t value;
 };
 
+class BGSLightingTemplate;
 struct TESObjectCELL {
     char pad00[0x40];
     uint8_t flags;     // 40
     char pad41[0x0f];
     Value* pCellData;     // 50
     char pad58[0x80];
-    void* pLightingTemplate;    // d8
+    BGSLightingTemplate* pLightingTemplate;    // d8
     uint32_t TESObjectCELL_GetDataFogHighFar();
 };
 
@@ -2890,13 +2909,15 @@ extern "C" int BGSLightingTemplate_GetDataFogHighNear(void* self);
 extern "C" float BGSLightingTemplate_GetDataFogHighNearColorScale(void* self);
 extern "C" float real_3b808081;
 
+class INTERIOR_DATA;
+class BGSLightingTemplate;
 struct TESObjectCELL {
     uint8_t unk00[0x40];
     uint8_t unk40;
     uint8_t unk41[0xf];
     void* pCellData;
     uint8_t unk58[0x80];
-    void* pLightingTemplate;
+    BGSLightingTemplate* pLightingTemplate;
 };
 
 extern "C" void TESObjectCELL_GetDataFogHighNearColor(TESObjectCELL* self, float* out)
@@ -3022,13 +3043,15 @@ void TESObjectCELL::GetDataFogHighFarColor(NiColor& acolColor)
 namespace ns_TESObjectCELL_GetDataFogNearPlane {
 extern "C" float BGSLightingTemplate_GetDataFogNearPlane(void* self);
 
+class INTERIOR_DATA;
+class BGSLightingTemplate;
 struct TESObjectCELL {
     uint8_t unk00[0x40];
     uint8_t flags40;
     uint8_t unk41[0x0F];
     void* pCellData;
     uint8_t unk58[0x80];
-    void* pLightingTemplate;
+    BGSLightingTemplate* pLightingTemplate;
 };
 
 struct Sub {
@@ -3170,12 +3193,13 @@ struct ValueSettings
     float value;
 };
 
+class ExtraDataList;
 struct TESObjectCELL
 {
     uint8_t sourceStorage[0x40];
     uint32_t flags;
     uint32_t updateFlags;
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     const ValueSettings* pCellData;
     uint8_t sourceState[0x80];
     const ValueOverride* pLightingTemplate;
@@ -3231,13 +3255,15 @@ extern "C" void TESObjectCELL_SetDataFogHeightMid(TESObjectCELL_SetDataFogHeight
 namespace ns_TESObjectCELL_GetDataFogHeightRange {
 extern "C" float BGSLightingTemplate_GetDataFogHeightRange(void* self);
 
+class INTERIOR_DATA;
+class BGSLightingTemplate;
 struct TESObjectCELL {
     uint8_t unk00[0x40];
     uint8_t flags40;
     uint8_t unk41[0x0F];
     void* pCellData;
     uint8_t unk58[0x80];
-    void* pLightingTemplate;
+    BGSLightingTemplate* pLightingTemplate;
 };
 
 struct Sub {
@@ -3641,13 +3667,15 @@ extern "C" void TESObjectCELL_SetDataFogHighDensityScale(TESObjectCELL_SetDataFo
 namespace ns_TESObjectCELL_GetDataClipDist {
 extern "C" float BGSLightingTemplate_GetDataClipDist(void* self);
 
+class INTERIOR_DATA;
+class BGSLightingTemplate;
 struct TESObjectCELL {
     uint8_t unk00[0x40];
     uint8_t flags40;
     uint8_t unk41[0x0F];
     void* pCellData;
     uint8_t unk58[0x80];
-    void* pLightingTemplate;
+    BGSLightingTemplate* pLightingTemplate;
 };
 
 struct Sub {
@@ -3705,13 +3733,15 @@ extern "C" void TESObjectCELL_SetDataClipDist(TESObjectCELL_SetDataClipDist_Targ
 namespace ns_TESObjectCELL_GetDataLightFadeStart {
 extern "C" float BGSLightingTemplate_GetDataLightFadeStart(void* self);
 
+class INTERIOR_DATA;
+class BGSLightingTemplate;
 struct TESObjectCELL {
     uint8_t unk00[0x40];
     uint8_t flags40;
     uint8_t unk41[0x0F];
     void* pCellData;
     uint8_t unk58[0x80];
-    void* pLightingTemplate;
+    BGSLightingTemplate* pLightingTemplate;
 };
 
 struct Sub {
@@ -3881,11 +3911,12 @@ uint32_t TESObjectCELL_GetDataXandY(uint64_t self, uint64_t arX, uint64_t arY)
 
 // @f4 0x1403b10b0
 namespace ns_TESObjectCELL_GetWorldX {
+class INTERIOR_DATA;
 struct TESObjectCELL {
     uint8_t unk00[0x40];
     uint8_t flags;
     uint8_t unk41[0xf];
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
 };
 
 struct Data_Data {
@@ -3917,11 +3948,12 @@ extern "C" float TESObjectCELL_GetWorldX(TESObjectCELL* self)
 
 // @f4 0x1403b10d0
 namespace ns_TESObjectCELL_GetWorldY {
+class INTERIOR_DATA;
 struct TESObjectCELL {
     uint8_t unk00[0x40];
     uint8_t flags;
     uint8_t unk41[0xf];
-    void* pCellData;
+    INTERIOR_DATA* pCellData;
 };
 
 struct SubObj {
@@ -4150,10 +4182,11 @@ struct CellWaterSet
     WaterEntry* entries;
 };
 
+class TESFileArray;
 struct TESObjectCELL
 {
     void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -4216,6 +4249,7 @@ struct SubObject
     uint8_t flags58;
 };
 
+class BGSLightingTemplate;
 struct TESObjectCELL
 {
     uint8_t unk00[0x40];
@@ -4223,7 +4257,7 @@ struct TESObjectCELL
     uint8_t unk41[0x0f];
     SubObject* pCellData;
     uint8_t unk58[0x80];
-    void* pLightingTemplate;
+    BGSLightingTemplate* pLightingTemplate;
     void* GetDataDirectionalAmbientColors();
 };
 
@@ -4321,6 +4355,7 @@ void* TESObjectCELL_GetNavMeshArray(UnkObject* self) {
 namespace ns_TESObjectCELL_SetNavMeshArray {
 struct TESObjectCELL;
 
+class NavMeshArray;
 struct TESObjectCELL
 {
     uint8_t pad0[0x68];
@@ -4359,9 +4394,10 @@ namespace ns_TESObjectCELL_AddNavmesh {
 extern "C" void TESObjectCELL_CellRefLockEnter(void* self);
 extern "C" void NavMeshArray_AddNavMesh(void* self, void** item, bool flag);
 
+class NavMeshArray;
 struct TESObjectCELL {
     uint8_t unk00[0x68];
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     uint8_t unk70[0x50];
     uint32_t kSpinLock_OwningThread;
     volatile long unk_c4;
@@ -4475,12 +4511,13 @@ struct RefObjectPtr
     ~RefObjectPtr();
 };
 
+class NavMeshArray;
 struct TESObjectCELL
 {
     char field_0[0x40];
     uint32_t flags;
     char field_44[0x24];
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     char field_70[0x50];
     BSSpinLock lock;
     bool ReplaceNavmesh(const RefObjectPtr& object, const RefObjectPtr& source);
@@ -5050,9 +5087,10 @@ NiNode* TESObjectCELL::Load3D() {
 // @f4 0x1403b30f0
 namespace ns_TESObjectCELL_Get3D {
 // The part's value at +0x1c0.  src: reasoned name
+class NiNode;
 struct LOADED_CELL_DATA {
     char unknown000[0x1c0];
-    void* value;
+    NiNode* value;
 };
 
 // An object with an optional part at +0xd0.  src: reasoned name
@@ -5786,10 +5824,11 @@ struct BGSListForm
 };
 
 // The object holding the lookup handle.  src: reasoned name
+class ExtraDataList;
 struct TESObjectCELL
 {
     uint8_t pad000[0x48];
-    void*   spExtraList;   // +0x48
+    ExtraDataList*   spExtraList;   // +0x48
     bool GetHasLockList();
 };
 
@@ -5914,6 +5953,7 @@ extern LocalSky* tes_2;
 
 struct TESObjectCELL;
 
+class QueuedFile;
 struct LOADED_CELL_DATA
 {
     uint8_t  unk000[0x188];
@@ -6531,12 +6571,13 @@ namespace ns_TESObjectCELL_SetupCellHfCollision {
 struct TESObjectCELL;
 struct Object2;
 
+class ExtraDataList;
 struct TESObjectCELL
 {
     uint8_t pad0[0x40];
     unsigned char m40; // +0x40
     uint8_t pad41[0x7];
-    void* spExtraList; // +0x48
+    ExtraDataList* spExtraList; // +0x48
     void SetupCellHfCollision();
 };
 
@@ -7313,17 +7354,19 @@ public:
 
 extern ImageSpaceData TESWeather_kImageSpaceBaseData;
 
+class BGSLightingTemplate;
 struct TESWorldSpace {
     uint8_t pad[0x190];
-    void* resource;
+    BGSLightingTemplate* resource;
 };
 
+class ExtraDataList;
 struct TESObjectCELL {
     uint8_t pad0[0x40];
     uint8_t flagsA;
     uint8_t flagsB;
     uint8_t pad1[6];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     uint8_t pad2[0x78];
     TESWorldSpace* owner;
 
@@ -7361,10 +7404,11 @@ struct TESObjectCELL
     void* GetImageSpaceLUTData(void* apInteriorOut);
 };
 
+class BGSLightingTemplate;
 struct TESWorldSpace
 {
     uint8_t pad0[0x190];
-    void* pLightingTemplate; // +0x190
+    BGSLightingTemplate* pLightingTemplate; // +0x190
 };
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
@@ -7452,11 +7496,12 @@ extern "C" void* ExtraDataList_GetWaterType(void* self);
 extern "C" void* TESWorldSpace_GetWaterType(void* self);
 extern "C" void* pDefaultWater;
 
+class ExtraDataList;
 struct TESObjectCELL {
     uint8_t unk00[0x40];
     uint8_t flags40;
     uint8_t unk41[0x7];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     uint8_t unk50[0x78];
     void* pWorldSpace;
 };
@@ -7492,11 +7537,12 @@ extern "C" void* TESWorldSpace_GetWaterType(void* object);
 extern "C" void ExtraDataList_SetWaterType(void* target, void* value);
 
 // The owner object.  src: reasoned name
+class ExtraDataList;
 struct TESObjectCELL {
     uint8_t pad00[0x40];  // 0x040
     uint8_t flags;        // 0x040
     uint8_t pad41[0x07];  // 0x041
-    void* spExtraList;        // 0x048
+    ExtraDataList* spExtraList;        // 0x048
     uint8_t pad50[0x78];  // 0x050
     void* pWorldSpace;        // 0x0c8
     void SetWaterType(void* value);
@@ -8271,6 +8317,8 @@ struct KeywordBase
     virtual bool unk00(void* apKeyword, void* apInstance) const;
 };
 
+class TESBoundObject;
+class ExtraDataList;
 struct TESObjectREFR
 {
     void* vtbl;
@@ -8282,9 +8330,9 @@ struct TESObjectREFR
     char pad1b[0x35];
     KeywordBase keywordBase;
     char pad58[0x88];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     char pade8[0x18];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 
     bool IsDisabled() const { return (iFormFlags >> 11) & 1; }
     bool IsDeleted() const { return (iFormFlags >> 5) & 1; }
@@ -12697,9 +12745,10 @@ float TESObjectCELL_GetNorthRotation_Object::TESObjectCELL_GetNorthRotation() co
 
 // @f4 0x1403c0990
 namespace ns_TESObjectCELL_CheckSaveGame {
+class ExtraDataList;
 struct TESObjectCELL {
     uint8_t unk00[0x48];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 #pragma pack(push, 1)
@@ -13365,9 +13414,10 @@ void TESObjectCELL::SetAllRefsLoaded()
 
 // @f4 0x1403c2110
 namespace ns_TESObjectCELL_GetQueuedRefCount {
+class LOADED_CELL_DATA;
 struct TESObjectCELL {
     uint8_t unk00[0xd0];
-    void* pLoadedData;
+    LOADED_CELL_DATA* pLoadedData;
 };
 
 struct TargetStruct {
@@ -13464,9 +13514,10 @@ void RuntimeUser::TESObjectCELL_DecQueuedRefCount()
 
 // @f4 0x1403c21b0
 namespace ns_TESObjectCELL_GetCriticalQueuedRefCount {
+class LOADED_CELL_DATA;
 struct TESObjectCELL {
     uint8_t unk00[0xd0];
-    void* pLoadedData;
+    LOADED_CELL_DATA* pLoadedData;
 };
 
 struct DataStruct {
@@ -13648,9 +13699,10 @@ void StateOwner::TESObjectCELL_DecCriticalQueuedRefCount()
 
 // @f4 0x1403c2250
 namespace ns_TESObjectCELL_GetQueuedDistantRefCount {
+class LOADED_CELL_DATA;
 struct TESObjectCELL {
     uint8_t unk00[0xd0];
-    void* pLoadedData;
+    LOADED_CELL_DATA* pLoadedData;
 };
 
 struct TargetStruct {
@@ -14095,12 +14147,13 @@ void TESObjectCELL_CullChildrenOfMultibounds(TESObjectCELL* apCell, bool abCull,
 namespace ns_TESObjectCELL_GetPortalGraph {
 extern "C" void* TESWorldSpace_GetPortalGraph(void* self);
 
+class LOADED_CELL_DATA;
 struct TESObjectCELL {
     uint8_t unk00[0x40];
     uint8_t flags40;
     uint8_t unk41[0x87];
     void* pWorldSpace;
-    void* pLoadedData;
+    LOADED_CELL_DATA* pLoadedData;
 };
 
 extern "C" void* TESObjectCELL_GetPortalGraph(TESObjectCELL* self)
@@ -14232,6 +14285,7 @@ Settings* TESObjectCELL::GetRefMultiboundMap()
 
 // @f4 0x1403c2c70
 namespace ns_TESObjectCELL_SetLightingTemplate {
+class BGSLightingTemplate;
 struct TESObjectCELL {
     char m_pad_0x0[0xd8];
     void* pLightingTemplate;
@@ -14243,9 +14297,10 @@ void TESObjectCELL::SetLightingTemplate(void* v) { pLightingTemplate = v; }
 
 // @f4 0x1403c2c80
 namespace ns_TESObjectCELL_GetLightingTemplate {
+class BGSLightingTemplate;
 struct TESObjectCELL {
     uint8_t pad0[0xd8];
-    void* pLightingTemplate;
+    BGSLightingTemplate* pLightingTemplate;
     void* GetLightingTemplate();
 };
 
@@ -14706,12 +14761,14 @@ namespace ns_TESObjectCELL_QueueGrassData {
 // TESObjectCELL_QueueGrassData: when the object has both of its parts, hands it to the manager while the
 // manager is active, otherwise to the fallback handler.
 
+class TESObjectLAND;
+class LOADED_CELL_DATA;
 struct TESObjectCELL
 {
     unsigned char pad00[0x58];
-    void* pCellLand;
+    TESObjectLAND* pCellLand;
     unsigned char pad60[0x70];
-    void* pLoadedData;
+    LOADED_CELL_DATA* pLoadedData;
     void QueueGrassData();
 };
 
@@ -14763,10 +14820,11 @@ struct ReferenceExtraData
     BSReadWriteLock lock;
 };
 
+class TESFileArray;
 struct TESObjectCELL
 {
     void* virtualFunctions;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint64_t unknown18;
@@ -14828,10 +14886,11 @@ struct Table
     uint32_t count;
 };
 
+class ExtraDataList;
 struct TESObjectCELL
 {
     uint8_t unknown000[0x48];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     Entry* GetGrassData(void* key);
 };
 
@@ -16370,18 +16429,23 @@ struct hknpShapeKeyPath
 };
 
 // The query being run (0x38 bytes).
+class hknpCollisionFilter;
+class hknpShape;
+class hknpBody;
 struct hknpClosestPointsQuery
 {
-    void* unk00;                // 0x00
+    hknpCollisionFilter* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
     void* unk18;                // 0x18
     void* shape;                // 0x20
     void* unk28;                // 0x28
-    void* unk30;                // 0x30
+    hknpBody* unk30;                // 0x30
 };
 
 // The per-shape context of the query (0x60 bytes).
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -16392,12 +16456,12 @@ struct hknpShapeQueryInfo
         unk30 = other.unk30;
     }
 
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    hknpBody* unk00;                // 0x00
+    hknpShape* unk08;                // 0x08
+    hknpShape* unk10;                // 0x10
     hknpShapeKeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
+    hkTransformf* unk20;                // 0x20
+    hknpShapeKeyMask* unk28;                // 0x28
     int unk30;                  // 0x30
     int unk34;                  // 0x34
     int unk38;                  // 0x38
@@ -18709,6 +18773,7 @@ extern "C" int TESObjectCELL_lambda_b592087f_operator_call(TESObjectCELL_lambda_
 
 // @f4 0x1403c94b0
 namespace ns_TESObjectCELL_lambda_0a52b60d_operator_call {
+class AIProcess;
 struct Actor
 {
     uint64_t unk00;
@@ -18722,7 +18787,7 @@ struct Actor
     uint32_t unk24;
     volatile long refCount;
     uint8_t unk2C[0x2D4];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct Settings

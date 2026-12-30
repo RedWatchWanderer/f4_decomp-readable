@@ -134,13 +134,14 @@ public:
 } // namespace CombatMathUtilities
 using CombatMathUtilities::DebugSphere;
 using CombatMathUtilities::GenericShape;
+class TESForm;
 class CombatAreaShape {
 public:
     virtual ~CombatAreaShape();
     virtual void Update();
     void *bookkeeping;
     CombatController *pCombatController;
-    void *areaState;
+    TESForm* areaState;
     AITimer UpdateTimer;
     unsigned areaType;
     bool bActive, bTracking;

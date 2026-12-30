@@ -542,9 +542,10 @@ struct BSAutoReadLock
     BSReadWriteLock* lock;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* pObject;
+    TESBoundObject* pObject;
     void* spStackData;
 };
 
@@ -2151,15 +2152,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -2209,15 +2211,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -2282,7 +2285,7 @@ struct Stack {
 };
 
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
@@ -2330,15 +2333,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -2388,10 +2392,11 @@ extern "C" void* TESObjectREFR_HasContainer(void* self);
 extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_b3c08ac7(void* self, void* param);
 
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_18b0deeb(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)

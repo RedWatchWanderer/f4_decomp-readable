@@ -88,9 +88,10 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserveMore(hkMemoryAllocator* allocator, void* array, int32_t elementSize);
 
 
+class hkbBehaviorGraphStringData;
 struct hkbBehaviorGraphData {
     uint8_t unk00[0x68];
-    void* bodies;
+    hkbBehaviorGraphStringData* bodies;
 };
 
 struct hkbBehaviorGraph;
@@ -524,6 +525,7 @@ public:
 };
 
 // src: reasoned name
+class hkaAnimationBinding;
 struct hkaDefaultAnimationControl {
     uint64_t unk00;
     uint64_t unk08;
@@ -532,7 +534,7 @@ struct hkaDefaultAnimationControl {
     uint64_t unk20;
     uint64_t m_floatTrackWeights_m_data;
     uint64_t unk30;
-    void* m_binding;  // src: reasoned name
+    hkaAnimationBinding* m_binding;  // src: reasoned name
 };
 
 // src: Havok (class name)

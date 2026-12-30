@@ -112,6 +112,7 @@ inline uint32_t storeLast(uint32_t& dest, const uint32_t& value) {
 void BSTEventSource_MenuOpenCloseEvent_RegisterSink(void* self, void* sink);
 
 // src: PC_PDB_2019 0x140ca2560
+class BSInputEnableLayer;
 class MenuTopicManager : public BSTSingletonSDM<MenuTopicManager, BSTSingletonSDMOpStaticBuffer>,
                          public BSTEventSink<MenuOpenCloseEvent>,
                          public BSTEventSink<PositionPlayerEvent>
@@ -120,7 +121,7 @@ public:
     MenuTopicManager();
 
     SpeakerHandles handles;    // 0x14
-    void* pInputLayer;         // 0x20
+    BSInputEnableLayer* pInputLayer;         // 0x20
     float fReLookTimer;        // 0x28
     float fNotInMenuTimer;     // 0x2c
     float fRestartMenuOnFocus; // 0x30
@@ -722,13 +723,14 @@ typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
 
 class MenuTopicManager;
 extern MenuTopicManager *BSTSingletonSDMBase_pinstanceS_MenuTopicManager;
+class BSInputEnableLayer;
 class MenuTopicManager {
   void ClearData();
 
 public:
   char sceneState[0x14];
   ObjectHandle hSpeaker, hLastSpeaker;
-  void *pInputLayer;
+  BSInputEnableLayer* pInputLayer;
   float fReLookTimer, fNotInMenuTimer, fRestartMenuOnFocus, fMenuStart,
       fButtonShowTimer;
   NiPoint3 CenterPoint;

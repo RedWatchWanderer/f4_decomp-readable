@@ -4487,13 +4487,14 @@ struct Npc {
     void* unk1b8;
 };
 
+class BGSTextureSet;
 struct BGSHeadPart {
     uint8_t unk00[0x70];
     int8_t cFlags;
     uint8_t unk71[3];
     uint32_t eType;
     uint8_t unk78[0x18];
-    void* pTextureSet;
+    BGSTextureSet* pTextureSet;
 };
 
 struct Record {

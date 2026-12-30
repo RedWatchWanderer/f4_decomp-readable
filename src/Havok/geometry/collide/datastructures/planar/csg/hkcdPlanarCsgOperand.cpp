@@ -238,10 +238,11 @@ struct hkcdPlanarCsgOperand
     void setPlanesCollection(void* apArg2, void* apArg3);
 };
 
+class hkcdPlanarGeometry;
 struct hkcdConvexCellsTree3D
 {
     uint8_t pad0[0x20];
-    void* m_mesh; // +0x20
+    hkcdPlanarGeometry* m_mesh; // +0x20
 };
 
 void hkcdPlanarGeometry_setPlanesCollection(void*, void*, void*);
@@ -284,10 +285,11 @@ struct hkcdPlanarCsgOperand
     void shiftPlaneIds(int apArg2);
 };
 
+class hkcdPlanarGeometry;
 struct hkcdConvexCellsTree3D
 {
     uint8_t pad0[0x20];
-    void* m_mesh; // +0x20
+    hkcdPlanarGeometry* m_mesh; // +0x20
 };
 
 void hkcdPlanarGeometry_shiftPlaneIds(void*, int);
@@ -418,10 +420,11 @@ struct hkcdPlanarCsgOperand
     void collectUsedPlaneIds(void* apArg2);
 };
 
+class hkcdPlanarGeometry;
 struct hkcdConvexCellsTree3D
 {
     uint8_t pad0[0x20];
-    void* m_mesh; // +0x20
+    hkcdPlanarGeometry* m_mesh; // +0x20
 };
 
 void hkcdPlanarGeometry_collectUsedPlaneIds(void*, void*);

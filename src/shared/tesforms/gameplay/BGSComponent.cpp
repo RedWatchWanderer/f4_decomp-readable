@@ -947,6 +947,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_BGSComponent_8_109_4_GetObjectT
 
 // @f4 0x1402cdfe0
 namespace ns_BGSCraftingUseSound_SetCraftingUseSound {
+class BGSSoundDescriptorForm;
 struct BGSCraftingUseSound {
     uint64_t unk00;
     void* pCraftingUseSound;

@@ -219,8 +219,9 @@ struct ThreadState {
 extern uint32_t hkContainerHeapAllocator_s_alloc;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
+class hkTrackerTypeTreeNode;
 struct hkTrackerLayoutBlock {
-    void* m_type;
+    hkTrackerTypeTreeNode* m_type;
     void* m_start;
     void* m_size;
     void* unk18;

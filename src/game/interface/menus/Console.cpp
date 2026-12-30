@@ -2266,10 +2266,11 @@ template BSContainer::ForEachResult BSTArray<TESForm*, BSTArrayHeapAllocator>::B
 
 // @f4 0x141260730
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_059ee313 {
+class TESFileArray;
 struct TESObjectCELL
 {
     void* vtable_00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
@@ -2324,9 +2325,10 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
+class GridCellArray;
 struct TES {
     char pad[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
@@ -3782,11 +3784,12 @@ void* BSTArray_GetFirst_BSStringT(UnkObject* self) {
 
 // @f4 0x141262570
 namespace ns_NiPick_GetTarget {
+class NiAVObject;
 struct NiPick {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* m_spRoot;
+    NiAVObject* m_spRoot;
     void* GetTarget();
 };
 

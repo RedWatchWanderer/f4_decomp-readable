@@ -394,16 +394,19 @@ struct TESModel
     virtual void InitializeDataComponent();
 };
 
+class BGSArtObject;
+class BGSMaterialType;
+class BGSTextureSet;
 struct BGSBodyPart
 {
     uint8_t unknown000[0x50];
     TESModel ExplosionSpecialDebris;
     uint8_t unknown058[0xd0];
-    void* pDismemberBlood;
-    void* pBloodImpactMaterial;
-    void* pOnCrippleBloodImpactMaterial;
-    void* pMeatCapTextureSet;
-    void* pMeatCollarTextureSet;
+    BGSArtObject* pDismemberBlood;
+    BGSMaterialType* pBloodImpactMaterial;
+    BGSMaterialType* pOnCrippleBloodImpactMaterial;
+    BGSTextureSet* pMeatCapTextureSet;
+    BGSTextureSet* pMeatCollarTextureSet;
     void InitializeData();
 };
 
@@ -705,19 +708,22 @@ void BGSExplosion_TestHavokLayer(void* p);
 void BGSImpactDataSet_TestHavokLayer(void* p);
 int BSFixedString_QLength(void* p);
 
+class BGSDebris;
+class BGSExplosion;
+class BGSImpactDataSet;
 struct BGSBodyPart
 {
     uint8_t pad[0x50];
     TESModel provider;      // 0x50
     uint8_t pad58[0x30 - 8];
-    void* Data_pExplosionGenericDebris;                // 0x88
-    void* Data_pExplosion;                // 0x90
+    BGSDebris* Data_pExplosionGenericDebris;                // 0x88
+    BGSExplosion* Data_pExplosion;                // 0x90
     uint8_t pad98[8];
-    void* Data_pDismemberGenericDebris;                // 0xa0
-    void* Data_pDismemberExplosion;                // 0xa8
+    BGSDebris* Data_pDismemberGenericDebris;                // 0xa0
+    BGSExplosion* Data_pDismemberExplosion;                // 0xa8
     uint8_t padb0[0x38];
-    void* Data_pDismemberImpactDataSet;                // 0xe8
-    void* Data_pExplosionImpactDataSet;                // 0xf0
+    BGSImpactDataSet* Data_pDismemberImpactDataSet;                // 0xe8
+    BGSImpactDataSet* Data_pExplosionImpactDataSet;                // 0xf0
 
     void BGSBodyPart_TestHavokLayer();
 };

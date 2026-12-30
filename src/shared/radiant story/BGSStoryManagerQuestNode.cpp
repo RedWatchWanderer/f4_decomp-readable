@@ -2927,16 +2927,20 @@ void BSTScatterTableKernel_NoOpFunctor_TESQuest_float()
 // @f4 0x1407f7ef0
 namespace ns_BGSStoryManagerQuestNode_QChildCount {
 // Stand-in for the object whose int field at 0x58 is read.
+class TESFileArray;
+class BGSStoryManagerBranchNode;
+class BGSStoryManagerNodeBase;
+class TESConditionItem;
 struct BGSStoryManagerQuestNode {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
-    void* pParent;
-    void* pPrevSibling;
+    BGSStoryManagerBranchNode* pParent;
+    BGSStoryManagerNodeBase* pPrevSibling;
     void* unk38;
-    void* Conditions;
+    TESConditionItem* Conditions;
     void* Children_pBuffer;
     void* unk50;
     int Children_iSize;

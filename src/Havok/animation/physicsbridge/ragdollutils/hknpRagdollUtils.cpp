@@ -1311,9 +1311,10 @@ struct Object
     int mc; // +0xc
 };
 
+class hkpConstraintData;
 struct hknpConstraintCinfo
 {
-    void* m_constraintData_m_pntr; // +0x0
+    hkpConstraintData* m_constraintData_m_pntr; // +0x0
     int m_bodyA_m_value; // +0x8
     int m_bodyB_m_value; // +0xc
     unsigned char m_flags_m_storage; // +0x10

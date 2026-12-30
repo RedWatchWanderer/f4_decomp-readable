@@ -414,9 +414,10 @@ struct FaceGenDataPtr {
     FaceGenData* ptr;
 };
 
+class TESNPC;
 struct BSFaceGenManager {
     char pad[0x3470];
-    void* pCachedNPC;
+    TESNPC* pCachedNPC;
     FaceGenDataPtr spCachedFaceGenData;
     void* CachedNPCsA_pBuffer;
     unsigned int CachedNPCsA_iAllocSize;

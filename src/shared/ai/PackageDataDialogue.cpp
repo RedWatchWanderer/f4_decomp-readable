@@ -144,6 +144,7 @@ struct Object
     int m2c; // +0x2c
 };
 
+class TESTopic;
 struct TESDialoguePackageData
 {
     uint8_t pad0[0x8];

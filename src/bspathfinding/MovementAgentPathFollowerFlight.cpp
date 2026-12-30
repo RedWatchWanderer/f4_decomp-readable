@@ -671,10 +671,11 @@ struct BSAutoReadLock {
 };
 
 // src: RTTI (.?AVMovementAgentPathFollowerFlight@@); fields from this function
+class IMovementState;
 struct MovementAgentPathFollowerFlight {
     void* vtable;
     void* unk08;
-    void* pMovementState;
+    IMovementState* pMovementState;
     void* path;             // 18 (a BSTSmartPointer)
     uint8_t unk20[0x58];
     BSReadWriteLock lock;   // 78

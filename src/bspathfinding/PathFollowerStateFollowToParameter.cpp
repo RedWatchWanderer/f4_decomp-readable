@@ -83,11 +83,12 @@ extern "C" void PathFollowerStateFollowPathToParameter_dtor(PathFollowerStateFol
 namespace ns_PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_float {
 struct TargetData;
 
+class PathIdleData;
 struct PathFollowerStateFollowPathToParameter {
     uint8_t unk00[0x10];
     uint8_t unk10[0x10];
     uint64_t pEndReachedFunctor;
-    void* spAnimationAtEndParameter;
+    PathIdleData* spAnimationAtEndParameter;
     float fNextNodeSpeed;
     float fNextNodeParameter;
     uint8_t bActorVectorToPathContributing;
@@ -95,9 +96,10 @@ struct PathFollowerStateFollowPathToParameter {
     uint8_t bNextNodeSpeedNormalized;
 };
 
+class BSPathingSolution;
 struct PathFollowerStateUpdateData {
     uint8_t unk00[0x28];
-    void* spPath;
+    BSPathingSolution* spPath;
 };
 void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(TargetData*);
 bool BSPathingSolution_ComputeLocationFromParameter(void* first, float value, void* data);
@@ -131,11 +133,13 @@ struct PathIdleData {
     volatile long refs;
 };
 
+class BSPathingSolution;
 struct PathFollowerStateUpdateData {
     unsigned char pad[0x28];
-    void* spPath;
+    BSPathingSolution* spPath;
 };
 
+class ICheckEndReachedFunctor;
 struct PathFollowerStateFollowPathToParameter {
     unsigned char pad[0x10];
     unsigned char out[0x10];

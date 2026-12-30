@@ -284,15 +284,17 @@ class bhkWorld;
 
 // Stand-in for the world object a proxy update is applied to.  src: reasoned
 // name (the object owns a bhkWorld* and is passed to the physics-world update)
+class hkTaskQueue;
+class hkbnpPhysicsInterface;
 class bhkWorld {
 public:
     void* unk00;
     void* unk08;
-    void* spTaskQueue;
+    hkTaskQueue* spTaskQueue;
     void* StepListenerA_pBuffer;
     void* unk20;
     void* unk28;
-    void* spBehaviorInterface;
+    hkbnpPhysicsInterface* spBehaviorInterface;
     void* CharProxyManagerLock;
     void* CharRigidBodyManagerLock;
     void* StepListenerALock;
@@ -5171,6 +5173,7 @@ void hknpBSCharacterProxy::setTransform(const hkTransformf& transform)
 namespace ns_hknpBSCharacterProxy_setWorld {
 struct hknpBSCharacterProxy;
 
+class hknpWorld;
 struct hknpBSCharacterProxy
 {
     uint8_t pad0[0x38];

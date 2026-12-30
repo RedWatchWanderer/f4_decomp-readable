@@ -94,12 +94,13 @@ bool NiBlendBoolInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, b
 // @f4 0x141c316c0
 namespace ns_NiBlendBoolInterpolator_StoreSingleValue {
 // The state object that is asked whether the operation may proceed.
+class NiInterpolator;
 struct NiBlendBoolInterpolator
 {
     unsigned char pad18[0x18];
     uint8_t m_uFlags;            // 0x18
     unsigned char pad19[0x0f];// 0x19
-    void* m_pkSingleInterpolator;             // 0x28
+    NiInterpolator* m_pkSingleInterpolator;             // 0x28
     unsigned char pad30[4];   // 0x30
     float m_fSingleTime;            // 0x34
     unsigned char pad38[0x10];// 0x38

@@ -1154,13 +1154,14 @@ public:
 };
 
 // src: RTTI (.?AVMovementAgentPathFollowerStandard@@); fields from this function
+class PathIdleData;
 struct MovementAgentPathFollowerStandard {
     uint8_t unk000[0x198];
     IMovementControllerRegisterInterface* pRegisterInterface;   // 198
     uint8_t unk1A0[8];
     int32_t eState;                    // 1A8
     uint8_t unk1AC[0x14];
-    void* spStoredIdle;                    // 1C0
+    PathIdleData* spStoredIdle;                    // 1C0
     uint8_t unk1C8[0x2c];
     uint32_t eCannedTurnState;                  // 1F4
 };
@@ -3025,6 +3026,7 @@ struct Block {
     uint8_t unk00[0x40];
 };
 
+class IPathFollowerState;
 struct MovementAgentPathFollowerStandard {
     uint8_t unk00[0x90];
     uint8_t embedded90[0x38];
@@ -3074,6 +3076,7 @@ struct NiPoint3A
 	char data[0x38];
 };
 
+class IPathFollowerState;
 struct MovementAgentPathFollowerStandard
 {
 	char pad00[0xd0];
@@ -3125,6 +3128,7 @@ struct NiPoint3A
 	char data[0x38];
 };
 
+class IPathFollowerState;
 struct MovementAgentPathFollowerStandard
 {
 	char pad00[0xd0];
@@ -3267,6 +3271,7 @@ struct NiPoint3A
 	char data[0x38];
 };
 
+class IPathFollowerState;
 struct MovementAgentPathFollowerStandard
 {
 	char pad00[0xd0];
@@ -3591,6 +3596,7 @@ class MovementMessage;
 struct PathFollowerStateUpdateData;
 
 // src: PDB 1.10.155
+class BSNavmeshInfo;
 class BSPathingNode
 {
 public:
@@ -4126,11 +4132,13 @@ namespace ns_MovementAgentPathFollowerStandard_FlushStoredIdle {
 extern "C" void* IMovementSelectIdle_TypeString;
 extern "C" void BSTSmartPointerIntrusiveRefCount_PathIdleData_Release(void* self);
 
+class IMovementControllerRegisterInterface;
+class PathIdleData;
 struct MovementAgentPathFollowerStandard {
     uint8_t unk00[0x198];
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     uint8_t unk1a0[0x20];
-    void* spStoredIdle;
+    PathIdleData* spStoredIdle;
 };
 
 extern "C" void MovementAgentPathFollowerStandard_FlushStoredIdle(MovementAgentPathFollowerStandard* self)
@@ -5528,12 +5536,13 @@ float BSPathingRequest_GetGoalZDelta(const void* self)
 
 // @f4 0x14250c150
 namespace ns_BSPathingNode_HasActionAtNode {
+class MovementMessage;
 struct BSPathingNode
 {
     bool BSPathingNode_HasActionAtNode() const;
 
     uint8_t unk00[0x30];
-    void* spActionAtNode; // 0x30
+    MovementMessage* spActionAtNode; // 0x30
 };
 
 // Compares the field with zero.

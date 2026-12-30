@@ -25,6 +25,8 @@ struct Object3
     void* volatile m0;
 };
 
+class IMovementControllerRegisterInterface;
+class MovementParameters;
 struct MovementAgentActorState
 {
     void* m0;
@@ -39,7 +41,7 @@ struct MovementAgentActorState
     int CurrentFaceTarget_fAngle;
     int CurrentFaceTarget_fAngleToleranceCCW;
     __int64 m48;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     int eState;
     uint8_t pad5c[0x4];
     void* spParameters;
@@ -146,6 +148,8 @@ extern "C" void* MovementAgentActorState_vftable_IMovementQueryState;
 extern "C" void* IMovementQueryState_vftable;
 extern "C" void* IMovementSetState_vftable;
 
+class IMovementControllerRegisterInterface;
+class MovementParameters;
 struct MovementAgentActorState {
     void* vtbl00;
     uint8_t unk08[0x10];
@@ -153,9 +157,9 @@ struct MovementAgentActorState {
     void* vtbl20;
     void* vtbl28;
     uint8_t unk30[0x20];
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     uint8_t unk58[8];
-    void* spParameters;
+    MovementParameters* spParameters;
 };
 
 extern "C" void MovementAgentActorState_dtor(MovementAgentActorState* self)

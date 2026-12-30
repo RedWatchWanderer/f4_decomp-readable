@@ -1930,10 +1930,11 @@ namespace ns_CombatPathingSearchPolicyTunnel_CombatPathingSearchPolicyCharge_Set
 void CombatPathingSearchPolicyCharge_Setup();
 float CombatTunnelPathController_CalculateTunnelCost(void* object);
 
+class CombatPathingRequest;
 struct CombatNavmeshSearch
 {
     uint8_t unknown000[0x170];
-    void* spRequest;
+    CombatPathingRequest* spRequest;
 };
 
 struct Object

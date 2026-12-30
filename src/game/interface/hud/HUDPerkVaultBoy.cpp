@@ -1229,9 +1229,10 @@ BSTValueEventSink_HUDPerkVaultBoySwfDisplayEvent::BSTValueEventSink_HUDPerkVault
 // @f4 0x140a78160
 namespace ns_HUDPerkVaultBoyData_ctor {
 // src: reasoned name. A string followed by plain fields.
+class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData {
     void* SwfName;      // 00  string
-    void* pSoundForm;     // 08
+    BGSSoundDescriptorForm* pSoundForm;     // 08
     uint8_t VATSCritAppliedAnim;   // 10
     uint8_t VATSCritFilledAnim;   // 11
     uint8_t DialogueSpeechChallengeAnim;   // 12

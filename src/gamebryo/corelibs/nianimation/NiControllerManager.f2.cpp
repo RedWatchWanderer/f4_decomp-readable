@@ -66,6 +66,8 @@ struct Unknown_Map {
 };
 
 // The owner of the map; the class is not identified yet.
+class NiObjectNET;
+class NiTimeController;
 class NiControllerManager {
 public:
     void* unk00;
@@ -75,8 +77,8 @@ public:
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext;
     void* unk48;
     void* m_kSequenceArray_m_pBase;
     void* unk58;

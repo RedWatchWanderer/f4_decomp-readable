@@ -6017,10 +6017,12 @@ void hkRefPtr_hkbSymbolIdMap_setAndDontIncrementRefCount(hkbSymbolIdMap** slot, 
 
 // @f4 0x14164a9d0
 namespace ns_hkQueue_hkbEvent_setCapacity {
+class hkbEventPayload;
+class hkbNode;
 struct hkbEvent {
     void* unk00;
-    void* m_payload;
-    void* m_sender;
+    hkbEventPayload* m_payload;
+    hkbNode* m_sender;
 };
 
 struct Allocator {

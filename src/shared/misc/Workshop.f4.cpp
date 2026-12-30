@@ -11877,13 +11877,14 @@ struct NiPoint3 {
     float x, y, z;
 };
 
+class ExtraDataList;
 struct TESObjectREFR {
     char pad00[0x10];
     uint32_t iFormFlags;
     char pad14[0x20 - 0x14];
     LocalBSHandleRefObject handleRef;
     char pad30[0x100 - 0x30];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 template <class T>

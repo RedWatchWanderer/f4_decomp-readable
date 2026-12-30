@@ -71,14 +71,15 @@ namespace ns_hkbExtrapolatingTransitionEffectInternalState_dtor {
 struct hkbExtrapolatingTransitionEffectInternalState;
 struct Object2;
 
+class hkQsTransformf;
 struct hkbExtrapolatingTransitionEffectInternalState
 {
     void* m0; // +0x0
     uint8_t pad8[0x138];
-    void* m_pose_m_data; // +0x140
+    hkQsTransformf* m_pose_m_data; // +0x140
     int m_pose_m_size; // +0x148
     int m_pose_m_capacityAndFlags; // +0x14c
-    void* m_additivePose_m_data; // +0x150
+    hkQsTransformf* m_additivePose_m_data; // +0x150
     int m_additivePose_m_size; // +0x158
     int m_additivePose_m_capacityAndFlags; // +0x15c
     void* m_boneWeights_m_data; // +0x160

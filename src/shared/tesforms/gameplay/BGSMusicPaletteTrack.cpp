@@ -211,12 +211,13 @@ struct TimedSequenceMethods
     uint32_t (*GetState)(BGSMusicPaletteTrack* sequence);
 };
 
+class TESCondition;
 struct BGSMusicPaletteTrack
 {
     const TimedSequenceMethods* methods;
     uint32_t eTrackStatus;
     uint32_t sequenceFlags;
-    void* pConditions;
+    TESCondition* pConditions;
     SequenceTrack tracks[3];
     int32_t activeIndices[3];
     void* callback;

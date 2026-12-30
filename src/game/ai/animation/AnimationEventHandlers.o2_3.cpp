@@ -4365,10 +4365,11 @@ void Destroy(BSTDerivedCreator<ZeroPitchHandler, IHandlerFunctor<Actor, BSFixedS
 
 // @f4 0x140f8bdb0
 namespace ns_TESObjectWEAP_GetEquipSound {
+class BGSSoundDescriptorForm;
 struct TESObjectWEAP
 {
     uint8_t unk00[0x1d0];
-    void* WeaponData_pEquipSound;
+    BGSSoundDescriptorForm* WeaponData_pEquipSound;
 };
 
 struct InstanceData
@@ -4390,10 +4391,11 @@ extern "C" void* TESObjectWEAP_GetEquipSound(TESObjectWEAP* self, InstanceData* 
 
 // @f4 0x140f8bdd0
 namespace ns_TESObjectWEAP_GetFastEquipSound {
+class BGSSoundDescriptorForm;
 struct TESObjectWEAP
 {
     uint8_t unk00[0x1e0];
-    void* WeaponData_pFastEquipSound;
+    BGSSoundDescriptorForm* WeaponData_pFastEquipSound;
 };
 
 struct InstanceData

@@ -239,10 +239,11 @@ struct NiPosData {
   int m_eType;
   unsigned char m_ucKeySize;
 };
+class NiFloatData;
 struct NiPathInterpolator {
   void *interpolatorState[5];
   NiPosData *m_spPathData;
-  void *m_spPctData;
+  NiFloatData* m_spPctData;
   float *m_pfPartialLength;
   float m_fTotalLength;
     void GetPercentLoc(float fraction, unsigned &first, unsigned &second, float &position);

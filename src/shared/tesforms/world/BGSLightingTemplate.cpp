@@ -535,10 +535,11 @@ void BGSLightingTemplate_SetDataFogHighFarColorScale(void* self, float value)
 // @f4 0x140379040
 namespace ns_BGSLightingTemplate_GetDataFogNearPlane {
 // Owner of a float at 0x2c; the class is not identified yet.
+class TESFileArray;
 class BGSLightingTemplate {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -579,10 +580,11 @@ void BGSLightingTemplate::SetDataFogNearPlane(float length)
 // @f4 0x140379060
 namespace ns_BGSLightingTemplate_GetDataFogFarPlane {
 // Owner of a float at 0x30; the class is not identified yet.
+class TESFileArray;
 class BGSLightingTemplate {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -617,10 +619,11 @@ void BGSLightingTemplate::SetDataFogFarPlane(float value)
 // @f4 0x140379080
 namespace ns_BGSLightingTemplate_GetDataFogHeightMid {
 // Owner of a float at 0x7c; the class is not identified yet.
+class TESFileArray;
 class BGSLightingTemplate {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -703,10 +706,11 @@ void BGSLightingTemplate_SetDataFogFarHeightRange(void* self, float value)
 // @f4 0x140379100
 namespace ns_BGSLightingTemplate_GetDataFogPower {
 // Owner of a float at 0x44; the class is not identified yet.
+class TESFileArray;
 class BGSLightingTemplate {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;

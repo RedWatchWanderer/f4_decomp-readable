@@ -50,9 +50,10 @@ namespace ns_BSScrapNavmeshInfoPath_ctor {
 struct BSScrapNavmeshInfoPath;
 struct Object2;
 
+class ScrapHeap;
 struct BSScrapNavmeshInfoPath
 {
-    void* Infos_pScrapHeap; // +0x0
+    ScrapHeap* Infos_pScrapHeap; // +0x0
     void* Infos_pBuffer; // +0x8
     int Infos_uiAllocSize; // +0x10
     uint8_t pad14[0x4];
@@ -1466,6 +1467,7 @@ struct NiPoint3
     float x, y, z;
 };
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeLocation
 {
     void* pNavmesh;                  // 0x00
@@ -3964,8 +3966,9 @@ void BSTArray_TrianglePathSegment_BSScrapArrayAllocator_dtor(Owner* owner)
 
 // @f4 0x1424999d0
 namespace ns_PathSmootherAddNodeForLargeZDeltaFunctor_dtor {
+class ScrapHeap;
 struct PathSmootherAddNodeForLargeZDeltaFunctor {
-    void* Intersections_pScrapHeap;
+    ScrapHeap* Intersections_pScrapHeap;
     void* Intersections_pBuffer;
     uint32_t Intersections_uiAllocSize;
     uint32_t unknown014;

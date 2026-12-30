@@ -1524,9 +1524,10 @@ namespace ns_TESWaterForm_TryReleaseWaterMaterial {
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
 
+class BSWaterShaderMaterial;
 struct TESWaterForm {
     uint8_t unk00[0x1f8];
-    void* pWaterShaderMaterial;
+    BSWaterShaderMaterial* pWaterShaderMaterial;
 };
 
 extern "C" void TESWaterForm_TryReleaseWaterMaterial(TESWaterForm* self)

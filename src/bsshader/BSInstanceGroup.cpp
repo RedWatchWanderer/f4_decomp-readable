@@ -479,9 +479,10 @@ struct BSInstanceGroupPass {
     return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
   }
 };
+class NiNode;
 struct BSGeometry {
   char objectHeader[0x28];
-  void *extraData;
+  NiNode* extraData;
   char sceneData[0x108];
   void *renderData;
 };
@@ -489,6 +490,7 @@ struct BSShader {
   char shaderHeader[24];
   int type;
 };
+class BSShaderProperty;
 struct BSRenderPass {
   void *owner;
   BSShader *shader;
@@ -602,9 +604,10 @@ extern "C" void BSGraphics_Renderer_SetInstanceTransformConstants(void* a, void*
 extern "C" void BSBatchRenderer_RenderPassInstanceGroup(void* a, uint32_t b);
 extern "C" char BSGraphics_gRenderer;
 
+class BSRenderPass;
 struct BSInstanceGroupPass {
     uint8_t unk00[0x8];
-    void* pRenderPass;
+    BSRenderPass* pRenderPass;
     uint32_t uiVisibleCount;
     uint8_t unk14[0xc];
     uint8_t data20[1];
@@ -634,9 +637,10 @@ extern "C" void BSGraphics_Renderer_SetInstanceTransformConstants(void* self, vo
 extern "C" void BSBatchRenderer_RenderPassInstanceGroup(void* data, uint32_t count);
 extern "C" void* BSGraphics_gRenderer;
 
+class BSRenderPass;
 struct BSInstanceGroupPass {
     uint64_t pGroup;
-    void* pRenderPass;
+    BSRenderPass* pRenderPass;
     uint32_t uiVisibleCount;
     uint32_t iShader;
     uint64_t unk18;

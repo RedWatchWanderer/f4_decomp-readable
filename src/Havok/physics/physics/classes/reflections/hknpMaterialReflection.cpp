@@ -138,10 +138,11 @@ void* getDefaulthknpRefMaterialName()
 namespace ns_hknpMaterialDescriptor_dtor {
 struct hknpMaterialDescriptor;
 
+class hknpRefMaterial;
 struct hknpMaterialDescriptor
 {
     uint8_t pad0[0x8];
-    void* m_material_m_pntr; // +0x8
+    hknpRefMaterial* m_material_m_pntr; // +0x8
 };
 
 void hkStringPtr_dtor(void*);
@@ -201,10 +202,11 @@ struct hknpMaterialDescriptor;
 struct Object2;
 struct Object3;
 
+class hknpRefMaterial;
 struct hknpMaterialDescriptor
 {
     uint8_t pad0[0x8];
-    void* m_material_m_pntr; // +0x8
+    hknpRefMaterial* m_material_m_pntr; // +0x8
 };
 
 struct Object2

@@ -235,8 +235,9 @@ IProcedureTreeItem* LoadProcedureTreeItem(L5810Loader* loader)
 // @f4 0x140705930
 namespace ns_BGSProcedureTreeConditionalItem_Copy {
 // The condition list a conditional procedure item carries.
+class TESConditionItem;
 struct TESCondition {
-    void* pHead;  // 00
+    TESConditionItem* pHead;  // 00
 
     void TESCondition_Copy(TESCondition* other);  // copies the other item's conditions
 };
@@ -472,9 +473,10 @@ public:
 
 ProcedureItemFactoryManager* BSTSingletonImplicit_QInstance_IProcedure();
 
+class TESConditionItem;
 struct TESCondition
 {
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 inline IProcedure* CreateProcedureItem(const BSFixedString& name)
@@ -676,10 +678,11 @@ void BGSProcedureTreeProcedure::Load(TESFile* apFile)
 namespace ns_BGSProcedureTreeProcedure_InitItem {
 extern "C" void TESCondition_InitItem(void* self);
 
+class IProcedure;
 struct BGSProcedureTreeProcedure {
     void* vtable;
     uint64_t Condition;
-    void* pProcedure;
+    IProcedure* pProcedure;
 };
 
 extern "C" void BGSProcedureTreeProcedure_InitItem(BGSProcedureTreeProcedure* self, void* arg)
@@ -1921,6 +1924,7 @@ struct BGSProcessParams
 };
 
 // stand-in: what a condition is evaluated on
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     // src: symbol map (ConditionCheckParams::ConditionCheckParams); out of line
@@ -2235,10 +2239,11 @@ void BGSProcedureTreeSequenceExecState::LoadGame(BGSLoadGameBuffer* buffer)
 
 // @f4 0x140706be0
 namespace ns_BGSProcedureTreeSequenceExecState_InitLoadGame {
+class IProcedureTreeExecState;
 struct BGSProcedureTreeSequenceExecState
 {
     uint64_t unk00;
-    void* pChildState;
+    IProcedureTreeExecState* pChildState;
 };
 
 struct BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualTable
@@ -2316,6 +2321,7 @@ public:
 };
 
 class TESObjectREFR;
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     void InitFromForm(const TESForm* form);
@@ -2539,10 +2545,11 @@ extern "C" void BGSProcedureTreeStackedExecState_LoadGame(void* self, void* dst)
 
 // @f4 0x140706f20
 namespace ns_BGSProcedureTreeStackedExecState_InitLoadGame {
+class IProcedureTreeExecState;
 struct BGSProcedureTreeStackedExecState
 {
     uint64_t unk00;
-    void* pChildState;
+    IProcedureTreeExecState* pChildState;
 };
 
 struct BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualTable
@@ -2715,6 +2722,7 @@ public:
 };
 
 // What a procedure tree evaluates its conditions with.
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     ConditionCheckParams();
@@ -2736,10 +2744,11 @@ public:
 };
 
 // The data a package run shares with every procedure in its tree.
+class TESQuest;
 struct BGSProcessParams
 {
     Actor* pActor;               // 00
-    void* pQuest;                 // 08
+    TESQuest* pQuest;                 // 08
     void* PackageData;                 // 10
     ActorPackage* rActorPackage; // 18
     char pad20[0x10];
@@ -2892,6 +2901,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
+class BGSPackageFlagOverrides;
 struct BGSProcedureTreeSimultaneous
 {
     uint64_t unk00[6];
@@ -3412,6 +3422,7 @@ struct BGSProcessParams
 };
 
 // stand-in: what a condition is evaluated on
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     // src: symbol map (ConditionCheckParams::ConditionCheckParams); out of line
@@ -3831,10 +3842,11 @@ void BGSProcedureTreeRandomExecState_LoadGame(BGSProcedureTreeRandomExecState* o
 
 // @f4 0x140707ec0
 namespace ns_BGSProcedureTreeRandomExecState_InitLoadGame {
+class IProcedureTreeExecState;
 struct BGSProcedureTreeRandomExecState
 {
     uint64_t unk00;
-    void* pChildState;
+    IProcedureTreeExecState* pChildState;
 };
 
 struct BGSProcedureTreeSequenceExecState_InitLoadGame_VirtualTable

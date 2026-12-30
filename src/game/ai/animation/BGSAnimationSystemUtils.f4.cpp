@@ -749,9 +749,10 @@ struct EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor {
     EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* next;
 };
 
+class ScrapHeap;
 struct BSTObjectArenaScrapAlloc {
     BSTObjectArenaScrapAlloc();
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
 };
 
 EntryBlock_BGSAnimationSystemUtils_LoadUnrecoverableSubgraphsForActor* BSTObjectArenaScrapAlloc_Allocate(BSTObjectArenaScrapAlloc* allocator, size_t size);

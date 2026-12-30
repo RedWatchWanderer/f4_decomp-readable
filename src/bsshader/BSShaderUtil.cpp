@@ -156,12 +156,13 @@ void BSShaderUtil::SetShadowFlags(NiAVObject* apObject)
 // @f4 0x14281ab00
 namespace ns_BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBound {
 // The record whose field at +0x18 is passed on.
+class BSMultiBoundShape;
 struct BSMultiBound
 {
 	void* unk00;
 	void* unk08;
 	void* unk10;
-	void* spShape;  // 18
+	BSMultiBoundShape* spShape;  // 18
 };
 
 void BSShaderUtil_GetMultiBoundVisibleAgainstActiveOccluders_BSMultiBoundShape(void* a_first, void* a_second, void* a_value);
@@ -1777,7 +1778,7 @@ struct NiRectF {
 class NiUpdateData {
 public:
     float fTime;
-    void* pCamera;
+    NiCamera* pCamera;
     void* pCuller;
     int uiFlags;
 };
@@ -5859,9 +5860,10 @@ bool NiAVObject::IsHidden()
 
 // @f4 0x142824ce0
 namespace ns_BSLightingShaderMaterialGlowmap_QGlowTexture {
+class NiTexture;
 struct BSLightingShaderMaterialGlowmap {
     char m_pad_0x0[0xc0];
-    void* spGlowTexture;
+    NiTexture* spGlowTexture;
     void* QGlowTexture();
 };
 
@@ -5870,6 +5872,7 @@ void* BSLightingShaderMaterialGlowmap::QGlowTexture() { return spGlowTexture; }
 
 // @f4 0x142824cf0
 namespace ns_BSLightingShaderMaterialBase_QLookupTexture {
+class NiTexture;
 struct BSLightingShaderMaterialBase {
     uint64_t unk00;
     uint64_t unk08;
@@ -5884,7 +5887,7 @@ struct BSLightingShaderMaterialBase {
     uint64_t spNormalTexture;
     uint64_t spRimSoftLightingTexture;
     uint64_t spSmoothnessSpecMaskTexture;
-    void* spLookupTexture;
+    NiTexture* spLookupTexture;
     void* QLookupTexture();
 };
 
@@ -6028,8 +6031,9 @@ uint8_t BSCullingProcess::BSCullingProcess_QRecurseToGeometry()
 
 // @f4 0x142824d30
 namespace ns_FindBloodDecalGeometryVisitor_QResult {
+class NiAVObject;
 struct FindBloodDecalGeometryVisitor {
-    void* pResult;
+    NiAVObject* pResult;
     void* QResult();
 };
 
@@ -6040,9 +6044,10 @@ void* FindBloodDecalGeometryVisitor::QResult() {
 
 // @f4 0x142824d40
 namespace ns_BSDFCompositeShader_QScreenTriShape {
+class BSTriShape;
 struct BSDFCompositeShader {
     char m_pad_0x0[0x120];
-    void* spScreenTriShape;
+    BSTriShape* spScreenTriShape;
     void* QScreenTriShape();
 };
 
@@ -6170,9 +6175,10 @@ int BSShadowLight::QShadowMap(uint32_t index) {
 
 // @f4 0x142824d70
 namespace ns_BSDFLightShader_QSphereShape {
+class BSGeometry;
 struct BSDFLightShader {
     char m_pad_0x0[0x128];
-    void* spSphereShape;
+    BSGeometry* spSphereShape;
     void* QSphereShape();
 };
 

@@ -1313,12 +1313,13 @@ const uint32_t* PatrolActorPackageData_GetCurrentReference(void* patrolData, uin
 
 extern const float BSPathingRequest_fDefaultActorRadiusC;
 
+class PatrolActorPackageData;
 struct BGSProcedurePatrolExecState
 {
     char pad00[8];
     float fStandardPatrolPointRadius;                     // 0x08
     char pad0c[4];
-    void* pPatrolData;                 // 0x10
+    PatrolActorPackageData* pPatrolData;                 // 0x10
     float GetPatrolPointRadius();
 };
 

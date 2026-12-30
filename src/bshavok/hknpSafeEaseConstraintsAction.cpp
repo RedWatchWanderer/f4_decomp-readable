@@ -90,13 +90,14 @@ namespace ns_hknpSafeEaseConstraintsAction_onConstraintDestroyedSignal {
 struct hknpSafeEaseConstraintsAction;
 struct Object2;
 
+class hknpBSWorld;
 struct hknpSafeEaseConstraintsAction
 {
     uint8_t pad0[0x30];
     void* m_constraintIds_m_data;
     int m_constraintIds_m_size;
     uint8_t pad3c[0x14];
-    void* pWorld;
+    hknpBSWorld* pWorld;
 };
 
 struct Object2
@@ -380,12 +381,13 @@ namespace ns_hknpSafeEaseConstraintsAction_scalar_deleting_dtor {
 extern uint8_t hknpSafeEaseConstraintsAction_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
+class hknpBSWorld;
 struct hknpSafeEaseConstraintsAction {
     void* vtable;
     uint16_t unk08;
     uint16_t unk0a;
     uint8_t unk0c[0x44];
-    void* pWorld;
+    hknpBSWorld* pWorld;
 };
 
 struct TlsBlock {

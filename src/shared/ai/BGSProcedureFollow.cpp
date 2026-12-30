@@ -1080,12 +1080,14 @@ struct BGSProcedureFollowExecState
     unsigned char bWarnToLeave;
 };
 
+class TESObjectCELL;
+class AIProcess;
 struct Actor
 {
     uint8_t pad0[0xb8];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     uint8_t padc0[0x240];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct Object6_6db2b0
@@ -2058,12 +2060,15 @@ struct RefCounted8 {
     volatile long refCount;
 };
 
+class BSActorPathingMessageQueue;
+class PathingRequest;
+class BSPathingSolution;
 struct BGSProcedureFollowExecState {
     uint8_t unk00[0x28];
     uint8_t* spRequest;
-    void* spTargetNotFollowingPathBuildingQueue;
-    void* spTargetNotFollowingPathRequest;
-    void* spTargetNotFollowingPathNextPath;
+    BSActorPathingMessageQueue* spTargetNotFollowingPathBuildingQueue;
+    PathingRequest* spTargetNotFollowingPathRequest;
+    BSPathingSolution* spTargetNotFollowingPathNextPath;
     uint8_t unk48[0xc];
     uint32_t SpliceParameter;
 };
@@ -2121,9 +2126,10 @@ extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" int uFollowingCompanionFailsBeforeWarpAttempt_uValue_str;
 extern "C" float fFollowingCompanionFailsAtDistanceRatio_uValue_str;
 
+class PathingRequest;
 struct BGSProcedureFollowExecState {
     uint8_t unk00[0x28];
-    void* spRequest;
+    PathingRequest* spRequest;
     uint8_t unk30[0x18];
 };
 

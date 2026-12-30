@@ -294,6 +294,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
+class TESRegionData;
 struct TESRegionDataList {
     void* m_item;
     void* m_pkNext;

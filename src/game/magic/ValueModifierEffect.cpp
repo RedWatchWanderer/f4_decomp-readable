@@ -813,10 +813,11 @@ namespace ns_ValueModifierEffect_ModifyOnUpdate {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" float ActiveEffect_GetMagnitude(void* self);
 
+class MagicTarget;
 struct ValueModifierEffect {
     void* vtable;
     uint8_t unk08[0x50];
-    void* pTarget;
+    MagicTarget* pTarget;
 };
 
 extern "C" void ValueModifierEffect_ModifyOnUpdate(ValueModifierEffect* self, float scale)

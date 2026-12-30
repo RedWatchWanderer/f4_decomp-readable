@@ -130,9 +130,10 @@ void UIBlurManager_StartSaveGame(Self* self)
 
 // @f4 0x1412b8400
 namespace ns_UIBlurManager_EndSaveGame {
+class TESImageSpaceModifier;
 struct UIBlurManager {
     char prefix[0x18];
-    void* pBlurEffect;
+    TESImageSpaceModifier* pBlurEffect;
     uint32_t uiBlurCount;
     void EndSaveGame() const;
 };
@@ -153,12 +154,13 @@ extern float real_3f800000;
 
 void ImageSpaceModifierInstanceForm_Trigger(void* target, float a, bool b);
 
+class TESImageSpaceModifier;
 struct UIBlurManager
 {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* pBlurEffect;
+    TESImageSpaceModifier* pBlurEffect;
     uint32_t uiBlurCount;
     void IncrementBlurCount();
 };

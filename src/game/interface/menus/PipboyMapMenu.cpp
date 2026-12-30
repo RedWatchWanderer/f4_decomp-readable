@@ -237,9 +237,10 @@ uint64_t * PipboyMapMenu_ctor(uint64_t *self)
 // @f4 0x140b85c80
 namespace ns_PipboyMapMenu_dtor {
 // The event-sink handle embedded in the menu.  src: reasoned name
+class NiTexture;
 struct BSScaleformExternalTexture
 {
-    void* spGamebryoTexture;        // +0x00
+    NiTexture* spGamebryoTexture;        // +0x00
     uint8_t m_auGap08[0x10];
 };
 
@@ -4150,9 +4151,10 @@ extern "C" void* BSTScatterTableBase_EndImpl_TESObjectREFR_PipboyObject(TargetOb
 
 // @f4 0x140b8bdc0
 namespace ns_PipboyMapData_GetLocalMapExtents {
+class PipboyObject;
 struct PipboyMapData {
     char m_pad_0x0[0x230];
-    void* pLocalMapExtents;
+    PipboyObject* pLocalMapExtents;
     void* GetLocalMapExtents();
 };
 
@@ -4203,9 +4205,10 @@ Node* BSTScatterTableKernel_GetOccupied_BSPointerHandle_PipboyObject(Node* cur, 
 
 // @f4 0x140b8be10
 namespace ns_PipboyMapData_GetWorldMapExtents {
+class PipboyObject;
 struct PipboyMapData {
     char m_pad_0x0[0x228];
-    void* pWorldMapExtents;
+    PipboyObject* pWorldMapExtents;
     void* GetWorldMapExtents();
 };
 

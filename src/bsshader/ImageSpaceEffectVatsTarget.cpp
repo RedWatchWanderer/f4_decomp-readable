@@ -137,9 +137,10 @@ struct Vec3f {
 };
 
 struct RenderTarget;
+class NiTexture;
 struct ImageSpaceTexture {
     char pad[8];
-    void* pTexture;
+    NiTexture* pTexture;
 };
 struct ViewHolder {
     void* mode;

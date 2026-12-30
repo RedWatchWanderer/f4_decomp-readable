@@ -2598,6 +2598,7 @@ class ErrorLog;
 void BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(ErrorLog* log, ErrorText& error, int severity);
 void GameScript_ObjectBindPolicy_ResetAllScripts(void* p);
 
+class BSLog;
 class GameVM {
 public:
     void GameVM_DropAllRunningData();
@@ -2661,7 +2662,7 @@ public:
     void* unk1C0;
     void* kLogger_ThreadErrors_pTable;
     void* kLogger_sLogFolder;
-    void* kLogger_pLog;
+    BSLog* kLogger_pLog;
     void* unk1E0;
     void* kHandlePolicy_kPersistLock;
     void* unk1F0;

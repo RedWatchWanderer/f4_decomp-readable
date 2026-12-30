@@ -149,12 +149,14 @@ void bhkPhysicsSystem_IsEqual(void)
 namespace ns_bhkPhysicsSystem_ctor_hknpPhysicsSystemData {
 struct bhkPhysicsSystem;
 
+class hknpPhysicsSystemData;
+class hknpPhysicsSystem;
 struct bhkPhysicsSystem
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
     void* spSystemData; // +0x10
-    void* spSystemInstance; // +0x18
+    hknpPhysicsSystem* spSystemInstance; // +0x18
     unsigned char ActivateOnAdd; // +0x20
 };
 
@@ -724,9 +726,10 @@ void* bhkPhysicsSystem_AccessSystemData(void* self, void* a2)
 
 // @f4 0x141d84f00
 namespace ns_bhkPhysicsSystem_CreateInstanceImpl {
+class hknpPhysicsSystemData;
 struct bhkPhysicsSystem {
     char m_pad_0[0x10];
-    void* spSystemData;
+    hknpPhysicsSystemData* spSystemData;
 };
 
 extern "C" void bhkWorld_CreatePhysicsSystemInstance(unsigned __int64, void*);
@@ -975,9 +978,10 @@ void bhkRagdollSystem_RemoveSubSystemFromWorld(void)
 
 // @f4 0x141d85e30
 namespace ns_bhkRagdollSystem_CreateInstanceImpl {
+class hknpPhysicsSystemData;
 struct bhkRagdollSystem {
     char m_pad_0[0x10];
-    void* spSystemData;
+    hknpPhysicsSystemData* spSystemData;
 };
 
 extern "C" void bhkWorld_CreateRagdollInstance(unsigned __int64, void*);
@@ -1794,12 +1798,14 @@ void ShapePair::hknpShapeScalingUtil_ShapePair_dtor()
 namespace ns_bhkPhysicsSystem_dtor {
 struct bhkPhysicsSystem;
 
+class hknpPhysicsSystemData;
+class hknpPhysicsSystem;
 struct bhkPhysicsSystem
 {
     void* m0;
     void* m8;
-    void* spSystemData;
-    void* spSystemInstance;
+    hknpPhysicsSystemData* spSystemData;
+    hknpPhysicsSystem* spSystemInstance;
 };
 
 extern long NiRefObject_ms_uiObjects;

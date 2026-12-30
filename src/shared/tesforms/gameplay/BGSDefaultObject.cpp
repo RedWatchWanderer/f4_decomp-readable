@@ -67,9 +67,10 @@ void BGSDefaultObject::BGSDefaultObject_InitItemImpl() {
 
 // @f4 0x1402d2020
 namespace ns_BGSDefaultObject_ClearDataComponent {
+class TESForm;
 struct BGSDefaultObject {
     char m_pad_0x0[0x20];
-    void* pForm;
+    TESForm* pForm;
 };
 
 void BGSDefaultObject_ClearDataComponent(BGSDefaultObject* self) { self->pForm = 0; }

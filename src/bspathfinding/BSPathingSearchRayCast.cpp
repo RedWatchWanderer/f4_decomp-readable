@@ -151,9 +151,10 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class bhkPickData;
 struct BSPathingSearchRayCast {
     uint8_t unk00[0xa0];
-    void* pPickData;
+    bhkPickData* pPickData;
 };
 
 extern "C" void BSPathingSearchRayCast_CleanUpRayCasts(BSPathingSearchRayCast* self)
@@ -353,10 +354,12 @@ extern "C" void bhkPickData_Reset(void* self);
 extern "C" void bhkPickData_SetStartEnd(void* self, void* a, void* b);
 extern "C" bool bhkWorld_PickObject(void* self, void* a);
 
+class bhkWorld;
+class bhkPickData;
 struct BSPathingSearchRayCast {
     uint8_t unk00[0x98];
-    void* pHavokWorld;
-    void* pPickData;
+    bhkWorld* pHavokWorld;
+    bhkPickData* pPickData;
 };
 
 extern "C" bool BSPathingSearchRayCast_UnderWaterRayCast(BSPathingSearchRayCast* self, void* a, void* b)

@@ -1273,14 +1273,16 @@ public:
 };
 
 // The object that owns the scene object and the two context pointers.
+class BSShaderProperty;
+class BSGeometry;
 class BSRenderPass {
 public:
     void BSBatchRenderer_RenderPassImmediately_Skinned(bool flag);
 
     void* pCommandBuffer;           // 0x00
     BSShader* pShader;   // 0x08
-    void* pShaderProperty;         // 0x10
-    void* pGeometry;           // 0x18
+    BSShaderProperty* pShaderProperty;         // 0x10
+    BSGeometry* pGeometry;           // 0x18
 };
 
 extern BSShader* BSSkyShader_pInstance;
@@ -1658,10 +1660,11 @@ struct BSShaderProperty {
   char properties[0x30];
   unsigned __int64 ulFlags;
 };
+class BSGeometry;
 struct BSRenderPass {
   char shaderData[0x10];
   BSShaderProperty *pShaderProperty;
-  void *pGeometry;
+  BSGeometry* pGeometry;
   char passData[0x20];
   BSRenderPass *pPassGroupNext;
   unsigned uiPassEnum;
@@ -2065,11 +2068,13 @@ namespace ns_BSBatchRenderer_RegisterAlphaPass {
 extern __declspec(thread) int32_t BSBatchRenderer_iGroupingAlphas;
 extern __declspec(thread) void* BSBatchRenderer_pCurrentAlphaGroup;
 
+class BSShader;
+class BSGeometry;
 struct BSRenderPass {
     uint8_t pad0[8];
-    void* pShader;
+    BSShader* pShader;
     uint8_t pad1[8];
-    void* pGeometry;
+    BSGeometry* pGeometry;
 };
 
 struct BSBatchRenderer {
@@ -2332,7 +2337,7 @@ struct BSBatchRenderer
 
 struct PersistentPassList
 {
-    void* pHead;                        // 0x00
+    BSRenderPass* pHead;                        // 0x00
 };
 
 // A pending layer, sorted by distance.
@@ -2567,16 +2572,19 @@ struct BSShader
     int iShaderType;
 };
 
+class BSShaderProperty;
+class BSGeometry;
+class BSInstanceGroupPass;
 struct BSRenderPass
 {
     void* pCommandBuffer;
     BSShader* pShader;
-    void* pShaderProperty;
-    void* pGeometry;
-    void* pInstanceGroupPass;
+    BSShaderProperty* pShaderProperty;
+    BSGeometry* pGeometry;
+    BSInstanceGroupPass* pInstanceGroupPass;
     void* pDebrisInstanceGroupPass;
     void* ppSceneLights;
-    void* pNext;
+    BSRenderPass* pNext;
     BSRenderPass* pPassGroupNext;
     unsigned int uiPassEnum;
 };

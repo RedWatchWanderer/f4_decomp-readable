@@ -5252,10 +5252,11 @@ struct GroupOwner
     void* parent;  // 0x100
 };
 
+class ActorValueInfo;
 struct BGSEquipSlot
 {
     uint8_t unk00[0x40];
-    void* pConditionActorValue;  // 0x40
+    ActorValueInfo* pConditionActorValue;  // 0x40
 };
 
 // What the callback searches with.
@@ -7412,9 +7413,10 @@ struct Stack
 };
 
 // Object list: its first link at 0x08.
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;  // 0x08
 
     int BGSInventoryItem_ForEachExtraList_BarterFindFunctor(struct BarterFindFunctor* result);
@@ -11940,11 +11942,12 @@ struct HeapArray
     BSTArrayBase base;
 };
 
+class TESConditionItem;
 struct BGSStoryManagerBranchNode
 {
     void* vtable;
     uint8_t unk08[0x38];
-    void* Conditions;
+    TESConditionItem* Conditions;
     HeapArray data;
 };
 
@@ -14991,10 +14994,11 @@ void BGSLoadGameBuffer::DeleteBuffer()
 namespace ns_BGSSaveLoadScrapBuffer_DeleteBuffer {
 // A scrap-heap-backed array: the data block, the heap that owns it and the
 // element count.  src: reasoned name (BSScrapArray layout)
+class ScrapHeap;
 struct BGSSaveLoadScrapBuffer
 {
     void* pBuffer;        // 0x00
-    void* pScrapHeap;        // 0x08
+    ScrapHeap* pScrapHeap;        // 0x08
     uint32_t uiSize;    // 0x10
 };
 

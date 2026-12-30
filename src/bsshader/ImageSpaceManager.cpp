@@ -257,9 +257,10 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint8_t BSImagespaceShader_DefaultParam;
 
+class ImageSpaceBaseData;
 struct ImageSpaceManager {
     uint8_t unk00[0x78];
-    void* pConsoleBaseData;
+    ImageSpaceBaseData* pConsoleBaseData;
     uint8_t unk80[0x134];
     uint8_t bIsReady;
 };
@@ -653,6 +654,7 @@ void ImageSpaceManager_SetBaseData(Self* self, long long value) {
 
 // @f4 0x1427daa80
 namespace ns_ImageSpaceManager_SetOverrideBaseData {
+class ImageSpaceBaseData;
 struct ImageSpaceManager {
     uint64_t unk00;
     uint64_t unk08;
@@ -678,6 +680,7 @@ void ImageSpaceManager::SetOverrideBaseData(void* value) {
 
 // @f4 0x1427daa90
 namespace ns_ImageSpaceManager_SetUnderwaterBaseData {
+class ImageSpaceBaseData;
 struct ImageSpaceManager {
     uint64_t unk00;
     uint64_t unk08;

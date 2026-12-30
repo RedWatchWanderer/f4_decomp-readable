@@ -220,6 +220,7 @@ hkbBlendingTransitionEffect::hkbBlendingTransitionEffect(const hkbBlendingTransi
 namespace ns_hkbBlendingTransitionEffect_ctor_float {
 struct hkbBlendingTransitionEffect;
 
+class hkQsTransformf;
 struct hkbBlendingTransitionEffect
 {
     void* m0; // +0x0
@@ -231,7 +232,7 @@ struct hkbBlendingTransitionEffect
     unsigned char m_blendCurve; // +0xb3
     int16_t m_alignmentBone; // +0xb4
     uint8_t padb6[0x6a];
-    void* m_characterPoseAtBeginningOfTransition_m_data; // +0x120
+    hkQsTransformf* m_characterPoseAtBeginningOfTransition_m_data; // +0x120
     int m_characterPoseAtBeginningOfTransition_m_size; // +0x128
     unsigned int m_characterPoseAtBeginningOfTransition_m_capacityAndFlags; // +0x12c
     void* m130; // +0x130
@@ -269,12 +270,13 @@ struct hkbContext;
 struct hkbCharacter;
 struct hkbProjectData;
 
+class hkbGenerator;
 struct hkbBlendingTransitionEffect
 {
     uint8_t pad0[0x8a];
     unsigned char m_defaultEventMode; // +0x8a
     uint8_t pad8b[0x15];
-    void* m_toGenerator; // +0xa0
+    hkbGenerator* m_toGenerator; // +0xa0
     int m_duration; // +0xa8
     uint8_t padac[0x84];
     float m_timeRemaining; // +0x130
@@ -463,11 +465,12 @@ void hkbBlendingTransitionEffect_cloneNode(uint64_t self)
 namespace ns_hkbBlendingTransitionEffect_canRecycleOutput {
 struct hkbBlendingTransitionEffect;
 
+class hkbGenerator;
 struct hkbBlendingTransitionEffect
 {
     uint8_t pad0[0x98];
-    void* m_fromGenerator; // +0x98
-    void* m_toGenerator; // +0xa0
+    hkbGenerator* m_fromGenerator; // +0x98
+    hkbGenerator* m_toGenerator; // +0xa0
 };
 
 

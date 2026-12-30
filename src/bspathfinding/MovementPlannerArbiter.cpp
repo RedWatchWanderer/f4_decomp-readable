@@ -879,6 +879,7 @@ struct Slot
     char pad04[0xc];
 };
 
+class IMovementParameters;
 struct MovementPlannerAgentReturnDataSmallDelta
 {
     MovementPlannerAgentReturnDataSmallDelta* MovementPlannerAgentReturnDataSmallDelta_ctor(void* first, void* second);
@@ -890,7 +891,7 @@ struct MovementPlannerAgentReturnDataSmallDelta
     Slot slots[2];    // 0x20
     uint32_t spParameters_fWeight;             // 0x40
     char pad44[4];
-    void* spParameters_Value;                 // 0x48
+    IMovementParameters* spParameters_Value;                 // 0x48
     void* rMovingSphereObstacles;                // 0x50
     void* rPolygonObstacles;               // 0x58
     void* unk60;                // 0x60

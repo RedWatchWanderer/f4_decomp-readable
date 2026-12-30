@@ -199,6 +199,7 @@ struct LinkData {
     SourceForm* source;
 };
 
+class TESEscortPackageData;
 struct EscortActorPackageData {
     void EscortActorPackageData_Init(const uint32_t& id, SourceForm* source);
 
@@ -351,6 +352,7 @@ void BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(EscortRefH
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;                                                           // the null reference handle
 
 // src: RTTI (.?AVEscortActorPackageData@@); fields from this function
+class TESEscortPackageData;
 struct EscortActorPackageData {
     void* vtable;
     uint32_t hActor;         // 08

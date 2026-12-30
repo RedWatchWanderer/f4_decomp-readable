@@ -646,6 +646,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
+class BSGeometrySegmentSharedData;
 struct BSGeometrySegmentData {
     void* vftable;
     uint8_t unk08[8];
@@ -1540,9 +1541,10 @@ void BSGeometrySegmentData::SetAllSegmentsEmpty(unsigned int segmentID)
 
 // @f4 0x141b9d300
 namespace ns_BSGeometrySegmentData_SetSegmentDisableCount {
+class BSGeometrySegmentSharedData;
 struct BSGeometrySegmentData {
     uint8_t unk00[0x10];
-    void* spSharedData;
+    BSGeometrySegmentSharedData* spSharedData;
     void* pSegments;
     uint8_t unk20[0xc];
     uint32_t uiNumSegments;

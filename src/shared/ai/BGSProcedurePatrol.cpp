@@ -488,9 +488,10 @@ struct BGSProcedurePatrolExecState {
   char travelState[0x32];
   bool bStartFlight;
 };
+class TESQuest;
 struct BGSProcessParams {
   Actor *rProcessingActor;
-  void *pQuest;
+  TESQuest* pQuest;
   BGSPackageDataList *PackageData;
   char processState[0x1c];
   bool bLoadIntoFurniture;
@@ -1786,6 +1787,7 @@ struct Match {
     virtual void unk10(BGSProcedureSitSleepExecState* link);
 };
 
+class PackageTarget;
 struct BGSProcedurePatrolExecState {
     uint64_t unk00;
     uint64_t unk08;
@@ -1795,7 +1797,7 @@ struct BGSProcedurePatrolExecState {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t FurnTarget_NameAndFlags;
-    void* FurnTarget_Pointer;
+    PackageTarget* FurnTarget_Pointer;
 };
 
 void ActorPackageLoadFormBuffer_ctor_TESPackage(ActorPackageLoadFormBuffer* buffer, void* arg, bool flag);
@@ -2962,9 +2964,10 @@ void Object::BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes
 
 // @f4 0x1406f2090
 namespace ns_BGSProcessContext_QLoadIntoFurniture {
+class TESQuest;
 struct BGSProcessParams {
     void* rProcessingActor;
-    void* pQuest;
+    TESQuest* pQuest;
     void* PackageData;
     void* rActorPackage;
     void* rVisitor;

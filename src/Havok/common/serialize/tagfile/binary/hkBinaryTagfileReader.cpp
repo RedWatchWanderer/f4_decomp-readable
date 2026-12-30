@@ -1489,14 +1489,16 @@ void* hkDataArray::asStridedBasicArray(void* apArg2)
 
 // @f4 0x1417e5560
 namespace ns_Reader_ForwardReferences_assign {
+class hkDataArrayImpl;
 struct hkDataArray_Value {
-    void* m_impl;
+    hkDataArrayImpl* m_impl;
     uint32_t m_index;
     uint32_t unk0c;
 };
 
+class hkDataObjectImpl;
 struct hkDataObject_Value {
-    void* m_impl;
+    hkDataObjectImpl* m_impl;
     void* m_handle;
 };
 

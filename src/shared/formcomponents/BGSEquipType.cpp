@@ -210,9 +210,10 @@ const BGSEquipSlot* BGSEquipType::GetEquipSlot(const BGSObjectInstance& arObject
 namespace ns_BGSEquipType_GetEquipSlot_uint {
 struct TBO_InstanceData;
 
+class TESForm;
 struct BGSObjectInstance
 {
-    void* pObject;
+    TESForm* pObject;
     TBO_InstanceData* spInstanceData;
 };
 

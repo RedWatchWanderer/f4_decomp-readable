@@ -765,12 +765,13 @@ struct hknpNarrowPhaseWriters;
 struct ThreadData;
 struct ThreadOutput;
 
+class hkThreadLocalBlockStreamAllocator;
 struct hknpSimulationThreadContext
 {
     uint8_t pad0[0x270];
-    void* m_tempAllocator; // +0x270
-    void* m_heapAllocator; // +0x278
-    void* m_jacobianAllocator; // +0x280
+    hkThreadLocalBlockStreamAllocator* m_tempAllocator; // +0x270
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator; // +0x278
+    hkThreadLocalBlockStreamAllocator* m_jacobianAllocator; // +0x280
 };
 
 struct hknpNarrowPhaseWriters

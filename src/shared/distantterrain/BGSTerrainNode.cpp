@@ -424,9 +424,10 @@ void BGSTerrainNode_UnloadDataRecurse(uint8_t* self, int32_t aeDataToUnload)
 
 // @f4 0x1407c5fa0
 namespace ns_BGSTerrainNode_CheckIntersectsLoadedRange {
+class TESWorldSpace;
 struct BGSTerrainManager {
     uint8_t unk00[8];
-    void* key;
+    TESWorldSpace* key;
 };
 
 struct Holder {

@@ -345,9 +345,10 @@ struct Object
     int mc; // +0xc
 };
 
+class hkDataClassImpl;
 struct hkDataClass
 {
-    void* m_impl; // +0x0
+    hkDataClassImpl* m_impl; // +0x0
 };
 
 struct Object3

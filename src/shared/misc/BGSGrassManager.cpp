@@ -498,6 +498,7 @@ struct ItemArray {
     uint32_t size;
 };
 
+class ExtraDataList;
 struct TESObjectCELL {
     uint64_t unk0;
     uint64_t SourceFiles;
@@ -508,7 +509,7 @@ struct TESObjectCELL {
     uint64_t GrassCreateLock;
     uint64_t GrassTaskLock;
     uint64_t unk40;
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 class BGSGrassManager {

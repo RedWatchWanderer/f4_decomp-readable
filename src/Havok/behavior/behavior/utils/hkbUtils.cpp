@@ -645,11 +645,13 @@ struct MemoryRouter
     LifoAllocator stack;
 };
 
+class hkbEventPayload;
+class hkbNode;
 struct hkbEvent
 {
     void* unk00;
-    void* m_payload;
-    void* m_sender;
+    hkbEventPayload* m_payload;
+    hkbNode* m_sender;
 };
 
 // Buffer of 24-byte elements taken from the thread's stack allocator.

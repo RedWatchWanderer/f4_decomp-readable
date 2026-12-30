@@ -311,11 +311,12 @@ namespace ns_hknpTyremarksWheel_dtor {
 struct hknpTyremarksWheel;
 struct Object2;
 
+class hknpTyremarkPoint;
 struct hknpTyremarksWheel
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m_tyremarkPoints_m_data; // +0x18
+    hknpTyremarkPoint* m_tyremarkPoints_m_data; // +0x18
     int m_tyremarkPoints_m_size; // +0x20
     int m_tyremarkPoints_m_capacityAndFlags; // +0x24
 };

@@ -98,9 +98,10 @@ struct BoundingBox
     }
 };
 
+class TESObjectCELL;
 struct DoorTeleportData
 {
-    void* pTransitionCell;
+    TESObjectCELL* pTransitionCell;
     uint32_t hLinkedDoor;
     BoundingBox position;
 };
@@ -142,10 +143,11 @@ struct ReferenceCounter
     }
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -177,9 +179,10 @@ struct ReferencePtr
     }
 };
 
+class TESObjectCELL;
 struct DoorTeleportData
 {
-    void* pTransitionCell;
+    TESObjectCELL* pTransitionCell;
     ReferenceHandle handle;
     void GetLinkedDoorPtr(ReferencePtr* result) const;
 };

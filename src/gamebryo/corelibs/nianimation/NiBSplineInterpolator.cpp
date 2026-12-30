@@ -31,7 +31,7 @@ struct NiBSplineInterpolator
     int m_fStartTime; // +0x18
     int m_fEndTime; // +0x1c
     NiBSplineData* m_spData_m_pObject; // +0x20
-    void* m_spBasisData; // +0x28
+    NiBSplineBasisData* m_spBasisData; // +0x28
     void CopyMembers(Object2* apArg2, void* apArg3);
 };
 

@@ -983,6 +983,7 @@ void BGSDistantObjectBlock::UpdateInstanceVisibility(bool abShowAll)
 namespace ns_BGSDistantObjectBlock_UpdateLODFade {
 extern "C" void BSShaderProperty_SetFlag(void* self, uint32_t flag, bool value);
 
+class NiNode;
 struct BGSDistantObjectBlock {
     uint8_t unk00[8];
     void* spNode;

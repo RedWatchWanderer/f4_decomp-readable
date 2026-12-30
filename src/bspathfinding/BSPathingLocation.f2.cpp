@@ -33,11 +33,12 @@ struct NavMeshInfo {
     unsigned char infoData[64];
     const BSNavmesh* mesh;
 };
+class BSPathingCell;
 struct BSPathingLocation {
     NiPoint3 Location;
     const NavMeshInfo* pNavMesh;
     const void* pNavMeshes;
-    const void* spCell;
+    const BSPathingCell* spCell;
     unsigned short usTriangle;
 };
 bool BSPathingLocation_GetNavMeshZRange(const BSPathingLocation& location, float* heights) {

@@ -138,11 +138,12 @@ hkClass* hkPlatformObjectWriter::Cache::get( const hkClass* klass, const hkStruc
 namespace ns_hkPlatformObjectWriter_dtor {
 struct hkPlatformObjectWriter;
 
+class hkObjectCopier;
 struct hkPlatformObjectWriter
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_copier; // +0x10
+    hkObjectCopier* m_copier; // +0x10
     void* m_cache; // +0x18
 };
 

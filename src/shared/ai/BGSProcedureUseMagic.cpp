@@ -166,9 +166,10 @@ public:
 };
 
 // What runs a procedure: the actor at +0x00 and the package data at +0x10.
+class TESQuest;
 struct BGSProcessParams {
     Actor* rProcessingActor;   // 00
-    void* pQuest;    // 08
+    TESQuest* pQuest;    // 08
     void* PackageData;  // 10
 };
 
@@ -789,17 +790,19 @@ struct Process {
 	void* high;
 };
 
+class AIProcess;
 struct Actor : MagicCaster {
 	uint8_t pad[0x130 - sizeof(void*)];
 	uint32_t flags;
 	uint8_t pad2[0x300 - 0x134];
-	void* pCurrentProcess;
+	AIProcess* pCurrentProcess;
 };
 
+class MagicItem;
 struct BGSProcedureUseMagicExecState {
 	virtual void v0();
 	uint8_t pad[0x38 - 8];
-	void* pMagic;
+	MagicItem* pMagic;
 	uint8_t pad2[0x4c - 0x40];
 	uint32_t eCastingSource;
 	void BGSProcedureUseMagicExecState_CleanUp(Actor** pActor);
@@ -2105,15 +2108,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -2789,13 +2793,14 @@ void* GetObjectbyPackObjTypeFunctor_QFoundObj(UnkObject* self) {
 namespace ns_MagicCaster_QIsCasting {
 // MagicCaster_QIsCasting: whether the pointer at +0x28 is set.
 // src: reasoned (name unknown)
+class MagicItem;
 struct MagicCaster {
     uint64_t unk00;  // 00
     uint64_t hSounds_pBuffer;  // 08
     uint64_t unk10;  // 10
     uint64_t unk18;  // 18
     uint64_t unk20;  // 20
-    void*    pCurrentSpell;  // 28
+    MagicItem*    pCurrentSpell;  // 28
 
     bool MagicCaster_QIsCasting();
 };

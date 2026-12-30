@@ -468,11 +468,12 @@ struct hkSurfaceConstraintInfo
 };
 
 // Names reasoned from the function name.
+class hkSurfaceConstraintInteraction;
 struct hkSimplexSolverActivePlanes
 {
     void* pUnknown00;       // meaning unknown
     hkSurfaceConstraintInfo* m_constraint;
-    void* m_interaction;       // meaning unknown
+    hkSurfaceConstraintInteraction* m_interaction;       // meaning unknown
 };
 
 struct hkSimplexSolverInfo

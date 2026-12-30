@@ -1298,11 +1298,12 @@ struct CalcBlock {
 };
 
 // The caller's input block, laid out identically to CalcBlock.
+class TESForm;
 struct BGSWorldLocation {
     float Point_x;
     float Point_y;
     float Point_z;
-    void* ptr;
+    TESForm* ptr;
 };
 
 // Stand-in for the owning object: the sub-object the callee updates is at +0x98.
@@ -1392,15 +1393,17 @@ struct CombatState
     bool CheckShouldFlee();
 };
 
+class CombatInventory;
+class Actor;
 struct CombatController
 {
     uint8_t pad0[0x50];
-    void* pCombatInventory;
+    CombatInventory* pCombatInventory;
     uint8_t pad58[0x10];
     int hAttacker;
     int hTarget;
     uint8_t pad70[0x108];
-    void* spCachedAttacker;
+    Actor* spCachedAttacker;
 };
 
 struct Object3
@@ -1931,9 +1934,10 @@ struct Position { NiPoint3 location; unsigned cellId; void* cell; };
 struct TimedPosition { Position position; float time; };
 struct Observation { void* target; Position position; float priority, time; };
 struct Array { BSTArrayHeapAllocator heap; BSTArrayBase base; };
+class CombatController;
 struct CombatState {
     Array UnreachableTargetArray;
-    void* pCombatController;
+    CombatController* pCombatController;
     unsigned char flags[9];
     unsigned eTargetLOSLocation;
     NiPoint3 origin, destination;
@@ -3586,9 +3590,10 @@ struct NiPoint3 {
 
 extern const NiPoint3 NiPoint3_ZERO;
 
+class TESForm;
 struct BGSWorldLocation {
     NiPoint3 point;
-    void* cell;
+    TESForm* cell;
     BGSWorldLocation() : point(NiPoint3_ZERO), cell(0) {}
 };
 

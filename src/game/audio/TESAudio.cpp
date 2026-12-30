@@ -760,6 +760,7 @@ bool TESAudio_QCurrentSpaceIsExterior()
 
 // @f4 0x140c8d640
 namespace ns_TESAudio_EnterAcousticSpaceBound {
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t m_o0;
     uint64_t SourceFiles;
@@ -789,7 +790,7 @@ struct TESObjectREFR {
     uint64_t m_oc8;
     uint64_t m_od0;
     uint64_t m_od8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 extern BSSpinLock SpaceLock;
@@ -823,10 +824,11 @@ extern uint32_t SpaceLock_uiLockCount;
 void TESObjectREFR_GetHandle(void* object, uint32_t* out);
 void TESAudio_ClearAcousticSpace(void* ptr);
 
+class TESBoundObject;
 struct TESObjectREFR
 {
     uint8_t unk000[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 void TESAudio_ExitAcousticSpaceBound(TESObjectREFR* owner)
@@ -998,9 +1000,10 @@ extern "C" uint32_t TESAudio_QCurrentReverbClass(void* self);
 extern "C" void* BGSSoundKeywordMapping_GetReverbDescriptor(void* self, uint32_t id);
 extern "C" bool TESAudio_QCurrentSpaceIsExterior();
 
+class BGSSoundDescriptorForm;
 struct BGSSoundKeywordMapping {
     uint8_t unk00[0x88];
-    void* pExteriorTail;
+    BGSSoundDescriptorForm* pExteriorTail;
 };
 
 extern "C" bool TESAudio_GetReverbDescriptor(BGSSoundKeywordMapping* self, void** out, bool* flag)
@@ -14650,6 +14653,7 @@ Entry* BSTScatterTableKernel_GetOccupied_CategoryDuckingType(Entry* a_begin, Ent
 
 // @f4 0x140c9be90
 namespace ns_BGSAcousticSpace_GetRegion {
+class TESRegion;
 struct BGSAcousticSpace {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -14665,7 +14669,7 @@ struct BGSAcousticSpace {
     uint64_t PreviewTransform_pTransform;
     uint64_t SoundTagComponent;
     uint64_t pLoopingSound;
-    void* pSoundRegion;
+    TESRegion* pSoundRegion;
     void* GetRegion();
 };
 
@@ -14676,6 +14680,7 @@ void* BGSAcousticSpace::GetRegion() {
 
 // @f4 0x140c9bea0
 namespace ns_BGSAcousticSpace_GetReverbType {
+class BGSReverbParameters;
 struct BGSAcousticSpace {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -14692,7 +14697,7 @@ struct BGSAcousticSpace {
     uint64_t SoundTagComponent;
     uint64_t pLoopingSound;
     uint64_t pSoundRegion;
-    void* pReverbType;
+    BGSReverbParameters* pReverbType;
     void* GetReverbType();
 };
 

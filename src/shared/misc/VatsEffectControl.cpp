@@ -1665,11 +1665,12 @@ uint32_t GetMaxSubSegmentCount_NiAVObject(void* owner, uint32_t arg)
 
 // @f4 0x1401ea0e0
 namespace ns_VatsEffectControl_lambda_9371c7c0_operator_call {
+class BSGeometrySegmentSharedData;
 struct BSGeometrySegmentData
 {
     void* vtable;
     void* shape;
-    const void* spSharedData;
+    const BSGeometrySegmentSharedData* spSharedData;
     const void* pSegments;
     const void* pSegmentDrawData;
     uint32_t uiNumDraws;

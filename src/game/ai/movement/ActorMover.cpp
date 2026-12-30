@@ -137,6 +137,7 @@ int ActorMover_lambda_8070c6ed_operator_call(CheckAll* state, Unused* unused, It
 
 // @f4 0x140f1ed30
 namespace ns_ActorMover_ctor {
+class Actor;
 struct ActorMover {
     void* m_vt;
     void* pActor;
@@ -172,10 +173,11 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class Actor;
 struct ActorMover
 {
     uint8_t pad0[0x8];
-    void* pActor;
+    Actor* pActor;
     uint8_t ActorMover_SetGoal_BSTSmartPointer(void* apArg2);
 };
 
@@ -233,10 +235,11 @@ uint8_t ActorMover::ActorMover_SetGoal_BSTSmartPointer(void* apArg2)
 namespace ns_ActorMover_SetGoal_TESObjectREFR {
 struct TESObjectREFR;
 
+class TESObjectCELL;
 struct TESObjectREFR
 {
     uint8_t unknown000[0xb8];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     uint8_t unknown0c0[0x10];
     uint8_t unknown0d0[0x8];
 };
@@ -807,10 +810,11 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class Actor;
 struct ActorMover
 {
     uint8_t pad0[0x8];
-    void* pActor;
+    Actor* pActor;
     uint8_t DidPathingFail();
 };
 
@@ -878,10 +882,11 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class Actor;
 struct ActorMover
 {
     uint8_t pad0[0x8];
-    void* pActor;
+    Actor* pActor;
     uint8_t IsPathingComplete();
 };
 
@@ -1135,10 +1140,11 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class Actor;
 struct ActorMover
 {
     uint8_t pad0[0x8];
-    void* pActor; // +0x8
+    Actor* pActor; // +0x8
     unsigned char IsPathing();
 };
 
@@ -1354,10 +1360,11 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class Actor;
 struct ActorMover
 {
     uint8_t pad0[0x8];
-    void* pActor;
+    Actor* pActor;
     unsigned char ActorMover_IsPathValid();
 };
 
@@ -1543,10 +1550,11 @@ struct RefObject
     long refCount;
 };
 
+class Actor;
 struct ActorMover
 {
     uint64_t unk00;
-    void* pActor;
+    Actor* pActor;
     bool SetFlee(RefObject** source);
 };
 
@@ -1605,10 +1613,11 @@ struct LocalRefObject
     long refCount;
 };
 
+class Actor;
 struct ActorMover
 {
     uint64_t unk00;
-    void* pActor;
+    Actor* pActor;
     bool SetHide(LocalRefObject** source);
 };
 

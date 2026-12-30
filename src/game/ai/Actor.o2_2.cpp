@@ -6913,10 +6913,11 @@ struct RemoveItemData
     void* pObject;
 };
 
+class AIProcess;
 struct Actor
 {
     char pad[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct Visitor
@@ -11988,10 +11989,11 @@ namespace ns_NiNode_ForEachChild_lambda_6bdf3dfc {
 // src: public symbol name, PC_PDB_2019 0x140dd61d0
 
 // scene graph object carrying a collision object
+class NiCollisionObject;
 struct NiAVObject
 {
     char pad0[0x100];
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
 };
 
 // bhkUtilFunctions::RemovePhysicsSubSystemFromWorld
@@ -12271,10 +12273,11 @@ struct Target {
     Inner* inner;
 };
 
+class TESBoundObject;
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -12424,6 +12427,7 @@ struct Stack
     uint32_t value;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
     void* key;
@@ -12496,10 +12500,11 @@ int TESContainer::TESContainer_ForEachContainerObject_lambda_dc0542dd(Args* args
 
 // @f4 0x140dd6830
 namespace ns_TESContainer_ForEachContainerObject_lambda_f674fdb0 {
+class TESBoundObject;
 struct ContainerObject
 {
 	uint32_t count;
-	void* item;
+	TESBoundObject* item;
 };
 
 struct Stack
@@ -12510,7 +12515,7 @@ struct Stack
 
 struct BGSInventoryItem
 {
-	void* item;
+	TESBoundObject* item;
 	Stack* extra;
 };
 
@@ -12567,15 +12572,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -15599,12 +15605,13 @@ void Actor::ForEachMagicCaster(void** event)
 
 // @f4 0x140dd9880
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_3c472706 {
+class BGSListForm;
 struct TESFaction
 {
     uint8_t unk00[0xb1];
     uint8_t VendorData_VendorValues_bNotBuySell;
     uint8_t unkb2[0x16];
-    void* VendorData_pVendorSellBuyList;
+    BGSListForm* VendorData_pVendorSellBuyList;
 };
 
 struct Actor

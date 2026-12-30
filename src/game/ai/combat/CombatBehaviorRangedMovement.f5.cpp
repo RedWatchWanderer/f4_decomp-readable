@@ -566,11 +566,12 @@ public:
     uint64_t unk018;
 };
 
+class TESBoundObject;
 struct OBJ_REFR
 {
     NiPoint3A Angle;
     NiPoint3A Location;
-    void* pObjectReference;
+    TESBoundObject* pObjectReference;
 };
 
 class Actor : public BaseFormStandin, public BSHandleRefObject

@@ -108,6 +108,7 @@ namespace ns_CombatBehaviorContextUsePotion_ctor_CombatInventoryItem {
 extern "C" void CombatBehaviorContextMagic_ctor_CombatInventoryItem(void* self);
 extern "C" void BGSObjectInstance_ctor(void* result, void* src);
 
+class AlchemyItem;
 struct CombatBehaviorContextUsePotion {
     uint8_t unk00[0x20];
     void* pPotion;

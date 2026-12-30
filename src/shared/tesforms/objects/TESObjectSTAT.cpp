@@ -152,6 +152,7 @@ struct RefCounted {
     volatile long refCount;
 };
 
+class NavMesh;
 struct TESObjectSTAT {
     void* vtbl00;
     uint8_t unk08[0x60];

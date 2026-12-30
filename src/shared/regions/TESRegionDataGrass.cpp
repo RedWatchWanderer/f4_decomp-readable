@@ -88,6 +88,7 @@ extern "C" uint8_t TESRegionDataGrass_vftable;
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
+class TESRegionGrassObjectList;
 struct TESRegionDataGrass {
     void* vtable;
     uint8_t unk08[8];

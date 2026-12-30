@@ -281,10 +281,11 @@ bool hkaPredictiveCompressedAnimation_requiresSkeleton()
 namespace ns_hkaPredictiveCompressedAnimation_getSkeleton {
 struct hkaPredictiveCompressedAnimation;
 
+class hkaSkeleton;
 struct hkaPredictiveCompressedAnimation
 {
     uint8_t pad0[0xb0];
-    void* m_skeleton; // +0xb0
+    hkaSkeleton* m_skeleton; // +0xb0
 };
 
 
@@ -298,6 +299,7 @@ void* hkaPredictiveCompressedAnimation_getSkeleton(hkaPredictiveCompressedAnimat
 namespace ns_hkaPredictiveCompressedAnimation_setSkeleton {
 struct hkaPredictiveCompressedAnimation;
 
+class hkaSkeleton;
 struct hkaPredictiveCompressedAnimation
 {
     uint8_t pad0[0xb0];

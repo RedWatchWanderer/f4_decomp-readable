@@ -51,6 +51,7 @@ extern "C" void hkMemoryAllocator_dtor(void* self);
 extern "C" void hkThreadMemory_releaseCachedMemory(void* self);
 extern "C" void* hkThreadMemory_vftable;
 
+class hkMemoryAllocator;
 struct hkThreadMemory {
     uint8_t unk00[8];
     void* vtable;
@@ -691,6 +692,7 @@ void hkThreadMemory_setMemory(void* a, void* b, uint32_t n);
 void hkLifoAllocator_init(void* obj, void* a, void* b, void* c);
 
 struct Opts { uint32_t v; };
+class hkMemoryAllocator;
 struct hkMemoryRouter {
     char pad0[0x50];
     void* m_temp;

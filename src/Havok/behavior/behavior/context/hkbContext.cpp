@@ -276,11 +276,12 @@ struct hkbProjectData {
     char value[8];  // 10
 };
 
+class hkbWorld;
 struct hkbCharacter {
     char unk00[0x88];
     hkbProjectData* m_projectData;  // 88
     char unk90[0x10];
-    void* m_world;               // a0
+    hkbWorld* m_world;               // a0
 };
 
 struct hkbContext {
@@ -322,11 +323,13 @@ uint64_t hkbContext_getAttachmentManager(uint64_t self)
 namespace ns_hkbContext_setPhysicsInterface {
 struct hkbContext;
 
+class hkbPhysicsInterface;
+class hkbAttachmentManager;
 struct hkbContext
 {
     uint8_t pad0[0x50];
     void* m_physicsInterface; // +0x50
-    void* m_attachmentManager; // +0x58
+    hkbAttachmentManager* m_attachmentManager; // +0x58
     void setPhysicsInterface(void* apArg2);
 };
 

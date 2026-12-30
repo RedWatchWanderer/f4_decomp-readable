@@ -44,6 +44,10 @@ static __forceinline void HkAssignZero(void*& ref)
     (&ref)[0] = 0;
 }
 
+class hkLocalFrame;
+class hkReferencedObject;
+class hkbCharacter;
+class hkLocalFrameGroup;
 struct hkbClosestLocalFrameCollector
 {
     void* m0;
@@ -206,12 +210,15 @@ void hkbClosestLocalFrameCollector::addFrame(const hkLocalFrame* frame, hkReal d
 namespace ns_hkbClosestLocalFrameCollector_setRigidBody {
 struct hkbClosestLocalFrameCollector;
 
+class hkLocalFrame;
+class hkReferencedObject;
+class hkbCharacter;
 struct hkbClosestLocalFrameCollector
 {
     int8_t pad0[88];
-    void* m_defaultHandle_m_frame; // +0x58
+    hkLocalFrame* m_defaultHandle_m_frame; // +0x58
     void* m_defaultHandle_m_rigidBody; // +0x60
-    void* m_defaultHandle_m_character; // +0x68
+    hkbCharacter* m_defaultHandle_m_character; // +0x68
     int16_t m_defaultHandle_m_animationBoneIndex; // +0x70
     void setRigidBody(void* __restrict apArg2);
 };
@@ -278,11 +285,14 @@ void hkbClosestLocalFrameCollector::setRigidBody(void* __restrict apArg2)
 namespace ns_hkbClosestLocalFrameCollector_setCharacterAndBone {
 struct hkbClosestLocalFrameCollector;
 
+class hkLocalFrame;
+class hkReferencedObject;
+class hkbCharacter;
 struct hkbClosestLocalFrameCollector
 {
     uint8_t pad0[0x58];
-    void* m_defaultHandle_m_frame; // +0x58
-    void* m_defaultHandle_m_rigidBody; // +0x60
+    hkLocalFrame* m_defaultHandle_m_frame; // +0x58
+    hkReferencedObject* m_defaultHandle_m_rigidBody; // +0x60
     void* m_defaultHandle_m_character; // +0x68
     uint16_t m_defaultHandle_m_animationBoneIndex; // +0x70
     void setCharacterAndBone(void* apArg2, unsigned short apArg3);
@@ -346,6 +356,7 @@ void hkbClosestLocalFrameCollector::setMinimumDistance(float minDistance)
 namespace ns_hkbClosestLocalFrameCollector_setGroup {
 struct hkbClosestLocalFrameCollector;
 
+class hkLocalFrameGroup;
 struct hkbClosestLocalFrameCollector
 {
     uint8_t pad0[0x88];

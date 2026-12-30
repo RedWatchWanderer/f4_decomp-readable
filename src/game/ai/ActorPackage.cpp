@@ -621,6 +621,7 @@ void ActorPackage_ApplyFlagOverrides(FlagTarget* target, FlagSource* source)
 namespace ns_ActorPackage_SetPackage {
 extern "C" void ActorPackage_ClearPackage(void* self);
 
+class TESPackage;
 struct ActorPackage {
     uint64_t PackageLock;
     void* pPackage;
@@ -696,6 +697,7 @@ void ActorPackage::ActorPackage_ClearPackage(IProcedureTreeExecState* owner, voi
 namespace ns_ActorPackage_SetPackageData {
 extern "C" void BSSpinLock_Lock(BSSpinLock* self, uint32_t flag);
 
+class ActorPackageData;
 struct ActorPackage {
     uint32_t PackageLock_OwningThread;
     volatile long refCount;

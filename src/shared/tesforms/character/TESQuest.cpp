@@ -599,6 +599,7 @@ namespace ns_TESQuest_ClearData {
 struct TESQuest;
 struct Object2;
 
+class BGSStoryEvent;
 struct TESQuest
 {
     virtual void vf0();
@@ -703,7 +704,7 @@ struct TESQuest
     uint8_t pad199[0x10f];
     Object2* pTextGlobalA; // +0x2a8
     uint8_t pad2b0[0x18];
-    void* pStartEventData; // +0x2c8
+    BGSStoryEvent* pStartEventData; // +0x2c8
 };
 
 struct Object2
@@ -2232,11 +2233,14 @@ struct StateEvent {
     void* object;
 };
 
+class TESFileArray;
+class BGSLocation;
+class TESGlobal;
 class TESQuest {
 public:
     virtual void Slot00(); virtual void S1(); virtual void S2(); virtual void S3(); virtual void S4(); virtual void S5(); virtual void S6(); virtual void S7(); virtual void S8(); virtual void S9(); virtual void S10(); virtual void S11(); virtual void S12();
     virtual void SetMode(uint32_t mode);
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -2262,8 +2266,8 @@ public:
     void* unkC0;
     void* unkC8;
     void* AliasAccessLock;
-    void* pNonDormantLocation;
-    void* pQuestCompleteXPGlobal;
+    BGSLocation* pNonDormantLocation;
+    TESGlobal* pQuestCompleteXPGlobal;
     void* cSWFFile;
     uint32_t data_fQuestDelayTime;
     uint16_t data_usFlags;
@@ -5206,9 +5210,10 @@ struct HandleListArray : BSTArrayHeapAllocator, BSTArrayBase {
 struct ListKey;
 
 // Map from keys to handle lists, guarded by the lock at +0xD0.
+class TESFileArray;
 struct TESQuest {
     void* unk00;     // +0x00
-    void* SourceFiles;     // +0x08
+    TESFileArray* SourceFiles;     // +0x08
     void* unk10;     // +0x10
     void* unk18;     // +0x18
     void* unk20;     // +0x20
@@ -6266,10 +6271,11 @@ struct BGSQuestInstanceText
     uint32_t uiID;
 };
 
+class TESFileArray;
 struct TESQuest
 {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unknown10;
     void* unknown18;
     void* unknown20;
@@ -13901,6 +13907,7 @@ struct Entry
     uint32_t unk0C;
 };
 
+class BGSLocationRefType;
 struct SpecialRefData
 {
     void* pType;
@@ -16096,10 +16103,11 @@ template void TESQuest::ForEachAliasedRef<lambda_cd9b20f196e5f2c63879ee1fb0f985d
 
 // @f4 0x1405e9070
 namespace ns_GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc {
+class TESFileArray;
 struct TESObjectCELL
 {
     void* vtable_00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
@@ -18216,9 +18224,10 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
+class GridCellArray;
 struct TES {
     char pad[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 

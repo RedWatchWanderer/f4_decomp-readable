@@ -258,9 +258,10 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
+class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData {
     void* SwfName;
-    void* pSoundForm;
+    BGSSoundDescriptorForm* pSoundForm;
     uint8_t VATSCritAppliedAnim;
     uint8_t VATSCritFilledAnim;
     uint8_t DialogueSpeechChallengeAnim;

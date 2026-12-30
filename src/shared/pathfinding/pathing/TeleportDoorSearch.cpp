@@ -353,17 +353,20 @@ namespace ns_BSTObjectArena_Allocate_AStarNode_ParentSpaceNode_TeleportLink_Tele
 struct NodeBlockPool;
 void* BSTObjectArena_Reserve_ParentSpaceNode(NodeBlockPool* pool);
 
+class TESWorldSpace;
+class TESObjectCELL;
 struct ParentSpaceNode
 {
     void* first;
-    void* pWorldSpace;
-    void* pInteriorCell;
+    TESWorldSpace* pWorldSpace;
+    TESObjectCELL* pInteriorCell;
 };
 
+class TESObjectREFR;
 struct TeleportLink
 {
     TeleportLink() {}
-    void* pDoor;
+    TESObjectREFR* pDoor;
     void* sibling;
     void* child;
 };

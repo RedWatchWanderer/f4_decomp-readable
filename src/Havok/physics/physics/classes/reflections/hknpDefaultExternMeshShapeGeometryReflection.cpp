@@ -143,11 +143,12 @@ void hkRefPtr::hkRefPtr_hkGeometry_dtor()
 namespace ns_hknpDefaultExternMeshShapeGeometry_dtor {
 struct hknpDefaultExternMeshShapeGeometry;
 
+class hkGeometry;
 struct hknpDefaultExternMeshShapeGeometry
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_geometry; // +0x10
+    hkGeometry* m_geometry; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];

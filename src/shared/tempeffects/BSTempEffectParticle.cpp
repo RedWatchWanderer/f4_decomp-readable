@@ -556,11 +556,12 @@ struct NiAVObject {
     uint8_t unkA0[8];
 };
 
+class BGSImpactData;
 struct BSTempEffectParticle {
     uint8_t unk00[0x30];
     NiAVObject* inner;
     uint8_t unk38[0xa8];
-    void* pDecalImpactData;
+    BGSImpactData* pDecalImpactData;
     uint8_t unkE8[8];
     uint8_t unkF0[8];
     uint8_t unkF8[8];

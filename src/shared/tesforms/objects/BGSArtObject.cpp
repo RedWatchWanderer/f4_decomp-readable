@@ -111,11 +111,12 @@ void BGSArtObject_dtor(BGSArtObject* apThis)
 // @f4 0x1402e57d0
 namespace ns_BGSArtObjectCloneTask_PollAvailableState {
 // src: reasoned name
+class NiNode;
 struct BGSArtObjectCloneTask {
     char unknown000[0x34];
     uint32_t eState;
     char unknown038[0x88];
-    void* spClone;
+    NiNode* spClone;
 
     bool BGSArtObjectCloneTask_PollAvailableState() const;
 };

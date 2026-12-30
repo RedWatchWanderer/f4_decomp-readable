@@ -29,6 +29,8 @@
 namespace ns_BGSCameraPath_ctor {
 struct BGSCameraPath;
 
+class BGSCameraShot;
+class NiFormArray;
 struct BGSCameraPath
 {
     void* m0; // +0x0
@@ -37,13 +39,13 @@ struct BGSCameraPath
     uint8_t pad1b[0x5];
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
-    void* ShotList_m_item; // +0x28
+    BGSCameraShot* ShotList_m_item; // +0x28
     void* ShotList_m_pkNext; // +0x30
     unsigned char data; // +0x38
     uint8_t pad39[0x7];
-    void* pChildPaths; // +0x40
-    void* pParentPath; // +0x48
-    void* pPrevPath; // +0x50
+    NiFormArray* pChildPaths; // +0x40
+    BGSCameraPath* pParentPath; // +0x48
+    BGSCameraPath* pPrevPath; // +0x50
 };
 
 extern unsigned char BGSCameraPath_vftable[];
@@ -1159,10 +1161,11 @@ namespace ns_BGSCameraPath_GetChildByIndex {
 
 TESForm* NiFormArray_GetFormAt(void* p);
 
+class NiFormArray;
 struct BGSCameraPath
 {
     char pad[0x40];
-    void* pChildPaths;
+    NiFormArray* pChildPaths;
 
     BGSCameraPath* BGSCameraPath_GetChildByIndex();
 };
@@ -1329,6 +1332,7 @@ extern "C" void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_Compact(void* s
 extern "C" void* BGSCameraPath_RTTI_Type_Descriptor;
 extern "C" void* TESForm_RTTI_Type_Descriptor;
 
+class NiFormArray;
 struct BGSCameraPath {
     uint8_t unk00[0x40];
     void* pChildPaths;
@@ -2340,7 +2344,7 @@ struct BGSCameraPath {
     uint64_t ShotList_m_pkNext;
     uint64_t unk38;
     uint64_t pChildPaths;
-    void* pParentPath;
+    BGSCameraPath* pParentPath;
     void* GetParentPath();
 };
 
@@ -2362,7 +2366,7 @@ struct BGSCameraPath {
     uint64_t unk38;
     uint64_t pChildPaths;
     uint64_t pParentPath;
-    void* pPrevPath;
+    BGSCameraPath* pPrevPath;
     void* GetPrevPath();
 };
 

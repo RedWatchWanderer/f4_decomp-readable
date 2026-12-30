@@ -396,6 +396,10 @@ struct FactionRanks
     void Clear();
 };
 
+class TESLevItem;
+class BGSVoiceType;
+class TESForm;
+class TESGlobal;
 struct TESActorBaseData
 {
     const void* dispatch;
@@ -409,12 +413,12 @@ struct TESActorBaseData
     uint16_t actorData_sBleedoutOverride;
     uint16_t healthOffset;
     uint32_t iChangeFlags;
-    void* pDeathItem;
-    void* pVoiceType;
-    void* pBaseTemplateForm;
+    TESLevItem* pDeathItem;
+    BGSVoiceType* pVoiceType;
+    TESForm* pBaseTemplateForm;
     void* ppTemplateFormA;
-    void* pLegendChance;
-    void* pLegendTemplate;
+    TESGlobal* pLegendChance;
+    TESForm* pLegendTemplate;
     FactionRanks factions;
 
     void TESActorBaseData_ClearDataComponent();
@@ -668,6 +672,7 @@ bool TESActorBaseData_GetTemplateUseFlag_Object::TESActorBaseData_GetTemplateUse
 
 // @f4 0x140148880
 namespace ns_TESActorBaseData_QBaseTemplateForm {
+class TESForm;
 struct TESActorBaseData {
     uint64_t unk00;
     uint64_t unk08;
@@ -675,7 +680,7 @@ struct TESActorBaseData {
     uint64_t unk18;
     uint64_t pDeathItem;
     uint64_t pVoiceType;
-    void* pBaseTemplateForm;
+    TESForm* pBaseTemplateForm;
     void* QBaseTemplateForm();
 };
 
@@ -689,12 +694,13 @@ namespace ns_TESActorBaseData_GetTemplateForm {
 // addr: 0x140148890
 // src: reasoned name
 
+class TESForm;
 struct TESActorBaseData
 {
     char pad000[0x16];
     uint16_t actorData_sTemplateUseFlags;
     char pad018[0x18];
-    void* pBaseTemplateForm;
+    TESForm* pBaseTemplateForm;
     void** ppTemplateFormA;
     void* GetTemplateForm(int aeFlag);
 };
@@ -718,6 +724,7 @@ void* TESActorBaseData::GetTemplateForm(int aeFlag)
 
 // @f4 0x1401488e0
 namespace ns_TESActorBaseData_SetBaseTemplateForm {
+class TESForm;
 struct TESActorBaseData {
     uint64_t unk00;
     uint64_t unk08;
@@ -881,11 +888,12 @@ bool TESActorBaseData::GetUsesLeveledTemplate(uint32_t checkFlags) const
 
 // @f4 0x140148a90
 namespace ns_TESActorBaseData_GetUsesTemplate {
+class TESForm;
 struct TESActorBaseData {  // src: reasoned
     uint8_t pad0[0x16];
     uint16_t actorData_sTemplateUseFlags;
     uint8_t pad1[0x30 - 0x18];
-    void* pBaseTemplateForm;
+    TESForm* pBaseTemplateForm;
     void** ppTemplateFormA;
     bool TESActorBaseData_GetUsesTemplate();
 };
@@ -961,11 +969,12 @@ struct TESGlobal
     float fValue;       // 0x30
 };
 
+class TESForm;
 struct TESActorBaseData
 {
     char pad[0x40];
     TESGlobal* pLegendChance;   // 0x40
-    void* pLegendTemplate;                // 0x48
+    TESForm* pLegendTemplate;                // 0x48
     bool ShouldCalcLegendary();
 };
 

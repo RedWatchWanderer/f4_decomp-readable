@@ -192,10 +192,11 @@ namespace ns_PathingStreamMasterFileRead_DoReadNumericID {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, size_t destSize, const void* src, size_t count);
 extern "C" void TESForm_AddCompileIndex(uint32_t& index, void* file);
 
+class TESFile;
 struct PathingStreamMasterFileRead {
     uint64_t unk00;
     uint8_t* pPointer;
-    void* pFile;
+    TESFile* pFile;
 };
 
 extern "C" bool PathingStreamMasterFileRead_DoReadNumericID(PathingStreamMasterFileRead* self, void* file)

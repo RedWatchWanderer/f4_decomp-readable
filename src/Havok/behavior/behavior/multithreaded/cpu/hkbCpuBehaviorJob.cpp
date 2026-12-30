@@ -132,9 +132,10 @@ inline void WriteTimer(const char* name) {
     }
 }
 
+class hkbWorld;
 struct hkbCharacter {
     uint8_t header[0xa0];
-    void* m_world;
+    hkbWorld* m_world;
 };
 
 struct JobQueueEntry {

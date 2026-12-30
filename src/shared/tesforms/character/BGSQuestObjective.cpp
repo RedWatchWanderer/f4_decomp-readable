@@ -241,6 +241,7 @@ void BGSQuestObjective::InitializeData()
 
 // @f4 0x140577410
 namespace ns_BGSQuestObjective_InitItem {
+class TESQuest;
 struct BGSQuestObjective
 {
     uint8_t unknown000[0x8];
@@ -332,9 +333,10 @@ struct TESQuestTarget {
     void TESQuestTarget_dtor();
 };
 
+class TESQuest;
 struct BGSQuestObjective {
     void* strDisplayText;
-    void* pOwnerQuest;
+    TESQuest* pOwnerQuest;
     TESQuestTarget** pTargetsA;
     uint32_t uiNumTargets;
 
@@ -535,9 +537,10 @@ struct Job_BGSQuestObjective_UpdateCurrentTargetList {
     uint8_t flag;
 };
 
+class TESQuest;
 struct BGSQuestObjective {
     void* strDisplayText;
-    void* pOwnerQuest;
+    TESQuest* pOwnerQuest;
     void* pTargetsA;
     uint32_t uiNumTargets;
     uint16_t usIndex;

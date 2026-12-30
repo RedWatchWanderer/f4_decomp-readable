@@ -692,6 +692,7 @@ void BSPCGamepadDeviceDelegate::SetDeviceID(uint32_t value)
 
 // @f4 0x141b32330
 namespace ns_BSPCGamepadDeviceDelegate_SetGamepadDeviceHandler {
+class BSPCGamepadDeviceHandler;
 struct BSPCGamepadDeviceDelegate {
     char m_pad_0x0[0xb0];
     void* pGamepadDeviceHandler;

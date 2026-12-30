@@ -223,12 +223,14 @@ struct TopicForm {
   virtual void DeleteForm();
   char formFields[0x18];
 };
+class TESConditionItem;
 struct TESCondition {
-  void *pHead;
+  TESConditionItem* pHead;
   void TESCondition_dtor();
 };
+class TESResponse;
 struct ResponseListWrapper {
-  void *pHead;
+  TESResponse* pHead;
   void ResponseListWrapper_ClearResponseList();
 };
 class TESTopic;
@@ -1182,10 +1184,11 @@ struct TESTopic
     const void* const* dispatch;
 };
 
+class TESFileArray;
 struct TESTopicInfo
 {
     const void* dispatch;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -5515,12 +5518,13 @@ uint8_t TESTopicInfo_GetPlayerAddressDataForName(uint64_t arPlayerName, uint64_t
 
 // @f4 0x140623df0
 namespace ns_TESTopicInfo_GetResponseList {
+class TESResponse;
 struct TESTopicInfo
 {
     uint8_t unknown000[0x30];
     TESTopicInfo* pDataInfo;
     uint8_t unknown038[0x10];
-    void* m_ListResponses;
+    TESResponse* m_ListResponses;
 };
 
 void ResponseListWrapper_CopyResponseList(void*, void*);
@@ -14606,9 +14610,10 @@ struct ScatterTable
     ScatterEntry* entries;
 };
 
+class BGSScene;
 struct TOPIC_INFO_SCENEDATA
 {
-    void* pScene;
+    BGSScene* pScene;
     void* second;
 };
 

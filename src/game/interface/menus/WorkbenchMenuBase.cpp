@@ -1076,9 +1076,10 @@ void* Interface3D_Renderer_GetByName(void* registry);
 void Interface3D_Renderer_Offscreen_SetPostEffect(void* target, uint32_t state);
 
 // An object that tracks a mode and reports it to a shared target.
+class TESObjectREFR;
 struct WorkbenchMenuBase {
     uint8_t unknown000[0x2f8];
-    void* spWorkbenchRef;
+    TESObjectREFR* spWorkbenchRef;
     uint8_t unknown300[0x30];
     int32_t eHighlightMode;
 
@@ -1106,10 +1107,11 @@ void WorkbenchMenuBase::WorkbenchMenuBase_SetHighlightMode(int32_t newMode)
 
 // @f4 0x140bec230
 namespace ns_WorkbenchMenuBase_UpdateOptimizedAutoBuildInv {
+class TESObjectREFR;
 struct WorkbenchMenuBase
 {
     uint8_t unk000[0xe0];
-    void* spSharedContainerRef;
+    TESObjectREFR* spSharedContainerRef;
     uint8_t unk0e8[0x250 - 0xe8];
     uint8_t unk250[0x2a8 - 0x250];
     uint8_t unk2a8[0x10];
@@ -2051,9 +2053,10 @@ struct Array {
     inline Tuple* end() { return size == 0 ? 0 : data + size; }
 };
 
+class ExtraDataList;
 struct WorkbenchMenuBase {
     char pad[0x300];
-    void* spRecipeExtraDataList;
+    ExtraDataList* spRecipeExtraDataList;
 };
 
 struct Ctx {

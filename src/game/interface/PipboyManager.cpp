@@ -525,6 +525,7 @@ namespace ns_PipboyManager_PlayPipboyLoadHolotapeAnim {
 struct PipboyManager;
 struct Object2;
 
+class BGSNote;
 struct PipboyManager
 {
     uint8_t pad0[0x180];
@@ -1596,11 +1597,13 @@ void match(Target0C1FB30* self) {
 namespace ns_PipboyManager_OnPipboyCloseAnimFailed {
 struct PipboyManager;
 
+class BGSNote;
+class BGSTerminal;
 struct PipboyManager
 {
     uint8_t pad0[0x180];
-    void* pHolotapeToLoad; // +0x180
-    void* pTerminalToLoad; // +0x188
+    BGSNote* pHolotapeToLoad; // +0x180
+    BGSTerminal* pTerminalToLoad; // +0x188
     unsigned char m190; // +0x190
     uint8_t pad191[0x7];
     unsigned char m198; // +0x198

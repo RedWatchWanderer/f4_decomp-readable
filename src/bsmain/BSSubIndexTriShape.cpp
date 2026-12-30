@@ -994,9 +994,10 @@ const NiRTTI* BSSubIndexTriShape::GetRTTI() const
 
 // @f4 0x141cd5890
 namespace ns_BSSubIndexTriShape_GetSegmentData {
+class BSGeometrySegmentData;
 struct BSSubIndexTriShape {
     char m_pad_0x0[0x170];
-    void* spSegmentData;
+    BSGeometrySegmentData* spSegmentData;
 };
 
 void* BSSubIndexTriShape_GetSegmentData(BSSubIndexTriShape* self) { return self->spSegmentData; }

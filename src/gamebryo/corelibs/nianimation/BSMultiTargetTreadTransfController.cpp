@@ -149,10 +149,11 @@ BSMultiTargetTreadTransfController* BSMultiTargetTreadTransfController_ctor(BSMu
 namespace ns_BSMultiTargetTreadTransfController_ctor_ushort {
 struct Object2;
 
+class BSBlendTreadTransfInterpolator;
 struct BSMultiTargetTreadTransfController {
     void* vtable;
     uint8_t unk08[0x48 - 0x08];
-    void* BlendInterpsA;
+    BSBlendTreadTransfInterpolator* BlendInterpsA;
     uint16_t usNumInterps;
     uint8_t unk52[0x58 - 0x52];
     void* pLinksA;
@@ -256,7 +257,7 @@ struct BSMultiTargetTreadTransfController
     uint64_t unk30;
     uint64_t m_pkTarget;
     uint64_t m_spNext;
-    void* BlendInterpsA;
+    BSBlendTreadTransfInterpolator* BlendInterpsA;
 };
 
 struct BSBlendTreadTransfInterpolator
@@ -631,6 +632,7 @@ uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_
 
 // @f4 0x141c1b080
 namespace ns_BSMultiTargetTreadTransfController_GetInterpolator {
+class BSBlendTreadTransfInterpolator;
 struct BSMultiTargetTreadTransfController
 {
     uint64_t unk00;
@@ -642,7 +644,7 @@ struct BSMultiTargetTreadTransfController
     uint64_t unk30;
     uint64_t m_pkTarget;
     uint64_t m_spNext;
-    void* BlendInterpsA;
+    BSBlendTreadTransfInterpolator* BlendInterpsA;
 };
 
 struct NiInterpolator
@@ -668,6 +670,7 @@ void BSMultiTargetTreadTransfController_SetInterpolator()
 namespace ns_BSMultiTargetTreadTransfController_GuaranteeTimeRange {
 // src: reasoned. One interpolator held inline by the controller (80 bytes); vtable slot 53 updates it with the time
 // and weight the controller was given.
+class NiInterpolator;
 class BSBlendTreadTransfInterpolator {
 public:
     virtual ~BSBlendTreadTransfInterpolator();
@@ -729,7 +732,7 @@ public:
     void* unk10;
     void* unk18;
     void* m_pkInterpArray;
-    void* m_pkSingleInterpolator;
+    NiInterpolator* m_pkSingleInterpolator;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -766,6 +769,7 @@ void UpdateInterpolators(BSMultiTargetTreadTransfController* controller, float t
 
 // @f4 0x141c1b130
 namespace ns_BSMultiTargetTreadTransfController_CreateBlendInterpolator {
+class BSBlendTreadTransfInterpolator;
 struct BSMultiTargetTreadTransfController
 {
     uint64_t unk00;
@@ -777,7 +781,7 @@ struct BSMultiTargetTreadTransfController
     uint64_t unk30;
     uint64_t m_pkTarget;
     uint64_t m_spNext;
-    void* BlendInterpsA;
+    BSBlendTreadTransfInterpolator* BlendInterpsA;
 };
 
 struct NiBlendInterpolator

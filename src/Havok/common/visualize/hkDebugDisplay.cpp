@@ -100,6 +100,7 @@ struct Object2;
 struct Object3;
 struct Object4;
 
+class hkCriticalSection;
 struct hkDebugDisplay
 {
     void* m0; // +0x0
@@ -107,7 +108,7 @@ struct hkDebugDisplay
     void* m_debugDisplayHandlers_m_data; // +0x10
     int m_debugDisplayHandlers_m_size; // +0x18
     int m_debugDisplayHandlers_m_capacityAndFlags; // +0x1c
-    void* m_arrayLock; // +0x20
+    hkCriticalSection* m_arrayLock; // +0x20
 };
 
 struct Object2
@@ -369,13 +370,14 @@ namespace ns_hkDebugDisplay_addGeometryInstance {
 struct hkDebugDisplay;
 struct Object2;
 
+class hkCriticalSection;
 struct hkDebugDisplay
 {
     uint8_t pad0[0x10];
     void* m_debugDisplayHandlers_m_data;
     int m_debugDisplayHandlers_m_size;
     uint8_t pad1c[0x4];
-    void* m_arrayLock;
+    hkCriticalSection* m_arrayLock;
     void addGeometryInstance(void* apArg2, void* apArg3, void* apArg4, int apArg5, void* apArg6);
 };
 

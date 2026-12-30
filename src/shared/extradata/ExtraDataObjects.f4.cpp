@@ -450,6 +450,7 @@ extern __declspec(thread) int etMemContextS;
 void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
 void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool zeroed);
 
+class TESPackage;
 struct RunOncePackage {
     void* pPackage;
     bool cday;

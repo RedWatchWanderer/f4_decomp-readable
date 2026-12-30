@@ -10,6 +10,7 @@
 namespace ns_hknpPrepare2ndRoundNarrowPhaseTask_ctor {
 struct hknpPrepare2ndRoundNarrowPhaseTask;
 
+class hknpNarrowPhaseTask;
 struct hknpPrepare2ndRoundNarrowPhaseTask
 {
     void* m0; // +0x0
@@ -18,7 +19,7 @@ struct hknpPrepare2ndRoundNarrowPhaseTask
     void* m_simulationContext; // +0x10
     void* m_newBodyPairsStream; // +0x18
     void* m_constraintStates; // +0x20
-    void* m_2ndRoundNarrowPhaseTask; // +0x28
+    hknpNarrowPhaseTask* m_2ndRoundNarrowPhaseTask; // +0x28
     uint8_t pad30[0xc];
     int m_commandRange_m_numElements; // +0x3c
     void* m_commandRange_m_next; // +0x40

@@ -98,8 +98,9 @@ void* AbstractHeap_GetName(UnkObject* self) {
 
 // @f4 0x141b1e230
 namespace ns_AbstractHeap_GetHeapStats {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
-    void* CriticalSection_DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
     long lockCount, recursionCount;
     void* CriticalSection_OwningThread;
     void* CriticalSection_LockSemaphore;

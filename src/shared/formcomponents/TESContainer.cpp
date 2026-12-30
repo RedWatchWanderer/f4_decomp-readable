@@ -137,10 +137,11 @@ namespace ns_ContainerObject_dtor {
 struct MemoryManager;
 struct OwnedRecord;
 
+class TESBoundObject;
 struct ContainerObject
 {
     void* owner;
-    void* pObj;
+    TESBoundObject* pObj;
     OwnedRecord* pItemExtra;
 };
 
@@ -1091,10 +1092,11 @@ void* ContainerItemExtra_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_ContainerObject_scalar_deleting_dtor {
 struct ContainerObject;
 
+class ContainerItemExtra;
 struct ContainerObject
 {
     uint8_t pad0[0x10];
-    void* pItemExtra; // +0x10
+    ContainerItemExtra* pItemExtra; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;

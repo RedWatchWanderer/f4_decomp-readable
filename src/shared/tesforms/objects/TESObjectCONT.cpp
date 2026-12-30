@@ -266,6 +266,7 @@ struct CONTAINER_OBJECT_FILE
     uint64_t value;
 };
 
+class ContainerItemExtra;
 struct ContainerObject
 {
     uint64_t unk00;
@@ -1504,9 +1505,10 @@ unsigned int ContainerFormFactory::ConcreteObjectFormFactory_TESObjectCONT_31_3_
 
 // @f4 0x14033abf0
 namespace ns_TESObjectCONT_GetOpenSound {
+class BGSSoundDescriptorForm;
 struct TESObjectCONT {
     char m_pad_0x0[0x150];
-    void* pOpenSound;
+    BGSSoundDescriptorForm* pOpenSound;
     void* GetOpenSound();
 };
 
@@ -1530,6 +1532,7 @@ uint32_t TESObjectCONT_QShowOwner_Object::TESObjectCONT_QShowOwner() const
 
 // @f4 0x14033ac10
 namespace ns_TESObjectCONT_SetCloseSound {
+class BGSSoundDescriptorForm;
 struct TESObjectCONT {
     char m_pad_0x0[0x158];
     void* pCloseSound;
@@ -1558,6 +1561,7 @@ void BGSTalkingActivator::TESObjectCONT_SetOpenSound(BGSVoiceType* voiceType)
 
 // @f4 0x14033ac30
 namespace ns_TESObjectCONT_SetTakeAllSound {
+class BGSSoundDescriptorForm;
 struct TESObjectCONT {
     char m_pad_0x0[0x160];
     void* pTakeAllSound;

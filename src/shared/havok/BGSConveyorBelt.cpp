@@ -1648,9 +1648,10 @@ void BSTDerivedCreator_BGSConveyorBelt_ConveyorBelt_InitActionI_Destroy(void*, I
 // @f4 0x140058bf0
 namespace ns_NiAVObject_GetCollisionObject {
 // An object holding a pointer member at offset 0x100.
+class NiCollisionObject;
 struct NiAVObject {
     uint8_t unk000[0x100];
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
 
     void* NiAVObject_GetCollisionObject();
 };
@@ -1874,8 +1875,9 @@ namespace ns_bhkAutoWorldMark_MarkWorld {
 void hknpBSWorld_markForRead(void* p);
 void hknpBSWorld_markForWrite(void* p);
 
+class hknpBSWorld;
 struct bhkAutoWorldMark {
-    void* pWorld;
+    hknpBSWorld* pWorld;
     uint32_t eMark;
     void MarkWorld();
 };
@@ -2838,9 +2840,10 @@ struct hknpThreadSafetyCheck {
 };
 
 // The owner.  src: reasoned name
+class hknpMaterialLibrary;
 struct hknpWorld {
     uint8_t m_pad000[0x5c8];
-    void* m_materialLibrary;   // +0x5c8
+    hknpMaterialLibrary* m_materialLibrary;   // +0x5c8
     uint8_t m_pad5d0[0xc0];
     hknpThreadSafetyCheck m_threadSafetyCheck;        // +0x690
     void* accessMaterialLibrary();

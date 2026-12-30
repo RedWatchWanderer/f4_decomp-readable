@@ -258,6 +258,7 @@ struct Vtbl {
     void (*func08)(void* self, void* a, void* b);
 };
 
+class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentPlayerControls {
     uint8_t unk00[0x20];
     uint8_t unk20[0x08];
@@ -281,9 +282,10 @@ namespace ns_MovementHandlerAgentPlayerControls_UnregisterWithController {
 extern "C" void* IMovementSetPlayerControls_TypeString;
 extern "C" void* IMovementQueryDesiredDeltas_TypeString;
 
+class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentPlayerControls {
     uint64_t unk00[11];
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 extern "C" void MovementHandlerAgentPlayerControls_UnregisterWithController(MovementHandlerAgentPlayerControls* self)
@@ -306,10 +308,11 @@ namespace ns_MovementHandlerAgentPlayerControls_Activate {
 extern float fLockToWalkTimeSC_uValue_str;
 extern float fLockCooldownFromRunTimeSC_uValue_str;
 
+class IMovementState;
 struct MovementHandlerAgentPlayerControls
 {
     uint8_t unk00[0x10];
-    void* pMovementState;
+    IMovementState* pMovementState;
     uint8_t unk18[0x84 - 0x18];
     float TimeUntilRun;
     float TimeSinceRun;

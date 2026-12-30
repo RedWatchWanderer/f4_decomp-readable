@@ -1817,13 +1817,14 @@ namespace ns_DialogueCameraState_ClearCurrentCamera {
 class ReleasedTarget;
 
 // src: reasoned name. An object with a target at +0x148 and the fields cleared with it.
+class BGSCameraPath;
 struct DialogueCameraState {
     char unk000[0x138];
     void* targetData;          // 138
     void* pCameraList;         // 140
     ReleasedTarget* pCamera;    // 148
     char unk150[0x78];
-    void* pCameraPath;        // 1C8
+    BGSCameraPath* pCameraPath;        // 1C8
     void ClearCurrentCamera(bool full);
 };
 

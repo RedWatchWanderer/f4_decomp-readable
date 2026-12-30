@@ -2950,10 +2950,12 @@ struct CombatPathingGoalPolicyInvestigateLocation
 };
 
 // CombatPathingSearchPolicyStandard  // src: PDB 1.10.155
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard
 {
-    void* pSearch;     // from CombatPathingSearchPolicy
-    void* pRequest;
+    CombatNavmeshSearch* pSearch;     // from CombatPathingSearchPolicy
+    CombatPathingRequest* pRequest;
     int64_t flags;     // bBackwardSearch, bLargeActor, bCanWalk, bCanSwim, bCanFloat
 };
 

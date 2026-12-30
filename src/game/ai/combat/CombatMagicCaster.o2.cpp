@@ -77,13 +77,14 @@ void CombatMagicCasterReanimate_NotifyStopCast(void*, Arg1* apArg1)
 // @f4 0x141059050
 namespace ns_CombatMagicCasterReanimate_SetupAimController {
 // src: reasoned layout. The combat target the caster reanimates (reference counted, DeleteThis is vtable slot 1).
+class CombatController;
 class CombatProjectileAimController {
 public:
     virtual ~CombatProjectileAimController();
     virtual void DeleteThis();
 
     volatile long refCount;  // 08
-    void* pCombatController;            // 10
+    CombatController* pCombatController;            // 10
     void* unk18;
     uint32_t AimLocation_z;
     uint32_t hTarget;          // 24
@@ -168,12 +169,15 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(ReanimateSaveBuffer* buffer, Reanimate
 void CombatObjectT_Save_CombatFormObject(ReanimateSaveBuffer* buffer, void* object);  // writes a combat object reference
 void CombatObjectT_Save_CombatObject(ReanimateSaveBuffer* buffer, void* object);  // writes a second combat object reference
 // src: RTTI (.?AVCombatMagicCasterReanimate@@, a CombatMagicCaster); fields from this function
+class CombatInventoryItemMagic;
+class MagicItem;
+class CombatProjectileAimController;
 struct CombatMagicCasterReanimate {
     void* vtable;
     void* unk08;
-    void* spMagicItem;                // 10
-    void* pMagic;
-    void* spAimController;                // 20
+    CombatInventoryItemMagic* spMagicItem;                // 10
+    MagicItem* pMagic;
+    CombatProjectileAimController* spAimController;                // 20
     ReanimateRefHandle hTarget;  // 28
 };
 
@@ -372,6 +376,7 @@ bool CombatController::CombatMagicCasterReanimate_IsTargetValid(void* a_context,
 namespace ns_CombatMagicCasterParalyze_GetCategory {
 extern float fCombatParalyzeTacticalDuration_uValue_str;
 
+class CombatInventoryItemMagic;
 struct CombatMagicCasterParalyze
 {
     uint8_t pad0[0x10];

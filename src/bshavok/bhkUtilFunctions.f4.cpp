@@ -436,14 +436,16 @@ public:
 void NiTransform_MakeIdentity(NiTransform* transform);
 
 // The scene object; its world transform sits at 0x70.  src: modding community (NiAVObject::world)
+class NiTimeController;
+class NiExtraDataContainer;
 class NiNode {
 public:
     void* unk00;
     void* unk08;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -460,8 +462,8 @@ public:
     void* unk00;
     void* unk08;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
     NiNode* m_pkParent;
 };
 

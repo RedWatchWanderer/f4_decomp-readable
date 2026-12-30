@@ -168,10 +168,11 @@ struct hkBlockStreamCommandWriter
     char sub[1];                // 0x10
 };
 
+class hkThreadLocalBlockStreamAllocator;
 struct hknpSimulationThreadContext
 {
     char pad00[0x270];
-    void* m_tempAllocator;             // 0x270
+    hkThreadLocalBlockStreamAllocator* m_tempAllocator;             // 0x270
     char pad278[0x28];
     char block2a0[8];           // 0x2a0
     uint32_t m_commandBlockStream_m_numTotalElements;          // 0x2a8
@@ -198,10 +199,12 @@ namespace ns_hknpSimulationThreadContext_dispatchCommands {
 extern "C" void hkBlockStreamBase_Writer_finalize(void* self);
 extern "C" void hknpCommandGrid_dispatchCommands(void* self, void* arg);
 
+class hkBlockStreamCommandWriter;
+class hknpCommandGrid;
 struct hknpSimulationThreadContext {
     uint8_t unk00[0x3a0];
-    void* m_commandWriter;
-    void* m_commandGrid;
+    hkBlockStreamCommandWriter* m_commandWriter;
+    hknpCommandGrid* m_commandGrid;
 };
 
 extern "C" void hknpSimulationThreadContext_dispatchCommands(hknpSimulationThreadContext* self, void* arg)
@@ -283,13 +286,14 @@ struct hkBlockStreamCommandWriter {
 };
 
 // Layout of the object this routine tears down.
+class hkThreadLocalBlockStreamAllocator;
 struct hknpSimulationThreadContext {
     char unk00[0x30];
     hknpModifierManager* m_modifierManager;
     char unk38[0x238];
-    void* m_tempAllocator;
-    void* m_heapAllocator;
-    void* m_jacobianAllocator;
+    hkThreadLocalBlockStreamAllocator* m_tempAllocator;
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator;
+    hkThreadLocalBlockStreamAllocator* m_jacobianAllocator;
     char listHead[0x18];
     char subobject[0x100];
     hkBlockStreamCommandWriter* m_commandWriter;

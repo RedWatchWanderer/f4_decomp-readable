@@ -38,6 +38,7 @@ void BSSaveDataSystemUtility_Initialize(__int64 self)
 
 // @f4 0x14292c1a0
 namespace ns_BSSaveDataSystemUtility_Destroy {
+class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility
 {
     void BSSaveDataSystemUtility_Destroy();
@@ -45,7 +46,7 @@ struct BSSaveDataSystemUtility
     uint8_t unk00[0x8];
     void* pSaveDataEventCallback; // 0x08
     uint8_t unk10[0x10];
-    void* pSaveDataFile; // 0x20
+    BSSaveDataSystemUtilityFile* pSaveDataFile; // 0x20
 };
 
 // Clears both pointers.
@@ -390,6 +391,7 @@ void* ScalarDeletingDestructor(BSSaveDataSystemUtility* object, unsigned int fla
 
 // @f4 0x14292c330
 namespace ns_BSSaveDataSystemUtility_AutoLoadData {
+class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
     uint64_t unk00;
     uint64_t pSaveDataEventCallback;
@@ -405,6 +407,7 @@ void BSSaveDataSystemUtility_AutoLoadData(BSSaveDataSystemUtility* self, void* v
 
 // @f4 0x14292c340
 namespace ns_BSSaveDataSystemUtility_AutoSaveData {
+class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
     uint64_t unk00;
     uint64_t pSaveDataEventCallback;
@@ -496,6 +499,7 @@ int BSSaveDataSystemUtility_GetSaveDataEntries(const BSSaveDataSystemUtility*)
 
 // @f4 0x14292c3f0
 namespace ns_BSSaveDataSystemUtility_LoadData {
+class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
     uint64_t unk00;
     uint64_t pSaveDataEventCallback;
@@ -511,6 +515,7 @@ void BSSaveDataSystemUtility_LoadData(BSSaveDataSystemUtility* self, void* value
 
 // @f4 0x14292c400
 namespace ns_BSSaveDataSystemUtility_LoadUserData {
+class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
     uint64_t unk00;
     uint64_t pSaveDataEventCallback;
@@ -526,6 +531,7 @@ void BSSaveDataSystemUtility_LoadUserData(BSSaveDataSystemUtility* self, void* v
 
 // @f4 0x14292c410
 namespace ns_BSSaveDataSystemUtility_QuickLoadData {
+class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
     uint64_t unk00;
     uint64_t pSaveDataEventCallback;
@@ -541,6 +547,7 @@ void BSSaveDataSystemUtility_QuickLoadData(BSSaveDataSystemUtility* self, void* 
 
 // @f4 0x14292c420
 namespace ns_BSSaveDataSystemUtility_QuickSaveData {
+class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
     uint64_t unk00;
     uint64_t pSaveDataEventCallback;
@@ -556,6 +563,7 @@ void BSSaveDataSystemUtility_QuickSaveData(BSSaveDataSystemUtility* self, void* 
 
 // @f4 0x14292c430
 namespace ns_BSSaveDataSystemUtility_SaveData {
+class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
     uint64_t unk00;
     uint64_t pSaveDataEventCallback;
@@ -571,6 +579,7 @@ void BSSaveDataSystemUtility_SaveData(BSSaveDataSystemUtility* self, void* value
 
 // @f4 0x14292c440
 namespace ns_BSSaveDataSystemUtility_SaveUserData {
+class BSSaveDataSystemUtilityFile;
 struct BSSaveDataSystemUtility {
     uint64_t unk00;
     uint64_t pSaveDataEventCallback;

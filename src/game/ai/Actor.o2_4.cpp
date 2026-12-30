@@ -321,9 +321,10 @@ void bhkCharacterController::GetCurrentState()
 
 // @f4 0x140deb060
 namespace ns_Actor_GetEditorLocation {
+class BGSLocation;
 struct Actor {
     char m_pad_0x0[0x2f8];
-    void* pEditorLocation;
+    BGSLocation* pEditorLocation;
 };
 
 void* Actor_GetEditorLocation(Actor* self) { return self->pEditorLocation; }
@@ -381,9 +382,10 @@ float Actor::GetEquippedWeight()
 
 // @f4 0x140deb100
 namespace ns_Actor_GetExclusiveBranch {
+class BGSDialogueBranch;
 struct Actor {
     char m_pad_0x0[0x370];
-    void* pExclusiveBranch;
+    BGSDialogueBranch* pExclusiveBranch;
 };
 
 void* Actor_GetExclusiveBranch(Actor* self) { return self->pExclusiveBranch; }
@@ -1002,9 +1004,10 @@ unsigned Actor::GetSoundCallbackSuccess() { return (m_uFlags >> 28) & 1; }
 
 // @f4 0x140deb7c0
 namespace ns_Actor_GetSpeakingAnimArchType {
+class BGSKeyword;
 struct Actor {
     char m_pad_0x0[0x310];
-    void* pSpeakingAnimArchType;
+    BGSKeyword* pSpeakingAnimArchType;
 };
 
 void* Actor_GetSpeakingAnimArchType(Actor* self) { return self->pSpeakingAnimArchType; }
@@ -1434,9 +1437,10 @@ uint8_t TESFaction_GetTrackCrime(const void* object)
 
 // @f4 0x140deb840
 namespace ns_TrespassPackage_GetTrespassOwner {
+class TESForm;
 struct TrespassPackage {
     uint8_t pad0[0xd0];
-    void* pOwner;
+    TESForm* pOwner;
     void* GetTrespassOwner();
 };
 
@@ -1620,6 +1624,7 @@ void __stdcall DoNothingUnhandledPolicy_BSFixedString_HandleUnhandled() {}
 namespace ns_AIProcess_HasCachedValues {
 // AIProcess_HasCachedValues: whether the pointer at +0x58 is set.
 // src: reasoned (name unknown)
+class CachedValues;
 struct AIProcess {
     uint64_t pMiddleLow;  // 00
     uint64_t pMiddleHigh;  // 08
@@ -1632,7 +1637,7 @@ struct AIProcess {
     uint64_t unk40;  // 40
     uint64_t unk48;  // 48
     uint64_t unk50;  // 50
-    void*    pCachedValues;  // 58
+    CachedValues*    pCachedValues;  // 58
 
     bool AIProcess_HasCachedValues();
 };
@@ -5513,11 +5518,14 @@ float GetClothingValueVisitor::QTotal() {
 
 // @f4 0x140df0410
 namespace ns_AIProcess_QTrackedDamage {
+class MiddleLowProcessData;
+class ActorPackageData;
+class TESObjectREFR;
 struct AIProcess {
-    void* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
-    void* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
+    MiddleLowProcessData* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
+    ActorPackageData* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
     void* f50; void* f58; void* f60; void* f68; void* f70;
-    void* GenericLocationsList_m_item; void* f80; void* f88; void* f90; void* f98;
+    TESObjectREFR* GenericLocationsList_m_item; void* f80; void* f88; void* f90; void* f98;
     float fTrackedDamage;
     float QTrackedDamage();
 };
@@ -8349,6 +8357,7 @@ void PlayerCharacter_SetCommandTimer(void* self, float v)
 
 // @f4 0x140df31c0
 namespace ns_Crime_SetCrimeFaction {
+class TESFaction;
 struct Crime {
     uint64_t unk00;
     uint64_t unk08;
@@ -8569,6 +8578,8 @@ void ExtraDismemberedLimbs::SetEaten(unsigned char value)
 
 // @f4 0x140df3300
 namespace ns_BSSimpleScaleController_SetEndScale {
+class NiObjectNET;
+class NiTimeController;
 struct BSSimpleScaleController {
   void *unk00;
   void *unk08;
@@ -8577,8 +8588,8 @@ struct BSSimpleScaleController {
   void *unk20;
   void *unk28;
   void *unk30;
-  void *m_pkTarget;
-  void *m_spNext;
+  NiObjectNET* m_pkTarget;
+  NiTimeController* m_spNext;
   uint32_t fStartScale;
   float fEndScale;
     void SetEndScale(float value);
@@ -8636,6 +8647,7 @@ void SetDwordBitAt440Mask4000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3360
 namespace ns_Actor_SetExclusiveBranch {
+class BGSDialogueBranch;
 struct Actor {
     char m_pad_0x0[0x370];
     void* pExclusiveBranch;
@@ -8809,6 +8821,7 @@ void SetDwordBitAt440Mask80(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3490
 namespace ns_EquippedWeaponData_SetFireNode {
+class NiAVObject;
 struct EquippedWeaponData {
     uint64_t unk00;
     uint64_t unk08;
@@ -9369,6 +9382,7 @@ void SetDwordBitAt2D0Mask200000(uint32_t* fields, bool enabled) {
 
 // @f4 0x140df3fb0
 namespace ns_bhkCharacterControllerCinfo_SetWorld {
+class bhkWorld;
 struct bhkCharacterControllerCinfo {
     uint64_t unk00;
     uint64_t pObject;

@@ -349,6 +349,7 @@ void BSTempEffectDebris::InitHavok(TESObjectREFR* apSourceRef)
 
 // @f4 0x14072f9e0
 namespace ns_BSTempEffectDebris_Get3D {
+class NiAVObject;
 struct BSTempEffectDebris {
     uint64_t unk00;
     uint64_t unk08;
@@ -356,7 +357,7 @@ struct BSTempEffectDebris {
     uint64_t pCell;
     uint64_t unk20;
     uint64_t unk28;
-    void* sp3D;
+    NiAVObject* sp3D;
 };
 
 void* BSTempEffectDebris_Get3D(BSTempEffectDebris* self) {

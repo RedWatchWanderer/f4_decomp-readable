@@ -331,7 +331,7 @@ struct hkbContext
 struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m_behaviorGraph;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 struct hkbBehaviorGraph

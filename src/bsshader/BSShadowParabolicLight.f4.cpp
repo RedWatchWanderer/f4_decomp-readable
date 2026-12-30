@@ -251,6 +251,7 @@ public:
 class NiVisibleArray;
 
 class BSPortalGraphEntry;
+class BSCompoundFrustum;
 class BSCullingProcess {
 public:
     void SetAccumulator(NiAccumulator* accumulator);

@@ -12025,9 +12025,10 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
+class BSExtraData;
 struct ExtraFriendHits {
     void* vtable;
-    void* pNext;
+    BSExtraData* pNext;
     void* field_10;
     BSTArrayHeapAllocator array;
     BSTArrayBase arrayBase;
@@ -12643,9 +12644,10 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
+class BSExtraData;
 struct ExtraLocationRefType {
     void* vtable;
-    void* pNext;
+    BSExtraData* pNext;
     void* field_10;
     BSTArrayHeapAllocator array;
     BSTArrayBase arrayBase;
@@ -12870,11 +12872,12 @@ ExtraMultiBound* ExtraMultiBound_scalar_deleting_dtor(ExtraMultiBound* apThis, u
 namespace ns_ExtraMultiBoundData_scalar_deleting_dtor {
 struct ExtraMultiBoundData;
 
+class MultiBoundMarkerData;
 struct ExtraMultiBoundData
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* pBound; // +0x18
+    MultiBoundMarkerData* pBound; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -13229,9 +13232,10 @@ void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
 // Stand-in for ExtraPromotedRef: BSExtraData, then a BSTArray of promoting references.
+class BSExtraData;
 struct ExtraPromotedRef {
     const void* const* vftable;       // 00
-    void* pNext;                       // 08
+    BSExtraData* pNext;                       // 08
     char pad10[8];
     BSTArrayHeapAllocator allocator;  // 18
     BSTArrayBase base;                // 28
@@ -13445,9 +13449,10 @@ void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
+class BSExtraData;
 struct ExtraReservedMarkers {
     void* vtable;
-    void* pNext;
+    BSExtraData* pNext;
     void* field_10;
     BSTArrayHeapAllocator array;
     BSTArrayBase arrayBase;
@@ -14299,9 +14304,10 @@ uint32_t BSTTupleUintUintArray::BSTArray_ExtraPowerLinks_Element_BSTArrayHeapAll
 // @f4 0x1400d80d0
 namespace ns_BSTArray_FACTION_RANK_BSTArrayHeapAllocator_Add {
 // One element of the array: two words.  src: reasoned name
+class TESFaction;
 struct FACTION_RANK
 {
-    void* pFaction;
+    TESFaction* pFaction;
     void* second;
 };
 

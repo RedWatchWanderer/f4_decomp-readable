@@ -143,6 +143,7 @@ public:
     volatile long count;        // 0x08
 };
 
+class NiNode;
 class NiAVObject
 {
 public:
@@ -150,7 +151,7 @@ public:
     virtual void DeleteThis();
     volatile long count;        // 0x08
     unsigned char pad0c[0x28 - 0x0c];
-    void* extra;                // 0x28
+    NiNode* extra;                // 0x28
     virtual void GetRTTI();
     virtual void slot3();
     virtual void* GetTarget();

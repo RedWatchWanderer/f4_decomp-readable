@@ -13969,9 +13969,10 @@ uint8_t ActorPackage_GetAlwaysSneak(const void* object)
 
 // @f4 0x140dea930
 namespace ns_DialogueResponse_GetAnimArchTypeKeyword {
+class BGSKeyword;
 struct DialogueResponse {
     uint64_t cText;
-    void* pAnimFaceArchType;
+    BGSKeyword* pAnimFaceArchType;
     void* GetAnimArchTypeKeyword();
 };
 

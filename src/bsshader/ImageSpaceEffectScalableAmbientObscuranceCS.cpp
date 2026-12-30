@@ -217,9 +217,10 @@ static inline ShaderPass* NewShaderPass() {
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
+class NiTexture;
 struct ImageSpaceTexture {
     bool active;
-    void* texture;
+    NiTexture* texture;
     int colorTarget, depthTarget, cubeTarget;
     unsigned filter, addressMode;
     bool external;

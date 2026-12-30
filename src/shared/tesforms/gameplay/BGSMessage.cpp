@@ -494,6 +494,7 @@ extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
+class MESSAGEBOX_BUTTON;
 struct BGSMessage {
     uint8_t unk00[0x58];
     void* ButtonList_m_item;
@@ -1404,6 +1405,7 @@ size_t BSStringT<char, -1, DynamicMemoryManagementPol>::QByteLengthWithNull() co
 
 // @f4 0x1404b6630
 namespace ns_BGSMessage_QOwnerQuest {
+class TESQuest;
 struct BGSMessage {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1415,7 +1417,7 @@ struct BGSMessage {
     uint64_t unk38;
     uint64_t unk40;
     uint64_t pIcon;
-    void* pOwnerQuest;
+    TESQuest* pOwnerQuest;
     void* QOwnerQuest();
 };
 

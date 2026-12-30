@@ -504,12 +504,13 @@ struct Stack
 
 };
 
+class TESAmmo;
 struct TESObjectWEAP
 {
     char pad00[0x1a];
     uint8_t cFormType;           // 0x1a
     char pad1b[0x200 - 0x1b];
-    void* WeaponData_pAmmo;
+    TESAmmo* WeaponData_pAmmo;
     char pad208[0x2cf - 0x208];
     uint8_t WeaponData_eType;
 };
@@ -519,10 +520,11 @@ struct BGSInventoryItem
     TESObjectWEAP* pObject;
 };
 
+class BGSExplosion;
 struct BGSProjectile
 {
     char pad00[0xe8];
-    void* Data_pExplosionType;
+    BGSExplosion* Data_pExplosionType;
 };
 
 Stack* BGSInventoryItem_GetStackAt(BGSInventoryItem* handle, uint32_t arg);
@@ -2242,8 +2244,9 @@ struct Lambda {
 	const ItemFunctor& functor;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-	void* pObject;
+	TESBoundObject* pObject;
 	Stack* spStackData;
 };
 

@@ -280,10 +280,11 @@ void PipboyInventoryMenu_ClearStoredSelections()
 namespace ns_PipboyInventoryMenu_HandleInventoryUpdate {
 // The engine's global object; the member at +0x300 is the one this code drives.
 // src: reasoned name
+class AIProcess;
 struct Actor
 {
     uint8_t m_unknown000[0x300];
-    void* pCurrentProcess;     // +0x300
+    AIProcess* pCurrentProcess;     // +0x300
 };
 
 extern "C" Actor* pPlayer_2;

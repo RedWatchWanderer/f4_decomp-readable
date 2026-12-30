@@ -35,9 +35,10 @@ TESRegionDataWeather* TESRegionDataWeather_ctor(TESRegionDataWeather* apThis)
 
 // @f4 0x140290930
 namespace ns_TESRegionDataWeather_ctor_2 {
+class WeatherEntry;
 struct TESWeatherList
 {
-    void* m_item;
+    WeatherEntry* m_item;
     uint32_t count;
     uint32_t capacity;
 };
@@ -260,9 +261,10 @@ void TESRegionData_dtor(TESRegionDataWeather* regionData);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
+class WeatherEntry;
 struct TESWeatherList
 {
-    void* m_item;
+    WeatherEntry* m_item;
 };
 
 class TESRegionDataWeather

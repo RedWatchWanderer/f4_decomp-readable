@@ -16,6 +16,7 @@
 namespace ns_PathFollowerStateKeepLastDirection_ctor {
 struct PathFollowerStateKeepLastDirection;
 
+class ICheckEndReachedFunctor;
 struct PathFollowerStateKeepLastDirection
 {
     void* m0; // +0x0
@@ -26,7 +27,7 @@ struct PathFollowerStateKeepLastDirection
     uint8_t pad1c[0x4];
     int fLastSpeed; // +0x20
     uint8_t pad24[0x4];
-    void* pCheckEndReachedFunctor; // +0x28
+    ICheckEndReachedFunctor* pCheckEndReachedFunctor; // +0x28
 };
 
 extern float NiPoint3_ZERO;

@@ -2,10 +2,11 @@
 
 struct HINSTANCE;
 
+class HWND__;
 struct _SHELLEXECUTEINFOW {
     unsigned long cbSize;
     unsigned long fMask;
-    void* hwnd;
+    HWND__* hwnd;
     const wchar_t* lpVerb;
     const wchar_t* lpFile;          // 0x18
     const wchar_t* lpParameters;    // 0x20

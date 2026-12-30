@@ -985,10 +985,11 @@ struct PackedReference
     }
 };
 
+class TESFileArray;
 struct Actor
 {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* baseObject;
     void* state;
     PackedReference reference;

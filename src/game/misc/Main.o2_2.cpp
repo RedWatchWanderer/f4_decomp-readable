@@ -2082,6 +2082,7 @@ extern StaticAvoidNodeManager* BSTSingletonSDMBase_pinstanceS_StaticAvoidNodeMan
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;   // ProcessLists singleton
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;   // TESDataHandler singleton
 
+class NiCamera;
 struct BSFaceGenManager
 {
     char pad_0000[0x34a8];
@@ -9416,10 +9417,11 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objectInterface, vo
 void BSScaleformExternalTexture_dtor(void* value) throw();
 
 // src: community, Scaleform GFx::Value; the managed bit lives in bit 6 of the type.
+class NiTexture;
 struct BSScaleformExternalTexture
 {
     ~BSScaleformExternalTexture() throw() { BSScaleformExternalTexture_dtor(this); }
-    void* objectInterface;
+    NiTexture* objectInterface;
     uint32_t type;
     uint32_t pad0c;
     void* value;

@@ -91,10 +91,11 @@ __m128* hkVector4UtilInternal_surfaceArea(__m128* out, const __m128* points)
 
 // @f4 0x14165dd70
 namespace ns_hknpExternMeshShape_swapRebuildBuffers {
+class hknpExternMeshShapeData;
 struct hknpExternMeshShape
 {
     uint8_t unk00[0x68];
-    void* m_boundingVolumeData;
+    hknpExternMeshShapeData* m_boundingVolumeData;
     void swapRebuildBuffers();
 };
 
@@ -943,18 +944,22 @@ struct hknpTriangleShape
 };
 
 // The query being run (0x38 bytes).
+class hknpCollisionFilter;
+class hknpBody;
 struct hknpClosestPointsQuery
 {
-    void* unk00;                // 0x00
+    hknpCollisionFilter* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
     void* unk18;                // 0x18
     void* shape;                // 0x20
     void* unk28;                // 0x28
-    void* unk30;                // 0x30
+    hknpBody* unk30;                // 0x30
 };
 
 // The per-shape context of the query (0x60 bytes).
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -965,12 +970,12 @@ struct hknpShapeQueryInfo
         unk30 = other.unk30;
     }
 
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    hknpBody* unk00;                // 0x00
+    hknpShape* unk08;                // 0x08
+    hknpShape* unk10;                // 0x10
     hknpShapeKeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
+    hkTransformf* unk20;                // 0x20
+    hknpShapeKeyMask* unk28;                // 0x28
     int unk30;                  // 0x30
     int unk34;                  // 0x34
     int unk38;                  // 0x38
@@ -996,9 +1001,10 @@ struct hknpShapeTagCodec
                          unsigned int key, hknpTriangleShape* child, void** queryData);
 };
 
+class hknpCollisionQueryDispatcherBase;
 struct hknpCollisionQueryContext
 {
-    void* dispatcher;                       // 0x00
+    hknpCollisionQueryDispatcherBase* dispatcher;                       // 0x00
     hknpShapeTagCodec* listener;      // 0x08
     hknpTriangleShape* childShape;       // 0x10
 };
@@ -6725,10 +6731,12 @@ struct ResultArray
 };
 
 // Object at query+0x20.
+class hknpBody;
+class hknpShape;
 struct hknpShapeQueryInfo
 {
-    void* m_body;                 // 0x00
-    void* m_rootShape;                // 0x08
+    hknpBody* m_body;                 // 0x00
+    hknpShape* m_rootShape;                // 0x08
     unsigned char reserved[0x18 - 0x10];
     unsigned int m_shapeKeyPath_m_key;           // 0x18
     int m_shapeKeyPath_m_size;               // 0x1c
@@ -7369,10 +7377,12 @@ struct ResultArray
 };
 
 // Object at query+0x20.
+class hknpBody;
+class hknpShape;
 struct hknpShapeQueryInfo
 {
-    void* m_body;                 // 0x00
-    void* m_rootShape;                // 0x08
+    hknpBody* m_body;                 // 0x00
+    hknpShape* m_rootShape;                // 0x08
     unsigned char reserved[0x18 - 0x10];
     unsigned int m_shapeKeyPath_m_key;           // 0x18
     int m_shapeKeyPath_m_size;               // 0x1c
@@ -17025,6 +17035,7 @@ namespace ns_hknpExternMeshShapeBuildContext_ctor {
 struct hknpExternMeshShapeBuildContext;
 struct Object2;
 
+class hkVector4f;
 struct hknpExternMeshShapeBuildContext
 {
     void* m0; // +0x0
@@ -17033,7 +17044,7 @@ struct hknpExternMeshShapeBuildContext
     int m_singlePassThreshold; // +0x18
     unsigned char m_refitOnly; // +0x1c
     uint8_t pad1d[0x3];
-    void* m_points_m_data; // +0x20
+    hkVector4f* m_points_m_data; // +0x20
     int m_points_m_size; // +0x28
     unsigned int m_points_m_capacityAndFlags; // +0x2c
     unsigned char m30; // +0x30
@@ -23621,6 +23632,7 @@ struct hknpQueryFilterData
     }
 };
 
+class hknpShape;
 struct hknpShapeQueryInfo
 {
     uint64_t unk00;

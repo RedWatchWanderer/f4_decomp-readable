@@ -47,9 +47,10 @@ struct TESGlobal
     float value;                // 0x30
 };
 
+class TESWeather;
 struct WeatherEntry
 {
-    void* pWeather;                // 0x00
+    TESWeather* pWeather;                // 0x00
     uint32_t uiChance;            // 0x08
     uint32_t pad0c;
     TESGlobal* pChanceVar; // 0x10
@@ -173,12 +174,13 @@ struct TESGlobal {
     float value;
 };
 
+class TESWeather;
 struct WeatherEntry {
     __forceinline uint32_t GetValue() const {
         return owner ? static_cast<uint32_t>(owner->value) : value;
     }
 
-    void* pWeather;
+    TESWeather* pWeather;
     uint32_t value;
     uint32_t pad0c;
     TESGlobal* owner;

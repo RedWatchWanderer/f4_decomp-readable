@@ -687,9 +687,10 @@ struct ChunkQueue {
     ~ChunkQueue() throw();
 };
 
+class AIProcess;
 struct Actor {
     char pad[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct Pending {
@@ -3459,6 +3460,7 @@ struct SearchFunctor
 
 void BSAnimationGraphManager_ForEachAnimationGraph_BSTSmallArray(void* a_root, SearchFunctor& a_functor);
 
+class AIProcess;
 class Actor
 {
 public:
@@ -3612,7 +3614,7 @@ public:
 	bool BGSAnimationSystemUtils_RequestAnimationSubGraph_SubGraphData(void* a_root, SearchList* a_list, const uint32_t* a_handle, void* a_extra);
 
 	uint8_t unk008[0x2F8];
-	void*   pCurrentProcess;  // 300
+	AIProcess*   pCurrentProcess;  // 300
 };
 
 bool Actor::BGSAnimationSystemUtils_RequestAnimationSubGraph_SubGraphData(void* a_root, SearchList* a_list, const uint32_t* a_handle, void* a_extra)

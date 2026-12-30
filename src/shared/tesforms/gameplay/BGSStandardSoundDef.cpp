@@ -64,6 +64,7 @@ bool BGSStandardSoundDef_lambda_4b841932_operator_call(void* unused, Record** re
 namespace ns_BGSStandardSoundDef_dtor {
 struct BGSStandardSoundDef;
 
+class TESCondition;
 struct BGSStandardSoundDef
 {
     void* m0; // +0x0
@@ -74,7 +75,7 @@ struct BGSStandardSoundDef
     uint8_t pad2c[0x4];
     void* m30; // +0x30
     uint8_t pad38[0x8];
-    void* pConditions; // +0x40
+    TESCondition* pConditions; // +0x40
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -973,9 +974,10 @@ uint32_t BGSStandardSoundDef::QBigRumbleSend()
 
 // @f4 0x1404c2c70
 namespace ns_BGSSoundDescriptor_QCategory {
+class BGSSoundCategory;
 struct BGSSoundDescriptor {
     uint64_t unk00;
-    void* pCategory;
+    BGSSoundCategory* pCategory;
     void* QCategory();
 };
 
@@ -1002,6 +1004,7 @@ uint32_t BGSStandardSoundDef::QFlags() const
 
 // @f4 0x1404c2c90
 namespace ns_BGSStandardSoundDef_QOutputModel {
+class BGSSoundOutput;
 struct BGSStandardSoundDef {
     uint64_t unk00;
     uint64_t pCategory;
@@ -1012,7 +1015,7 @@ struct BGSStandardSoundDef {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t pConditions;
-    void* pOutputModel;
+    BGSSoundOutput* pOutputModel;
     void* QOutputModel();
 };
 

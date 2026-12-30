@@ -876,6 +876,7 @@ extern void CombatBehaviorEventSink_ctor_CombatBehaviorCheckUnreachableTarget_Co
 extern void CombatBehaviorEventSink_ctor_CombatAreaChangedEvent(void* p);
 extern char BSTScatterTableKernel_deadbeef_AITimeStamp;
 
+class CombatPath;
 struct CombatBehaviorCheckUnreachableTarget {
     int unk00;
     int unk04;
@@ -889,7 +890,7 @@ struct CombatBehaviorCheckUnreachableTarget {
     int unk28;
     int unk2c;
     void* UnreachableTargetMap_pTable;
-    void* spPath;
+    CombatPath* spPath;
     float WaitTimer_fStartTime;
     float WaitTimer_fTargetTime;
     int hCurrentTarget;
@@ -2443,13 +2444,15 @@ NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSou
 void BGSLoadGameBuffer_LoadDataEndian(LoadSource* a_source, void* a_buffer, unsigned int a_size, unsigned int a_elementSize);
 
 // Assigns the object pointer at +0x28 from the source, then reads the point at +0x30.
+class CombatNavmeshSearch;
+class BSNavmesh;
 class CombatPathingGoalPolicyReturnToCombatArea
 {
 public:
 	void CombatPathingGoalPolicyReturnToCombatArea_LoadGame(LoadSource* a_source);
 
-	void*                  pSearch;     // 00
-	void*                  Goal_pNavMesh;     // 08
+	CombatNavmeshSearch*                  pSearch;     // 00
+	BSNavmesh*                  Goal_pNavMesh;     // 08
 	void*                  unk10;     // 10
 	void*                  unk18;     // 18
 	void*                  unk20;     // 20
@@ -3650,9 +3653,10 @@ struct CountedRef
 };
 
 // A target and a position, with a flag.
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyFindValidLocation
 {
-    void* pSearch;    // 0x00
+    CombatNavmeshSearch* pSearch;    // 0x00
     float GoalLocation_x;         // 0x08
     float GoalLocation_y;         // 0x0c
     float GoalLocation_z;         // 0x10
@@ -7984,6 +7988,7 @@ struct Cls {
     uint64_t unk58;
 };
 
+class CombatArea;
 struct CombatPathingGoalPolicyReturnToCombatArea {
     uint64_t pSearch;
     uint64_t Goal_pNavMesh;
@@ -7993,7 +7998,7 @@ struct CombatPathingGoalPolicyReturnToCombatArea {
     uint32_t Goal_Location_y;
     uint32_t Goal_Location_z;
     uint8_t unk24[4];
-    void* spCombatArea;
+    CombatArea* spCombatArea;
     uint32_t GoalLocation_x;
     uint32_t GoalLocation_y;
     uint32_t GoalLocation_z;
@@ -9392,18 +9397,20 @@ struct NiPoint3
 };
 
 // CombatPathingGoalPolicyFindValidLocation  // src: PDB 1.10.155
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyFindValidLocation
 {
-    void* pSearch;                      // +0x00
+    CombatNavmeshSearch* pSearch;                      // +0x00
     NiPoint3 GoalLocation;        // +0x08
     unsigned char ucTraversalFlags;     // +0x14
 };
 
 // CombatPathingSearchPolicyStandard  // src: PDB 1.10.155
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard
 {
-    void* pSearch;                      // +0x00
-    void* pRequest;                     // +0x08
+    CombatNavmeshSearch* pSearch;                      // +0x00
+    CombatPathingRequest* pRequest;                     // +0x08
     bool bBackwardSearch;               // +0x10
     bool bLargeActor;                   // +0x11
     bool bCanWalk;                      // +0x12

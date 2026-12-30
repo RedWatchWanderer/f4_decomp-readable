@@ -1328,10 +1328,11 @@ Descriptor* BSImagespaceShaderWaterWadingHeightmap_GetImagespaceFXMacros(Describ
 
 // @f4 0x142803c60
 namespace ns_ImageSpaceManager_GetLUTData {
+class ImageSpaceLUTData;
 struct ImageSpaceManager {
     char pad00[0x130];
     char inlineData[0x70];  // 130
-    void* pOverrideLUTData;             // 1A0
+    ImageSpaceLUTData* pOverrideLUTData;             // 1A0
     void* GetLUTData();
 };
 

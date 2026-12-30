@@ -1749,10 +1749,11 @@ public:
 };
 
 // The base object of an equipped item; only the form type byte is read here.
+class TESFileArray;
 struct TESForm
 {
     void* pVtable;                  // +0x00
-    void* SourceFiles;             // +0x08
+    TESFileArray* SourceFiles;             // +0x08
     uint32_t iFormFlags;           // +0x10
     uint32_t iFormID;              // +0x14
     uint16_t sInGameFormFlags;         // +0x18
@@ -2209,10 +2210,13 @@ struct ReferenceCounter {
 template<class T> static T& Field(void* object, size_t offset) {
     return *reinterpret_cast<T*>(static_cast<char*>(object)+offset);
 }
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 struct AIProcess {
-    void* pMiddleLow;
-    void* pMiddleHigh;
-    void* pHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
     void* CurrentPackage_PackageLock;
     TESPackage* CurrentPackage_pPackage;
     char timing[0x10];

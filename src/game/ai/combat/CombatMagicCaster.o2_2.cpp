@@ -2863,6 +2863,7 @@ struct CombatMagicCasterWard;
 struct CombatInventoryItemMagic;
 struct Object3;
 
+class MagicItem;
 struct CombatMagicCasterWard
 {
     void* m0; // +0x0

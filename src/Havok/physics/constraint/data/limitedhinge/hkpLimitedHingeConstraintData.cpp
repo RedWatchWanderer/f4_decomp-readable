@@ -193,6 +193,7 @@ void hkpLimitedHingeConstraintData::setInWorldSpace(const hkTransformf& bodyATra
 namespace ns_hkpLimitedHingeConstraintData_setMotor {
 struct hkpLimitedHingeConstraintData;
 
+class hkpConstraintMotor;
 struct hkpLimitedHingeConstraintData
 {
     uint8_t pad0[0xd0];

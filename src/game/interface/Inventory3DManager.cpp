@@ -123,9 +123,10 @@ struct TESForm;
 struct Object3;
 struct NiAVObject;
 
+class TESBoundObject;
 struct BaseLoadedInventoryModel
 {
-    void* spItemBase; // +0x0
+    TESForm* spItemBase; // +0x0
     void* pModelObj; // +0x8
     void* spModel; // +0x10
     void* PanMinima; // +0x18
@@ -1851,9 +1852,10 @@ public:
 };
 
 // src: RTTI (.?AVInventory3DManager@@); fields from this function
+class TESObjectREFR;
 struct Inventory3DManager {
     uint8_t unk00[0xb0];
-    void* pTempRef;     // B0 (the shown item)
+    TESObjectREFR* pTempRef;     // B0 (the shown item)
     uint8_t unkB8[0x30];
     bool DisableInputUserCount;      // E8
 };
@@ -2301,9 +2303,10 @@ extern "C" void* Interface3D_Renderer_GetByName(void* self);
 extern "C" void Interface3D_Renderer_Offscreen_Clear3D(void* self);
 extern "C" void Interface3D_Renderer_Offscreen_ClearLights(void* self);
 
+class TESObjectREFR;
 struct Inventory3DManager {
     uint8_t unk00[0xb0];
-    void* pTempRef;
+    TESObjectREFR* pTempRef;
     uint8_t unk0b8[0x08];
     uint8_t unk0c0[0x7c];
     uint8_t AddedLightsToScene;
@@ -8583,9 +8586,10 @@ void BSQueuedResourceCollection_OnErrorImpl_BSTextureDB_1_NiTexture()
 
 // @f4 0x1412957c0
 namespace ns_Inventory3DManager_QActive {
+class TESObjectREFR;
 struct Inventory3DManager {
     char m_pad_0x0[0xb0];
-    void* pTempRef;
+    TESObjectREFR* pTempRef;
     bool QActive();
 };
 

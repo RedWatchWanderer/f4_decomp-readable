@@ -1649,9 +1649,10 @@ extern "C" void TESCondition_dtor(void* aValue);
 extern "C" void TESCondition_Copy(void* aOut, const void* aIn, int aFlags);
 
 // The value.  src: reasoned name
+class TESConditionItem;
 struct TESCondition
 {
-    void* pHead;   // 0x00
+    TESConditionItem* pHead;   // 0x00
 };
 
 // The object.  src: reasoned name
@@ -2014,9 +2015,10 @@ struct Extra {
     uint8_t enabled;
 };
 
+class TESFileArray;
 struct TESPackage {
     void* field00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field10;
     void* field18;
     uint32_t PackData_iPackFlags;
@@ -2107,6 +2109,7 @@ void TESPackage::GetOnChangeTopicInfo()
 
 // @f4 0x140718f90
 namespace ns_TESPackage_SetOwnerQuest {
+class TESQuest;
 struct TESPackage {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -2647,6 +2650,7 @@ struct Reference;
 int32_t PackageLocation_GetLocType(ConditionForm* form);
 Reference* TESObjectREFR_GetLinkedRef(Reference* reference, bool resolve);
 
+class TESPackageData;
 struct TESPackage
 {
     void* dispatch;
@@ -2663,7 +2667,7 @@ struct TESPackage
     uint8_t unk29;
     uint16_t PackData_iPackageSpecificFlags;
     uint32_t unk2C;
-    void* pPackData;
+    TESPackageData* pPackData;
     ConditionForm* pPackLoc;
 
     // Bit 6 of the flags word: the condition always needs the reference.
@@ -4411,11 +4415,12 @@ unsigned int TESPackage::GetSearchLocationRadius(void* aActor)
 
 // @f4 0x14071b650
 namespace ns_TESPackage_GetUseWeaponPackageData {
+class TESPackageData;
 struct TESPackage {
     char m_pad_0x0[0x24];
     unsigned char PackData_cPackType;
     char m_pad_0x25[0xb];
-    void* pPackData;
+    TESPackageData* pPackData;
     void* GetUseWeaponPackageData();
 };
 
@@ -4424,11 +4429,12 @@ void* TESPackage::GetUseWeaponPackageData() { return PackData_cPackType == 16 ? 
 
 // @f4 0x14071b670
 namespace ns_TESPackage_GetPatrolPackageData {
+class TESPackageData;
 struct TESPackage {
     char m_pad_0x0[0x24];
     unsigned char PackData_cPackType;
     char m_pad_0x25[0xb];
-    void* pPackData;
+    TESPackageData* pPackData;
     void* GetPatrolPackageData();
 };
 
@@ -4437,11 +4443,12 @@ void* TESPackage::GetPatrolPackageData() { return PackData_cPackType == 13 ? pPa
 
 // @f4 0x14071b690
 namespace ns_TESPackage_GetFollowPackageData {
+class TESPackageData;
 struct TESPackage {
     char m_pad_0x0[0x24];
     unsigned char PackData_cPackType;
     char m_pad_0x25[0xb];
-    void* pPackData;
+    TESPackageData* pPackData;
     void* GetFollowPackageData();
 };
 
@@ -4450,11 +4457,12 @@ void* TESPackage::GetFollowPackageData() { return PackData_cPackType == 1 ? pPac
 
 // @f4 0x14071b6b0
 namespace ns_TESPackage_GetGuardPackageData {
+class TESPackageData;
 struct TESPackage {
     char m_pad_0x0[0x24];
     unsigned char PackData_cPackType;
     char m_pad_0x25[0xb];
-    void* pPackData;
+    TESPackageData* pPackData;
     void* GetGuardPackageData();
 };
 
@@ -4463,11 +4471,12 @@ void* TESPackage::GetGuardPackageData() { return PackData_cPackType == 14 ? pPac
 
 // @f4 0x14071b6d0
 namespace ns_TESPackage_GetEscortPackageData {
+class TESPackageData;
 struct TESPackage {
     char m_pad_0x0[0x24];
     unsigned char PackData_cPackType;
     char m_pad_0x25[0xb];
-    void* pPackData;
+    TESPackageData* pPackData;
     void* GetEscortPackageData();
 };
 
@@ -6737,6 +6746,7 @@ void* PackageLocation_GetRunningPackageLocReference(void* value, void* arg);
 bool TESObjectREFR_IsFurniture(void* value);
 float TESObjectREFR_GetModelBoundSize(void* value);
 
+class PackageLocation;
 struct TESPackage {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -6745,7 +6755,7 @@ struct TESPackage {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t pPackData;
-    void* pPackLoc;
+    PackageLocation* pPackLoc;
     float GetPackageRadiusTargetToLocation(void* arg, bool flag);
 };
 
@@ -7453,6 +7463,7 @@ void* TESPackage::GetPackageConditions() {
 
 // @f4 0x14071f530
 namespace ns_TESPackage_GetPackageLocation {
+class PackageLocation;
 struct TESPackage {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -7461,7 +7472,7 @@ struct TESPackage {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t pPackData;
-    void* pPackLoc;
+    PackageLocation* pPackLoc;
     void* GetPackageLocation();
 };
 
@@ -7472,6 +7483,7 @@ void* TESPackage::GetPackageLocation() {
 
 // @f4 0x14071f540
 namespace ns_TESPackage_GetPackageTarget {
+class PackageTarget;
 struct TESPackage {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -7481,7 +7493,7 @@ struct TESPackage {
     uint64_t unk28;
     uint64_t pPackData;
     uint64_t pPackLoc;
-    void* pPackTarg;
+    PackageTarget* pPackTarg;
     void* GetPackageTarget();
 };
 
@@ -7994,6 +8006,7 @@ void TESPackage::SetCombatAlert(bool enabled)
 
 // @f4 0x14071f7a0
 namespace ns_TESPackage_SetCombatStyle {
+class TESCombatStyle;
 struct TESPackage {
     uint64_t unk00;
     uint64_t SourceFiles;

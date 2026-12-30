@@ -201,9 +201,11 @@ extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void TESFurniture_ForEachEnabledMarkerIndex(void* self, void* arg);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
+class TESBoundObject;
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint8_t unk_e8[0x18];
     void* spExtraList;
 };
@@ -1758,12 +1760,13 @@ struct Object
     uint8_t kind;
 };
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t pad0[0xe0];
     Object* data_pObjectReference;
     uint8_t pade8[0x18];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     void SetShadowDepthBias(Tag);
 };
 
@@ -1993,12 +1996,13 @@ struct HandleRefObject
 };
 
 
+class TESForm;
 struct BGSEncounterZone
 {
     char pad00[0x1a];
     uint8_t cFormType;                 // 0x1a
     char pad1b[0x20 - 0x1b];
-    void* Data_pZoneOwner;                      // 0x20
+    TESForm* Data_pZoneOwner;                      // 0x20
 };
 
 struct ExtraHandle
@@ -2099,6 +2103,7 @@ struct LocalBSHandleRefObject
     volatile long m_uiRefCount;       // 0x08
 };
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     char pad00[0x20];
@@ -2106,7 +2111,7 @@ struct TESObjectREFR
     char pad30[0x88];
     TESObjectCELL* pParentCell;          // 0xb8
     char padc0[0x40];
-    void* spExtraList;                               // 0x100
+    ExtraDataList* spExtraList;                               // 0x100
     TESGlobal* GetOwnershipGlobal();
 };
 
@@ -2413,6 +2418,7 @@ struct TESObjectREFR_RemoveOwner_Counter {
     uint32_t refCount;
 };
 
+class ExtraDataList;
 class TESObjectREFR {
 public:
     virtual void Slot00();
@@ -2436,7 +2442,7 @@ public:
     char unknown8[0x18];
     TESObjectREFR_RemoveOwner_Counter counter;
     char unknown30[0xd0];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 void ExtraDataList_SetOwnership(void* widget, int first, int second);
@@ -2717,6 +2723,7 @@ extern "C" {
     void ExtraDataList_SetExtraSayToTopicDialogueItem(void* param1);
 }
 
+class ExtraDataList;
 struct TESObjectREFR {
     void* vtable;
     uint64_t SourceFiles;
@@ -2750,7 +2757,7 @@ struct TESObjectREFR {
     uint64_t unk_field_29;
     uint64_t pLoadedData;
     uint16_t unk_field_31;
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     void SetSayToTopicInfo();
 };
 
@@ -2774,6 +2781,7 @@ extern "C" {
     void ExtraDataList_SetExtraSayToTopicOnExtra(void* param1);
 }
 
+class ExtraDataList;
 struct TESObjectREFR {
     void* vtable;
     uint64_t SourceFiles;
@@ -2807,7 +2815,7 @@ struct TESObjectREFR {
     uint64_t unk_field_29;
     uint64_t pLoadedData;
     uint16_t unk_field_31;
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     void SetSayToTopic();
 };
 
@@ -3228,9 +3236,10 @@ struct Block {
     uint32_t d;
 };
 
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t pad0[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     void* AddLock();
 };
 
@@ -3584,6 +3593,7 @@ struct TESBoundObject
 
 struct Other;
 
+class ExtraDataList;
 class TESObjectREFR
 {
 public:
@@ -3597,7 +3607,7 @@ public:
     char pad[0xe0 - 8];
     TESBoundObject* data_pObjectReference;     // 0xe0
     char padE8[0x100 - 0xe8];
-    void* spExtraList;                // 0x100
+    ExtraDataList* spExtraList;                // 0x100
 };
 
 void* TESObjectMISC_GetDefaultMod(TESBoundObject*) throw();
@@ -3675,9 +3685,10 @@ struct Cls_b {
     uint32_t unk0bc;
 };
 
+class BSMultiBoundShape;
 struct BSMultiBound {
     uint8_t unk00[0x18];
-    void* spShape;
+    BSMultiBoundShape* spShape;
 };
 
 extern "C" bool TESObjectREFR_QBoundInsideMultibound(TESObjectREFR* self, BSMultiBound* arg)
@@ -4196,12 +4207,14 @@ extern void* pRoomMarker;
 
 void ExtraDataList_SetMultiBoundRef(void* arg);
 
+class TESBoundObject;
+class ExtraDataList;
 struct TESObjectREFR
 {
     uint8_t unk00[0xE0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint8_t unkE8[0x100 - 0xE8];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     void SetMultiBoundRef(TESObjectREFR* other);
 };
 
@@ -4455,9 +4468,10 @@ char __fastcall TESObjectREFR_CheckUsesExternalEmittance(TESObjectREFR* self) {
 
 // @f4 0x140480f10
 namespace ns_TESObjectREFR_GetEmittanceSource {
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk000[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
     void GetEmittanceSource();
 };
 
@@ -4612,9 +4626,10 @@ void TESObjectREFR::TESObjectREFR_SetRandomTeleportMarker()
 namespace ns_TESObjectREFR_AreRefLinksCircular {
 extern "C" void* ExtraDataList_GetLinkedRef(void* self, int a2, bool a3);
 
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" bool TESObjectREFR_AreRefLinksCircular(TESObjectREFR* self)
@@ -6136,11 +6151,12 @@ void *GetTypedExtraForm63(const void *object) {
 namespace ns_TESObjectREFR_GetPackageStartLocationCoord {
 extern "C" void* ExtraDataList_GetPackageStartLocation(void* self);
 
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0xd0];
     uint64_t unkD0;
     uint8_t unkD8[0x28];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" void* TESObjectREFR_GetPackageStartLocationCoord(TESObjectREFR* self)
@@ -8920,9 +8936,10 @@ unsigned int CheckFurnitureInteractingStateFunctor::QAllActorsReadyAndMarkersFul
 
 // @f4 0x1404869e0
 namespace ns_BGSForcedLocRefType_QForcedType {
+class BGSLocationRefType;
 struct BGSForcedLocRefType {
     uint64_t unk00;
-    void* pForcedType;
+    BGSLocationRefType* pForcedType;
     void* QForcedType();
 };
 
@@ -8994,9 +9011,10 @@ unsigned int BGSEncounterZone::QOwnerFactionRank() {
 
 // @f4 0x140486a50
 namespace ns_BSAttachRefController_QParentNode {
+class NiAVObject;
 struct BSAttachRefController {
     char m_pad_0x0[0x98];
-    void* spParentNode;
+    NiAVObject* spParentNode;
     void* QParentNode();
 };
 

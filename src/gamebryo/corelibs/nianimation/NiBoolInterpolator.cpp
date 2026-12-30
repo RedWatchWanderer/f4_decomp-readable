@@ -118,12 +118,13 @@ extern "C" bool NiKeyBasedInterpolator_RegisterStreamables(void* self);
 
 typedef void (*FUN_VTABLE_FUNC)(void*, void*);
 
+class NiBoolData;
 struct NiBoolInterpolator {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    void* m_spBoolData;
+    NiBoolData* m_spBoolData;
 };
 
 extern "C" bool NiBoolInterpolator_RegisterStreamables(NiBoolInterpolator* self, void* kStream)
@@ -479,9 +480,10 @@ unsigned int NiBoolInterpolator_GetKeyContent(const NiBoolInterpolator*)
 
 // @f4 0x141c343a0
 namespace ns_NiBoolInterpolator_GetKeyArray {
+class NiBoolKey;
 struct NiBoolData {
     char unk00[0x18];
-    void* m_pkKeys;  // 18
+    NiBoolKey* m_pkKeys;  // 18
 };
 
 struct NiBoolInterpolator {
@@ -679,9 +681,10 @@ void NiBoolInterpolator::Collapse()
 namespace ns_NiBoolInterpolator_GuaranteeTimeRange {
 void NiBoolData_GuaranteeKeysAtStartAndEnd(void* data);
 
+class NiBoolData;
 struct NiBoolInterpolator {
     char unk00[0x20];
-    void* m_spBoolData;  // 20
+    NiBoolData* m_spBoolData;  // 20
 };
 
 // src: reasoned; NiBoolData_GuaranteeKeysAtStartAndEnd on the data when there is some. Name unknown.

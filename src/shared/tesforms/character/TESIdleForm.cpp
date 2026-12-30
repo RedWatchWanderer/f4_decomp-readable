@@ -204,8 +204,8 @@ struct TESIdleForm
     uint8_t pad2b[0x1];
     unsigned short data_sReplayDelay; // +0x2c
     uint8_t pad2e[0xa];
-    void* pParentIdle; // +0x38
-    void* pPrevIdle; // +0x40
+    TESIdleForm* pParentIdle; // +0x38
+    TESIdleForm* pPrevIdle; // +0x40
     unsigned char m48; // +0x48
     uint8_t pad49[0x7];
     unsigned char m50; // +0x50
@@ -1166,6 +1166,7 @@ struct SelectedNodes
 
 };
 
+class NiFormArray;
 struct TESIdleForm
 {
     uint8_t header[0x10];
@@ -1173,7 +1174,7 @@ struct TESIdleForm
     uint32_t iFormID;
     void* parent;
     ConditionList conditions;
-    void* pChildIdles;
+    NiFormArray* pChildIdles;
     void* childState[3];
     BSFixedString name;
 
@@ -1221,9 +1222,10 @@ namespace ns_TESIdleForm_GetChildIdleToPlay {
 extern "C" void* NiFormArray_GetFormAt(void* self, uint32_t index);
 extern "C" void* TESIdleForm_GetIdleToPlay(void* self, void* a, void* b);
 
+class NiFormArray;
 struct TESIdleForm {
     uint8_t unk00[0x30];
-    void* pChildIdles;
+    NiFormArray* pChildIdles;
 };
 
 struct Cls_30 {
@@ -2071,7 +2073,7 @@ struct TESIdleForm {
     uint64_t Conditions;
     uint64_t unk28;
     uint64_t pChildIdles;
-    void* pParentIdle;
+    TESIdleForm* pParentIdle;
     void* GetParentIdle();
 };
 
@@ -2091,7 +2093,7 @@ struct TESIdleForm {
     uint64_t unk28;
     uint64_t pChildIdles;
     uint64_t pParentIdle;
-    void* pPrevIdle;
+    TESIdleForm* pPrevIdle;
     void* GetPrevIdle();
 };
 

@@ -27,6 +27,7 @@ struct TESObjectREFR
     uint32_t m_uiRefCount;
 };
 
+class BGSLocation;
 struct BGSKillActorEvent
 {
     uint32_t hVictim;
@@ -83,6 +84,7 @@ struct TESObjectREFR
 };
 
 // A pair of handles with the pointer and flag that travel with them.
+class BGSLocation;
 struct BGSAssualtActorEvent
 {
     uint32_t hVictim;       // 0x00

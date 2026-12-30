@@ -332,12 +332,13 @@ struct Sub
 };
 
 // The candidate object.  src: reasoned name
+class TESObjectCELL;
 struct TESObjectREFR
 {
     char pad000[0x1a];
     unsigned char cFormType;  // 0x1a
     char pad01b[0x9d];
-    void* pParentCell;          // 0xb8
+    TESObjectCELL* pParentCell;          // 0xb8
 };
 
 // Reports whether the object qualifies.

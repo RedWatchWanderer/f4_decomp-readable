@@ -288,6 +288,7 @@ bool BSMultiIndexTriShapeUtils_lambda_5b987494_helper_func_cdecl(void* apArg)
 
 // @f4 0x142841c40
 namespace ns_BSTArray_ForEach_NiProperty {
+class BSFadeNode;
 class BSShaderProperty
 {
 public:
@@ -1092,6 +1093,7 @@ namespace ns_BSMultiIndexTriShapeUtils_DoSetShaderProperty_operator_call {
 
 
 // src: RTTI and the shader flag setter.
+class BSFadeNode;
 struct BSShaderProperty
 {
     void SetFlag(unsigned int flag, bool enabled);

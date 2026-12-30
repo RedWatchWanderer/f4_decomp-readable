@@ -381,10 +381,11 @@ struct hkxAttribute;
 struct Object2;
 struct Object3;
 
+class hkReferencedObject;
 struct hkxAttribute
 {
     uint8_t pad0[0x8];
-    void* m_value_m_pntr; // +0x8
+    hkReferencedObject* m_value_m_pntr; // +0x8
 };
 
 struct Object2

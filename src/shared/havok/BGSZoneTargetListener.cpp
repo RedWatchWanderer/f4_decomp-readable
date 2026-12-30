@@ -677,13 +677,14 @@ void BGSZoneTargetListener::RemoveZoneEntry(ZoneEntry* apZone)
 
 // @f4 0x1406300a0
 namespace ns_BGSZoneTargetListener_RemoveTargetFromZone_ZoneEntry {
+class TargetEntry;
 struct ZoneEntry {
     virtual void unk00(int flags) = 0;
 
     uint64_t unk08;
     ZoneEntry* pNext;
     uint64_t unk18;
-    void* pTargets;
+    TargetEntry* pTargets;
 };
 
 struct BGSZoneTargetListener {
@@ -1112,11 +1113,12 @@ namespace ns_ZoneEntry_scalar_deleting_dtor {
 struct ZoneEntry;
 struct Object2;
 
+class TargetEntry;
 struct ZoneEntry
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* pTargets; // +0x20
+    TargetEntry* pTargets; // +0x20
 };
 
 struct Object2
@@ -1474,12 +1476,13 @@ void* ZoneEntry::QNextEntry() {
 
 // @f4 0x140630910
 namespace ns_ZoneEntry_QTargetEntryList {
+class TargetEntry;
 struct ZoneEntry {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t pNext;
     uint64_t unk18;
-    void* pTargets;
+    TargetEntry* pTargets;
     void* QTargetEntryList();
 };
 
@@ -1490,9 +1493,10 @@ void* ZoneEntry::QTargetEntryList() {
 
 // @f4 0x140630920
 namespace ns_BGSZoneTargetListener_QZoneEntryList {
+class ZoneEntry;
 struct BGSZoneTargetListener {
     uint64_t unk00;
-    void* pZones;
+    ZoneEntry* pZones;
     void* QZoneEntryList();
 };
 

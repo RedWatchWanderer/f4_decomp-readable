@@ -718,6 +718,7 @@ void BGSProcedureActivateExecState::Process(BGSProcessContext& arContext)
 
 // @f4 0x1406c3fd0
 namespace ns_BGSProcedureActivateExecState_SetExternalTarget {
+class IAITarget;
 struct BGSProcedureActivateExecState {
     uint64_t unk00;
     uint64_t unk08;
@@ -1933,6 +1934,7 @@ struct LocalActor {
 };
 
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {
     void* pScrapHeap;
     void* pBuffer;

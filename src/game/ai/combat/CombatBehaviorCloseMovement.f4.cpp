@@ -2071,12 +2071,14 @@ public:
 template <class T> struct CombatPointer {
   T *ptr;
 };
+class BSNavmeshInfo;
+class BSPathingCell;
 class BSPathingLocation {
 public:
   NiPoint3 Point;
-  void *pNavMesh;
+  BSNavmeshInfo* pNavMesh;
   void *pNavMeshes;
-  void *spCell;
+  BSPathingCell* spCell;
   unsigned short triangle;
   unsigned char type, flags;
   BSPathingLocation() throw();

@@ -25,10 +25,11 @@ extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
 extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
+class NiPoint3;
 struct BSNavmeshBounds {
     uint8_t unk00[0x18];
     void* pTriangles;
-    void* pVertices;
+    NiPoint3* pVertices;
 };
 
 extern "C" void BSNavmeshBounds_dtor(BSNavmeshBounds* self)
@@ -205,6 +206,7 @@ void BSNavmeshBounds_Write(const BSNavmeshBounds* source, BSPathingStreamWrite* 
 namespace ns_BSNavmeshBounds_Clear {
 struct BSNavmeshBounds;
 
+class NiPoint3;
 struct BSNavmeshBounds
 {
     unsigned int BoundingBoxMin_x; // +0x0
@@ -214,7 +216,7 @@ struct BSNavmeshBounds
     int BoundingBoxMax_y; // +0x10
     int BoundingBoxMax_z; // +0x14
     void* pTriangles; // +0x18
-    void* pVertices; // +0x20
+    NiPoint3* pVertices; // +0x20
     unsigned short uiNumTriangles; // +0x28
     unsigned short uiNumVertices; // +0x2a
     void Clear();
@@ -275,6 +277,7 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
 void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t size, uint32_t alignment);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
+class NiPoint3;
 struct BSNavmeshBounds
 {
     uint32_t BoundingBoxMin_x;
@@ -1578,10 +1581,11 @@ void EditorNavMeshBounds::RemoveTriangle(EditorNavMeshBoundsTriangle* apTriangle
 
 // @f4 0x1425131b0
 namespace ns_EditorNavMeshBounds_RemoveVertex {
+class ScrapHeap;
 struct EditorNavMeshBounds {
     void EditorNavMeshBounds_RemoveVertex(void* value);
 
-    void* Vertices_pScrapHeap;
+    ScrapHeap* Vertices_pScrapHeap;
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
 };

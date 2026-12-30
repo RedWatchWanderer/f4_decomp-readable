@@ -122,11 +122,12 @@ hknpUnaryAction* hknpUnaryAction_ctor(hknpUnaryAction* apArg1)
 namespace ns_hknpVehicleInstance_ctor_hkFinishLoadedObjectFlag {
 struct hknpVehicleInstance;
 
+class hknpWorld;
 struct hknpVehicleInstance
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m_world; // +0x20
+    hknpWorld* m_world; // +0x20
 };
 
 extern unsigned char hknpVehicleInstance_vftable[];

@@ -415,6 +415,7 @@ struct BSFixedString
 };
 
 // One 0x40-byte model entry: the model path at +0x08.
+class BGSMaterialSwap;
 struct BGSModelMaterialSwap
 {
     const void* const* vtable;
@@ -423,7 +424,7 @@ struct BGSModelMaterialSwap
     void* pMaterialsA;
     void* pAddonsA;
     void* unk28;
-    void* pSwapForm;
+    BGSMaterialSwap* pSwapForm;
     void* unk38;
 };
 

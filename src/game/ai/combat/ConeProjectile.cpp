@@ -241,6 +241,7 @@ namespace ns_ConeProjectile_dtor {
 struct ConeProjectile;
 struct Object2;
 
+class hknpSphereShape;
 struct ConeProjectile
 {
     void* m0;
@@ -254,7 +255,7 @@ struct ConeProjectile
     void* m50;
     void* m58;
     uint8_t pad60[0x230];
-    void* spCollisionShape;
+    hknpSphereShape* spCollisionShape;
     unsigned char m298;
 };
 

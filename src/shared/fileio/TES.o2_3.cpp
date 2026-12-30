@@ -348,9 +348,10 @@ void* TES::LineIntersectsLoadedCells(void* a, void* b, NiPoint3* pos, float marg
 
 // @f4 0x1400f7a80
 namespace ns_TES_GetWorldSpace {
+class TESWorldSpace;
 struct TES {
     uint8_t pad0[0xd8];
-    void* pWorldSpace;
+    TESWorldSpace* pWorldSpace;
     void* GetWorldSpace();
 };
 

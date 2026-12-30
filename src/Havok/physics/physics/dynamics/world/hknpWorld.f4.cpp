@@ -6005,9 +6005,10 @@ struct hknpBroadPhase {
     virtual void queryAabb(const Query& query, BodyIdArray& bodyIds) throw();   // box query
 };
 
+class hknpCollisionFilter;
 struct hknpModifierManager {
     char pad00[0x5e8];
-    void* filter;
+    hknpCollisionFilter* filter;
 };
 
 struct hknpThreadSafetyCheck {
@@ -6030,6 +6031,7 @@ struct WriteAccess {
     hknpThreadSafetyCheck& check;
 };
 
+class hknpBody;
 struct hknpWorld {
     void* getFilter()
     {
@@ -6037,7 +6039,7 @@ struct hknpWorld {
         return modifierManager->filter;
     }
     char pad00[0x20];
-    void* bodies;
+    hknpBody* bodies;
     char pad28[0x128];
     hknpModifierManager* modifierManager;
     char pad158[0x20];

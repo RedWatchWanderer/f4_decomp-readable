@@ -355,6 +355,7 @@ void hkPackfileData::setContentsWithName(void * arg0, char const *)
 namespace ns_hkPackfileData_setPackfileClassNameRegistry {
 struct hkPackfileData;
 
+class hkClassNameRegistry;
 struct hkPackfileData
 {
     uint8_t pad0[0x48];

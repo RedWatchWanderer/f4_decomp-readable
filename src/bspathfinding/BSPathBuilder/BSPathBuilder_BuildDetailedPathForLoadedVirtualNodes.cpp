@@ -7,8 +7,9 @@ extern const uint8_t BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const char str_Using_navmeshes_to_build_detailed_path_b[];
 extern const char str_Using_dummy_nodes_to_build_detailed_path[];
 
+class ScrapHeap;
 struct BSScrapArrayAllocator {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     void* pBuffer;
     uint32_t uiAllocSize;
     uint32_t unk14;

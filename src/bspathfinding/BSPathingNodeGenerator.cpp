@@ -1616,9 +1616,10 @@ struct Object
     unsigned char m18; // +0x18
 };
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeLocation
 {
-    void* pNavMesh; // +0x0
+    BSNavmesh* pNavMesh; // +0x0
     unsigned short usTriangle; // +0x8
     uint8_t pada[0x6];
     int iEdgeIndex; // +0x10

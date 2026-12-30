@@ -1157,6 +1157,7 @@ struct VisitResult
 	uint32_t count;  // 10
 };
 
+class NiNode;
 struct DISMEMBERMENT_CREATION_DATA
 {
 	uint64_t unk00;     // 00
@@ -1168,7 +1169,7 @@ struct DISMEMBERMENT_CREATION_DATA
 	uint64_t unk30;     // 30
 	uint64_t unk38;     // 38
 	uint64_t unk40;     // 40
-	void* spModelRoot;    // 48
+	NiNode* spModelRoot;    // 48
 };
 
 struct VisitContext
@@ -9985,6 +9986,7 @@ struct NiExtraData {
     BSFixedString name;
 };
 
+class BSShaderMaterial;
 struct BSShaderMaterialExtraData : NiExtraData {
     void* material;
 };

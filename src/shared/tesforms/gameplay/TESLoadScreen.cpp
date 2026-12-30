@@ -542,12 +542,13 @@ void TESLoadScreen_CanDisplay(unsigned __int64 auiArg0)
 
 // @f4 0x1404dff60
 namespace ns_TESLoadScreen_IsDefaultLoadScreen {
+class TESConditionItem;
 struct TESLoadScreen
 {
     bool TESLoadScreen_IsDefaultLoadScreen() const;
 
     uint8_t unk00[0x20];
-    void* Conditions; // 0x20
+    TESConditionItem* Conditions; // 0x20
 };
 
 // Compares the field with zero.

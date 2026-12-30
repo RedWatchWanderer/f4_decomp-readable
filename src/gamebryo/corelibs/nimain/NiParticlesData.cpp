@@ -365,17 +365,20 @@ extern "C" int MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
+class NiQuaternion;
+class NiPoint3;
+class NiColorA;
 struct NiParticlesData {
     void* vtable;
     uint8_t unk08[0x28];
-    void* m_pkRotations;
-    void* pPositions;
-    void* pColors;
+    NiQuaternion* m_pkRotations;
+    NiPoint3* pPositions;
+    NiColorA* pColors;
     void* m_pfRadii;
     void* m_pfSizes;
     void* m_pfRotationAngles;
-    void* m_pkRotationAxes;
-    void* m_pkSubTextureOffsets;
+    NiPoint3* m_pkRotationAxes;
+    NiColorA* m_pkSubTextureOffsets;
     void* m_pucTextureIndices;
 };
 
@@ -562,6 +565,7 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class NiQuaternion;
 struct NiParticlesData {
     uint8_t unk00[0x30];
     void* m_pkRotations;
@@ -645,6 +649,7 @@ void NiParticlesData::ReplaceTextureIndices(void* buffer)
 namespace ns_NiParticlesData_ReplaceSubTextureOffsets {
 void NiFree(void* pointer);
 
+class NiColorA;
 struct NiParticlesData
 {
     uint8_t unknown000[0x68];

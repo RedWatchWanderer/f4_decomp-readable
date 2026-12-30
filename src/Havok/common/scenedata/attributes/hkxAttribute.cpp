@@ -7,10 +7,11 @@
 // @f4 0x141ab8490
 struct hkxAttribute;
 
+class hkReferencedObject;
 struct hkxAttribute
 {
     uint8_t pad0[0x8];
-    void* m_value; // +0x8
+    hkReferencedObject* m_value; // +0x8
 };
 
 void hkStringPtr_ctor(void*);

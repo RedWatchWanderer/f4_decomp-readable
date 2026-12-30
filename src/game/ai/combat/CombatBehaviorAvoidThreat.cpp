@@ -838,10 +838,11 @@ void CombatObjectT_Save_CombatObject(Actor* actor, void* key);
 void PathingStreamSaveGame_ctor(VisitorStorage* visitor, Actor* actor);
 void PathingStreamSaveGame_dtor(VisitorStorage* visitor);
 
+class CombatPath;
 struct CombatBehaviorEvadeThreat {
     void CombatBehaviorEvadeThreat_SaveGame(Actor* actor);
 
-    void* spPath;
+    CombatPath* spPath;
     uint64_t spInterruptedPath;
 };
 
@@ -1024,11 +1025,12 @@ struct AITimer
     void AITimer_SaveGame(Stream* stream) throw();
 };
 
+class CombatPath;
 struct CombatBehaviorAvoidThreatCover
 {
     void CombatBehaviorAvoidThreatCover_SaveGame(Stream* stream);
 
-    void* spPath;           // 0x00
+    CombatPath* spPath;           // 0x00
     char field08[8];        // 0x08
     AITimer inner;  // 0x10
 };
@@ -3095,14 +3097,16 @@ struct Counted {
     uint32_t refCount;
 };
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyAvoidThreat {
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     void* second;
 };
 
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard {
-    void* pSearch;
-    void* pRequest;
+    CombatNavmeshSearch* pSearch;
+    CombatPathingRequest* pRequest;
     void* third;
 };
 
@@ -16496,9 +16500,10 @@ struct PathingStreamSaveGameData
 void PathingStreamSaveGame_ctor(PathingStreamSaveGameData* stream, BGSSaveFormBuffer* buffer);
 void PathingStreamSaveGame_dtor(PathingStreamSaveGameData* stream);
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyAvoidThreat
 {
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     void* unk08;
 
     void CombatPathingGoalPolicyAvoidThreat_SaveGame(BGSSaveFormBuffer* buffer);

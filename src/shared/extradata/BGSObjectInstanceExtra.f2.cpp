@@ -14,10 +14,11 @@ struct Actor
     ValueOwner values;
 };
 
+class ActorValueInfo;
 struct BGSBodyPart
 {
     uint8_t unk000[0x100];
-    void* Data_pActorValue;
+    ActorValueInfo* Data_pActorValue;
 };
 
 struct ResultList

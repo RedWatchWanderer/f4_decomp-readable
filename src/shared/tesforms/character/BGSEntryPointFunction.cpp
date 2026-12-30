@@ -2792,11 +2792,12 @@ void BGSEntryPointFunctionData::InitItem()
 
 // @f4 0x140563920
 namespace ns_BGSEntryPointFunctionDataAVAndValue_QActorValue {
+class ActorValueInfo;
 struct BGSEntryPointFunctionDataAVAndValue {
     uint64_t unk00;
     uint64_t pParent;
     uint64_t unk10;
-    void* pActorValue;
+    ActorValueInfo* pActorValue;
     void* QActorValue();
 };
 
@@ -2807,12 +2808,13 @@ void* BGSEntryPointFunctionDataAVAndValue::QActorValue() {
 
 // @f4 0x140563930
 namespace ns_BGSEntryPointFunctionDataActivateChoice_QSpell {
+class SpellItem;
 struct BGSEntryPointFunctionDataActivateChoice {
     uint64_t unk00;
     uint64_t pParent;
     uint64_t unk10;
     uint64_t ActivateChoiceLabel;
-    void* pSpell;
+    SpellItem* pSpell;
     void* QSpell();
 };
 
@@ -2823,11 +2825,12 @@ void* BGSEntryPointFunctionDataActivateChoice::QSpell() {
 
 // @f4 0x140563940
 namespace ns_BGSEntryPointFunctionDataSpellItem_QSpell {
+class SpellItem;
 struct BGSEntryPointFunctionDataSpellItem {
     uint64_t unk00;
     uint64_t pParent;
     uint64_t unk10;
-    void* pSpell;
+    SpellItem* pSpell;
     void* QSpell();
 };
 
@@ -2892,6 +2895,7 @@ void* BGSEntryPointFunctionDataBooleanGraphVariable::QVariable() {
 
 // @f4 0x140563980
 namespace ns_BGSEntryPointFunctionDataAVAndValue_SetActorValue {
+class ActorValueInfo;
 struct BGSEntryPointFunctionDataAVAndValue {
     uint64_t unk00;
     uint64_t pParent;
@@ -2908,11 +2912,13 @@ void BGSEntryPointFunctionDataAVAndValue::SetActorValue(void* value) {
 // @f4 0x140563990
 namespace ns_BGSEntryPointFunctionDataAVAndValue_SetValue {
 // Object touched by this setter; only the field at offset 0x20 is known.
+class BGSPerk;
+class ActorValueInfo;
 struct BGSEntryPointFunctionDataAVAndValue {
     void* unk00;
-    void* pParent;
+    BGSPerk* pParent;
     void* unk10;
-    void* pActorValue;
+    ActorValueInfo* pActorValue;
     float fValue;
     void SetValue(float value);
 };

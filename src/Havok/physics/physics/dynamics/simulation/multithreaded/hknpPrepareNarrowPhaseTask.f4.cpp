@@ -136,13 +136,14 @@ extern void hknpThreadSafetyCheck_acquireReadAccess(hknpThreadSafetyCheck *);
 extern void hknpThreadSafetyCheck_releaseReadAccess(hknpThreadSafetyCheck *);
 extern void hknpNarrowPhaseTask_init(hknpNarrowPhaseTask *, hknpSimulationContext &, hknpSolverData *, hknpCollisionCacheManager &,
                           bool);
+class hknpPrepare2ndRoundNarrowPhaseTask;
 struct hknpMultithreadedSimulation
 {
     char state[0x150];
     hknpSolverData *m_solverData;
     void *m_prepareNarrowPhaseTask;
     hknpNarrowPhaseTask *m_narrowPhaseTask;
-    void *m_prepare2ndRoundNarrowPhaseTask;
+    hknpPrepare2ndRoundNarrowPhaseTask* m_prepare2ndRoundNarrowPhaseTask;
     hknpNarrowPhaseTask *m_2ndRoundNarrowPhaseTask;
 };
 class hknpPrepareNarrowPhaseTask

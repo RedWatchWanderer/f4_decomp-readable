@@ -1010,7 +1010,7 @@ struct ModelOwner;
 
 struct BipedAnim {
     void* unk00;
-    void* pRoot;
+    NiNode* pRoot;
     void* GetResources() const { return pRoot; }
 };
 
@@ -1073,9 +1073,10 @@ namespace ns_Actor_InterruptAttack {
 extern void Actor_ForEachAttackState_lambda_7ef71a16(void*, void*);
 
 // Stand-in (Q5 flagged until include/ has the class).
+class AIProcess;
 struct Actor {
     char pad1[0x300];       // Q4 debt (0x00-0x2ff)
-    void* pCurrentProcess;             // +0x300
+    AIProcess* pCurrentProcess;             // +0x300
     void InterruptAttack();
 };
 
@@ -1149,9 +1150,10 @@ void Actor_IsInCombatWithGuard(char* self)
 // @f4 0x140dfe4a0
 namespace ns_Actor_GetCombatGroup {
 // The part's value at +0x40.  src: reasoned name
+class CombatGroup;
 struct CombatController {
     char unknown000[0x40];
-    void* value;
+    CombatGroup* value;
 };
 
 // An object with an optional part at +0x328.  src: reasoned name
@@ -1172,6 +1174,7 @@ void* Actor::Actor_GetCombatGroup() const
 // @f4 0x140dfe4c0
 namespace ns_Actor_SetCombatGroup {
 // The part's setting at +0x40.  src: reasoned name
+class CombatGroup;
 struct CombatController {
     char unknown000[0x40];
     void* setting;
@@ -1896,10 +1899,11 @@ extern "C" bool Actor_IsInCombat(ContainerStruct* self)
 namespace ns_Actor_IsInActiveCombat {
 extern "C" bool AIProcess_GetIgnoringCombat(void* self);
 
+class AIProcess;
 struct Actor {
     void** vtable;
     uint8_t unk08[0x2f8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" bool Actor_IsInActiveCombat(Actor* self)
@@ -2026,6 +2030,7 @@ namespace ns_Actor_GetAttackDataMap {
 struct Inner;
 void* ExtraDataList_GetPowerArmorRace(void* object);
 
+class ExtraDataList;
 class Actor
 {
 public:
@@ -2033,7 +2038,7 @@ public:
     char* Actor_GetActorBase();
 
     char pad[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 void* Actor::Actor_GetAttackDataMap()
@@ -2366,9 +2371,10 @@ struct SearchVisitor {
 
 void BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e04f3046(void* list, SearchVisitor* visitor);
 
+class AIProcess;
 struct Actor {
 	char pad[0x300];
-	void* pCurrentProcess;
+	AIProcess* pCurrentProcess;
 
 	ObjectHandle Actor_GetAttackEquipIndex(uint32_t key);
 };
@@ -2542,9 +2548,10 @@ uint64_t* Actor_GetCurrentEquipmentSet(Owner* owner, uint64_t* result)
 namespace ns_Actor_GetCurrentEquipmentArray {
 extern "C" void AIProcess_GetCurrentEquipmentArray(void* self, void* arg1, void* arg2);
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 struct Arg {
@@ -3304,12 +3311,13 @@ struct Actor;
 struct Object2;
 struct Object3;
 
+class AIProcess;
 struct Actor
 {
     uint8_t pad0[0x130];
     int m130; // +0x130
     uint8_t pad134[0x1cc];
-    void* pCurrentProcess; // +0x300
+    AIProcess* pCurrentProcess; // +0x300
     bool IsPowerAttacking();
 };
 
@@ -5661,12 +5669,13 @@ namespace ns_Actor_SetGunState {
 extern "C" void ActorState_SetGunState(void* self);
 extern "C" void AIProcess_NotifyGunStateChanged(void* self);
 
+class AIProcess;
 struct Actor {
     uint8_t unk00[0x128];
     uint8_t unk128[0x0c];
     uint32_t flags134;
     uint8_t unk138[0x1c8];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 extern "C" void Actor_SetGunState(Actor* self)
@@ -10964,6 +10973,7 @@ LockedLists140E0CC30::LockedLists140E0CC30() : flag(false)
 
 // @f4 0x140e0ccc0
 namespace ns_AutoCacheCombatActorHandles_ctor {
+class CombatController;
 struct AutoCacheCombatActorHandles {
     void* pCombatController;
 };
@@ -11877,10 +11887,11 @@ struct InstanceData
     void* m78; // +0x78
 };
 
+class SpellItem;
 struct TESObjectWEAP
 {
     uint8_t pad0[0x210];
-    void* WeaponData_pEffect; // +0x210
+    SpellItem* WeaponData_pEffect; // +0x210
     void* GetCriticalEffect(InstanceData* apArg2);
 };
 

@@ -120,9 +120,10 @@ struct BSWaterShaderProperty {
     uint8_t unk70[0x10];
 };
 
+class NiBinaryStream;
 struct NiStream {
     uint8_t unk00[0x398];
-    void* m_pkIstr;
+    NiBinaryStream* m_pkIstr;
 };
 
 extern "C" void BSWaterShaderProperty_LoadBinary(BSWaterShaderProperty* self, NiStream* src)
@@ -407,10 +408,11 @@ struct WaterParams
     uint8_t reflections;  // 162
 };
 
+class ShadowSceneNode;
 struct BSShaderAccumulator
 {
     uint8_t pad000[0x558];
-    void* pActiveShadowSceneNode;  // 558
+    ShadowSceneNode* pActiveShadowSceneNode;  // 558
 };
 
 struct RenderPassArray
@@ -1064,6 +1066,7 @@ unsigned int BSWaterShaderUniqueFeatures_GetUniqueFeatureMask(unsigned int value
 
 // @f4 0x1428325a0
 namespace ns_BSWaterShaderMaterial_QNormalTexture01 {
+class NiTexture;
 struct BSWaterShaderMaterial {
     uint64_t unk00;
     uint64_t unk08;
@@ -1073,7 +1076,7 @@ struct BSWaterShaderMaterial {
     uint64_t unk28;
     uint64_t unk30;
     uint64_t spStaticReflectionMap;
-    void* spNormalMap01;
+    NiTexture* spNormalMap01;
     void* QNormalTexture01();
 };
 
@@ -1110,6 +1113,7 @@ bool Owner::BSWaterShaderProperty_QSSREnabled() const
 
 // @f4 0x1428325d0
 namespace ns_BSWaterShaderProperty_QWaterShaderMaterial {
+class BSShaderMaterial;
 struct BSWaterShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
@@ -1122,7 +1126,7 @@ struct BSWaterShaderProperty {
     uint64_t kDebugRenderPassList;
     uint64_t pFadeNode;
     uint64_t pEffectData;
-    void* pMaterial;
+    BSShaderMaterial* pMaterial;
     void* QWaterShaderMaterial();
 };
 

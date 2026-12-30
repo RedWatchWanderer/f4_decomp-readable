@@ -3362,13 +3362,17 @@ class Script;
 class ScriptLocals;
 
 // Reference state captured for an angle query.
+class TESQuest;
+class BGSStoryEvent;
+class Actor;
+class BGSPackageDataList;
 struct ConditionCheckParams {
     TESObjectREFR* pActionRef;
-    void* pTargetRef;
-    void* pScopeQuest;
-    void* pScopeEvent;
-    void* pScopeActor;
-    void* pRunningPackageData;
+    TESObjectREFR* pTargetRef;
+    TESQuest* pScopeQuest;
+    BGSStoryEvent* pScopeEvent;
+    Actor* pScopeActor;
+    BGSPackageDataList* pRunningPackageData;
     void* pObjectTemplateItem;
     void* unk38;
     void* unk40;
@@ -6604,10 +6608,11 @@ struct ReferenceCounter
     }
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* operations;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -7385,14 +7390,19 @@ struct ScriptState;
 struct ScriptReference;
 
 // Decoder state for a script operand list; the first field is the owning script's cursor.
+class TESObjectREFR;
+class TESQuest;
+class BGSStoryEvent;
+class Actor;
+class BGSPackageDataList;
 struct ConditionCheckParams
 {
     int32_t* pActionRef;
-    void* pTargetRef;
-    void* pScopeQuest;
-    void* pScopeEvent;
-    void* pScopeActor;
-    void* pRunningPackageData;
+    TESObjectREFR* pTargetRef;
+    TESQuest* pScopeQuest;
+    BGSStoryEvent* pScopeEvent;
+    Actor* pScopeActor;
+    BGSPackageDataList* pRunningPackageData;
     void* pObjectTemplateItem;
     void* field38;
     void* field40;
@@ -10325,7 +10335,7 @@ public:
 
 struct TESPackage {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     uint32_t unk18;
     uint32_t unk1C;
@@ -17232,13 +17242,17 @@ struct DefaultTargetHolder {
 };
 
 // Evaluation context built on the stack from the calling reference.
+class TESQuest;
+class BGSStoryEvent;
+class Actor;
+class BGSPackageDataList;
 struct ConditionCheckParams {
     TESObjectREFR* pActionRef;
-    void* pTargetRef;
-    void* pScopeQuest;
-    void* pScopeEvent;
-    void* pScopeActor;
-    void* pRunningPackageData;
+    TESObjectREFR* pTargetRef;
+    TESQuest* pScopeQuest;
+    BGSStoryEvent* pScopeEvent;
+    Actor* pScopeActor;
+    BGSPackageDataList* pRunningPackageData;
     void* pObjectTemplateItem;
     void* unk38;
     void* unk40;

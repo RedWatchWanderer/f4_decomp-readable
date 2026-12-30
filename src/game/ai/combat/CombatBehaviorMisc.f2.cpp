@@ -996,7 +996,7 @@ struct CombatNavmeshSearchNode
 
 struct BSFastNavmeshEdgeHandle
 {
-    void* pNavMesh;
+    BSNavmesh* pNavMesh;
     unsigned short usTriangle;
     char pad0a[6];
     unsigned int iEdgeIndex;

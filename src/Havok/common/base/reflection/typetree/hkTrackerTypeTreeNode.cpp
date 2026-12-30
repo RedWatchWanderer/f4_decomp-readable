@@ -133,8 +133,8 @@ struct hkTrackerTypeTreeNode
     void* m_name_m_end; // +0x10
     int m_dimension; // +0x18
     uint8_t pad1c[0x4];
-    void* m_contains; // +0x20
-    void* m_next; // +0x28
+    hkTrackerTypeTreeNode* m_contains; // +0x20
+    hkTrackerTypeTreeNode* m_next; // +0x28
 };
 
 

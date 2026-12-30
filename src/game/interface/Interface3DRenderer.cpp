@@ -2859,7 +2859,7 @@ extern void NiFrustum_ctor(NiFrustum *self, bool bOrtho);
 class NiUpdateData {
 public:
   float fTime;
-  void *pCamera;
+  NiCamera* pCamera;
   unsigned uiFlags, uiRenderObjects, uiFadeNodeDepth;
   NiUpdateData() : fTime(0), pCamera(0), uiFlags(0), uiRenderObjects(0), uiFadeNodeDepth(0) {}
 };

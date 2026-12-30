@@ -1555,9 +1555,10 @@ unsigned TESObjectLIGH::GetIgnoreRoughness() { return (data_flags >> 18) & 1; }
 
 // @f4 0x140323230
 namespace ns_TESObjectLIGH_GetLensFlare {
+class BGSLensFlare;
 struct TESObjectLIGH {
     char m_pad_0x0[0x1b0];
-    void* pLensFlare;
+    BGSLensFlare* pLensFlare;
     void* GetLensFlare();
 };
 
@@ -1781,9 +1782,10 @@ float TESObjectLIGH::QGodRayNearClipDistance() { return data_GodrayNearClipDista
 
 // @f4 0x1403233a0
 namespace ns_TESObjectLIGH_QGodRays {
+class BGSGodRays;
 struct TESObjectLIGH {
     char m_pad_0x0[0x1b8];
-    void* pGodRays;
+    BGSGodRays* pGodRays;
     void* QGodRays();
 };
 
@@ -2159,6 +2161,7 @@ void NiPointLight::NiPointLight_SetLinearAttenuation(float a_value)
 
 // @f4 0x140323490
 namespace ns_TESObjectLIGH_SetSound {
+class BGSSoundDescriptorForm;
 struct TESObjectLIGH {
     char m_pad_0x0[0x188];
     void* pSound;

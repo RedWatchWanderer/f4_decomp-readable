@@ -1148,7 +1148,7 @@ void PathingStreamLoadGame_dtor(PathingStreamLoadGame* stream);
 struct PathingStreamLoadGame
 {
     PathingStreamEntry* vftable;
-    void* apLoadGameBuffer;
+    BGSLoadGameBuffer* apLoadGameBuffer;
 
     ~PathingStreamLoadGame()
     {

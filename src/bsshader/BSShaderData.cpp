@@ -647,9 +647,10 @@ extern "C" void* BSFixedString_ctor_char(void* self, const char* str);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSFixedString_operator_assign(void* self, void* str);
 
+class BSShaderTextureSet;
 struct BSShaderData {
     uint8_t unk00[0x1d0];
-    void* spTextureSet;
+    BSShaderTextureSet* spTextureSet;
 };
 
 extern "C" void BSShaderData_SetupTexturesSkyShader(BSShaderData* self, uint8_t* obj)
@@ -776,6 +777,7 @@ struct BSShaderTextureSet {
 
 // The serialized state of one shader material.
 // src: PC_PDB_2019 0x1427bf030
+class BSNiAlphaPropertyTestRefController;
 struct BSShaderData {
   uint32_t refCount;
   // src: PC_PDB_2019 0x1427bf030
@@ -923,7 +925,7 @@ struct BSShaderData {
   // src: PC_PDB_2019 0x1427bf030
   ControllerArray pEffectColorControllerA;
   // src: PC_PDB_2019 0x1427bf030
-  void *pAlphaRefTestController;
+  BSNiAlphaPropertyTestRefController* pAlphaRefTestController;
   // src: PC_PDB_2019 0x1427bf030
   bool bParallax;
   // src: PC_PDB_2019 0x1427bf030
@@ -2391,6 +2393,7 @@ struct MaterialTextureSet {
 };
 
 
+class BSNiAlphaPropertyTestRefController;
 struct BSShaderData {
     uint32_t uiRefCount;
     uint32_t eLightingShader;
@@ -2465,7 +2468,7 @@ struct BSShaderData {
     float fRefractionPower;
     bool bRefractionFalloff;
     uint8_t stateBeforeCachedShader[0x7f];
-    void* pAlphaRefTestController;
+    BSNiAlphaPropertyTestRefController* pAlphaRefTestController;
     bool bParallax;
     bool bParallaxOcclusion;
     bool bMultiLayerParallax;
@@ -5380,10 +5383,11 @@ struct NiColor
     uint32_t b;
 };
 
+class BSShaderMaterial;
 struct BSLightingShaderProperty
 {
     uint8_t unk00[0x58];
-    void* pMaterial;
+    BSShaderMaterial* pMaterial;
 };
 
 struct TargetStruct
@@ -5562,13 +5566,15 @@ void BSLightingShaderProperty::SetTextureSet(BSTextureSet* object)
 // @f4 0x1427ca260
 namespace ns_NiAlphaProperty_SetUnique {
 // An object with 16-bit flags at +0x28.
+class NiTimeController;
+class NiExtraDataContainer;
 struct NiAlphaProperty
 {
 	void* unk00;             // 00
 	void* unk08;             // 08
 	void* m_kName;             // 10
-	void* m_spControllers;             // 18
-	void* pExtra;             // 20
+	NiTimeController* m_spControllers;             // 18
+	NiExtraDataContainer* pExtra;             // 20
 	unsigned short m_uFlags;  // 28
 
 	void NiAlphaProperty_SetUnique();

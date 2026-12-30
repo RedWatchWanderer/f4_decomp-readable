@@ -854,9 +854,10 @@ struct REFR_LIGHT {
 };
 
 // src: RTTI - ExtraLight (BSExtraData type 0x29).
+class BSExtraData;
 struct ExtraLight {
     const void* const* vftable;   // 00
-    void* pNext;                   // 08
+    BSExtraData* pNext;                   // 08
     uint16_t usFlags;               // 10
     uint8_t cEtype;                 // 12
     REFR_LIGHT LightData;      // 18
@@ -901,10 +902,11 @@ extern const void* ExtraLight_vftable;
 extern const void* BSExtraData_vftable;
 
 // ExtraLight's layout: BSExtraData (vtable, next, type) then two reference-counted pointers at +0x18 and +0x20.
+class BSExtraData;
 struct ExtraLight
 {
 	const void*            m_vtable;  // 00
-	void*                  pNext;    // 08
+	BSExtraData*                  pNext;    // 08
 	void*                  m_type;    // 10
 	NiPointer<NiRefObject> m_first;   // 18
 	NiPointer<NiRefObject> m_second;  // 20
@@ -4653,10 +4655,11 @@ struct HandleArray
     }
 };
 
+class BSExtraData;
 struct ExtraReflectedRefs
 {
     void* vtable;
-    void* pNext;
+    BSExtraData* pNext;
     uint8_t type;
     uint32_t flags;
     HandleArray handles;
@@ -5568,12 +5571,13 @@ ExtraPoison::~ExtraPoison() throw()
 
 // @f4 0x1400bc460
 namespace ns_ExtraPoison_QPoison {
+class AlchemyItem;
 struct ExtraPoison {
     uint64_t unk00;
     uint64_t pNext;
     uint64_t unk10;
     uint64_t unk18;
-    void* pPoison;
+    AlchemyItem* pPoison;
     void* QPoison();
 };
 
@@ -7458,9 +7462,10 @@ struct BGSPrimitive {
     virtual void Destroy(uint32_t flags);
 };
 
+class BSExtraData;
 struct ExtraPrimitive {
     void* field00;
-    void* pNext;
+    BSExtraData* pNext;
     void* field10;
     BGSPrimitive* pPrimitive;
 };
@@ -8107,10 +8112,11 @@ struct FormVTable
     TESObjectREFR* (*AsReference)(TESObjectREFR* form);
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     const FormVTable* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -8137,10 +8143,11 @@ struct PendingActorUpdateStorage
     uint32_t capacity;
 };
 
+class BSExtraData;
 struct ExtraGuardedRefData
 {
     void* vtable;
-    void* pNext;
+    BSExtraData* pNext;
     PendingActorUpdateStorage storage;
     uint32_t Guards_iSize;
     void NotifyGuardsAboutActivation(UpdateContext* context, TESObjectREFR* target) const;
@@ -8556,6 +8563,7 @@ ExtraSayToTopicInfo::ExtraSayToTopicInfo(DialogueItem* apItem, const BGSSoundOut
 
 // @f4 0x1400bea70
 namespace ns_ExtraSayToTopicInfo_SetTopic {
+class TESTopic;
 struct ExtraSayToTopicInfo {
     uint64_t unk00;
     uint64_t pNext;
@@ -8840,6 +8848,7 @@ bool ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(BREADCRUMB_STATE aeLeaderSta
 
 // @f4 0x1400bed90
 namespace ns_ExtraFollowerSwimBreadcrumbs_GetFirstCrumb {
+class ExtraFollowerSwimBreadcrumb;
 struct ExtraFollowerSwimBreadcrumbs {
     uint64_t unk00;
     uint64_t pNext;
@@ -8847,7 +8856,7 @@ struct ExtraFollowerSwimBreadcrumbs {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    void* CrumbList_m_item;
+    ExtraFollowerSwimBreadcrumb* CrumbList_m_item;
     void* GetFirstCrumb();
 };
 
@@ -10049,9 +10058,10 @@ struct SourceFunctor {
     virtual const char* GetText();
 };
 
+class TESFileArray;
 struct BGSMessage {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     SourceFunctor functor;
@@ -10280,10 +10290,11 @@ struct U_lframe { __int64 q[34]; U_lframe() {} }; void ExtraTextDisplayData_SetC
 // @f4 0x1400c0c70
 namespace ns_ExtraTextDisplayData_ReplaceTagsInString {
 // The object whose two payloads are forwarded.  src: reasoned name
+class TESQuest;
 struct ExtraTextDisplayData
 {
     uint8_t m_auGap00[0x28];  // 0x00
-    void* pOwnerQuest;           // 0x28
+    TESQuest* pOwnerQuest;           // 0x28
     uint32_t uiOwnerInstance;        // 0x30
     void* pTextPairA;          // 0x38
     void ReplaceTagsInString(void* target);
@@ -14554,6 +14565,7 @@ void BGSLoadGameBuffer_LoadDataEndian(void* source, int* out, int unused, int si
 void BSInputEnableManager_GetLayerFromIDAlways(void* manager, int id, void** slot);
 int BSInputEnableLayer_DecRef(void* block);
 
+class BSInputEnableLayer;
 struct ExtraInputEnableLayer {
     uint64_t unk00;
     uint64_t pNext;
@@ -14749,10 +14761,11 @@ struct BGSLoadFormBuffer
     bool BGSLoadGameBuffer_LoadFormID(uint32_t& formID);
 };
 
+class BSExtraData;
 struct ExtraRadioReceiver
 {
     void* unk00;
-    void* pNext;
+    BSExtraData* pNext;
     void* unk10;
     BGSSoundOutput* Data_pOutputOverride;
     uint32_t Data_fFrequency;

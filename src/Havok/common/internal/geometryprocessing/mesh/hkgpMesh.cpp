@@ -240,6 +240,7 @@ struct Object3;
 struct Object4;
 struct Object5;
 
+class hkVector4f;
 struct hkgpMesh
 {
     void* m0; // +0x0
@@ -249,10 +250,10 @@ struct hkgpMesh
     unsigned char m28; // +0x28
     uint8_t pad29[0x1f];
     Object2* m_trianglesTree; // +0x48
-    void* m_randSamples_m_data; // +0x50
+    hkVector4f* m_randSamples_m_data; // +0x50
     int m_randSamples_m_size; // +0x58
     int m_randSamples_m_capacityAndFlags; // +0x5c
-    void* m_planes_m_data; // +0x60
+    hkVector4f* m_planes_m_data; // +0x60
     int m_planes_m_size; // +0x68
     int m_planes_m_capacityAndFlags; // +0x6c
     void* m_planeRoots_m_data; // +0x70
@@ -1480,10 +1481,11 @@ hkSimdFloat32 hkgpMesh::squaredDistanceToPoint(const hkVector4f& x, hkVector4f& 
 namespace ns_hkgpMesh_getConvexHull {
 struct hkgpMesh;
 
+class hkgpConvexHull;
 struct hkgpMesh
 {
     uint8_t pad0[0x80];
-    void* m_convexHull; // +0x80
+    hkgpConvexHull* m_convexHull; // +0x80
     void* getConvexHull();
 };
 

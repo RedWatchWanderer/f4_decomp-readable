@@ -312,10 +312,11 @@ void hkMemoryTrack::read(void* data, int numBytes)
 namespace ns_hkMemoryTrackStreamWriter_clear {
 struct hkMemoryTrackStreamWriter;
 
+class hkMemoryTrack;
 struct hkMemoryTrackStreamWriter
 {
     uint8_t pad0[0x10];
-    void* m_track; // +0x10
+    hkMemoryTrack* m_track; // +0x10
 };
 
 void hkMemoryTrack_clear(void*);
@@ -330,10 +331,11 @@ void hkMemoryTrackStreamWriter_clear(hkMemoryTrackStreamWriter* apArg1)
 namespace ns_hkMemoryTrackStreamWriter_write {
 struct hkMemoryTrackStreamWriter;
 
+class hkMemoryTrack;
 struct hkMemoryTrackStreamWriter
 {
     uint8_t pad0[0x10];
-    void* m_track; // +0x10
+    hkMemoryTrack* m_track; // +0x10
 };
 
 void hkMemoryTrack_write(void*, void*, int);
@@ -349,6 +351,7 @@ int hkMemoryTrackStreamWriter_write(hkMemoryTrackStreamWriter* apArg1, void* apA
 namespace ns_hkMemoryTrackStreamReader_ctor {
 struct hkMemoryTrackStreamReader;
 
+class hkMemoryTrack;
 struct hkMemoryTrackStreamReader
 {
     void* m0; // +0x0
@@ -380,11 +383,12 @@ struct hkMemoryTrackStreamReader;
 struct Object2;
 struct Object3;
 
+class hkMemoryTrack;
 struct hkMemoryTrackStreamReader
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_track; // +0x10
+    hkMemoryTrack* m_track; // +0x10
     uint8_t pad18[0x4];
     int m_memType; // +0x1c
 };

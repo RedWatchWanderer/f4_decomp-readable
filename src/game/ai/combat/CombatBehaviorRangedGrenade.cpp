@@ -529,9 +529,10 @@ extern "C" void BGSEquipIndex_SaveGame(void* self, void* a);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void AITimeStamp_SaveGame(void* self, void* a);
 
+class CombatProjectileAimController;
 struct CombatBehaviorContextGrenade {
     uint8_t unk00[8];
-    void* spAimController;
+    CombatProjectileAimController* spAimController;
     uint8_t unk10[0x10];
     uint8_t unk20[4];
     float fExplosionRadius;
@@ -6819,9 +6820,10 @@ void* CombatBehaviorContextGrenade::QAimController()
 // @f4 0x14088d850
 namespace ns_CombatGroup_QCombatBlackboard {
 // src: reasoned name. An object with a void* field at +0x78.
+class CombatBlackboard;
 struct CombatGroup {
     char unk00[0x78];
-    void* pCombatBlackboard;  // 78
+    CombatBlackboard* pCombatBlackboard;  // 78
     void* QCombatBlackboard() const;
 };
 
@@ -6932,8 +6934,9 @@ Handle CombatBehaviorContextGrenade::CombatBehaviorContextGrenade_QEquipIndex()
 // @f4 0x14088d8a0
 namespace ns_CombatInventoryItemSlot_QEquipSlot {
 // src: reasoned name. An object with a void* field at +0x0.
+class BGSEquipSlot;
 struct CombatInventoryItemSlot {
-    void* pEquipSlot;  // 0
+    BGSEquipSlot* pEquipSlot;  // 0
     void* QEquipSlot() const;
 };
 

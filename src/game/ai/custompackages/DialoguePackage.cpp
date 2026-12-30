@@ -343,10 +343,11 @@ struct HandleRefObject
     }
 };
 
+class TESFileArray;
 struct Actor
 {
     const void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

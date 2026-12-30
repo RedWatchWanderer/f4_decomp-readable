@@ -84,7 +84,7 @@ struct BSTempEffectWeaponBlood
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* spWeapon; // +0x30
+    NiAVObject* spWeapon; // +0x30
     int fBloodAmount; // +0x38
 };
 

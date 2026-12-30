@@ -723,10 +723,12 @@ extern float real_3f800000;
 
 void NiControllerSequence_Activate(void* p, int a, bool b, float d, float e, long long f, bool g);
 
+class NiControllerManager;
+class NiControllerSequence;
 struct LockpickingMenu
 {
     char pad0[0x120];
-    void* pLockAnimManager;
+    NiControllerManager* pLockAnimManager;
     char pad128[0x30];
     void* pCurrPickAnim;
     void* pCurrLockAnim;

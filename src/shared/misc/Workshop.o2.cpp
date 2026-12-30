@@ -5139,10 +5139,11 @@ struct HandleReference
     }
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* primaryVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -8884,10 +8885,11 @@ struct hknpShapeInstance;
 struct Object2;
 struct Object3;
 
+class hknpShape;
 struct hknpShapeInstance
 {
     uint8_t pad0[0x50];
-    void* m_shape; // +0x50
+    hknpShape* m_shape; // +0x50
 };
 
 struct Object2
@@ -13095,12 +13097,13 @@ namespace ns_TESObjectREFR_GetCount {
 int16_t ExtraDataList_GetCount(void* object);
 
 // Reasoned: ExtraDataList_GetCount of the object at 0x100, widened.
+class ExtraDataList;
 struct TESObjectREFR
 {
     int32_t TESObjectREFR_GetCount() const;
 
     uint8_t unk000[0x100];
-    void*   spExtraList; // 0x100
+    ExtraDataList*   spExtraList; // 0x100
 };
 
 int32_t TESObjectREFR::TESObjectREFR_GetCount() const

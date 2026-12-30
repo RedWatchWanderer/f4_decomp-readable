@@ -607,7 +607,7 @@ struct NiRTTI
 struct NiObjectNET : NiObject
 {
     BSFixedString m_kName;          // 0x10
-    void* m_spControllers;          // 0x18
+    NiTimeController* m_spControllers;          // 0x18
     NiExtraDataContainer* pExtra;                   // 0x20
 };
 

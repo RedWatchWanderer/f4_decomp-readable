@@ -203,12 +203,14 @@ extern "C" void BSReadWriteLock_UnlockRead(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern "C" void* pLoadedReferenceCollection;
 
+class NiCamera;
+class BSMultiBoundSphere;
 struct HighActorCuller {
     uint8_t unk00[0x10];
     uint8_t unk10[0x18];
     void* Culler_m_pkCamera;
     uint8_t unk30[0x110];
-    void* spMBSphere;
+    BSMultiBoundSphere* spMBSphere;
 };
 
 extern "C" void HighActorCuller_Run(HighActorCuller* self, uint8_t* arg)

@@ -365,6 +365,14 @@ public:
 };
 
 // src: Havok 2013 (Project Anarchy, Behavior/Behavior/Character/hkbCharacter.h, hkbCharacter); offsets from the PDB layout
+class hkbGeneratorOutput;
+class hkbRagdollDriver;
+class hkbRagdollInterface;
+class hkbCharacterControllerDriver;
+class hkbFootIkDriver;
+class hkbHandIkDriver;
+class hkbDockingDriver;
+class hkbCharacterSetup;
 class hkbCharacter : public hkReferencedObject
 {
 public:
@@ -374,16 +382,16 @@ public:
     hkUlong m_userData;   // 0x20
     hkInt16 m_currentLod;   // 0x28
     hkInt16 m_numTracksInLod;   // 0x2a
-    void* m_generatorOutput;   // 0x30
+    hkbGeneratorOutput* m_generatorOutput;   // 0x30
     hkStringPtr m_name;   // 0x38
-    void* m_ragdollDriver;   // 0x40
-    void* m_ragdollInterface;   // 0x48
-    void* m_characterControllerDriver;   // 0x50
-    void* m_footIkDriver;   // 0x58
-    void* m_handIkDriver;   // 0x60
-    void* m_dockingDriver;   // 0x68
+    hkbRagdollDriver* m_ragdollDriver;   // 0x40
+    hkbRagdollInterface* m_ragdollInterface;   // 0x48
+    hkbCharacterControllerDriver* m_characterControllerDriver;   // 0x50
+    hkbFootIkDriver* m_footIkDriver;   // 0x58
+    hkbHandIkDriver* m_handIkDriver;   // 0x60
+    hkbDockingDriver* m_dockingDriver;   // 0x68
     hkReferencedObject* m_aiControlDriver;   // 0x70
-    void* m_setup;   // 0x78
+    hkbCharacterSetup* m_setup;   // 0x78
     hkbBehaviorGraph* m_behaviorGraph;   // 0x80
 };
 

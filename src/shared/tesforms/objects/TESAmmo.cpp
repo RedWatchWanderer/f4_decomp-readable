@@ -222,14 +222,16 @@ void TESAmmo_InitializeData(Self* self)
 
 // @f4 0x14030ca60
 namespace ns_TESAmmo_Load {
+class BSFile;
+class TESObjectCELL;
 struct TESFile
 {
     int32_t m_lastError;
     TESFile* pThreadSafeParent;
     unsigned char threadFileMap[0x30];
     void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
@@ -239,7 +241,7 @@ struct TESFile
     uint32_t m_uiBufferAllocSize;
     uint32_t m_firstCellOffset;
     uint32_t m_currCellOffset;
-    void* m_pCurrCell;
+    TESObjectCELL* m_pCurrCell;
     uint32_t m_currRefOffset;
     uint32_t m_currentform_form;
     uint32_t m_currentform_length;
@@ -1110,9 +1112,10 @@ void TESAmmo::TESAmmo_LoadGame(Arg* arg)
 namespace ns_TESAmmo_HandleRemoveItemFromContainer {
 extern "C" void ExtraDataList_RemoveExtra_uchar(void* self, uint8_t value);
 
+class BGSProjectile;
 struct TESAmmo {
     uint8_t unk000[0x160];
-    void* data_pProjectile;
+    BGSProjectile* data_pProjectile;
 };
 
 struct Sub {
@@ -1120,9 +1123,10 @@ struct Sub {
     uint32_t unk0c0;
 };
 
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk000[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 extern "C" void TESAmmo_HandleRemoveItemFromContainer(TESAmmo* self, TESObjectREFR* arg)
@@ -1943,7 +1947,7 @@ public:
         }
     };
 
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;           // +0x08
 
     BSContainer::ForEachResult BGSInventoryItem_ForEachStack_lambda_6d0ff646(const Lambda& arFunctor) const;
@@ -2747,9 +2751,10 @@ bool TESAmmo::GetPlayable(const TBO_InstanceData* instance) const
 
 // @f4 0x14030e820
 namespace ns_TESAmmo_GetProjectile {
+class BGSProjectile;
 struct TESAmmo {
     char m_pad_0x0[0x160];
-    void* data_pProjectile;
+    BGSProjectile* data_pProjectile;
     void* GetProjectile();
 };
 
@@ -2803,6 +2808,7 @@ extern "C" bool TESAmmo_QSupportsCountPerInstance(const TESAmmo*)
 
 // @f4 0x14030e8c0
 namespace ns_TESAmmo_SetProjectile {
+class BGSProjectile;
 struct TESAmmo {
     char m_pad_0x0[0x160];
     void* data_pProjectile;

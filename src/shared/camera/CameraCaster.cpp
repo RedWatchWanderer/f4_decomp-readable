@@ -796,18 +796,23 @@ struct hknpShapeKeyPath
 };
 
 // The query being run (0x38 bytes).
+class hknpCollisionFilter;
+class hknpShape;
+class hknpBody;
 struct hknpClosestPointsQuery
 {
-    void* unk00;                // 0x00
+    hknpCollisionFilter* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
     void* unk18;                // 0x18
     void* shape;                // 0x20
     void* unk28;                // 0x28
-    void* unk30;                // 0x30
+    hknpBody* unk30;                // 0x30
 };
 
 // The per-shape context of the query (0x60 bytes).
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -818,12 +823,12 @@ struct hknpShapeQueryInfo
         unk30 = other.unk30;
     }
 
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    hknpBody* unk00;                // 0x00
+    hknpShape* unk08;                // 0x08
+    hknpShape* unk10;                // 0x10
     hknpShapeKeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
+    hkTransformf* unk20;                // 0x20
+    hknpShapeKeyMask* unk28;                // 0x28
     int unk30;                  // 0x30
     int unk34;                  // 0x34
     int unk38;                  // 0x38
@@ -2572,21 +2577,25 @@ struct hknpQueryFilterData
 };
 
 // A closest-points query for one shape.
+class hknpCollisionFilter;
+class hknpBody;
 struct hknpClosestPointsQuery
 {
-    void* unk00;
+    hknpCollisionFilter* unk00;
     hknpQueryFilterData filterData;
     uint64_t unk18;
     const Shape* shape;
     uint64_t unk28;
-    void* unk30;
+    hknpBody* unk30;
 };
 
 // Scratch state shared by the query functions.
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext
 {
-    void* unk00;
-    void* unk08;
+    hknpCollisionQueryDispatcherBase* unk00;
+    hknpShapeTagCodec* unk08;
     TriangleShape* queryTriangle;
     TriangleShape* targetTriangle;
 };
@@ -3212,13 +3221,15 @@ struct hknpQueryFilterData {
     uint64_t m_userData;
 };
 
+class hknpCollisionFilter;
+class hknpBody;
 struct hknpClosestPointsQuery {
-    void* m_filter;
+    hknpCollisionFilter* m_filter;
     hknpQueryFilterData m_filterData;
     void* unk18;
     const hknpShape* m_shape;
     void* unk28;
-    void* m_body;
+    hknpBody* m_body;
 };
 
 struct ShapeInfo;
@@ -3265,11 +3276,14 @@ public:
 };
 
 // Per-query scratch state with one buffer for each side of the query.
+class hknpCollisionQueryDispatcherBase;
+class hknpShapeTagCodec;
+class hknpTriangleShape;
 struct hknpCollisionQueryContext {
-    void* m_dispatcher;
-    void* m_shapeTagCodec;
-    void* m_queryTriangle;
-    void* m_targetTriangle;
+    hknpCollisionQueryDispatcherBase* m_dispatcher;
+    hknpShapeTagCodec* m_shapeTagCodec;
+    hknpTriangleShape* m_queryTriangle;
+    hknpTriangleShape* m_targetTriangle;
 };
 
 void hknpStaticCompoundShape_getClosestPointsImpl(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& query, const ShapeInfo& queryShapeInfo,
@@ -5676,11 +5690,12 @@ struct GridCell {
 void bhkCollisionQuery_CancelQuery(GridCell* cell);  // the cell's constructor
 
 // src: reasoned name. An object with a 4 by 5 grid of cells at +0x100 and a word at +0x208.
+class hknpSphereShape;
 struct CameraCollisionRigImpl {
     char unk000[0x100];
     GridCell cells[4][5];  // 100
     char unk1A0[0x68];
-    void* pQueryShape;           // 208
+    hknpSphereShape* pQueryShape;           // 208
 };
 
 // src: reasoned name (the grid member's construction, written out). Builds every cell and clears the word at +0x208.

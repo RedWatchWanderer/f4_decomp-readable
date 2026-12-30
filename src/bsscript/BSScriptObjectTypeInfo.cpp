@@ -1644,6 +1644,7 @@ namespace ns_BSScript_ObjectTypeInfo_GetVariableNameArray {
 // src: PC_PDB_2019 0x1426f43a0
 
 
+class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void* pScrapHeap;

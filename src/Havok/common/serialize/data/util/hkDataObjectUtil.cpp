@@ -4477,9 +4477,10 @@ struct hkPackfileData {
     uint32_t m_chunks_m_size;
 };
 
+class hkClass;
 struct hkVariant {
     void* m_object;
-    void* m_class;
+    hkClass* m_class;
 };
 
 class hkClassNameRegistry;

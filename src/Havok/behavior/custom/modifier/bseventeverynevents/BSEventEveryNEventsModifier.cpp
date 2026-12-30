@@ -153,9 +153,10 @@ struct hkbBehaviorGraph {
 
 struct Message;
 
+class hkbEventQueue;
 struct hkbCharacter {
     uint8_t pad00[0xb8];
-    void* m_eventQueue;        // 0xb8
+    hkbEventQueue* m_eventQueue;        // 0xb8
 };
 
 struct hkbContext {
@@ -163,7 +164,7 @@ struct hkbContext {
     uint8_t pad08[8];
     hkbBehaviorGraph* m_behavior;           // 0x10
     uint8_t pad18[8];
-    void* m_eventQueue;                       // 0x20
+    hkbEventQueue* m_eventQueue;                       // 0x20
 };
 
 struct Message {
@@ -333,11 +334,12 @@ void BSEventEveryNEventsModifier_ChooseNewRandomNumber(uint64_t self, uint64_t *
 namespace ns_BSEventEveryNEventsModifier_dtor {
 extern "C" void hkbNode_dtor(void* self);
 
+class hkbEventPayload;
 struct BSEventEveryNEventsModifier {
     uint8_t unk00[0x60];
-    void* m_eventToCheckFor_m_payload;
+    hkbEventPayload* m_eventToCheckFor_m_payload;
     uint8_t unk68[8];
-    void* m_eventToSend_m_payload;
+    hkbEventPayload* m_eventToSend_m_payload;
 };
 
 static inline void DecRef(void* ptr)

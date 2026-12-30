@@ -372,9 +372,10 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class NiPoint3;
 struct NiCollisionData {
     uint8_t unk00[0x60];
-    void* m_pkWorldVertex;
+    NiPoint3* m_pkWorldVertex;
     uint8_t unk68[8];
     uint8_t m_bWorldVerticesNeedUpdate;
 };
@@ -1031,12 +1032,13 @@ NiCollisionData* NiCollisionData_ctor(NiCollisionData* pThis)
 
 // @f4 0x141be0f00
 namespace ns_NiCollisionData_FindAncestorWithCollisionData {
+class NiCollisionObject;
 struct NiAVObject
 {
     uint8_t unknown000[0x28];
     NiAVObject* m_pkParent;
     uint8_t unknown030[0xd0];
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
 };
 
 NiAVObject* NiCollisionData_FindAncestorWithCollisionData(void* context, NiAVObject* object)

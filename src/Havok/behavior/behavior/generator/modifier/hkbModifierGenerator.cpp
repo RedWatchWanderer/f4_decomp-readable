@@ -393,7 +393,7 @@ struct hkbContext
 struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m_behaviorGraph;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 struct hkbModifierGenerator
@@ -646,7 +646,7 @@ struct hkbContext
 struct hkbCharacter
 {
     uint8_t pad0[0x80];
-    void* m_behaviorGraph_m_pntr; // +0x80
+    hkbBehaviorGraph* m_behaviorGraph_m_pntr; // +0x80
 };
 
 struct hkbBehaviorGraph

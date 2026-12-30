@@ -1600,6 +1600,7 @@ struct CombatCoverSearchResult
 };
 
 // src: reasoned
+class CombatPath;
 struct CombatCoveredPath
 {
     void CombatCoveredPath_BeginPath();
@@ -1614,7 +1615,7 @@ struct CombatCoveredPath
     uint8_t                unk18[0x28];
     int32_t                eInternalState; // 0x40
     uint32_t               unk44;
-    void*                  spCoveredPath;    // 0x48
+    CombatPath*                  spCoveredPath;    // 0x48
     uint8_t                unk50[8];
     CombatCoverSearchResult* spCoverSearchResult;   // 0x58
 };
@@ -2402,9 +2403,10 @@ struct DispatchGuard {
     uint64_t extra;          // +0x08
 };
 
+class CombatCoverSearch;
 struct CombatPathingRequestCovered {
     char pad00[0x168];
-    void* spCoverSearch;         // +0x168
+    CombatCoverSearch* spCoverSearch;         // +0x168
     char field170[8];        // +0x170
     char field178[8];        // +0x178
     char field180[8];        // +0x180
@@ -4796,8 +4798,9 @@ struct NiPoint3 {
     float z;
 };
 
+class BSNavmesh;
 struct BSFastNavmeshTriLocation {
-    void* ptr;
+    BSNavmesh* ptr;
     uint16_t id;
     uint16_t pad0a;
     uint32_t pad0c;

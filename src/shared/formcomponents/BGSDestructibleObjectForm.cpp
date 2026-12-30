@@ -145,12 +145,14 @@ public:
 };
 
 // Stand-in layout: only the target pointer at 0x20 is used by this function.
+class BGSExplosion;
+class BGSDebris;
 class DestructibleObjectStage
 {
 public:
     void* unk00;
-    void* pExplosion;
-    void* pDebris;
+    BGSExplosion* pExplosion;
+    BGSDebris* pDebris;
     void* unk18;
     BGSModelMaterialSwap* pReplacementModel;
 public:
@@ -1141,10 +1143,11 @@ struct ReferenceMethods {
   void *baseMethods[182];
   void *(*getWorldSpace)(TESObjectREFR *);
 };
+class TESObjectCELL;
 struct TESObjectREFR {
   ReferenceMethods *methods;
   char formState[0xb0];
-  void *cell;
+  TESObjectCELL* cell;
 };
 struct ExplosionPlacement {
   void *explosion;
@@ -2889,6 +2892,7 @@ extern int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(void* manager, int* state);
 
+class QueuedFile;
 struct DestructibleObjectData
 {
     DestructibleObjectData() throw() : a(0), b(0), c(0), d(0), e(0), f(0) {}
@@ -2905,7 +2909,7 @@ struct DestructibleObjectData
     void* c;            // 0x08
     void* d;            // 0x10
     uint32_t e;         // 0x18
-    void* f;            // 0x20
+    QueuedFile* f;            // 0x20
 };
 
 class BGSDestructibleObjectForm

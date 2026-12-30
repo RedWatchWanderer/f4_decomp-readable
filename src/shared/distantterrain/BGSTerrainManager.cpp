@@ -202,9 +202,10 @@ SearchNode* BGSTerrainNode_GetChunkForPoint(SearchNode* node, void* context, boo
 void* BGSTerrainChunk_GetTexture(SearchNode* node, bool alternate);
 
 // Owner object whose primary node lives at offset 0x10.
+class TESWorldSpace;
 struct BGSTerrainManager {
     void* unk00;
-    void* pWorld;
+    TESWorldSpace* pWorld;
     SearchNode* pRootNode;
     void* GetDiffuseTextureForPoint(void* context);
 };
@@ -257,10 +258,11 @@ unsigned int BGSTerrainManager::GetNormalTextureForPoint(unsigned __int64 auiArg
 namespace ns_BGSTerrainManager_GetChunkForPoint {
 extern void* BGSTerrainNode_GetChunkForPoint(void* object);
 
+class BGSTerrainNode;
 struct BGSTerrainManager
 {
     uint8_t unknown000[0x10];
-    void* pRootNode;
+    BGSTerrainNode* pRootNode;
     void* GetChunkForPoint();
 };
 
@@ -308,10 +310,11 @@ unsigned int BGSTerrainManager::GetNodeForPoint(unsigned __int64 auiArg1, Arg2* 
 namespace ns_BGSTerrainManager_GetTreeBlockForPoint {
 extern void* BGSTerrainNode_GetTreeBlockForPoint(void* object);
 
+class BGSTerrainNode;
 struct BGSTerrainManager
 {
     uint8_t unknown000[0x10];
-    void* pRootNode;
+    BGSTerrainNode* pRootNode;
     void* GetTreeBlockForPoint();
 };
 
@@ -344,9 +347,10 @@ void BGSTerrainManager_UpdateTreeLOD_TESObjectREFR(unsigned __int64 auiArg0, TES
 
 // @f4 0x1407c2240
 namespace ns_BGSTerrainManager_UpdateTreeLOD_TESObjectCELL {
+class BGSTerrainNode;
 struct BGSTerrainManager {
     uint8_t unk00[0x10];
-    void* pRootNode;
+    BGSTerrainNode* pRootNode;
     uint8_t unk18[0x14];
     uint32_t iTreeLevel;
 };

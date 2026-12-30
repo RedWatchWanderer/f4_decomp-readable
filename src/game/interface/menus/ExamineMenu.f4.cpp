@@ -9377,10 +9377,11 @@ struct ConditionList
     bool TESCondition_IsTrue_TESObjectREFR(void* subject, void* target);
 };
 
+class TESConditionItem;
 struct BGSConstructibleObject
 {
     uint8_t pad00[0x58];
-    void* Conditions;
+    TESConditionItem* Conditions;
 };
 
 struct ModChoiceData

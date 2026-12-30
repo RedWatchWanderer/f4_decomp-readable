@@ -812,9 +812,10 @@ namespace ns_BGSProcedureLockUnlockExecState_RecycleChildren {
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
 
+class IAIWorldLocation;
 struct BGSProcedureLockUnlockExecState {
     uint64_t unk00;
-    void* pLocation;
+    IAIWorldLocation* pLocation;
 };
 
 extern "C" void BGSProcedureLockUnlockExecState_RecycleChildren(BGSProcedureLockUnlockExecState* self)
@@ -1515,14 +1516,17 @@ class AIProcess;
 BSReadWriteLock* AIProcess_QKnowledgeLock() throw();
 KnowledgeArray* AIProcess_QKnowledgeArray(AIProcess* apProcess) throw();
 
+class MiddleLowProcessData;
+class MiddleHighProcessData;
+class HighProcessData;
 class AIProcess
 {
 public:
     void AIProcess_ForEachActorKnowledge_LockUtils_FindActorToWarn(FindActorToWarn& arFunctor);   // ForEachActorKnowledge<LockUtils::FindActorToWarn>
 
-    void* pMiddleLow;
-    void* pMiddleHigh;
-    void* pHigh;
+    MiddleLowProcessData* pMiddleLow;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
 };
 
 // addr: 0x1406e93f0

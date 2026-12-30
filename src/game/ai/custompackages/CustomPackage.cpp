@@ -341,12 +341,13 @@ void CustomActorPackageData_ResetPackData(uint64_t self, uint64_t apPack)
 
 // @f4 0x140f52360
 namespace ns_CustomActorPackageData_GetProcedureExecState {
+class IProcedureTreeExecState;
 struct CustomActorPackageData {
     uint64_t unk00;
     uint64_t PackageData_pDataA;
     uint64_t PackageData_pUIDsA;
     uint64_t unk18;
-    void* pProcedureExecState;
+    IProcedureTreeExecState* pProcedureExecState;
 };
 
 void* CustomActorPackageData_GetProcedureExecState(CustomActorPackageData* self) {
@@ -356,6 +357,7 @@ void* CustomActorPackageData_GetProcedureExecState(CustomActorPackageData* self)
 
 // @f4 0x140f52370
 namespace ns_CustomActorPackageData_SetProcedureExecState {
+class IProcedureTreeExecState;
 struct CustomActorPackageData {
     uint64_t unk00;
     uint64_t PackageData_pDataA;

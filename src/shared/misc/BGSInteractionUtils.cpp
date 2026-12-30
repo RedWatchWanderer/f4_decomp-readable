@@ -3207,9 +3207,10 @@ Cls* Cls::BSTArray_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocator_ctor
 
 // @f4 0x14019ffd0
 namespace ns_CollectMarkerDataFunctor_ctor {
+class TESBoundObject;
 struct TESObjectREFR {
     uint8_t pad0[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 struct CollectMarkerDataFunctor {
@@ -3872,8 +3873,9 @@ extern "C" void CollectQualifyingSubgraphsFunctor_dtor(CollectQualifyingSubgraph
 
 // @f4 0x1401a0990
 namespace ns_CollectQualifyingSubgraphsHelperData_dtor {
+class ScrapHeap;
 struct CollectQualifyingSubgraphsHelperData {
-    void* ActorKeywordA_pScrapHeap;
+    ScrapHeap* ActorKeywordA_pScrapHeap;
     void* ActorKeywordA_pBuffer;
     uint32_t ActorKeywordA_uiAllocSize;
     uint32_t unknown014;

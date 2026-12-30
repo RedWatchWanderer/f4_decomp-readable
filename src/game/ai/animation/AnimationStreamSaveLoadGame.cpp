@@ -56,10 +56,11 @@ void AnimationStreamLoadGame::AnimationStreamLoadGame_DoGetVersion()
 
 // @f4 0x140f8f950
 namespace ns_AnimationStreamLoadGame_ReadImpl_BSFixedString {
+class BGSLoadGameBuffer;
 struct AnimationStreamLoadGame
 {
     uint8_t unknown000[0x8];
-    void* apLoadGameBuffer;
+    BGSLoadGameBuffer* apLoadGameBuffer;
 };
 
 void BGSLoadGameBuffer_LoadStringA_BSFixedString(void* target);
@@ -132,9 +133,10 @@ namespace ns_AnimationStreamLoadGame_ReadImpl_uchar {
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGame, void* buffer, uint32_t size, uint32_t count);
 
 // Stand-in for PathingStreamLoadGame.
+class BGSLoadGameBuffer;
 struct AnimationStreamLoadGame {
     void* vftable;   // 00
-    void* apLoadGameBuffer;  // 08
+    BGSLoadGameBuffer* apLoadGameBuffer;  // 08
 
     bool AnimationStreamLoadGame_ReadImpl_uchar(void* buffer);
 };
@@ -153,9 +155,10 @@ namespace ns_AnimationStreamLoadGame_ReadImpl_bool {
 void BGSLoadGameBuffer_LoadDataEndian(void* loadGame, void* buffer, uint32_t size, uint32_t count);
 
 // Stand-in for PathingStreamLoadGame.
+class BGSLoadGameBuffer;
 struct AnimationStreamLoadGame {
     void* vftable;   // 00
-    void* apLoadGameBuffer;  // 08
+    BGSLoadGameBuffer* apLoadGameBuffer;  // 08
 
     bool AnimationStreamLoadGame_ReadImpl_bool(void* buffer);
 };

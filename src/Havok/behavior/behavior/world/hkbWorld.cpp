@@ -1190,14 +1190,16 @@ struct Object2
     unsigned char m10; // +0x10
 };
 
+class hkbRagdollDriver;
+class hkbEventQueue;
 struct hkbCharacter
 {
     uint8_t pad0[0x40];
-    void* m_ragdollDriver; // +0x40
+    hkbRagdollDriver* m_ragdollDriver; // +0x40
     uint8_t pad48[0x38];
     hkbBehaviorGraph* m_behaviorGraph; // +0x80
     uint8_t pad88[0x30];
-    void* m_eventQueue; // +0xb8
+    hkbEventQueue* m_eventQueue; // +0xb8
 };
 
 struct hkbBehaviorGraph

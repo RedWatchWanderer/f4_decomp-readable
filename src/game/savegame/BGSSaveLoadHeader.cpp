@@ -233,8 +233,8 @@ struct NiTexture {
     uint32_t unk0c;         // 0c
     void* m_kName;            // 10
     void* unk18;            // 18
-    void* m_pkPrev;            // 20
-    void* m_pkNext;            // 28
+    NiTexture* m_pkPrev;            // 20
+    NiTexture* m_pkNext;            // 28
     void* spStream;            // 30
     void* pRendererTexture;  // 38
 };

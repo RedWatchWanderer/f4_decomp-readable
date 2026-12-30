@@ -914,10 +914,11 @@ bool LoadStream::GameScript_ReadFormIDFromSaveNoRemap(uint32_t* a_out)
 // @f4 0x14135b680
 namespace ns_GameScript_DetectionLOSToTarget {
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* dispatch;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

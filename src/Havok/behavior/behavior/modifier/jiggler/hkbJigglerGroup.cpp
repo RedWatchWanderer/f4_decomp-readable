@@ -11,11 +11,12 @@
 namespace ns_hkbJigglerGroup_dtor {
 struct hkbJigglerGroup;
 
+class hkbBoneIndexArray;
 struct hkbJigglerGroup
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* m_boneIndices; // +0x30
+    hkbBoneIndexArray* m_boneIndices; // +0x30
 };
 
 extern unsigned char hkbJigglerGroup_vftable[];

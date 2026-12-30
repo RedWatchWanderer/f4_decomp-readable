@@ -3778,7 +3778,7 @@ extern unsigned char real_41a00000[]; // float minimum value
 
 struct BGSScene {
     char pad00[0xB0];
-    void* pTemplateScene;        // +0xB0
+    BGSScene* pTemplateScene;        // +0xB0
     unsigned int uiFlags; // +0xB8
     float GetMaxDialogueFOV(__int64 argArg);
 };

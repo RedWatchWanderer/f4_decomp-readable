@@ -604,11 +604,12 @@ struct BSPathingCell {
 };
 
 // Values handed back to the caller.
+class BSNavmeshInfo;
 struct BSPathingLocation {
     float Location_x;
     float Location_y;
     float Location_z;
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     void* pNavMeshes;
     BSPathingCell* spCell;
     uint16_t usTriangle;
@@ -623,11 +624,12 @@ struct NiPoint3A {
     float z;
 };
 
+class AIProcess;
 struct Actor {
     uint8_t pad00[0xd0];
     NiPoint3A data_Location;
     uint8_t pad0dc[0x300 - 0xdc];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 BSPathingLocation* BSPathingLocation_ctor(BSPathingLocation* self);
@@ -958,9 +960,10 @@ extern "C" void NavMeshInfoMap_FindNavMeshInfoForCellKey(void* a, void* b, uint3
 extern "C" void NavMeshInfoMap_FindNavMeshInfoForCell(void* a, void* b);
 extern "C" void* tes_2;
 
+class TESObjectCELL;
 struct TESObjectREFR {
     uint8_t unk00[0xb8];
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     uint8_t unk_c0[0x10];
     uint8_t unk_d0;
 };
@@ -1464,13 +1467,14 @@ namespace ns_Pathing_FindConnectedNavmeshesForLocation_BSTArray_BSTSmartPointer 
 extern float real_ff7fffff;
 extern float real_7f7fffff;
 
+class BSNavmeshInfo;
 struct BSPathingLocation
 {
     float x;
     float y;
     float z;
     uint32_t unk0C;
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
 };
 
 bool BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation* location);
@@ -7328,9 +7332,10 @@ struct NiPoint3
     { }
 };
 
+class TESObjectREFR;
 struct TeleportLink
 {
-    void* pDoor;                     // 0x00
+    TESObjectREFR* pDoor;                     // 0x00
     NiPoint3 DoorTeleportLocation;     // 0x08
 };
 

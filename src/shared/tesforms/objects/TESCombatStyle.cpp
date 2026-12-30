@@ -94,10 +94,11 @@ float TESCombatStyle_QMagicScoreMult(C* self)
 // @f4 0x14030e9b0
 namespace ns_TESCombatStyle_QShoutScoreMult {
 // Owner of a float at 0x38; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -125,10 +126,11 @@ float TESCombatStyle_QUnarmedScoreMult(const void* self)
 // @f4 0x14030e9d0
 namespace ns_TESCombatStyle_QStaffScoreMult {
 // Owner of a float at 0x40; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -150,10 +152,11 @@ float TESCombatStyle::TESCombatStyle_QStaffScoreMult() const
 // @f4 0x14030e9e0
 namespace ns_TESCombatStyle_QAttackIncapacitatedMult {
 // Owner of a float at 0x50; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -184,10 +187,11 @@ float TESCombatStyle_QAttackWhenIncapacitatedMult(const void* self)
 // @f4 0x14030ea00
 namespace ns_TESCombatStyle_QPowerAttackIncapacitatedMult {
 // Owner of a float at 0x54; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -212,10 +216,11 @@ float TESCombatStyle::TESCombatStyle_QPowerAttackIncapacitatedMult() const
 // @f4 0x14030ea10
 namespace ns_TESCombatStyle_QPowerAttackBlockingMult {
 // Owner of a float at 0x58; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -240,10 +245,11 @@ float TESCombatStyle::TESCombatStyle_QPowerAttackBlockingMult() const
 // @f4 0x14030ea20
 namespace ns_TESCombatStyle_QBashMult {
 // Owner of a float at 0x5c; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -269,10 +275,11 @@ float TESCombatStyle::TESCombatStyle_QBashMult() const
 // @f4 0x14030ea30
 namespace ns_TESCombatStyle_QBashRecoiledMult {
 // Owner of a float at 0x60; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -298,10 +305,11 @@ float TESCombatStyle::TESCombatStyle_QBashRecoiledMult() const
 // @f4 0x14030ea40
 namespace ns_TESCombatStyle_QBashAttackMult {
 // Owner of a float at 0x64; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -328,10 +336,11 @@ float TESCombatStyle::TESCombatStyle_QBashAttackMult() const
 // @f4 0x14030ea50
 namespace ns_TESCombatStyle_QBashPowerAttackMult {
 // Owner of a float at 0x68; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -358,10 +367,11 @@ float TESCombatStyle::TESCombatStyle_QBashPowerAttackMult() const
 // @f4 0x14030ea60
 namespace ns_TESCombatStyle_QBlockWhenIncapacitatedMult {
 // Owner of a float at 0x70; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -389,10 +399,11 @@ float TESCombatStyle::TESCombatStyle_QBlockWhenIncapacitatedMult() const
 // @f4 0x14030ea70
 namespace ns_TESCombatStyle_QSpecialAttackMult {
 // Owner of a float at 0x6c; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -420,10 +431,11 @@ float TESCombatStyle::TESCombatStyle_QSpecialAttackMult() const
 // @f4 0x14030ea80
 namespace ns_TESCombatStyle_QAccuracyMult {
 // Owner of a float at 0x78; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -452,10 +464,11 @@ float TESCombatStyle::TESCombatStyle_QAccuracyMult() const
 // @f4 0x14030ea90
 namespace ns_TESCombatStyle_QCircleMult {
 // Owner of a float at 0x7c; the class is not identified yet.
+class TESFileArray;
 class TESCombatStyle {
 public:
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;

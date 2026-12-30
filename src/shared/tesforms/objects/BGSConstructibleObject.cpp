@@ -1160,26 +1160,34 @@ struct Source_BGSConstructibleObject_CanBeCreatedOnWorkbench {
     virtual bool Query(void* key, void* extra);
 };
 
+class TESFileArray;
+class BGSSoundDescriptorForm;
+class TESConditionItem;
+class TESForm;
+class BGSKeyword;
 struct BGSConstructibleObject {
         void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
-    void* pPickupSound;
-    void* pPutdownSound;
+    BGSSoundDescriptorForm* pPickupSound;
+    BGSSoundDescriptorForm* pPutdownSound;
     void* unk38;
     void* unk40;
     void* unk48;
     void* pRequiredItemA;
     void* Conditions;
-        void* pCreatedItem;
-    void* pBenchKeyword;
+        TESForm* pCreatedItem;
+    BGSKeyword* pBenchKeyword;
 };
 
+class BGSTransform;
+class BGSMaterialSwap;
+class DestructibleObjectData;
 struct TESFurniture {
         void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -1189,7 +1197,7 @@ struct TESFurniture {
     void* unk40;
     void* unk48;
     void* unk50;
-    void* PreviewTransform_pTransform;
+    BGSTransform* PreviewTransform_pTransform;
     void* SoundTagComponent;
     void* unk68;
     void* strFullName;
@@ -1199,10 +1207,10 @@ struct TESFurniture {
     void* pMaterialsA;
     void* pAddonsA;
     void* unka0;
-    void* pSwapForm;
+    BGSMaterialSwap* pSwapForm;
     void* unkb0;
     void* unkb8;
-    void* pData;
+    DestructibleObjectData* pData;
     void* unkc8;
     void* unkd0;
     Source_BGSConstructibleObject_CanBeCreatedOnWorkbench source;
@@ -1232,10 +1240,11 @@ extern "C" void* pPlayer_2;
 extern "C" bool  TESCondition_IsTrue_TESObjectREFR(void* field, void* a, void* b);
 
 // src: reasoned name
+class TESConditionItem;
 struct BGSConstructibleObject
 {
     uint8_t m_auGap00[0x58];
-    void*   Conditions;  // 0x58
+    TESConditionItem*   Conditions;  // 0x58
     bool PlayerPassesConditions();
 };
 
@@ -1319,9 +1328,10 @@ namespace ns_BGSConstructibleObject_RefHasRequiredItems_BSTArray {
 extern "C" bool TESObjectREFR_MakeInventoryChanges(void* self);
 extern "C" bool BGSConstructibleObject_ListHasRequiredItems(void* self, void* a, void* b, uint8_t c);
 
+class BGSInventoryList;
 struct TESObjectREFR {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" bool BGSConstructibleObject_RefHasRequiredItems_BSTArray(void* self, TESObjectREFR* obj, void* a, uint8_t b)
@@ -1474,9 +1484,10 @@ struct BGSConstructibleObject {
     void* pRequiredItemA;
 };
 
+class BGSInventoryList;
 struct TESObjectREFR {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" bool BGSConstructibleObject_RefHasRequiredItems(BGSConstructibleObject* self, TESObjectREFR* arg, void* r8, uint8_t r9)

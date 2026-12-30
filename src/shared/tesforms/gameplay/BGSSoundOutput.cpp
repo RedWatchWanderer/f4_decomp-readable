@@ -705,9 +705,10 @@ unsigned int BGSSoundOutput_DoGetUseSoSDelay(const BGSSoundOutput* apThis)
 
 // @f4 0x1404c0890
 namespace ns_BGSSoundOutput_DoGetAttenuation {
+class TESFileArray;
 struct BGSSoundOutput {
     uint64_t unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
 };
 
 void* BGSSoundOutput_DoGetAttenuation(BGSSoundOutput* self) {

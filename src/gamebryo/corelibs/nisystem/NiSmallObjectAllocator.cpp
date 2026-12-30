@@ -286,8 +286,9 @@ NiFixedAllocator::~NiFixedAllocator()
 
 // @f4 0x141b41690
 namespace ns_NiFixedAllocator_Allocate {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
-    void* CriticalSection_DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
     long LockCount, RecursionCount;
     void *OwningThread, *CriticalSection_LockSemaphore;
     size_t CriticalSection_SpinCount;

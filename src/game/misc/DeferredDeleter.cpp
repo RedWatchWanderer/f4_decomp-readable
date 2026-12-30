@@ -9565,8 +9565,9 @@ extern "C" unsigned int Main_iFrameCounter;
 extern "C" void Movie_HandleDelete(void* object);
 
 // What the check looks at: the object to update and the tick it was last touched.
+class BINKTEXTURESET;
 struct MovieResource {
-    void* pTextureSet;
+    BINKTEXTURESET* pTextureSet;
     unsigned int uiQueueFrame;
 };
 

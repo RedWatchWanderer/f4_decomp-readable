@@ -54,6 +54,7 @@ NiInitOptions::NiInitOptions()
 // @f4 0x141b3f930
 namespace ns_NiInitOptions_ctor_NiAllocator {
 // src: reasoned; a pointer with an ownership flag
+class NiAllocator;
 struct NiInitOptions {
     void* m_pkAllocator;  // 00
     bool m_bAllocatedInternally;     // 08

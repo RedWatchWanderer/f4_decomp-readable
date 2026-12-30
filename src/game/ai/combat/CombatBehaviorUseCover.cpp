@@ -1452,9 +1452,11 @@ extern "C" void AITimeStamp_SaveGame(void* self, void* arg);
 extern "C" void AITimer_SaveGame(void* self, void* arg);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
+class CombatCoverLocation;
+class CombatSuppressiveFireBehavior;
 struct CombatBehaviorContextCover {
-    void* spCoverLocation;
-    void* spSuppressiveFireBehavior;
+    CombatCoverLocation* spCoverLocation;
+    CombatSuppressiveFireBehavior* spSuppressiveFireBehavior;
     uint32_t UpdateTimer_fStartTime;
     uint32_t UpdateTimer_fTargetTime;
     uint32_t fEnteredCoverTimeStamp;
@@ -6653,9 +6655,10 @@ struct CombatPathingSearchPolicyStandard;
 struct Object4;
 struct Object5;
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyFindFlankCover
 {
-    void* pSearch; // +0x0
+    CombatNavmeshSearch* pSearch; // +0x0
     CombatCoverSearch* spCoverSearch_m_pObject; // +0x8
     float fThreatHeading; // +0x10
 };
@@ -6666,10 +6669,11 @@ struct CombatCoverSearch
     int m_uiRefCount; // +0x8
 };
 
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard
 {
-    void* pSearch; // +0x0
-    void* pRequest; // +0x8
+    CombatNavmeshSearch* pSearch; // +0x0
+    CombatPathingRequest* pRequest; // +0x8
     void* m10; // +0x10
 };
 
@@ -12238,16 +12242,18 @@ namespace ns_CombatPathingRequestGeneric_ctor_CombatBehaviorUseCover {
 extern "C" void CombatPathingRequest_ctor(void* self);
 extern "C" uint8_t CombatPathingRequestGeneric_vftable_CombatPathingGoalPolicyFindFlankCover[];
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyFindFlankCover {
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     RefCounted* spCoverSearch;
     uint32_t fThreatHeading;
     uint32_t unk14;
 };
 
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard {
-    void* pSearch;
-    void* pRequest;
+    CombatNavmeshSearch* pSearch;
+    CombatPathingRequest* pRequest;
     void* ptr10;
 };
 
@@ -12472,11 +12478,13 @@ void CombatBehaviorEventSink_ctor_CombatBehaviorWaitBehindCover(void* field);
 
 extern float AITimer_fTimer;
 
+class CombatAimController;
+class CombatPath;
 struct CombatBehaviorWaitBehindCover
 {
     uint8_t  unk00[1];
-    void*    spAimController;
-    void*    spPath;
+    CombatAimController*    spAimController;
+    CombatPath*    spPath;
     float    WaitTimer_fStartTime;
     float    WaitTimer_fTargetTime;
 };

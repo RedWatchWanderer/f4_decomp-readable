@@ -84,11 +84,12 @@ struct hclSimClothData
     void* m_particleDatas_m_data;
 };
 
+class hkVector4f;
 struct hclSimClothInstance
 {
     uint8_t unknown00[0x10];
     hclSimClothData* m_simClothData;
-    void* m_particlePositions_m_data;
+    hkVector4f* m_particlePositions_m_data;
 };
 
 void solveCompressibleLinkBatch(int32_t linkCount, void* positions, void* buffers, void* links, const hkSimdFloat32& weight);

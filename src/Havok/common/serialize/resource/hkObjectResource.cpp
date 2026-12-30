@@ -133,10 +133,11 @@ void* hkObjectResource_stealContentsPointer(hkObjectResource* self) {
 namespace ns_hkObjectResource_getContentsTypeName {
 struct hkObjectResource;
 
+class hkClass;
 struct hkObjectResource
 {
     uint8_t pad0[0x18];
-    void* m_topLevelObject_m_class; // +0x18
+    hkClass* m_topLevelObject_m_class; // +0x18
 };
 
 void hkClass_getName(void*);
@@ -151,6 +152,7 @@ void hkObjectResource_getContentsTypeName(hkObjectResource* apArg1)
 namespace ns_hkObjectResource_setClassNameRegistry {
 struct hkObjectResource;
 
+class hkClassNameRegistry;
 struct hkObjectResource
 {
     uint8_t pad0[0x20];
@@ -223,6 +225,7 @@ void hkObjectResource::setClassNameRegistry(void* apArg2)
 namespace ns_hkObjectResource_setTypeInfoRegistry {
 struct hkObjectResource;
 
+class hkTypeInfoRegistry;
 struct hkObjectResource
 {
     uint8_t pad0[0x28];

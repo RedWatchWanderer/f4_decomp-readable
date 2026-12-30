@@ -2021,9 +2021,10 @@ namespace ns_hkFindUniquePositionsUtil_dtor {
 struct hkFindUniquePositionsUtil;
 struct Object2;
 
+class hkVector4f;
 struct hkFindUniquePositionsUtil
 {
-    void* m_positions_m_data; // +0x0
+    hkVector4f* m_positions_m_data; // +0x0
     int m_positions_m_size; // +0x8
     int m_positions_m_capacityAndFlags; // +0xc
     unsigned char m10; // +0x10

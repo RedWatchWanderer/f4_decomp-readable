@@ -298,11 +298,12 @@ public:
 extern Object hkContainerHeapAllocator_s_alloc;
 extern const void* const hkBaseObject_vftable[];
 
+class hknpBodyId;
 struct hknpArrayAction {
     const void* const* vtable;
     uint64_t unk08;
     uint64_t m_userData;
-    void* data;
+    hknpBodyId* data;
     uint32_t m_bodyIds_m_size;
     int32_t m_bodyIds_m_capacityAndFlags;
 };
@@ -328,11 +329,12 @@ namespace ns_hknpEaseConstraintsAction_dtor {
 struct hknpEaseConstraintsAction;
 struct Object2;
 
+class hknpBodyId;
 struct hknpEaseConstraintsAction
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* m_bodyIds_m_data; // +0x18
+    hknpBodyId* m_bodyIds_m_data; // +0x18
     int m_bodyIds_m_size; // +0x20
     int m_bodyIds_m_capacityAndFlags; // +0x24
     uint8_t pad28[0x8];

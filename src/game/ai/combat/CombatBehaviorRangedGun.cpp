@@ -950,12 +950,13 @@ bool CombatBehaviorContextGun::StartCharge() throw()
 namespace ns_CombatBehaviorContextGun_StopSuppression {
 extern "C" void CombatAimController_ClearAim(void* self);
 
+class CombatProjectileAimController;
 struct CombatBehaviorContextGun {
     uint64_t TargetUpdateTimer;
     uint64_t GunStateUpdateTimer;
-    void* spAimController;
-    void* spSuppressionAimController;
-    void* pCurrentAimController;
+    CombatProjectileAimController* spAimController;
+    CombatProjectileAimController* spSuppressionAimController;
+    CombatProjectileAimController* pCurrentAimController;
 };
 
 extern "C" void CombatBehaviorContextGun_StopSuppression(CombatBehaviorContextGun* self)
@@ -1128,12 +1129,13 @@ struct Fallback
     float rate;
 };
 
+class CombatProjectileAimController;
 struct CombatBehaviorContextGun
 {
     char pad10[0x10];
-    void* spAimController;
+    CombatProjectileAimController* spAimController;
     char pad18[8];
-    void* pCurrentAimController;
+    CombatProjectileAimController* pCurrentAimController;
     Fallback* fallback;
     Stats* stats;
 
@@ -2799,9 +2801,10 @@ namespace ns_CombatBehaviorGunReloadBehindCover_SaveGame {
 extern "C" void CombatObjectT_Save_CombatObject(void* self, void* data);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t size);
 
+class CombatPath;
 struct CombatBehaviorGunReloadBehindCover {
     uint64_t unk00;
-    void* spPath;
+    CombatPath* spPath;
     float StartLocation_x;
     float StartLocation_y;
     float StartLocation_z;
@@ -7505,8 +7508,9 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextGun>::EnterContext
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorGunReload {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
+class CombatBehaviorThread;
 struct AutoSetCurrentCombatBehaviorThread {
-    void* pPreviousThread;
+    CombatBehaviorThread* pPreviousThread;
 };
 
 void AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, void* target);  // takes the guard
@@ -8947,6 +8951,7 @@ unsigned int CombatBehaviorTreeValueNodeT<unsigned int, CombatBehaviorExpression
 // @f4 0x1408986b0
 namespace ns_CombatAimController_IsCombatTarget {
 // src: reasoned name. The fields this function touches.
+class CombatController;
 struct CombatAimController {
     char unk0[0x10];
     void* pCombatController;  // 10

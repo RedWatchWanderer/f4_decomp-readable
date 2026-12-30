@@ -43,11 +43,12 @@ hkbCharacterControllerDriver::hkbCharacterControllerDriver()
 namespace ns_hkbCharacterControllerDriver_dtor {
 struct hkbCharacterControllerDriver;
 
+class hkbCharacterController;
 struct hkbCharacterControllerDriver
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_controller; // +0x10
+    hkbCharacterController* m_controller; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -294,10 +295,11 @@ uint64_t* hkbCharacterControllerDriver_getSupportingNormal(Word50Holder* object)
 
 // @f4 0x14198c4e0
 namespace ns_hkbCharacterControllerDriver_reset {
+class hkbCharacterController;
 struct hkbCharacterControllerDriver
 {
     uint8_t pad0[0x10];
-    void* m_controller;
+    hkbCharacterController* m_controller;
     uint8_t pad18[0x8];
     __m128 m_expectedPosition;
     __m128 m_horizontalDisplacement;

@@ -84,10 +84,11 @@ extern void hkaNpRagdollPenetrationDetector_resetBoneStates(RagdollDetector* det
 extern int64_t BSPrecisionTimer_GetTimer();
 
 // src: PDB 1.10.155
+class hknpBSWorld;
 struct bhkRagdollPenetrationUtil {
     char BaseSubobjects[0x10];
     ActiveSystemArray ActiveSystems;
-    const void* pWorld;
+    const hknpBSWorld* pWorld;
     int64_t DetectionTimer_iStartTime;
     int64_t DetectionTimer_iTargetTime;
 
@@ -1025,11 +1026,13 @@ void bhkPhysicsSystem_ForEachBody_lambda_0feebe27(int64_t self)
 
 // @f4 0x141db7240
 namespace ns_bhkPhysicsSystem_ForEachBody_lambda_f184a036 {
+class hknpPhysicsSystemData;
+class hknpWorld;
 struct hknpPhysicsSystem {
     void* unk00;
     void* unk08;
-    void* m_data;
-    void* m_world;
+    hknpPhysicsSystemData* m_data;
+    hknpWorld* m_world;
     uint32_t* m_bodyIds_m_data;
     int m_bodyIds_m_size;
 };
@@ -1037,7 +1040,7 @@ struct hknpPhysicsSystem {
 struct bhkPhysicsSystem {
     void* unk00;
     void* unk08;
-    void* spSystemData;
+    hknpPhysicsSystemData* spSystemData;
     hknpPhysicsSystem* spSystemInstance;
 };
 

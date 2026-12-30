@@ -250,6 +250,10 @@ struct NiInterpolator
     volatile long references;
 };
 
+class NiObjectNET;
+class NiTimeController;
+class NiPSysModifier;
+class BSMasterParticleSystem;
 struct BSPSysMultiTargetEmitterCtlr
 {
     const ControllerDispatch* dispatch;
@@ -260,17 +264,17 @@ struct BSPSysMultiTargetEmitterCtlr
     float m_fPhase;
     float m_fLoKeyTime;
     uint64_t timing[3];
-    void* m_pkTarget;
-    void* m_spNext;
-    void* m_spInterpolator;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext;
+    NiInterpolator* m_spInterpolator;
     const char* m_kModifierName;
-    void* m_pkModifier;
+    NiPSysModifier* m_pkModifier;
     NiInterpolator* m_spEmitterActiveInterpolator;
     float emissionRate;
     float lastUpdate;
     void* targetList;
     void* activeTarget;
-    void* pMasterParticleSystem;
+    BSMasterParticleSystem* pMasterParticleSystem;
 };
 
 extern const ControllerDispatch BSPSysMultiTargetEmitterCtlr_vftable;

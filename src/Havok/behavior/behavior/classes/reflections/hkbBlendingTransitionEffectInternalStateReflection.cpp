@@ -85,10 +85,11 @@ public:
 extern LocalObject hkContainerHeapAllocator_s_alloc;
 extern char hkBaseObject_vftable;
 
+class hkQsTransformf;
 struct hkbBlendingTransitionEffectInternalState {
     const void* const* vtable;
     uint8_t unk08[0x68];
-    void* m_characterPoseAtBeginningOfTransition_m_data;
+    hkQsTransformf* m_characterPoseAtBeginningOfTransition_m_data;
     uint32_t m_characterPoseAtBeginningOfTransition_m_size;
     int32_t m_characterPoseAtBeginningOfTransition_m_capacityAndFlags;
 };

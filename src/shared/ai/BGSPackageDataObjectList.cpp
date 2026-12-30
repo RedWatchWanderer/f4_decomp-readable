@@ -1353,7 +1353,7 @@ struct BGSPackageDataObjectList
     void* unk00;
     void* field08;
     void* NameAndFlags;
-    void* IterInterface;
+    BGSPackageDataObjectList* IterInterface;
     Object* Array_pBuffer;
     void* field28;
     uint32_t Array_iSize;
@@ -2395,13 +2395,14 @@ void* BGSPackageDataObjectList_scalar_deleting_dtor(void* object, uint32_t flags
 namespace ns_ObjectListItem_scalar_deleting_dtor {
 struct ObjectListItem;
 
+class TESBoundObject;
 struct ObjectListItem
 {
     void* m0; // +0x0
     void* m8; // +0x8
     int hRef; // +0x10
     uint8_t pad14[0x4];
-    void* pObject; // +0x18
+    TESBoundObject* pObject; // +0x18
     int iAmount; // +0x20
     unsigned int uiAcquireType; // +0x24
     int fSortDist; // +0x28

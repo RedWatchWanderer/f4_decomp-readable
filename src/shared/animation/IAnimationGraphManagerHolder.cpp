@@ -1967,6 +1967,7 @@ struct Element;
 // Tests one element against the query at the point.
 bool BShkbAnimationGraph_SetVariableImpl_NiPoint3(Element* element, ElementQuery* query, Point3* point);
 
+class BShkbAnimationGraph;
 struct BSAnimationGraphManager {
     void* unk00;       // 00
     void* unk08;       // 08
@@ -1996,7 +1997,7 @@ struct BSAnimationGraphManager {
     void* unkA8;       // A8
     void* unkB0;       // B0
     void* VariableCache_rLock;       // B8
-    void* VariableCache_spGraphToCacheFor;       // C0
+    BShkbAnimationGraph* VariableCache_spGraphToCacheFor;       // C0
     BSSpinLock elementLock;    // C8
 
     void BSAnimationGraphManager_ForEachAnimationGraph_NiPoint3(ElementQuery* query);

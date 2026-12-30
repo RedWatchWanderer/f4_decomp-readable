@@ -412,13 +412,14 @@ struct Info
     uint16_t id;                // 0x12
 };
 
+class bhkPhysicsSystem;
 class bhkNPCollisionObject
 {
 public:
     bool bhkNPCollisionObject_IsTrigger();
 
     char pad00[0x20];
-    void* source;               // 0x20
+    bhkPhysicsSystem* source;               // 0x20
     uint32_t key;               // 0x28
 };
 
@@ -502,9 +503,10 @@ struct Item {
 uint32_t bhkPhysicsSystem_GetNumConstraintCinfo(void* a);
 uint8_t* bhkPhysicsSystem_GetConstraintCinfo(void* a, uint32_t i);
 
+class bhkPhysicsSystem;
 struct bhkNPCollisionObject {
     uint8_t pad0[0x20];
-    void* spSystem;
+    bhkPhysicsSystem* spSystem;
     uint32_t uiSystemBodyIdx;
     bool IsBodyConstrained();
 };

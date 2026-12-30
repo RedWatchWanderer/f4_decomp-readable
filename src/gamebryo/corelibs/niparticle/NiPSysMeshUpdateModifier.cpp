@@ -437,6 +437,11 @@ class NiStream;
 
 // src: reasoned layout. The particle data of the modifier's system: whether it uses meshes (+0xB8) and how many
 // particles it holds (+0xD2).
+class NiQuaternion;
+class NiPoint3;
+class NiColorA;
+class NiParticleInfo;
+class NiNode;
 struct NiMeshPSysData {
     void* unk00;
     void* unk08;
@@ -444,23 +449,23 @@ struct NiMeshPSysData {
     void* unk18;
     void* unk20;
     void* unk28;
-    void* m_pkRotations;
-    void* pPositions;
-    void* pColors;
+    NiQuaternion* m_pkRotations;
+    NiPoint3* pPositions;
+    NiColorA* pColors;
     void* m_pfRadii;
     void* m_pfSizes;
     void* m_pfRotationAngles;
-    void* m_pkRotationAxes;
-    void* m_pkSubTextureOffsets;
+    NiPoint3* m_pkRotationAxes;
+    NiColorA* m_pkSubTextureOffsets;
     void* m_pucTextureIndices;
     void* unk78;
     void* unk80;
     void* unk88;
-    void* m_pkParticleInfo;
+    NiParticleInfo* m_pkParticleInfo;
     void* m_pfRotationSpeeds;
     void* unkA0;
     void* unkA8;
-    void* m_spParticleMeshes;
+    NiNode* m_spParticleMeshes;
     bool m_bFillPoolsOnLoad;          // B8
     uint8_t unkB9;
     uint8_t unkBA;

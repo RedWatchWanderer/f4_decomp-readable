@@ -538,13 +538,14 @@ void BSFixedString_ctor(FixedString* string);
 void BSFixedString_operator_assign(FixedString* string, const char* text);
 
 // Stand-in for NiPSysModifier.
+class NiParticleSystem;
 struct NiPSysModifier {
     const void* const* vftable;  // 00
     char pad08[8];
     FixedString name;   // 10
     uint32_t m_uiOrder;              // 18
     char pad1c[4];
-    void* m_pkTarget;                // 20
+    NiParticleSystem* m_pkTarget;                // 20
     bool m_bActive;                 // 28
 
     NiPSysModifier* NiPSysModifier_ctor_BSFixedString(const char* name, uint32_t order);

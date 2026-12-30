@@ -101,11 +101,12 @@ namespace ns_hknpRagdoll_dtor {
 struct hknpRagdoll;
 struct Object2;
 
+class hkaSkeleton;
 struct hknpRagdoll
 {
     void* m0; // +0x0
     uint8_t pad8[0x38];
-    void* m_skeleton; // +0x40
+    hkaSkeleton* m_skeleton; // +0x40
     void* m_boneToBodyMap_m_data; // +0x48
     int m_boneToBodyMap_m_size; // +0x50
     int m_boneToBodyMap_m_capacityAndFlags; // +0x54
@@ -660,10 +661,11 @@ namespace ns_hknpRagdollData_dtor {
 struct hknpRagdollData;
 struct Object2;
 
+class hkaSkeleton;
 struct hknpRagdollData
 {
     uint8_t pad0[0x78];
-    void* m_skeleton; // +0x78
+    hkaSkeleton* m_skeleton; // +0x78
     void* m_boneToBodyMap_m_data; // +0x80
     int m_boneToBodyMap_m_size; // +0x88
     int m_boneToBodyMap_m_capacityAndFlags; // +0x8c

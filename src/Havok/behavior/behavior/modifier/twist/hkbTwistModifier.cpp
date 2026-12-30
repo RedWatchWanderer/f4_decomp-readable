@@ -300,10 +300,11 @@ struct hkbCharacter
     hkbCharacterSetup* m_setup; // +0x78
 };
 
+class hkaSkeleton;
 struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
-    void* m_animationSkeleton; // +0x20
+    hkaSkeleton* m_animationSkeleton; // +0x20
 };
 
 void hkbTwistModifierUtils_modifyInternal(void*, void*);

@@ -452,21 +452,23 @@ struct hkbGeneratorSyncInfo {
     uint8_t m_isMirrored;
 };
 
+class hkbBehaviorGraph;
 struct hkbCharacter {
     void* fn[16];
-    void* m_behaviorGraph;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 struct hkbContext {
     hkbCharacter* m_character;
-    void* m_rootBehavior;
+    hkbBehaviorGraph* m_rootBehavior;
 };
 
+class hkbGenerator;
 struct BSOffsetAnimationGenerator {
     uint64_t unk00[15];
     hkbGeneratorSyncInfo* m_syncInfo;
     uint64_t unk80[2];
-    void* m_pDefaultGenerator;
+    hkbGenerator* m_pDefaultGenerator;
 };
 
 extern "C" hkbGeneratorSyncInfo* hkbBehaviorGraph_getNodeClone(void* a, void* b);

@@ -208,14 +208,16 @@ void TESLevCharacter_dtor(TESLevCharacter* apThis)
 
 // @f4 0x14031b980
 namespace ns_TESLevCharacter_Load {
+class BSFile;
+class TESObjectCELL;
 struct TESFile
 {
     int32_t m_lastError;
     TESFile* pThreadSafeParent;
     unsigned char threadFileMap[0x30];
     void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
@@ -225,7 +227,7 @@ struct TESFile
     uint32_t m_uiBufferAllocSize;
     uint32_t m_firstCellOffset;
     uint32_t m_currCellOffset;
-    void* m_pCurrCell;
+    TESObjectCELL* m_pCurrCell;
     uint32_t m_currRefOffset;
     uint32_t m_currentform_form;
     uint32_t m_currentform_length;

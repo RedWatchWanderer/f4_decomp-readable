@@ -697,6 +697,7 @@ NiBlendTransformInterpolator* NiMultiTargetTransformController::NiMultiTargetTra
 namespace ns_NiMultiTargetTransformController_GuaranteeTimeRange {
 // src: reasoned. One interpolator held inline by the controller (72 bytes); vtable slot 53 updates it with the time
 // and weight the controller was given.
+class NiInterpolator;
 class NiBlendTransformInterpolator {
 public:
     virtual ~NiBlendTransformInterpolator();
@@ -758,7 +759,7 @@ public:
     void* unk10;
     void* unk18;
     void* m_pkInterpArray;
-    void* m_pkSingleInterpolator;
+    NiInterpolator* m_pkSingleInterpolator;
     void* unk30;
     void* unk38;
     void* unk40;

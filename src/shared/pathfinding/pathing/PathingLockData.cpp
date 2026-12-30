@@ -1006,11 +1006,13 @@ void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void ActorLockData_ctor_DoorLock(ActorLockData* storage) throw();
 
+class TESActorBase;
+class TESKey;
 struct ActorLockData
 {
-    void* pActorBase;
+    TESActorBase* pActorBase;
     uint64_t pKey1;
-    void* pKey2;
+    TESKey* pKey2;
     uint64_t pOtherKeysA;
     uint32_t count;
 

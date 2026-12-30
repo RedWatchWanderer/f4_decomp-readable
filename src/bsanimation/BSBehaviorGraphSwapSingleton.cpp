@@ -245,6 +245,8 @@ struct BehaviorGraphSwapData
 bool BehaviorGraphSwapDataRootGraphComparisonFunctor(const BehaviorGraphSwapData* entry, const QueryKey* key);
 bool BSBehaviorGraphSwapUtils_ConvertFromSubGraphHandleToID(const BehaviorGraphSwapData* entry, QueryResult* result);
 
+class hkbStateMachine;
+class hkbBehaviorGraph;
 struct BShkbAnimationGraphSwapData
 {
     BehaviorGraphSwapData* SubBehaviorA_pBuffer;
@@ -257,8 +259,8 @@ struct BShkbAnimationGraphSwapData
     uint32_t SubBehaviorA_iAllocSize;
     uint32_t allocationFlags;
     uint32_t SubBehaviorA_iSize;
-    void* spSwapStateMachineClone;
-    void* spLocalBehavior;
+    hkbStateMachine* spSwapStateMachineClone;
+    hkbBehaviorGraph* spLocalBehavior;
     BSSpinLock* rInstanceDataLock;
 };
 
@@ -7406,9 +7408,10 @@ int hkbStateMachine::getNumStates() { return m_states_m_size; }
 
 // @f4 0x1416fc730
 namespace ns_hkbBehaviorGraph_getRootGenerator {
+class hkbGenerator;
 struct hkbBehaviorGraph {
     char m_pad_0x0[0xc0];
-    void* m_rootGenerator;
+    hkbGenerator* m_rootGenerator;
     void* getRootGenerator();
 };
 
@@ -7531,9 +7534,10 @@ uint16_t hkPointerMap_int_short_hkContainerHeapAllocator_getValue(uint8_t** owne
 
 // @f4 0x1416fc7a0
 namespace ns_hkbBehaviorGraph_getVariableIdMap {
+class hkbSymbolIdMap;
 struct hkbBehaviorGraph {
     char m_pad_0x0[0x100];
-    void* m_variableIdMap;
+    hkbSymbolIdMap* m_variableIdMap;
     void* getVariableIdMap();
 };
 

@@ -740,6 +740,8 @@ struct FloatBlock {
 };
 
 // The controller that names a block and a value type inside it.
+class NiTimeController;
+class NiInterpolator;
 struct BSLightingShaderPropertyFloatController {
     void* unk00;
     void* unk08;
@@ -749,8 +751,8 @@ struct BSLightingShaderPropertyFloatController {
     void* unk28;
     void* unk30;
     FloatBlock* m_pkTarget;
-    void* m_spNext;
-    void* m_spInterpolator;
+    NiTimeController* m_spNext;
+    NiInterpolator* m_spInterpolator;
     uint32_t uiType;
     float* QTarget();
 };

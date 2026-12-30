@@ -345,12 +345,13 @@ struct Object
     int m8;
 };
 
+class NiRotKey;
 struct NiRotData
 {
     uint8_t pad0[0x10];
     int m_uiNumKeys;
     uint8_t pad14[0x4];
-    void* m_pkKeys;
+    NiRotKey* m_pkKeys;
     int m_eType;
     void GetSequenceData(float apArg2, float apArg3, Object3* apArg4);
 };
@@ -457,12 +458,13 @@ extern uint8_t MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern void (*NiAnimationKey_ms_deletes_12[])(void*);
 
+class NiRotKey;
 struct NiRotData
 {
     const void* const* vtable;
     uint64_t unk08;
     uint64_t unk10;
-    void* m_pkKeys;
+    NiRotKey* m_pkKeys;
     int32_t m_eType;
 };
 void MemoryManager_UpdateInitState(void*,int*);

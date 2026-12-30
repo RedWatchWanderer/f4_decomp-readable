@@ -526,6 +526,7 @@ void VatsEffectControl::RenderQueriesAndMask(NiCamera *apCamera) {
 namespace ns_VatsEffectControl_RenderMask {
 // src: PC_PDB_2019 0x1401e9080
 class NiVisibleArray;
+class ShadowSceneNode;
 class BSShaderAccumulator {
 public:
     char pad000[0x558];

@@ -609,6 +609,7 @@ struct BGSObjectInstance
     InstanceDataPointer instanceData;  // 08
 };
 
+class BGSEquipSlot;
 struct ObjectEquipParams
 {
     void* unk00;          // 00

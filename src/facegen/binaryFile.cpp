@@ -89,10 +89,11 @@ struct Str {
     uint64_t cap;    // +0x18
 };
 
+class _iobuf;
 struct FutBinaryFileC {
     char pad[0x28];
     Str fileId;         // +0x28
-    void* fptr;   // +0x48
+    _iobuf* fptr;   // +0x48
     void changeFileId(Str* other);
 };
 

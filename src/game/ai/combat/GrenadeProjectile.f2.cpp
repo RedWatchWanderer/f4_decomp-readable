@@ -251,6 +251,7 @@ struct GrenadeProjectileData {
 class NiAVObject;
 
 // src: RTTI (.?AVGrenadeProjectile@@, a Projectile); slot 140 gives its 3D node
+class TESObjectREFR;
 class GrenadeProjectile {
 public:
     virtual void v000();
@@ -396,7 +397,7 @@ public:
     virtual NiAVObject* v140();
 
     uint8_t unk008[0x170];
-    void* spDroppedRefr;   // 178
+    TESObjectREFR* spDroppedRefr;   // 178
 };
 
 GrenadeProjectileData* Projectile_GetProjectileBase(GrenadeProjectile* grenade);                       // the projectile's data

@@ -5431,7 +5431,7 @@ struct TESTopicInfo {
     uint64_t unk18;
     uint64_t pParentTopic;
     uint64_t pResetGlobal;
-    void* pDataInfo;
+    TESTopicInfo* pDataInfo;
     void* QDataInfo();
 };
 
@@ -5484,7 +5484,7 @@ void* BSTScatterTableEntry_QKey_TESResponse_bool(void* self) { return self; }
 namespace ns_TESResponse_QNext {
 struct TESResponse {
     uint64_t ResponseText;
-    void* pNext;
+    TESResponse* pNext;
     void* QNext();
 };
 

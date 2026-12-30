@@ -948,6 +948,7 @@ void BGSAcousticSpace_SetIsInterior(Obj* self, unsigned char v) { self->m_value 
 
 // @f4 0x14049f2f0
 namespace ns_BGSAcousticSpace_SetLoopingSound {
+class BGSSoundDescriptorForm;
 struct BGSAcousticSpace {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -973,6 +974,7 @@ void BGSAcousticSpace::SetLoopingSound(void* value) {
 
 // @f4 0x14049f300
 namespace ns_BGSAcousticSpace_SetRegion {
+class TESRegion;
 struct BGSAcousticSpace {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -999,6 +1001,7 @@ void BGSAcousticSpace::SetRegion(void* value) {
 
 // @f4 0x14049f310
 namespace ns_BGSAcousticSpace_SetReverbType {
+class BGSReverbParameters;
 struct BGSAcousticSpace {
     uint64_t unk00;
     uint64_t SourceFiles;

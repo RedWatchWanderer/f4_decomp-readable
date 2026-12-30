@@ -1553,6 +1553,7 @@ bool Obj::hkaReferencePoseAnimation_requiresSkeleton()
 namespace ns_hkaReferencePoseAnimation_setSkeleton {
 struct hkaReferencePoseAnimation;
 
+class hkaSkeleton;
 struct hkaReferencePoseAnimation
 {
     uint8_t pad0[0x38];

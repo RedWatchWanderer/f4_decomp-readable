@@ -4243,9 +4243,10 @@ struct Functor
     void** m8;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* pObject;      // +0x0
+    TESBoundObject* pObject;      // +0x0
     Stack* spStackData; // +0x8
     uint32_t ForEachStack(const Functor& arFunctor) const;
 };
@@ -4999,6 +5000,7 @@ struct Stack {
     ExtraDataList* spExtra;
 };
 
+class EnchantmentItem;
 struct ProcessWeaponStrikeMagicFunctor {
     void* unk00;
     void* unk08;
@@ -5359,11 +5361,12 @@ unsigned long long BGSRefAlias_QDisplayName(unsigned long long key)
 
 // @f4 0x1401b0f20
 namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundEnchantment {
+class EnchantmentItem;
 struct ProcessWeaponStrikeMagicFunctor {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* pEnchantmentOUT;
+    EnchantmentItem* pEnchantmentOUT;
     void* QFoundEnchantment();
 };
 
@@ -5374,12 +5377,13 @@ void* ProcessWeaponStrikeMagicFunctor::QFoundEnchantment() {
 
 // @f4 0x1401b0f30
 namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundPoison {
+class AlchemyItem;
 struct ProcessWeaponStrikeMagicFunctor {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t pEnchantmentOUT;
-    void* pPoisonOUT;
+    AlchemyItem* pPoisonOUT;
     void* QFoundPoison();
 };
 

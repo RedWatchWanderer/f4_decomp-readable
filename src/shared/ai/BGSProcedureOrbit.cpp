@@ -331,9 +331,10 @@ struct BGSProcedureOrbitExecState {
     bool bLanded;
 };
 
+class TESQuest;
 struct BGSProcessParams {
     Actor *rProcessingActor;
-    void *pQuest;
+    TESQuest* pQuest;
     BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
@@ -885,9 +886,10 @@ namespace ns_BGSProcedureOrbitExecState_RecycleChildren {
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
 
+class IAIWorldLocation;
 struct BGSProcedureOrbitExecState {
     uint64_t unk00;
-    void* pTargetLocation;
+    IAIWorldLocation* pTargetLocation;
 };
 
 extern "C" void BGSProcedureOrbitExecState_RecycleChildren(BGSProcedureOrbitExecState* self)
@@ -969,13 +971,14 @@ public:
     virtual void SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const;
 };
 
+class PathingRequest;
 class BGSProcedureOrbitExecState
 {
 public:
     virtual void BGSProcedureOrbitExecState_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer, void* __formal);
 
     const IAIWorldLocation* pTargetLocation;
-    void* spPathRequest;
+    PathingRequest* spPathRequest;
     bool bInitInFlight;
     bool bHasPathingRequest;
 };

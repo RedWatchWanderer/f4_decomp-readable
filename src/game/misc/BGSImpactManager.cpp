@@ -2150,6 +2150,7 @@ int BGSImpactData_GetImpactOrientation(const UnknownRecord* record)
 
 // @f4 0x140d1cfb0
 namespace ns_BGSImpactData_GetSound1 {
+class BGSSoundDescriptorForm;
 struct BGSImpactData {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -2166,7 +2167,7 @@ struct BGSImpactData {
     uint64_t unk60;
     uint64_t pDecalTextureSet;
     uint64_t pDecalTextureSet2;
-    void* pSound1;
+    BGSSoundDescriptorForm* pSound1;
     void* GetSound1();
 };
 
@@ -2177,9 +2178,10 @@ void* BGSImpactData::GetSound1() {
 
 // @f4 0x140d1cfc0
 namespace ns_BGSImpactData_GetSound2 {
+class BGSSoundDescriptorForm;
 struct BGSImpactData {
     uint8_t pad0[0x80];
-    void* pSound2;
+    BGSSoundDescriptorForm* pSound2;
     void* GetSound2();
 };
 

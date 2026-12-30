@@ -3334,10 +3334,11 @@ struct hknpThreadSafetyCheck
 };
 
 // The owner.  src: reasoned name
+class hknpMotionPropertiesLibrary;
 struct hknpWorld
 {
     uint8_t m_pad000[0x5d0];
-    void* m_motionPropertiesLibrary;   // +0x5d0
+    hknpMotionPropertiesLibrary* m_motionPropertiesLibrary;   // +0x5d0
     uint8_t m_pad5d8[0xb8];
     hknpThreadSafetyCheck m_threadSafetyCheck;        // +0x690
     void* accessMotionPropertiesLibrary();
@@ -3468,10 +3469,11 @@ struct AutoLock
     hknpThreadSafetyCheck* lock;
 };
 
+class hknpMotionPropertiesLibrary;
 struct hknpWorld
 {
     char pad00[0x5d0];
-    void* m_motionPropertiesLibrary;                      // 0x5d0
+    hknpMotionPropertiesLibrary* m_motionPropertiesLibrary;                      // 0x5d0
     char pad5d8[0x690 - 0x5d8];
     hknpThreadSafetyCheck m_threadSafetyCheck;              // 0x690
 

@@ -108,8 +108,9 @@ struct BaseFormComponent {
     virtual uint32_t GetComponentType() const;
 };
 
+class BGSTerminal;
 struct BGSNativeTerminalForm : BaseFormComponent {
-    void* pTerminal;
+    BGSTerminal* pTerminal;
     void BGSNativeTerminalForm_CopyComponent_TESForm(const BaseFormComponent* source);
 };
 

@@ -870,9 +870,10 @@ void BSTDerivedCreator_PathingRequestFlyAction_BSPathingRequest_Destroy(void*, B
 
 // @f4 0x140793c60
 namespace ns_PathingRequestFlyAction_QActionFailedIdle {
+class TESIdleForm;
 struct PathingRequestFlyAction {
     char m_pad_0x0[0x188];
-    void* pFormActionFailed;
+    TESIdleForm* pFormActionFailed;
     void* QActionFailedIdle();
 };
 
@@ -881,9 +882,10 @@ void* PathingRequestFlyAction::QActionFailedIdle() { return pFormActionFailed; }
 
 // @f4 0x140793c70
 namespace ns_PathingRequestFlyAction_QActionIdle {
+class TESIdleForm;
 struct PathingRequestFlyAction {
     char m_pad_0x0[0x180];
-    void* pFormAction;
+    TESIdleForm* pFormAction;
     void* QActionIdle();
 };
 
@@ -892,9 +894,10 @@ void* PathingRequestFlyAction::QActionIdle() { return pFormAction; }
 
 // @f4 0x140793c80
 namespace ns_PathingRequestFlyAction_QEntryIdle {
+class TESIdleForm;
 struct PathingRequestFlyAction {
     char m_pad_0x0[0x178];
-    void* pFormEntry;
+    TESIdleForm* pFormEntry;
     void* QEntryIdle();
 };
 

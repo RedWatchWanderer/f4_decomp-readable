@@ -1165,10 +1165,12 @@ struct ExtraDataList
     ReadWriteLock lock;
 };
 
+class TESFileArray;
+class TESObjectCELL;
 struct TESObjectREFR
 {
     void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -1182,7 +1184,7 @@ struct TESObjectREFR
     void* keywordInterface;
     void* actorValueInterface;
     EventSource mLock;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     float pitch, roll, yaw;
     uint32_t angleAlignment;
     float x, y, z;

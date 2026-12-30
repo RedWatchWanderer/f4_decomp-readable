@@ -1396,6 +1396,8 @@ namespace ns_PowerArmorModMenu_PreDisplay {
 class ProcessLists;
 
 // src: RTTI (.?AVPowerArmorModMenu@@, a workbench menu); fields from this function; slot 40 is called with +0x548 set
+class TESObjectREFR;
+class TESBoundObject;
 class PowerArmorModMenu {
 public:
     virtual void v00();
@@ -1441,9 +1443,9 @@ public:
     virtual void HighlightWeaponPart();
 
     uint8_t unk008[0x2f0];
-    void* spWorkbenchRef;       // 2F8 (the power armor reference)
+    TESObjectREFR* spWorkbenchRef;       // 2F8 (the power armor reference)
     uint8_t unk300[0x248];
-    void* ModdedInventoryItem_pObject;         // 548 (the pending change)
+    TESBoundObject* ModdedInventoryItem_pObject;         // 548 (the pending change)
     uint8_t unk550[0x2f8];
     bool bQueuedPreviewedPieceAttach;            // 848
 };
@@ -3536,15 +3538,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -3966,10 +3969,11 @@ extern "C" void* TESObjectREFR_HasContainer(void* self);
 extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_6651f1b0(void* self, void* param);
 
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_6fac978e(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
@@ -4000,10 +4004,11 @@ extern "C" void* TESObjectREFR_HasContainer(void* self);
 extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_b549ae02(void* self, void* param);
 
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_d5ab705b(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
@@ -4119,9 +4124,10 @@ struct Stack
     void* item;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 

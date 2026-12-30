@@ -69,9 +69,10 @@ int BSParticleShaderEmitter_GetBoundsObject(const BSParticleShaderEmitter*)
 
 // @f4 0x14284a8c0
 namespace ns_BSParticleShaderObjectEmitter_GetBoundsObject {
+class NiAVObject;
 struct BSParticleShaderObjectEmitter {
     char m_pad_0x0[0xed0];
-    void* spBoundsObject;
+    NiAVObject* spBoundsObject;
 };
 
 void* BSParticleShaderObjectEmitter_GetBoundsObject(BSParticleShaderObjectEmitter* self) { return self->spBoundsObject; }

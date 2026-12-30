@@ -353,7 +353,7 @@ struct NiUpdateData
     }
 
     float m_fTime;           // 0x00
-    void* m_pkObject;        // 0x08
+    NiCamera* m_pkObject;        // 0x08
     void* m_pkResetNode;     // 0x10
     unsigned int m_uiFlags;  // 0x18
 };

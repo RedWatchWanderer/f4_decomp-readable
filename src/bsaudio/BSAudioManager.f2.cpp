@@ -16,10 +16,11 @@ struct Vector3
 };
 
 // The object the reference position comes from.  src: reasoned name
+class BSAudioListener;
 struct BSAudio
 {
     char pad0[0x08];
-    void* pListener;  // +0x08
+    BSAudioListener* pListener;  // +0x08
 };
 
 // The global position holder.  src: reasoned name

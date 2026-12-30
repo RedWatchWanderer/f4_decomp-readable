@@ -158,9 +158,10 @@ void MovementPathManagerAgentAvoidBox_RegisterWithController(Setter* self, void*
 
 // @f4 0x14254b3d0
 namespace ns_MovementPathManagerAgentAvoidBox_UnregisterWithController {
+class IMovementControllerRegisterInterface;
 struct MovementPathManagerAgentAvoidBox {
     char m_pad_0x0[0x28];
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 void MovementPathManagerAgentAvoidBox_UnregisterWithController(MovementPathManagerAgentAvoidBox* self) { if (self->pRegisterInterface) self->pRegisterInterface = 0; }

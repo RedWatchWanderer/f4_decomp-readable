@@ -202,9 +202,10 @@ namespace ns_CombatTacticalUtilities_CheckSuppressiveFireAvailable {
 extern "C" void CombatController_NotifyGroupMembers_CombatSuppressiveFireRequest(void* a, void* b, uint32_t c);
 extern "C" void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* self);
 
+class Actor;
 struct CombatSuppressiveFireRequest {
     uint8_t unk00[0x18];
-    void* pActor;
+    Actor* pActor;
     uint8_t unk20[0x2c];
     uint32_t Flags;
 };
@@ -2171,11 +2172,12 @@ struct UnlockGuard {
     BSSpinLock* target;
 };
 
+class CombatGroup;
 struct CombatController {
     uint8_t unk00[0x30];
     BSSpinLock lock;
     uint8_t unk38[8];
-    void* pCombatGroup;
+    CombatGroup* pCombatGroup;
 };
 
 extern "C" void CombatGroup_NotifyMembers_CombatSuppressiveFireRequest(void* p, void* a, void* b);

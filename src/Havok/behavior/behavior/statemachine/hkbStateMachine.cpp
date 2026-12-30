@@ -5014,6 +5014,12 @@ public:
     hkArray<int> m_internalToRootVariableIdMap;
 };
 
+class hkbRagdollDriver;
+class hkbRagdollInterface;
+class hkbCharacterControllerDriver;
+class hkbFootIkDriver;
+class hkbHandIkDriver;
+class hkbDockingDriver;
 class hkbCharacter : public hkReferencedObject
 {
 public:
@@ -5023,12 +5029,12 @@ public:
     hkInt16 m_numTracksInLod;
     hkbGeneratorOutput* m_generatorOutput;
     hkStringPtr m_name;
-    void* m_ragdollDriver;
-    void* m_ragdollInterface;
-    void* m_characterControllerDriver;
-    void* m_footIkDriver;
-    void* m_handIkDriver;
-    void* m_dockingDriver;
+    hkbRagdollDriver* m_ragdollDriver;
+    hkbRagdollInterface* m_ragdollInterface;
+    hkbCharacterControllerDriver* m_characterControllerDriver;
+    hkbFootIkDriver* m_footIkDriver;
+    hkbHandIkDriver* m_handIkDriver;
+    hkbDockingDriver* m_dockingDriver;
     hkReferencedObject* m_aiControlDriver;
     hkRefPtr<hkbCharacterSetup> m_setup;
     hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
@@ -7506,11 +7512,12 @@ struct Object
     int mc;
 };
 
+class hkbEventPayload;
 struct hkbEventProperty
 {
     int m_id;
     uint8_t pad4[0x4];
-    void* m_payload;
+    hkbEventPayload* m_payload;
 };
 
 struct Object3

@@ -118,11 +118,12 @@ extern unsigned char CombatTargetSelector_vftable[];
 void CombatController_RemoveTargetSelector(void* object, void* selector);
 void CombatObjectBase_dtor(void* object);
 
+class CombatController;
 struct CombatTargetSelector
 {
     void* unknown000;
     uint8_t unknown008[0x8];
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 void CombatTargetSelector_dtor(CombatTargetSelector* object)
@@ -144,9 +145,10 @@ void CombatTargetSelector_Update()
 // @f4 0x1410a2b30
 namespace ns_CombatTargetSelector_IsValidTarget {
 // Stand-in types for the objects this check walks.  Field offsets mirror their use in the game.
+class CombatGroup;
 struct CombatController {
     char pad00[0x40];
-    void* pCombatGroup;
+    CombatGroup* pCombatGroup;
 };
 
 struct Actor {
@@ -305,9 +307,10 @@ void CombatTargetSelector::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
 namespace ns_CombatTargetSelector_LoadGame {
 class BGSLoadFormBuffer;
 
+class CombatController;
 struct CombatTargetSelector {
     uint8_t unknown00[0x10];
-    void* pCombatController;
+    CombatController* pCombatController;
     uint32_t hTarget;
     uint32_t ePriority;
     uint8_t value20[8];
@@ -356,6 +359,7 @@ uint32_t CombatTargetSelector_GetObjectType() {
 namespace ns_CombatTargetSelectorStandard_ctor {
 struct CombatTargetSelectorStandard;
 
+class CombatController;
 struct CombatTargetSelectorStandard
 {
     void* m0; // +0x0
@@ -926,10 +930,11 @@ void CombatFlagsT_int_LoadGame(void* value, SelectorLoadBuffer* buffer);        
 void AITimer_LoadGame(void* value, SelectorLoadBuffer* buffer);                                 // loads the member at +0x28
 
 // src: RTTI (.?AVCombatTargetSelectorPreferred@@, a CombatTargetSelector); fields from this function
+class CombatController;
 struct CombatTargetSelectorPreferred {
     void* vtable;
     void* unk08;
-    void* pCombatController;          // 10 (cleared before loading)
+    CombatController* pCombatController;          // 10 (cleared before loading)
     uint32_t hTarget;       // 18 (a form ID)
     uint32_t ePriority;       // 1C
     uint8_t unk20[8];     // 20
@@ -1160,10 +1165,11 @@ void BGSLoadGameBuffer_LoadDataEndian(SelectorLoadBuffer* buffer, void* data, ui
 void CombatFlagsT_int_LoadGame(void* value, SelectorLoadBuffer* buffer);                                 // loads the member at +0x20
 
 // src: RTTI (.?AVCombatTargetSelectorRandom@@, a CombatTargetSelector); fields from this function
+class CombatController;
 struct CombatTargetSelectorRandom {
     void* vtable;
     void* unk08;
-    void* pCombatController;          // 10 (cleared before loading)
+    CombatController* pCombatController;          // 10 (cleared before loading)
     uint32_t hTarget;       // 18 (a form ID)
     uint32_t ePriority;       // 1C
     uint8_t unk20[0x10];  // 20
@@ -1322,9 +1328,10 @@ struct Target {
     float value;
 };
 
+class Actor;
 struct CombatUnreachableTargetAddedEvent {
     char pad[8];
-    void* pUnreachableTarget;
+    Actor* pUnreachableTarget;
 };
 
 Target* CombatPtr_GetObjectA(void* self);
@@ -1919,11 +1926,12 @@ extern unsigned char CombatTargetSelector_vftable[];
 void CombatController_RemoveTargetSelector(void* object, void* selector);
 void CombatObjectBase_dtor(void* object);
 
+class CombatController;
 struct CombatTargetSelectorFixed
 {
     void* unknown000;
     uint8_t unknown008[0x8];
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 void CombatTargetSelectorFixed_dtor(CombatTargetSelectorFixed* object)
@@ -1977,11 +1985,12 @@ extern unsigned char CombatTargetSelector_vftable[];
 void CombatController_RemoveTargetSelector(void* object, void* selector);
 void CombatObjectBase_dtor(void* object);
 
+class CombatController;
 struct CombatTargetSelectorRandom
 {
     void* unknown000;
     uint8_t unknown008[0x8];
-    void* pCombatController;
+    CombatController* pCombatController;
 };
 
 void CombatTargetSelectorRandom_dtor(CombatTargetSelectorRandom* object)
@@ -3001,11 +3010,12 @@ CombatTargetSelector* CombatTargetSelectorFixed_scalar_deleting_dtor(CombatTarge
 namespace ns_CombatTargetSelectorPreferred_scalar_deleting_dtor {
 struct CombatTargetSelectorPreferred;
 
+class CombatController;
 struct CombatTargetSelectorPreferred
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* pCombatController; // +0x10
+    CombatController* pCombatController; // +0x10
 };
 
 extern int MemoryManager_Instance_uiinitFence;

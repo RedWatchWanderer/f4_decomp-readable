@@ -5897,6 +5897,7 @@ struct Src {
     uint64_t v18;
 };
 
+class IMenu;
 struct UIMenuEntry {
     void* spMenu;
     uint64_t pfCreate;
@@ -5932,6 +5933,7 @@ struct Src {
     uint64_t v18;
 };
 
+class IMenu;
 struct UIMenuEntry {
     void* spMenu;
     uint64_t pfCreate;
@@ -7241,8 +7243,9 @@ struct Cls {
     uint64_t unk18;
 };
 
+class IMenu;
 struct UIMenuEntry {
-    void* spMenu;
+    IMenu* spMenu;
     uint64_t pfCreate;
     uint64_t pfStaticUpdate;
 };
@@ -7275,8 +7278,9 @@ struct Cls {
     uint64_t unk18;
 };
 
+class IMenu;
 struct UIMenuEntry {
-    void* spMenu;
+    IMenu* spMenu;
     uint64_t pfCreate;
     uint64_t pfStaticUpdate;
 };

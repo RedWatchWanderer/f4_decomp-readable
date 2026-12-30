@@ -157,13 +157,15 @@ hkbPoweredRagdollControlsModifier::hkbPoweredRagdollControlsModifier() :
 namespace ns_hkbPoweredRagdollControlsModifier_dtor {
 struct hkbPoweredRagdollControlsModifier;
 
+class hkbBoneIndexArray;
+class hkbBoneWeightArray;
 struct hkbPoweredRagdollControlsModifier
 {
     void* m0;
     uint8_t pad8[0x78];
-    void* m_bones;
+    hkbBoneIndexArray* m_bones;
     uint8_t pad88[0x8];
-    void* m_boneWeights;
+    hkbBoneWeightArray* m_boneWeights;
 };
 
 extern unsigned char hkbPoweredRagdollControlsModifier_vftable[];
@@ -266,10 +268,11 @@ struct hkbPoweredRagdollControlsModifier;
 struct hkbBoneIndexArray;
 struct hkbBoneWeightArray;
 
+class hkbVariableBindingSet;
 struct hkbPoweredRagdollControlsModifier
 {
     uint8_t pad0[0x10];
-    void* m_variableBindingSet; // +0x10
+    hkbVariableBindingSet* m_variableBindingSet; // +0x10
     uint8_t pad18[0x68];
     hkbBoneIndexArray* m_bones; // +0x80
     short m_worldFromModelModeData_m_poseMatchingBone0; // +0x88

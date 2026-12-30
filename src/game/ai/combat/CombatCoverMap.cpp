@@ -1695,8 +1695,9 @@ struct HeapArray {
     }
 };
 
+class BSNavmeshInfo;
 struct CombatCoverReservation {
-    void* CoverEdge_hEdge_pNavMeshInfo;
+    BSNavmeshInfo* CoverEdge_hEdge_pNavMeshInfo;
     void* unk08;
     void* unk10;
     void* unk18;
@@ -2267,8 +2268,9 @@ namespace ns_BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert {
 // BSTArray_CombatCoverSegment_BSTArrayHeapAllocator_Insert: inserts a 16-byte element at a given index of an engine array.
 // src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
 
+class CombatCoverLocation;
 struct CombatCoverSegment {
-    void* pCoverLocation;
+    CombatCoverLocation* pCoverLocation;
     void* second;
 };
 
@@ -2545,8 +2547,9 @@ bool CombatCoverData_QFlag(void* self, unsigned short mask) {
 
 // @f4 0x141007720
 namespace ns_CombatCoverSegment_QFree {
+class CombatCoverLocation;
 struct CombatCoverSegment {
-    void* pCoverLocation;
+    CombatCoverLocation* pCoverLocation;
     bool QFree();
 };
 

@@ -3353,6 +3353,7 @@ uint64_t* BSNavmeshInfo_QCell(Word50Holder* object)
 
 // @f4 0x1407540c0
 namespace ns_NavMeshInfo_QCell {
+class BSPathingCell;
 struct NavMeshInfo {
     uint64_t unk00;
     uint64_t unk08;
@@ -3364,7 +3365,7 @@ struct NavMeshInfo {
     uint64_t unk38;
     uint64_t pNavMesh;
     uint64_t pBounds;
-    void* spCell;
+    BSPathingCell* spCell;
     void* QCell();
 };
 

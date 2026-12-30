@@ -557,7 +557,7 @@ void BSInputEventQueue::AddKinectEvent(unsigned __int64 auiArg1, unsigned __int6
 namespace ns_BSInputEventQueue_GetQueueHead {
 struct InputEvent {
     uint8_t pad0[0x18];
-    void* pNext;
+    InputEvent* pNext;
     uint32_t uiCount;
 };
 

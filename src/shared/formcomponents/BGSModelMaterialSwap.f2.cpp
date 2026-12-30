@@ -6,9 +6,10 @@ namespace ns_BGSModelMaterialSwap_SwapMaterials {
 extern float real_7f7fffff;
 extern void BGSModelMaterialSwap_Apply(void*, void*, float, float, uint64_t);
 
+class BGSMaterialSwap;
 struct BGSModelMaterialSwap {
     char pad[0x30];
-    void* pSwapForm;
+    BGSMaterialSwap* pSwapForm;
     float fColorRemappingIndex;
     void SwapMaterials(void* p);
 };

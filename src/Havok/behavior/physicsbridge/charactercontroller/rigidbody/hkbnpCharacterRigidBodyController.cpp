@@ -22,6 +22,7 @@ struct hknpCharacterRigidBodyCinfo;
 struct Object3;
 struct Object4;
 
+class hknpCharacterRigidBody;
 struct hkbnpCharacterRigidBodyController
 {
     void* m0; // +0x0
@@ -242,10 +243,11 @@ void hkbnpCharacterRigidBodyController::getPosition(hkVector4f& positionOut) con
 namespace ns_hkbnpCharacterRigidBodyController_setPosition {
 struct hkbnpCharacterRigidBodyController;
 
+class hknpCharacterRigidBody;
 struct hkbnpCharacterRigidBodyController
 {
     uint8_t pad0[0x50];
-    void* m_characterRigidBody; // +0x50
+    hknpCharacterRigidBody* m_characterRigidBody; // +0x50
 };
 
 void hknpCharacterRigidBody_setPosition(void*);
@@ -279,12 +281,13 @@ struct hknpCharacterRigidBody
     hknpWorld* m20; // +0x20
 };
 
+class hknpMotion;
 struct hknpWorld
 {
     char pad0[0x20];
     void* __restrict m20; // +0x20
     bool pad28[0xb8];
-    void* m_motionManager_m_motions_m_data; // +0xe0
+    hknpMotion* m_motionManager_m_motions_m_data; // +0xe0
     uint8_t pade8[0x5a8];
     unsigned char m690; // +0x690
 };
@@ -403,10 +406,11 @@ struct hkbnpCharacterRigidBodyController
     hknpCharacterRigidBody* m_characterRigidBody; // +0x50
 };
 
+class hknpWorld;
 struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x20];
-    void* m_world; // +0x20
+    hknpWorld* m_world; // +0x20
 };
 
 
@@ -506,10 +510,11 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkbnpCharacterRigidBodyController_dtor {
 struct hkbnpCharacterRigidBodyController;
 
+class hknpCharacterRigidBody;
 struct hkbnpCharacterRigidBodyController
 {
     uint8_t pad0[0x50];
-    void* m_characterRigidBody; // +0x50
+    hknpCharacterRigidBody* m_characterRigidBody; // +0x50
 };
 
 void hkbnpCharacterController_dtor(void*);
@@ -793,10 +798,11 @@ struct hknpCharacterRigidBody
     void* getPosition();
 };
 
+class hknpBody;
 struct hknpWorld
 {
     uint8_t pad0[0x20];
-    void* m20; // +0x20
+    hknpBody* m20; // +0x20
     uint8_t pad28[0x668];
     unsigned char m690; // +0x690
 };

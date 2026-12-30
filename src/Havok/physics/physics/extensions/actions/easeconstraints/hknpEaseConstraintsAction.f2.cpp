@@ -13,11 +13,12 @@ struct hkArrayHeader {
 
 void hknpEaseConstraintsAction_restoreLimits(hkContext* context, hkArrayHeader* first, hkArrayHeader* second);
 
+class hknpBodyId;
 struct hknpEaseConstraintsAction {
     void* unk00;
     void* unk08;
     void* m_userData;
-    void* m_bodyIds_m_data;
+    hknpBodyId* m_bodyIds_m_data;
     void* unk20;
     float m_duration;       // +0x28
     uint32_t m_timePassed;

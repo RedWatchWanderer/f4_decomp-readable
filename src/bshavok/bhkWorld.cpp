@@ -1753,9 +1753,10 @@ float bhkWorld_SethkOrigin(__int64 self, __int64 arOrigin)
 namespace ns_bhkWorld_FinishClothStep {
 void hclWorld_firePostSimulateCallback(void* target, float value);
 
+class hclBSWorld;
 struct bhkWorld {
     char unk000[0x148];
-    void* spClothWorld;  // 148
+    hclBSWorld* spClothWorld;  // 148
     void FinishClothStep() const;
 };
 
@@ -2830,6 +2831,7 @@ void WalkTree(Node* node, WalkArg* arg, WalkCallback callback)
 
 // @f4 0x141d71de0
 namespace ns_bhkWorld_RemoveObject {
+class NiAVObject;
 class bhkNPCollisionObject {
 public:
     virtual void Slot00();
@@ -2881,7 +2883,7 @@ public:
     virtual void AddToWorld();
     virtual void RemoveFromWorld();
     void* unk08;
-    void* m_pkSceneObject;
+    NiAVObject* m_pkSceneObject;
     unsigned short m_uFlags;  // 18
 };
 
@@ -2937,9 +2939,10 @@ void bhkWorld_DismemberedLimbObject(Node* node, const ObjectRecData* source)
 
 // @f4 0x141d71e40
 namespace ns_bhkWorld_KillHavokOnObject {
+class NiAVObject;
 struct bhkNPCollisionObject {
     uint8_t unk00[0x10];
-    void* m_pkSceneObject;
+    NiAVObject* m_pkSceneObject;
 };
 
 struct Ref {
@@ -4102,9 +4105,10 @@ bool bhkPickData::GetAllCollectorRayHitAt(unsigned int index, hknpRayCastQueryRe
 namespace ns_bhkPickData_SortAllCollectorHits {
 void hknpAllHitsCollector_sortHits(void* target);
 
+class hknpCollisionQueryCollector;
 struct bhkPickData {
     char unk00[0xd0];
-    void* pnpCollector;   // d0
+    hknpCollisionQueryCollector* pnpCollector;   // d0
     int eCollectorType;   // d8
     void SortAllCollectorHits() const;
 };

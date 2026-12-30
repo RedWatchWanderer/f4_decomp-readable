@@ -7463,9 +7463,10 @@ struct Object
     unsigned char m10; // +0x10
 };
 
+class BSNavmesh;
 struct CombatNavmeshSearchNode
 {
-    void* pNavMesh; // +0x0
+    BSNavmesh* pNavMesh; // +0x0
     unsigned short usTriangle; // +0x8
     uint8_t pada[0x6];
     int Location_x; // +0x10
@@ -10614,8 +10615,9 @@ StaticObject* FixedStrings_QAttackStopEvent()
 // @f4 0x140878f50
 namespace ns_CombatActorHitEvent_QAttacker {
 // src: reasoned name. An object with a void* field at +0x0.
+class Actor;
 struct CombatActorHitEvent {
-    void* pAttacker;  // 0
+    Actor* pAttacker;  // 0
     void* QAttacker() const;
 };
 
@@ -10629,8 +10631,9 @@ void* CombatActorHitEvent::QAttacker() const
 // @f4 0x140878f60
 namespace ns_CombatMeleeAttackEvent_QAttacker {
 // src: reasoned name. An object with a void* field at +0x0.
+class Actor;
 struct CombatMeleeAttackEvent {
-    void* pAttacker;  // 0
+    Actor* pAttacker;  // 0
     void* QAttacker() const;
 };
 
@@ -10847,9 +10850,10 @@ void* CombatController_QCombatInventory(const FieldHolder_ptr_50* holder)
 // @f4 0x140879080
 namespace ns_CombatBehaviorThread_QCompleted {
 // src: reasoned name. The fields this function touches.
+class CombatBehaviorTreeNode;
 struct CombatBehaviorThread {
     char unk0[0x138];
-    void* pCurrentNode;  // 138
+    CombatBehaviorTreeNode* pCurrentNode;  // 138
     bool QCompleted() const;
 };
 

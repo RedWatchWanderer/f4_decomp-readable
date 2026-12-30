@@ -658,6 +658,7 @@ uint32_t CombatBehaviorResource::ChangePriority(const CombatBehaviorThread& arTh
 namespace ns_CombatBehaviorResource_SetOwner {
 extern "C" bool CombatBehaviorThread_CheckParent(void* self, void* arg);
 
+class CombatBehaviorThread;
 struct CombatBehaviorResource {
     uint64_t unk00;
     uint64_t unk08;
@@ -699,6 +700,7 @@ struct Arr_CombatBehaviorResource_ClearOwner
     T& back() { return data[size - 1]; }
 };
 
+class CombatBehaviorThread;
 struct CombatBehaviorResource
 {
     char pad0[0x20];
@@ -1302,10 +1304,11 @@ void ForwardWithThreadContext(void** self) { CombatBehaviorResource_ReleaseResou
 // @f4 0x1410c6620
 namespace ns_CombatBehaviorAcquireResource_Abort {
 // Thread-local combat state; its layout is known by offset from the engine's usage.
+class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     char padding[0x138];
-    void* pCurrentNode;          // +0x138
+    CombatBehaviorTreeNode* pCurrentNode;          // +0x138
     char padding2[0x10];        // +0x140
     uint32_t Flags;             // +0x150
 };
@@ -1346,11 +1349,13 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 extern "C" void CombatFlagsT_int_SaveGame(void* self, void* dst);
 extern "C" void CombatBehaviorThread_Save(void* self, void* src);
 
+class CombatBehaviorResource;
+class CombatBehaviorThread;
 struct CombatBehaviorAcquireResource {
-    void* spResource;
+    CombatBehaviorResource* spResource;
     uint32_t uiPriority;
     uint32_t Flags;
-    void* pChildThread;
+    CombatBehaviorThread* pChildThread;
 };
 
 struct BGSSaveFormBuffer {
@@ -1469,6 +1474,7 @@ struct BehaviorThread {
 
 extern __declspec(thread) BehaviorThread* CombatBehaviorController_pCurrentThread;
 
+class CombatBehaviorResource;
 struct CombatBehaviorChangeResourcePriority {
     void* spResource;
     uint32_t uiPriority;
@@ -1500,9 +1506,10 @@ extern void CombatBehaviorThread_SetFailed(void*, bool);
 extern void CombatBehaviorThread_Ascend(void*);
 
 // Stand-in (Q5 flagged until include/ has the class).
+class CombatBehaviorResource;
 class CombatBehaviorChangeResourcePriority {
 public:
-    void* spResource;          // +0x00
+    CombatBehaviorResource* spResource;          // +0x00
     uint32_t uiPriority;       // +0x08
     int uiPreviousPriority;            // +0x0c
 

@@ -124,13 +124,15 @@ hkbAttachmentModifier::hkbAttachmentModifier()
 namespace ns_hkbAttachmentModifier_activate {
 struct hkbAttachmentModifier;
 
+class hkReferencedObject;
+class hkbAttachmentInstance;
 struct hkbAttachmentModifier
 {
     uint8_t pad0[0xb8];
-    void* m_attacheeRB; // +0xb8
+    hkReferencedObject* m_attacheeRB; // +0xb8
     uint8_t padc0[0x4];
     int m_oldFilterInfo; // +0xc4
-    void* m_attachment; // +0xc8
+    hkbAttachmentInstance* m_attachment; // +0xc8
 };
 
 static inline void HkRemoveReference(void* p)
@@ -746,11 +748,12 @@ hkObj* target(hkObj* self, uint32_t flags) {
 namespace ns_hkbAttachmentModifier_sendEventToCharacter {
 struct hkbEventProperty;
 
+class hkbEventPayload;
 struct hkbEventProperty
 {
     int m_id; // +0x0
     uint8_t pad4[0x4];
-    void* m_payload; // +0x8
+    hkbEventPayload* m_payload; // +0x8
 };
 
 struct StackObj20

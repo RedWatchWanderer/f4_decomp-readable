@@ -1338,11 +1338,12 @@ void CombatController::AddTargetSelector(CombatTargetSelector* apTargetSelector)
 
 // @f4 0x14089e9d0
 namespace ns_CombatController_RemoveTargetSelector {
+class CombatTargetSelector;
 struct CombatController
 {
     uint8_t unknown000[0x100];
     uint8_t unknown100[0x20];
-    void* pActiveTargetSelector;
+    CombatTargetSelector* pActiveTargetSelector;
     void RemoveTargetSelector(void* element);
 };
 
@@ -1392,6 +1393,11 @@ void CombatController::CombatController_SetDefaultTargetSelector(CombatTargetSel
 namespace ns_CombatController_ChangeStance {
 // Stand-in for the class this setter belongs to; only the field this
 // function touches is known. Fields are named at their offsets.
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
+class CombatBehaviorController;
 struct CombatController {
     void* unk00;
     void* unk08;
@@ -1401,11 +1407,11 @@ struct CombatController {
     void* Map_pTable;
     void* Lock;
     void* unk38;
-    void* pCombatGroup;
-    void* pCombatState;
-    void* pCombatInventory;
-    void* pCombatBlackboard;
-    void* pBehaviorController;
+    CombatGroup* pCombatGroup;
+    CombatState* pCombatState;
+    CombatInventory* pCombatInventory;
+    CombatBlackboard* pCombatBlackboard;
+    CombatBehaviorController* pBehaviorController;
     void* unk68;
     void* unk70;
     int   eDesiredStance;
@@ -1454,9 +1460,11 @@ namespace ns_CombatController_ProcessEvent {
 extern "C" void CombatPathUtilities_StartFollowingPath(void* a, void* b);
 extern "C" void CombatController_UpdateStance(void* self);
 
+class Actor;
+class CombatPath;
 struct CombatPathStateChangeEvent {
-    void* pAttacker;
-    void* pPath;
+    Actor* pAttacker;
+    CombatPath* pPath;
     uint32_t uiOldState;
     uint32_t uiNewState;
 };
@@ -1577,9 +1585,10 @@ void ListenerOwner::CombatController_FinishLoadGame(void* arg)
 // @f4 0x14089ff80
 namespace ns_CombatController_PauseCombat {
 // src: reasoned name. The fields this function touches.
+class CombatBehaviorController;
 struct CombatController {
     char unk0[0x60];
-    void* pBehaviorController;  // 60
+    CombatBehaviorController* pBehaviorController;  // 60
     char unk68[0x123];
     bool bPaused;  // 18b
     void PauseCombat();
@@ -1619,9 +1628,10 @@ void CombatController::UnPauseCombat()
 // @f4 0x14089ffd0
 namespace ns_CombatController_ShutdownCombat {
 // src: reasoned name. The fields this function touches.
+class CombatBehaviorController;
 struct CombatController {
     char unk0[0x60];
-    void* pBehaviorController;  // 60
+    CombatBehaviorController* pBehaviorController;  // 60
     void ShutdownCombat();
 };
 
@@ -1644,6 +1654,12 @@ struct EntryStore {
     void* unk08;
     void* unk10;
 };
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
+class CombatBehaviorController;
+class TESCombatStyle;
 struct CombatController {
     void* unk00;
     void* unk08;
@@ -1653,15 +1669,15 @@ struct CombatController {
     void* Map_pTable;
     BSSpinLock lock;
     void* unk38;
-    void* pCombatGroup;
-    void* pCombatState;
-    void* pCombatInventory;
-    void* pCombatBlackboard;
-    void* pBehaviorController;
+    CombatGroup* pCombatGroup;
+    CombatState* pCombatState;
+    CombatInventory* pCombatInventory;
+    CombatBlackboard* pCombatBlackboard;
+    CombatBehaviorController* pBehaviorController;
     void* unk68;
     void* unk70;
     void* unk78;
-    void* pCurrentCombatStyle;
+    TESCombatStyle* pCurrentCombatStyle;
     void* UpdateTimer;
     void* unk90;
     EntryStore AimControllerArray;
@@ -2342,10 +2358,11 @@ extern "C" void RemoveFirstEqual_CombatViewController(void* a1, void* a2);
 extern "C" void CombatController_UpdateActiveViewController(void* self);
 
 // The owner.  src: reasoned name
+class CombatViewController;
 struct CombatController {
     uint8_t m_pad000[0xc0];
     uint8_t m_subField0c0[0x18];
-    void* pActiveViewController;   // +0xd8
+    CombatViewController* pActiveViewController;   // +0xd8
     void RemoveViewController(void* arg);
 };
 
@@ -4356,6 +4373,14 @@ struct Element {
     void* key;
 };
 
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
+class CombatBehaviorController;
+class TESCombatStyle;
+class CombatAimController;
+class CombatViewController;
 struct CombatController {
     void* field00;
     void* field08;
@@ -4365,26 +4390,26 @@ struct CombatController {
     void* Map_pTable;
     void* Lock;
     void* field38;
-    void* pCombatGroup;
-    void* pCombatState;
-    void* pCombatInventory;
-    void* pCombatBlackboard;
-    void* pBehaviorController;
+    CombatGroup* pCombatGroup;
+    CombatState* pCombatState;
+    CombatInventory* pCombatInventory;
+    CombatBlackboard* pCombatBlackboard;
+    CombatBehaviorController* pBehaviorController;
     void* field68;
     void* field70;
     void* field78;
-    void* pCurrentCombatStyle;
+    TESCombatStyle* pCurrentCombatStyle;
     void* UpdateTimer;
     void* field90;
     void* AimControllerArray_pBuffer;
     void* fielda0;
     void* fielda8;
-    void* pActiveAimController;
-    void* pCurrentAimController;
+    CombatAimController* pActiveAimController;
+    CombatAimController* pCurrentAimController;
     void* ViewControllerArray_pBuffer;
     void* fieldc8;
     void* fieldd0;
-    void* pActiveViewController;
+    CombatViewController* pActiveViewController;
     Element** CombatAreaArray_pBuffer;
     void* fielde8;
     uint32_t CombatAreaArray_iSize;
@@ -5565,9 +5590,11 @@ extern "C" void* CombatPtr_GetObjectA(void* self);
 extern "C" void CombatPathUtilities_StartFollowingPath(void* a, void* b);
 extern "C" void CombatController_UpdateStance(void* self);
 
+class Actor;
+class CombatPath;
 struct CombatPathStateChangeEvent {
-    void* pAttacker;
-    void* pPath;
+    Actor* pAttacker;
+    CombatPath* pPath;
     uint32_t uiOldState;
     uint32_t uiNewState;
 };

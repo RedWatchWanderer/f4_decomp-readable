@@ -2328,10 +2328,11 @@ struct Target {
     Inner* inner;
 };
 
+class TESBoundObject;
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -2800,6 +2801,8 @@ namespace ns_EquippedWeapon_ctor_BGSProcedureUseWeapon {
 extern "C" void BGSObjectInstance_ctor_TESForm(void* aSelf, void* a2, void* a3);
 
 // The object being constructed.  src: reasoned name
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedWeapon
 {
     char pad000[0x10];

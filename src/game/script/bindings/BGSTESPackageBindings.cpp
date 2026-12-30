@@ -127,9 +127,10 @@ int BGSTESPackageBindings_lambda_6446c955_helper_func_cdecl(Closable221* self)
 // @f4 0x141447d20
 namespace ns_GameScript_mem_Package_GetTemplate {
 // src: reasoned layout: the looked-up record keeps a pointer at +0x30
+class TESPackage;
 struct TESCustomPackageData {
     void* unk00[6];
-    void* pTemplateParent;  // 30
+    TESPackage* pTemplateParent;  // 30
 };
 
 TESCustomPackageData* TESPackage_GetCustomPackageData(void* key);

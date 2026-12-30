@@ -319,6 +319,7 @@ void NiStream_SetLastError(Obj* self, int v) { self->m_value = v; }
 namespace ns_NiStream_LoadCString {
 extern "C" void* NiMalloc_uint64(int64_t size);
 
+class NiBinaryStream;
 struct NiStream {
     uint8_t unk00[0x398];
     void* m_pkIstr;
@@ -2576,6 +2577,7 @@ void NiStream::LoadObjectGroups()
 
 // @f4 0x141bbc760
 namespace ns_NiStream_SaveObjectGroups {
+class NiBinaryStream;
 struct NiStream {
     uint8_t unk00[0x1d0];
     uint32_t unk1d0;
@@ -2584,7 +2586,7 @@ struct NiStream {
     uint8_t unk1e0[0x18];
     uint32_t m_kGroups_iSize;
     uint8_t unk1fc[0x1a4];
-    void* m_pkOstr;
+    NiBinaryStream* m_pkOstr;
 };
 
 extern "C" void NiStream_SaveObjectGroups(NiStream* self)

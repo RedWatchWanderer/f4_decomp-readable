@@ -10,11 +10,12 @@
 namespace ns_hkbBlenderGeneratorChild_dtor {
 struct hkbBlenderGeneratorChild;
 
+class hkbBoneWeightArray;
 struct hkbBlenderGeneratorChild
 {
     void* m0; // +0x0
     uint8_t pad8[0x30];
-    void* m_boneWeights; // +0x38
+    hkbBoneWeightArray* m_boneWeights; // +0x38
 };
 
 extern unsigned char hkbBlenderGeneratorChild_vftable[];

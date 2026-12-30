@@ -458,6 +458,8 @@ struct TESPackage {
 };
 
 // src: RTTI (.?AVActor@@); fields from this function; slot 256 is called when +0x328 is set
+class AIProcess;
+class CombatController;
 class Actor {
 public:
     virtual void v000();
@@ -719,9 +721,9 @@ public:
     virtual void StopCombat();
 
     uint8_t unk008[0x2f8];
-    void* pCurrentProcess;   // 300
+    AIProcess* pCurrentProcess;   // 300
     uint8_t unk308[0x20];
-    void* pCombatController;   // 328
+    CombatController* pCombatController;   // 328
 };
 
 // src: RTTI (.?AVCalmEffect@@, an ActiveEffect); fields from this function
@@ -774,9 +776,10 @@ namespace ns_FrenzyEffect_Start {
 extern "C" void* MagicTarget_GetTargetAsActor(void* self);
 extern "C" void TargetValueModifierEffect_Start(void* self);
 
+class MagicTarget;
 struct FrenzyEffect {
     uint8_t unk00[0x58];
-    void* pTarget;
+    MagicTarget* pTarget;
 };
 
 extern "C" void FrenzyEffect_Start(FrenzyEffect* self)

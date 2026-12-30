@@ -452,16 +452,18 @@ void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned
 void BSPathingSolution_dtor(NavmeshBounds* bounds);
 
 // This interface is embedded in the navmesh-bounds planner.
+class IMovementState;
+class IMovementControllerRegisterInterface;
 struct MovementPlannerAgentNavmeshBounds
 {
     void* dispatch;
     void* agentContext;
-    void* pMovementState;
+    IMovementState* pMovementState;
     void* plannerContext;
     uint32_t layerMask;
     float horizontalTolerance;
     float MyID;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
     std::aligned_storage<0x2b0, 8>::type searchState;
     NavmeshBounds* bounds;
 

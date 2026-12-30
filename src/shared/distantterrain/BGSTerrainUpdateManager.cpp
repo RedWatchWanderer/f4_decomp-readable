@@ -279,10 +279,11 @@ extern ResourceRetirementManager* BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(DeferredResource* resource);
 void BSResource_EntryQueue_Push_BGSTerrainChunk(RetirementList* bucket, DeferredResource* resource);
 
+class BGSTerrainNode;
 struct BGSQueuedTerrainUpgrade
 {
     void* dispatch;
-    void* pNode;
+    BGSTerrainNode* pNode;
     uint32_t eContentType;
     bool bCancelled;
     DeferredResource* resources[4];
@@ -1439,7 +1440,7 @@ struct BGSTerrainUpdateManager {
 
 struct BGSTerrainNode {
     uint8_t field00[0x38];
-    void* pParent;
+    BGSTerrainNode* pParent;
 };
 
 bool BGSTerrainUpdateManager_CheckForRedundantUpdates(BGSTerrainUpdateManager* list, BGSTerrainNode* target, uint32_t* type)

@@ -190,6 +190,7 @@ struct NiPSysPlanarCollider;
 struct Object2;
 struct Object3;
 
+class NiAVObject;
 struct NiPSysPlanarCollider
 {
     void* m0; // +0x0

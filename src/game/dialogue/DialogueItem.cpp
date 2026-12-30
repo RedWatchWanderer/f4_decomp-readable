@@ -23,6 +23,10 @@ namespace ns_DialogueItem_ctor {
 // Default constructor of a query object: it initialises the two sub-objects,
 // marks the index invalid and clears the four stored pointers and the trailing
 // small fields.  src: reasoned name
+class TESTopicInfo;
+class TESTopic;
+class TESQuest;
+class TESObjectREFR;
 struct DialogueItem
 {
     void* lResponses_pBuffer;          // 0x00
@@ -30,10 +34,10 @@ struct DialogueItem
     unsigned char pad0c[4];
     uint32_t lResponses_iSize;        // 0x10
     unsigned char pad14[4];
-    void* pInfo;         // 0x18
-    void* pTopic;         // 0x20
-    void* pQuest;         // 0x28
-    void* pSpeaker;         // 0x30
+    TESTopicInfo* pInfo;         // 0x18
+    TESTopic* pTopic;         // 0x20
+    TESQuest* pQuest;         // 0x28
+    TESObjectREFR* pSpeaker;         // 0x30
     int32_t CurrentResponse;        // 0x38
     uint16_t flags;       // 0x3c
     uint8_t bSubtitle;    // 0x3e
@@ -63,6 +67,9 @@ struct DialogueItem;
 struct Object3;
 
 class TESQuest;
+class TESTopicInfo;
+class TESTopic;
+class TESObjectREFR;
 struct DialogueItem
 {
     void* data;
@@ -381,24 +388,28 @@ void* DialogueItem_GetCurrentResponse_List::DialogueItem_GetCurrentResponse() co
 
 // @f4 0x140ca0c40
 namespace ns_DialogueItem_RunResult {
+class TESFileArray;
 struct TESObjectREFR
 {
     void *field00;
-    void *SourceFiles;
+    TESFileArray* SourceFiles;
     void *field10;
     void *field18;
     void *field20;
     uint32_t m_uiRefCount;
 };
 
+class TESTopicInfo;
+class TESTopic;
+class TESQuest;
 struct DialogueItem
 {
     void *lResponses_pBuffer;
     void *field08;
     void *field10;
-    void *pInfo;
-    void *pTopic;
-    void *pQuest;
+    TESTopicInfo* pInfo;
+    TESTopic* pTopic;
+    TESQuest* pQuest;
     TESObjectREFR *pSpeaker;
     void RunResult(uint32_t action, bool enabled);
 };

@@ -54,10 +54,11 @@ extern "C" const char str_lt[];
 extern "C" const char str_Et[];
 
 
+class hknpConstraint;
 struct hknpWorld
 {
     uint8_t pad00[0x128];
-    void* constraint;
+    hknpConstraint* constraint;
     uint8_t pad130[0x18];
     int32_t count;
 };

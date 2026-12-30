@@ -1015,6 +1015,8 @@ void CombatTargetLocationSearchResult_SaveGame(CombatTargetLocationSearchResult*
 namespace ns_CombatTargetLocationSearchResult_LoadGame {
 extern "C" void* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(void* self);
 
+class CombatTargetLocationSearch;
+class CombatTargetLocation;
 struct CombatTargetLocationSearchResult {
     uint8_t unk00[0x10];
     void* spTargetLocationSearch;
@@ -1585,9 +1587,10 @@ uint8_t CombatPathingGoalPolicyFindTargetLocation_GetGoalLocation(uint64_t self,
 
 // @f4 0x141096310
 namespace ns_CombatPathingGoalPolicyFindTargetLocation_SaveGame {
+class CombatTargetLocationSearch;
 struct CombatPathingGoalPolicyFindTargetLocation {
     char m_pad_0[0x28];
-    void* spTargetLocationSearch;
+    CombatTargetLocationSearch* spTargetLocationSearch;
     void SaveGame(unsigned __int64 a);
 };
 
@@ -5628,6 +5631,7 @@ struct Cls {
     uint64_t unk1a8;
 };
 
+class CombatTargetLocationSearch;
 struct CombatPathingGoalPolicyFindTargetLocation {
     uint64_t pSearch;
     uint64_t Goal_pNavMesh;
@@ -5637,7 +5641,7 @@ struct CombatPathingGoalPolicyFindTargetLocation {
     uint32_t Goal_Location_y;
     uint32_t Goal_Location_z;
     uint8_t unk24[4];
-    void* spTargetLocationSearch;
+    CombatTargetLocationSearch* spTargetLocationSearch;
 };
 
 struct CombatPathingSearchPolicyStandard {
@@ -13217,10 +13221,11 @@ int CombatTargetLocationSearch::QTargetID() const
 
 // @f4 0x1410a0e10
 namespace ns_CombatTargetArc_QTargetLocation {
+class CombatTargetLocation;
 struct CombatTargetArc {
     uint64_t unk00;
     uint64_t unk08;
-    void* pTargetLocation;
+    CombatTargetLocation* pTargetLocation;
     void* QTargetLocation();
 };
 

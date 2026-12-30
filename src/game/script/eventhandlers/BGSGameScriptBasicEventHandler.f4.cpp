@@ -764,9 +764,10 @@ struct SingleObjectRefrHandleArgument {
 };
 
 
+class TESObjectREFR;
 struct TESActivateEvent {
     Form* hObjectActivated;
-    void* hActionRef;
+    TESObjectREFR* hActionRef;
 };
 struct BasicEventHandler {
     uint8_t pad00[0x180];
@@ -1210,9 +1211,10 @@ struct SingleArg {
 };
 
 
+class TESObjectREFR;
 struct TESDeferredKillEvent {
     Form* hActorDying;
-    void* hActorKiller;
+    TESObjectREFR* hActorKiller;
 };
 struct BasicEventHandler {
     uint8_t pad00[0x128];
@@ -1539,9 +1541,10 @@ struct SingleObjectRefrHandleArgument {
 };
 
 
+class TESObjectREFR;
 struct TESExitFurnitureEvent {
     Form* spFurnitureExited;
-    void* spActionRef;
+    TESObjectREFR* spActionRef;
 };
 struct BasicEventHandler {
     uint8_t pad00[0xf8];
@@ -1630,9 +1633,10 @@ struct SingleObjectRefrHandleArgument {
 
 
 
+class TESObjectREFR;
 struct TESFurnitureEvent {
     Form* hActor;
-    void* hTargetFurniture;
+    TESObjectREFR* hTargetFurniture;
     uint32_t eType;
 };
 
@@ -2239,9 +2243,10 @@ struct SingleObjectRefrHandleArgument {
 
 
 
+class TESObjectREFR;
 struct TESOpenCloseEvent {
     Form* pRef;
-    void* pActiveRef;
+    TESObjectREFR* pActiveRef;
     uint8_t bOpened;
 };
 
@@ -2717,9 +2722,10 @@ struct SingleObjectRefrHandleArgument {
 };
 
 
+class TESObjectREFR;
 struct TESTriggerEnterEvent {
     Form* hTrigger;
-    void* hActionRef;
+    TESObjectREFR* hActionRef;
 };
 struct BasicEventHandler {
     uint8_t pad00[0x60];
@@ -2806,9 +2812,10 @@ struct SingleObjectRefrHandleArgument {
 };
 
 
+class TESObjectREFR;
 struct TESTriggerLeaveEvent {
     Form* hTrigger;
-    void* hActionRef;
+    TESObjectREFR* hActionRef;
 };
 struct BasicEventHandler {
     uint8_t pad00[0x58];

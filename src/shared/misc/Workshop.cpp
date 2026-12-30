@@ -4684,6 +4684,7 @@ struct ElemArray
     Elem* end() { return size == 0 ? 0 : data + size; }
 };
 
+class BGSLocationRefType;
 struct SpecialRefData
 {
     void* pType;
@@ -6452,10 +6453,11 @@ void ActorValue_ForEachActorValue_lambda_fda6ddcd(const Lambda& arFunctor, int a
 
 // @f4 0x140223970
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d {
+class TESFileArray;
 struct TESObjectCELL
 {
     void* vtable_00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
@@ -6502,10 +6504,11 @@ int GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_0d86108d(GridC
 
 // @f4 0x140223a20
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_e6d372fb {
+class TESFileArray;
 struct TESObjectCELL
 {
     void* vtable_00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
@@ -8624,10 +8627,11 @@ struct PointerArray
 	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
 };
 
+class TESFileArray;
 struct BGSListForm
 {
 	void* m_unk00;
-	void* SourceFiles;
+	TESFileArray* SourceFiles;
 	void* m_unk10;
 	void* m_unk18;
 	PointerArray m_elements;   // 20
@@ -8665,10 +8669,11 @@ struct PointerArray
 	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
 };
 
+class TESFileArray;
 struct BGSListForm
 {
 	void* m_unk00;
-	void* SourceFiles;
+	TESFileArray* SourceFiles;
 	void* m_unk10;
 	void* m_unk18;
 	PointerArray m_elements;   // 20
@@ -8751,10 +8756,11 @@ struct PointerArray
 	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
 };
 
+class TESFileArray;
 struct BGSListForm
 {
 	void* m_unk00;
-	void* SourceFiles;
+	TESFileArray* SourceFiles;
 	void* m_unk10;
 	void* m_unk18;
 	PointerArray m_elements;   // 20
@@ -8830,10 +8836,11 @@ extern "C" void* TESObjectREFR_HasContainer(void* self);
 extern "C" void* BGSInventoryItem_GetScratchItem();
 extern "C" void TESContainer_ForEachContainerObject_lambda_36a0db9a(void* self, void* param);
 
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" void TESObjectREFR_ForEachInventoryItem_lambda_77471199(TESObjectREFR* self, void* arFunctor, uint8_t abSkipIfOriginalContainer)
@@ -9123,9 +9130,10 @@ struct ExtraLinkedReferences
     }
 };
 
+class BSExtraData;
 struct BaseExtraList
 {
-    void* pHead;
+    BSExtraData* pHead;
     void** ppTail;
     uint8_t* pFlags;
 };
@@ -9277,9 +9285,10 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
+class GridCellArray;
 struct TES {
     char pad[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
@@ -9315,9 +9324,10 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
+class GridCellArray;
 struct TES {
     char pad[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 
@@ -10466,8 +10476,9 @@ struct ModEntryList {
 };
 
 // The map from type code to mod list on the owner.
+class BSExtraData;
 struct BaseExtraList {
-    void* pHead;
+    BSExtraData* pHead;
     void* ppTail;
     uint64_t* pFlags;
 };
@@ -11402,10 +11413,16 @@ extern void* WorkshopStackedItemParentObject_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_2babbac5(void* owner, void* request, void* key);
 
 // Stand-in layout: only the pointer at 0x100 is used by this function.
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
 struct TESObjectREFR
 {
     void* unk00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk10;
     void* unk18;
     void* unk20;
@@ -11427,16 +11444,16 @@ struct TESObjectREFR
     void* unkA0;
     void* unkA8;
     void* unkB0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unkC0;
     void* unkC8;
     void* unkD0;
     void* unkD8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unkE8;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
 };
 
 struct QueryRequest
@@ -11463,6 +11480,7 @@ namespace ns_Workshop_ForEachStackedItem_lambda_c8f80208 {
 extern void* WorkshopStackedItemParentObject_pForm;
 void ExtraDataList_ForEachLinkedRefChild_lambda_7ea01dca(void* owner, void* request, void* key);
 
+class ExtraDataList;
 struct TESObjectREFR
 {
     uint64_t unk00;
@@ -11497,7 +11515,7 @@ struct TESObjectREFR
     uint64_t unkE8;
     uint64_t pLoadedData;
     uint64_t pInventoryList;
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 struct LocalQueryRequest
@@ -11521,6 +11539,7 @@ void Workshop_ForEachStackedItem_lambda_c8f80208(TESObjectREFR* object, const vo
 
 // @f4 0x140228740
 namespace ns_Workshop_ForEachStackedItem_lambda_e8f54d4d {
+class ExtraDataList;
 struct TESObjectREFR
 {
     uint64_t unk00;
@@ -11555,7 +11574,7 @@ struct TESObjectREFR
     uint64_t unkE8;
     uint64_t pLoadedData;
     uint64_t pInventoryList;
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 struct ForwardedArguments
@@ -11587,9 +11606,10 @@ void Workshop_ForEachStackedItem_lambda_e8f54d4d(TESObjectREFR* context, void* v
 // @f4 0x140228780
 namespace ns_Workshop_ForEachStackedItem_lambda_f78f5459 {
 // Private stand-in (Q5 debt): subject pointer behind a wide header.
+class ExtraDataList;
 struct TESObjectREFR {
     char pad0000[0x100];
-    void* spExtraList;               // 0x100
+    ExtraDataList* spExtraList;               // 0x100
 };
 
 extern void* WorkshopStackedItemParentObject_pForm;      // the current handler, process-wide
@@ -11617,9 +11637,10 @@ void Workshop_ForEachStackedItem_lambda_f78f5459(TESObjectREFR* self, void* subj
 // @f4 0x1402287c0
 namespace ns_Workshop_ForEachStackedItem_lambda_fa8d5452 {
 // Private stand-in (Q5 debt): subject pointer behind a wide header.
+class ExtraDataList;
 struct TESObjectREFR {
     char pad0000[0x100];
-    void* spExtraList;               // 0x100
+    ExtraDataList* spExtraList;               // 0x100
 };
 
 extern void* WorkshopStackedItemParentObject_pForm;      // the current handler, process-wide
@@ -14576,10 +14597,11 @@ namespace ns_PowerUtils_PowerGrid_TraverseConnections_lambda_7cd65340 {
 struct Registry;
 struct VisitContext;
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* dispatch;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
 };
@@ -14589,9 +14611,10 @@ struct TraverseConnectionsOptions
     uint32_t IgnoreNode;
 };
 
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void* pScrapHeap;
+    ScrapHeap* pScrapHeap;
     TraverseConnectionsOptions* pBuffer;
     uint32_t uiAllocSize;
 };

@@ -320,6 +320,7 @@ public:
 
 };
 
+class CombatBehaviorTreeNode;
 struct CombatBehaviorThread {
     bool CombatBehaviorThread_StartUpdate();
     bool CombatBehaviorThread_Update();
@@ -363,8 +364,8 @@ struct CombatBehaviorThread {
     uint64_t unk120;
     uint64_t ContextPtr_pThread;
     uint64_t unk130;
-    void* owner;
-    void* data;
+    CombatBehaviorTreeNode* owner;
+    CombatBehaviorTreeNode* data;
 };
 
 // The task currently run by this thread.
@@ -414,10 +415,11 @@ void CombatBehaviorController::CombatBehaviorController_Update()
 namespace ns_CombatBehaviorController_UpdateThread {
 struct CombatBehaviorThread;
 
+class CombatBehaviorTreeNode;
 struct CombatBehaviorThread
 {
     uint8_t pad0[0x138];
-    void* pCurrentNode; // +0x138
+    CombatBehaviorTreeNode* pCurrentNode; // +0x138
 };
 
 extern __declspec(thread) void* CombatBehaviorController_pCurrentThread;
@@ -528,9 +530,10 @@ struct Item {
     char pad[1];
 };
 
+class CombatBehaviorThread;
 struct CombatBehaviorController {
     char pad00[0x60];
-    void* pDefaultThread;               // 0x60
+    CombatBehaviorThread* pDefaultThread;               // 0x60
 
     void CombatBehaviorController_AbortThreads(void* key);
 };

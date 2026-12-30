@@ -558,6 +558,7 @@ extern "C" void CombatGroup_AddTarget(void* self, void* arg);
 extern "C" void Actor_NotifyCombatStateChanged(void* self, int flag);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_CombatManager;
 
+class CombatGroup;
 struct PlayerCharacter {
     uint8_t unk00[0xc78];
     void* pCombatGroup;

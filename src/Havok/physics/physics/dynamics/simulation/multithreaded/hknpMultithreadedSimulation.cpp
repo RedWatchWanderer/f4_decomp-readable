@@ -327,13 +327,15 @@ struct Object2
     unsigned char m18; // +0x18
 };
 
+class hkThreadLocalBlockStreamAllocator;
 struct hknpSimulationThreadContext
 {
     hknpWorld* m_world; // +0x0
     uint8_t pad8[0x270];
-    void* m_heapAllocator; // +0x278
+    hkThreadLocalBlockStreamAllocator* m_heapAllocator; // +0x278
 };
 
+class hknpSolverData;
 struct hknpMultithreadedSimulation
 {
     uint8_t pad0[0x8];
@@ -348,7 +350,7 @@ struct hknpMultithreadedSimulation
     int m_reactivatedConstraintGroups_m_size; // +0x140
     int m_reactivatedConstraintGroups_m_capacityAndFlags; // +0x144
     uint8_t pad148[0x8];
-    void* m_solverData; // +0x150
+    hknpSolverData* m_solverData; // +0x150
     void* collideStage3(hknpSimulationThreadContext* apArg2, void* apArg3);
 };
 
@@ -479,6 +481,7 @@ struct Object3
     virtual void* vf1(int);
 };
 
+class hknpSolverTask;
 struct hknpMultithreadedSimulation
 {
     uint8_t pad0[0x8];

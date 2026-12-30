@@ -133,11 +133,12 @@ namespace ns_hkaDirectionalReferenceFrame_dtor {
 struct hkaDirectionalReferenceFrame;
 struct Object2;
 
+class hkVector4f;
 struct hkaDirectionalReferenceFrame
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    void* m_referenceFrameSamples_m_data; // +0x48
+    hkVector4f* m_referenceFrameSamples_m_data; // +0x48
     int m_referenceFrameSamples_m_size; // +0x50
     int m_referenceFrameSamples_m_capacityAndFlags; // +0x54
 };

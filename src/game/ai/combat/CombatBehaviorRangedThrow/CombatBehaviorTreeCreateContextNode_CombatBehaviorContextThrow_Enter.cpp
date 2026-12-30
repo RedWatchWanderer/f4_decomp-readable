@@ -18,10 +18,12 @@ struct LocalCombatStaticBlackboardMemberArray
     unsigned int size;
 };
 
+class TESForm;
+class TBO_InstanceData;
 struct BGSObjectInstance
 {
-    void* pObject;
-    void* spInstanceData;
+    TESForm* pObject;
+    TBO_InstanceData* spInstanceData;
 };
 
 // BSTSingletonImplicit<CombatStaticBlackboardMemberArray<...> >::QInstance

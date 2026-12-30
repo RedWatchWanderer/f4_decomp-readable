@@ -2207,6 +2207,8 @@ void BGSDecalManager::UpdateDecalLighting(NiAVObject& arAVObject, unsigned short
 
 // @f4 0x140182d90
 namespace ns_BGSDecalEmitter_ctor {
+class BGSImpactData;
+class BSTempEffectParticle;
 struct BGSDecalEmitter {
     uint32_t iDecalsToEmit;
     uint8_t bFinished;
@@ -3643,10 +3645,11 @@ struct BSTempEffectScreenSpaceDecal;
 struct BSDFDecal;
 struct Object4;
 
+class TESObjectCELL;
 struct DECAL_CREATION_DATA
 {
     uint8_t pad0[0x98];
-    void* pParentCell; // +0x98
+    TESObjectCELL* pParentCell; // +0x98
     uint8_t pada0[0x2d];
     unsigned char bPermanent; // +0xcd
     uint8_t padce[0xe];
@@ -5897,11 +5900,12 @@ bool WordAt28HasMaskBits(const uint16_t* fields, uint16_t mask) {
 
 // @f4 0x140187510
 namespace ns_BSTempEffect_GetCell {
+class TESObjectCELL;
 struct BSTempEffect {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    void* pCell;
+    TESObjectCELL* pCell;
     void* GetCell();
 };
 
@@ -6116,6 +6120,7 @@ float DecalData_GetDecalShininess(float* self)
 
 // @f4 0x140187610
 namespace ns_BGSImpactData_GetDecalTextureSet {
+class BGSTextureSet;
 struct BGSImpactData {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -6130,7 +6135,7 @@ struct BGSImpactData {
     uint64_t unk50;
     uint64_t unk58;
     uint64_t unk60;
-    void* pDecalTextureSet;
+    BGSTextureSet* pDecalTextureSet;
     void* GetDecalTextureSet();
 };
 
@@ -6281,6 +6286,7 @@ Part* BSTempEffectScreenSpaceDecal::BSTempEffectScreenSpaceDecal_GetOrigin()
 
 // @f4 0x140187710
 namespace ns_BSTempEffectParticle_GetParticleObject {
+class NiAVObject;
 struct BSTempEffectParticle {
     uint64_t unk00;
     uint64_t unk08;
@@ -6288,7 +6294,7 @@ struct BSTempEffectParticle {
     uint64_t pCell;
     uint64_t unk20;
     uint64_t unk28;
-    void* spParticleObject;
+    NiAVObject* spParticleObject;
     void* GetParticleObject();
 };
 
@@ -6353,6 +6359,7 @@ void** BSTempEffectScreenSpaceDecal_GetRTTI()
 
 // @f4 0x140187760
 namespace ns_BGSImpactData_GetSecondaryDecalTextureSet {
+class BGSTextureSet;
 struct BGSImpactData {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -6368,7 +6375,7 @@ struct BGSImpactData {
     uint64_t unk58;
     uint64_t unk60;
     uint64_t pDecalTextureSet;
-    void* pDecalTextureSet2;
+    BGSTextureSet* pDecalTextureSet2;
     void* GetSecondaryDecalTextureSet();
 };
 
@@ -7026,6 +7033,7 @@ float BSDFDecal::QDecalHeight() { return fDecalHeight; }
 
 // @f4 0x1401881b0
 namespace ns_BSTempEffectGeometryDecal_QDecalParent {
+class NiNode;
 struct BSTempEffectGeometryDecal {
     uint64_t unk00;
     uint64_t unk08;
@@ -7039,7 +7047,7 @@ struct BSTempEffectGeometryDecal {
     uint64_t spGeometry;
     uint64_t pOldIndex;
     uint64_t spParent;
-    void* spDecalParent;
+    NiNode* spDecalParent;
     void* QDecalParent();
 };
 
@@ -7124,6 +7132,7 @@ int FileID::QExt() { return uiExt; }
 
 // @f4 0x140188220
 namespace ns_BSShaderProperty_QFadeNode {
+class BSFadeNode;
 struct BSShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
@@ -7134,7 +7143,7 @@ struct BSShaderProperty {
     uint64_t ulFlags;
     uint64_t kRenderPassList;
     uint64_t kDebugRenderPassList;
-    void* pFadeNode;
+    BSFadeNode* pFadeNode;
     void* QFadeNode();
 };
 
@@ -7252,10 +7261,11 @@ BSDFDecal* BSDFDecal::QOrigin() { return (BSDFDecal*)((char*)this + 0xa0); }
 
 // @f4 0x1401882d0
 namespace ns_BGSDecalEmitter_QParticleData {
+class BSTempEffectParticle;
 struct BGSDecalEmitter {
     uint64_t unk00;
     uint64_t pDecalImpactData;
-    void* spParticleData;
+    BSTempEffectParticle* spParticleData;
     void* QParticleData();
 };
 

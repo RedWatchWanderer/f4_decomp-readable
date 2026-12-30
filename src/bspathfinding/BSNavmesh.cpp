@@ -201,9 +201,10 @@ BSNavmesh* BSNavmesh::QParentCell() { return (BSNavmesh*)(this + 0x1e0); }
 
 // @f4 0x1424acdf0
 namespace ns_BSNavmesh_QNavmeshInfo {
+class BSNavmeshInfo;
 struct BSNavmesh {
     char m_pad_0x0[0x1e8];
-    void* pNavmeshInfo;
+    BSNavmeshInfo* pNavmeshInfo;
     void* QNavmeshInfo();
 };
 
@@ -229,9 +230,10 @@ public:
     uint32_t count;                 // 0x38
 };
 
+class BSNavmeshInfo;
 struct BSNavmeshTriHandle
 {
-    void* pNavMeshInfo;                   // 0x00
+    BSNavmeshInfo* pNavMeshInfo;                   // 0x00
     uint16_t usTriangle;                 // 0x08
 };
 
@@ -1575,8 +1577,9 @@ bool BSNavmesh::GetMatchingEdge(unsigned short ausTriangleIndex, int aiEdgeIndex
 // @f4 0x1424af450
 namespace ns_BSNavmesh_GetMatchingEdge_BSFastNavmeshEdgeHandle {
 // Keyed source record: a pointer, a 16-bit kind, and a 32-bit count.
+class BSNavmesh;
 struct BSFastNavmeshEdgeHandle {
-    void* pNavMesh;
+    BSNavmesh* pNavMesh;
     uint16_t usTriangle;
     uint16_t field_0a;
     uint32_t field_0c;

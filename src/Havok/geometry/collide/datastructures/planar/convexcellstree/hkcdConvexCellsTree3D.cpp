@@ -180,11 +180,12 @@ void* hkcdConvexCellsTree3D_ctor(hkcdConvexCellsTree3D* apArg1, Object2* apArg2)
 namespace ns_hkcdConvexCellsTree3D_dtor {
 struct hkcdConvexCellsTree3D;
 
+class hkcdPlanarGeometry;
 struct hkcdConvexCellsTree3D
 {
     void* m0; // +0x0
     uint8_t pad8[0x18];
-    void* m_mesh; // +0x20
+    hkcdPlanarGeometry* m_mesh; // +0x20
 };
 
 extern unsigned char hkcdConvexCellsTree3D_vftable[];
@@ -775,10 +776,11 @@ struct Object3;
 struct Object4;
 struct Object5;
 
+class hkcdPlanarEntityDebugger;
 struct hkcdPlanarGeometry
 {
     uint8_t pad0[0x10];
-    void* m_debugger_m_pntr; // +0x10
+    hkcdPlanarEntityDebugger* m_debugger_m_pntr; // +0x10
 };
 
 struct Object2

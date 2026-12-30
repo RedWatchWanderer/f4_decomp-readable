@@ -2553,6 +2553,7 @@ void TESForm_SavePreviewTransform()
 
 // @f4 0x14006b390
 namespace ns_AlchemyItem_SetAddictionItem {
+class SpellItem;
 struct AlchemyItem {
     char m_pad_0x0[0x1b0];
     void* data_pAddictionItem;
@@ -2589,6 +2590,7 @@ extern "C" void TESObject_SetAutoCalc(TESObject*, bool)
 namespace ns_BGSModelMaterialSwap_SetColorRemappingIndex {
 // BGSModelMaterialSwap_SetColorRemappingIndex: float setter at offset 0x38.
 // src: reasoned â€” movss setter shape.
+class BGSMaterialSwap;
 struct BGSModelMaterialSwap {
     void* f00;
     void* cModel;
@@ -2596,7 +2598,7 @@ struct BGSModelMaterialSwap {
     void* pMaterialsA;
     void* pAddonsA;
     void* f28;
-    void* pSwapForm;
+    BGSMaterialSwap* pSwapForm;
     float fColorRemappingIndex;
     void SetColorRemappingIndex(float v);
 };
@@ -2605,6 +2607,7 @@ void BGSModelMaterialSwap::SetColorRemappingIndex(float v) { fColorRemappingInde
 
 // @f4 0x14006b3d0
 namespace ns_AlchemyItem_SetConsumptionSound {
+class BGSSoundDescriptorForm;
 struct AlchemyItem {
     char m_pad_0x0[0x1c0];
     void* data_pConsumptionSound;
@@ -2640,6 +2643,7 @@ void MagicItem_Data_SetCostOverride(int* target, int value)
 
 // @f4 0x14006b400
 namespace ns_BGSEquipType_SetEquipSlot {
+class BGSEquipSlot;
 struct BGSEquipType
 {
     uint64_t unk00;
@@ -2677,6 +2681,7 @@ void TESForm_SetFormType(uint8_t* object, uint8_t value)
 
 // @f4 0x14006b440
 namespace ns_BGSModelMaterialSwap_SetMaterialSwapForm {
+class BGSMaterialSwap;
 struct BGSModelMaterialSwap {
     uint64_t unk00;
     uint64_t cModel;
@@ -2703,6 +2708,7 @@ void TESBoundObject_SetObjectVoiceType()
 
 // @f4 0x14006b460
 namespace ns_BGSPickupPutdownSounds_SetPickupSound {
+class BGSSoundDescriptorForm;
 struct BGSPickupPutdownSounds
 {
     void* unk00;
@@ -2718,6 +2724,7 @@ void BGSPickupPutdownSounds::SetPickupSound(void* value)
 
 // @f4 0x14006b470
 namespace ns_BGSPickupPutdownSounds_SetPutdownSound {
+class BGSSoundDescriptorForm;
 struct BGSPickupPutdownSounds {
     uint64_t unk00;
     uint64_t pPickupSound;

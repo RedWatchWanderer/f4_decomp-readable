@@ -522,10 +522,11 @@ hkbDetectCloseToGroundModifier::hkbDetectCloseToGroundModifier(hkFinishLoadedObj
 namespace ns_hkbDetectCloseToGroundModifier_dtor {
 struct hkbDetectCloseToGroundModifier;
 
+class hkbEventPayload;
 struct hkbDetectCloseToGroundModifier
 {
     uint8_t pad0[0x60];
-    void* m_closeToGroundEvent_m_payload; // +0x60
+    hkbEventPayload* m_closeToGroundEvent_m_payload; // +0x60
 };
 
 void hkbNode_dtor(void*);

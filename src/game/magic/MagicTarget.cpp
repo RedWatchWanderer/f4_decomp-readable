@@ -9017,7 +9017,7 @@ struct Unknown_Functor {
 // ActiveEffectReferenceEffectController: the hit effects of an active effect.  src: PC_PDB_2019 (32 bytes)
 struct ActiveEffectReferenceEffectController {
     void* vtable;
-    void* pEffect;
+    ActiveEffect* pEffect;
     void* unk10;
     void* unk18;
 };
@@ -11269,8 +11269,10 @@ struct BGSKeywordForm {
     uint32_t uiNumKeywords;
 };
 
+class ActiveEffect;
+class BGSKeyword;
 struct KeywordDispelFunctor {
-    void* spThisEffect;
+    ActiveEffect* spThisEffect;
     void* pCurrentKeyword;
 };
 
@@ -12581,9 +12583,10 @@ int MagicTarget_GetTargetStatsObject(const MagicTarget*)
 
 // @f4 0x140c72dd0
 namespace ns_EffectSetting_HasConditions {
+class TESConditionItem;
 struct EffectSetting {
     char m_pad_0x0[0x1a8];
-    void* Conditions;
+    TESConditionItem* Conditions;
     bool HasConditions();
 };
 

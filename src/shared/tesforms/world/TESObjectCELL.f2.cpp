@@ -57,6 +57,7 @@ struct CellGameSettings
     bool    keepFlag40;          // +0x100a
 };
 
+class BGSTerrainVisibilityData;
 struct EXTERIOR_DATA
 {
     int32_t  iCellX;              // +0x00

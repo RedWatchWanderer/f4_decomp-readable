@@ -341,9 +341,10 @@ struct NiQuatTransform {
     }
 };
 
+class NiBSplineData;
 struct NiBSplineTransformInterpolator {
     char unk00[0x20];
-    void* m_spData;              // 20
+    NiBSplineData* m_spData;              // 20
     char unk28[8];
     NiQuatTransform m_kTransformValue;   // 30
     char unk3c[0x14];
@@ -379,9 +380,10 @@ struct NiQuaternion {
     }
 };
 
+class NiBSplineData;
 struct NiBSplineTransformInterpolator {
     char unk00[0x20];
-    void* m_spData;              // 20
+    NiBSplineData* m_spData;              // 20
     char unk28[0x14];
     NiQuaternion m_kTransformValue_m_kRotate;   // 3c
     char unk4c[8];

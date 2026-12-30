@@ -39,13 +39,15 @@ BGSDamageType* BGSDamageType_ctor(BGSDamageType* apThis)
 
 // @f4 0x1402d0f10
 namespace ns_BGSDamageType_InitializeData {
+class ActorValueInfo;
+class MagicItem;
 struct BGSDamageType
 {
     void BGSDamageType_InitializeData();
 
     uint8_t unk00[0x20];
-    void* kData_pResistance; // 0x20
-    void* kData_pSpell; // 0x28
+    ActorValueInfo* kData_pResistance; // 0x20
+    MagicItem* kData_pSpell; // 0x28
 };
 
 // Clears both pointers.

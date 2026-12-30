@@ -77,6 +77,7 @@ struct Object2;
 
 class TESRegionList;
 class TESFile;
+class TESRegionDataManager;
 struct TESDataHandler
 {
     BSSpinLock mLock0; // +0x0

@@ -1990,7 +1990,7 @@ public:
     uint16_t m_id;
     int8_t m_cloneState;
     uint8_t m_type;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
 };
 
 class hkbGenerator : public hkbNode {
@@ -3465,7 +3465,7 @@ public:
     unsigned short m_id;    // +40
     signed char m_cloneState;  // +42
     unsigned char m_type;   // +43
-    void* m_nodeInfo;       // +48
+    hkbNodeInfo* m_nodeInfo;       // +48
 };
 // A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
 class hkbModifier : public hkbNode {

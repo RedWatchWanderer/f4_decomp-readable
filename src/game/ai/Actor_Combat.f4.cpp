@@ -4108,6 +4108,7 @@ BSSpinLock* AIProcess_GetEquippedItemArrayLock(void* table);
 EntryList* AIProcess_GetEquippedItemArray(void* table);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_edd8ca52(EntryList* list, EntryVisitor* visitor);
 
+class AIProcess;
 struct Actor {
     uint64_t unk000;
     uint64_t SourceFiles;
@@ -4206,7 +4207,7 @@ struct Actor {
     uint64_t unk2E8;
     uint64_t pEditorLocForm;
     uint64_t pEditorLocation;
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
     uint32_t ForEachAttackState(void* target);
 };
 

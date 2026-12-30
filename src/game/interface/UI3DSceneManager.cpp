@@ -503,7 +503,7 @@ class NiUpdateData
 {
 public:
     float time;
-    void* camera;
+    NiCamera* camera;
     void* unk;
     uint32_t flags;
     NiUpdateData() : time(0.0f), camera(0), unk(0), flags(0) {}
@@ -795,11 +795,13 @@ struct NiPoint2
     float y;
 };
 
+class BSCullingProcess;
+class BSShaderAccumulator;
 struct UI3DSceneManager
 {
     void* dispatch;
-    void* p3dInterfaceCullingProcess;
-    void* sp3dInterfaceAccum;
+    BSCullingProcess* p3dInterfaceCullingProcess;
+    BSShaderAccumulator* sp3dInterfaceAccum;
     SceneCamera* spUICamera;
     bool GetRayFromScreenPoint(WorldPosition* origin, WorldDirection* direction, const NiPoint2& point);
 };
@@ -834,9 +836,10 @@ struct NiPoint3 {
 };
 
 // The owner holding the target.  src: reasoned name
+class NiCamera;
 struct UI3DSceneManager {
     uint8_t m_pad00[0x18];
-    void* spUICamera;   // +0x18
+    NiCamera* spUICamera;   // +0x18
     void GetScreenPointFromWorldPoint(NiPoint3* pRecord, void* pSource);
 };
 
@@ -902,12 +905,14 @@ extern "C" void MenuLight_ClearLights(void* aSub);
 extern "C" void ShadowSceneNode_ProcessQueuedLights(void* a28, void* a8);
 
 // The owner.  src: reasoned name
+class BSCullingProcess;
+class ShadowSceneNode;
 struct UI3DSceneManager
 {
     char pad000[0x08];
-    void* p3dInterfaceCullingProcess;           // 0x08
+    BSCullingProcess* p3dInterfaceCullingProcess;           // 0x08
     char pad010[0x18];
-    void* pShadowNode;          // 0x28
+    ShadowSceneNode* pShadowNode;          // 0x28
     char pad030[0x40];
     void** LightingSchemes_pBuffer;         // 0x70
     char pad078[0x10];
@@ -1020,6 +1025,7 @@ void UI3DSceneManager::InitLightingSchemes()
 
 // @f4 0x1412b7560
 namespace ns_MenuLight_ClearLights {
+class NiLight;
 struct BSLight
 {
     virtual void unk00();
@@ -1048,7 +1054,7 @@ struct BSLight
     uint64_t fSpotParam;
     uint64_t unka8;
     uint64_t unkb0;
-    void* spLight_m_pObject;
+    NiLight* spLight_m_pObject;
 };
 
 struct ShadowSceneNode

@@ -278,6 +278,9 @@ namespace ns_BSGameSound_ctor {
 struct BSGameSound;
 struct ID;
 
+class BSSoundMessage;
+class BSISoundCategory;
+class BSISoundOutputModel;
 struct BSGameSound
 {
     void* m0; // +0x0
@@ -294,10 +297,10 @@ struct BSGameSound
     int32_t File_uiDir; // +0x50
     uint8_t pad54[0x4];
     void* __restrict m58; // +0x58
-    void* QueuedMessages_pTail; // +0x60
+    BSSoundMessage* QueuedMessages_pTail; // +0x60
     void* __restrict m68; // +0x68
-    void* pCategory; // +0x70
-    void* pOutputModel; // +0x78
+    BSISoundCategory* pCategory; // +0x70
+    BSISoundOutputModel* pOutputModel; // +0x78
     void* __restrict m80; // +0x80
     void* __restrict m88; // +0x88
     void* m90; // +0x90

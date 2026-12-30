@@ -6573,6 +6573,7 @@ struct Stack
     uint32_t value;         // 0x20
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
     void* pObject;          // 0x00
@@ -12487,10 +12488,11 @@ public:
     uint32_t SumStackCounts() const;
 };
 
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint64_t unk00[31];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 struct CountOwner
@@ -12573,12 +12575,12 @@ struct BGSInventoryItem;
 class TESBoundObject;
 struct CountInventoryFunctor
 {
-	void* current;
+	TESBoundObject* current;
 };
 
 struct BGSInventoryItem
 {
-	void* form;
+	TESBoundObject* form;
 	Stack* stack;
 
 	BSContainer::ForEachResult ForEachStack(CountInventoryFunctor& functor);
@@ -12589,7 +12591,7 @@ struct ContainerObject
 {
 	unsigned int i_count;
 	unsigned int pad;
-	void* form;
+	TESBoundObject* form;
 };
 
 struct Closure
@@ -13298,15 +13300,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -13434,15 +13437,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -13667,15 +13671,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -13795,15 +13800,16 @@ struct Stack {
 };
 
 // An inventory item: the object and its first stack.
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* object;               // 00
+    TESBoundObject* object;               // 00
     Stack* firstStack;  // 08
 };
 
 // One entry of a container: how many of which object.
 struct ContainerObject {
     uint32_t count;  // 00
-    void* object;    // 08
+    TESBoundObject* object;    // 08
 };
 
 // Finds the stack whose extra data value equals the key.
@@ -13874,6 +13880,7 @@ ForEachResult TESContainer_ForEachContainerObject_lambda_d0eca752(TESContainer* 
 
 // @f4 0x14041edc0
 namespace ns_TESContainer_ForEachContainerObject_lambda_d1d17f16 {
+class TESBoundObject;
 struct ContainerObject
 {
     uint32_t quantity;
@@ -13904,10 +13911,11 @@ struct BGSInventoryItem
     }
 };
 
+class ExtraTextDisplayData;
 struct FindTextDataFunctor
 {
     void* rExtraRef;
-    void* pExtraTextDisplayData;
+    ExtraTextDisplayData* pExtraTextDisplayData;
     uint32_t result;
 };
 
@@ -14169,15 +14177,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -14222,10 +14231,11 @@ uint32_t TESContainer_ForEachContainerObject_lambda_d70e6a83(TESContainer* list,
 
 // @f4 0x14041efe0
 namespace ns_TESContainer_ForEachContainerObject_lambda_de77710d {
+class TESBoundObject;
 struct ContainerObject
 {
 	uint32_t count;
-	void* item;
+	TESBoundObject* item;
 };
 
 struct Stack
@@ -14236,7 +14246,7 @@ struct Stack
 
 struct BGSInventoryItem
 {
-	void* item;
+	TESBoundObject* item;
 	Stack* extra;
 };
 
@@ -14509,15 +14519,16 @@ struct Stack {
     uint32_t limit;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -14617,9 +14628,10 @@ struct AttachmentResult
     }
 };
 
+class TESForm;
 struct BGSObjectInstance
 {
-    void* pObject;
+    TESForm* pObject;
 };
 
 struct AttachmentTarget;
@@ -14744,10 +14756,11 @@ extern "C" void BSReadWriteLock_LockForRead(void* self);
 extern "C" void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_4f497865(void* self, void* param);
 extern "C" void BSReadWriteLock_UnlockRead(void* self);
 
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t unk00[0xf8];
-    void* pInventoryList;
+    BGSInventoryList* pInventoryList;
 };
 
 extern "C" void TESObjectREFR_ForEachEquippedItem_FindEquippedObjFunctor(TESObjectREFR* self, void* param)
@@ -15751,12 +15764,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -15812,12 +15826,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -15873,12 +15888,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -15934,12 +15950,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -15995,12 +16012,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16056,12 +16074,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16117,12 +16136,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16148,12 +16168,14 @@ void TESObjectREFR::TESObjectREFR_ForEachInventoryItem_lambda_dbe25038(void* arg
 
 // @f4 0x1404204e0
 namespace ns_TESObjectREFR_ForEachInventoryItem_CollectUsedUniqueIDsVisitor {
+class TESBoundObject;
+class BGSInventoryList;
 struct TESObjectREFR
 {
     uint8_t pad0[0xe0]; // +0x0
-    void* data_pObjectReference; // +0xe0
+    TESBoundObject* data_pObjectReference; // +0xe0
     uint8_t pade8[0x10]; // +0xe8
-    void* pInventoryList; // +0xf8
+    BGSInventoryList* pInventoryList; // +0xf8
     void ForEachInventoryItem(void* apArg2, bool abSkipIfOriginalContainer);
 };
 
@@ -16226,12 +16248,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16287,12 +16310,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16348,12 +16372,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16409,12 +16434,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16470,12 +16496,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16531,12 +16558,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16592,12 +16620,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16653,12 +16682,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16714,12 +16744,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16775,12 +16806,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* subF8;
 
@@ -16858,13 +16890,14 @@ struct Component
 Component* TESForm_GetFormComponent_2(void* form, uint32_t type);    // finds a component by type
 void* BGSInventoryItem_GetScratchItem();
 
+class TESBoundObject;
 class TESObjectREFR
 {
 public:
     void TESObjectREFR_ForEachInventoryItem_GetBestWeaponFunctor(Item* item, bool runtimeOnly);
 
     char pad00[0xE0];
-    void* data_pObjectReference;                     // 0xE0
+    TESBoundObject* data_pObjectReference;                     // 0xE0
     char padE8[0xF8 - 0xE8];
     BGSInventoryList* pInventoryList;     // 0xF8
 };
@@ -16922,12 +16955,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -16983,12 +17017,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -17066,13 +17101,14 @@ struct Component
 Component* TESForm_GetFormComponent_2(void* form, uint32_t type);    // finds a component by type
 void* BGSInventoryItem_GetScratchItem();
 
+class TESBoundObject;
 class TESObjectREFR
 {
 public:
     void TESObjectREFR_ForEachInventoryItem_HasAliasedObjectFunctor(Item* item, bool runtimeOnly);
 
     char pad00[0xE0];
-    void* data_pObjectReference;                     // 0xE0
+    TESBoundObject* data_pObjectReference;                     // 0xE0
     char padE8[0xF8 - 0xE8];
     BGSInventoryList* pInventoryList;     // 0xF8
 };
@@ -17130,12 +17166,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -17191,12 +17228,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -17252,12 +17290,13 @@ struct BSAutoLock {
     }
 };
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint64_t u00, u08, u10, u18, u20, u28, u30, u38;
     uint64_t u40, u48, u50, u58, u60, u68, u70, u78;
     uint64_t u80, u88, u90, u98, ua0, ua8, ub0, ub8;
     uint64_t uc0, uc8, ud0, ud8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     uint64_t ue8, uf0;
     BGSInventoryList* pInventoryList;
 
@@ -18913,6 +18952,7 @@ public:
     ChildEntry* next;
 };
 
+class ExtraDataList;
 class TESObjectREFR {
 public:
     virtual void Unknown0();
@@ -18920,7 +18960,7 @@ public:
     HandleRef handleRef;
     char pad30[0x18];
     char graphHolder[0xb8];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 struct VisitVisitor {
@@ -22076,6 +22116,7 @@ extern "C" void* InventoryScoringFunctor_vftable;
 extern "C" void* GetBestLightFunctor_vftable;
 extern "C" void BGSObjectInstance_ctor_TESForm(void* self, uint64_t a, uint64_t b);
 
+class TESForm;
 struct GetBestLightFunctor {
     void* vtable;
     void* pUser;

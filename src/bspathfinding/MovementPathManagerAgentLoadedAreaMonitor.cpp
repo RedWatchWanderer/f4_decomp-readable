@@ -46,13 +46,15 @@ extern "C" void* MovementPathManagerAgentLoadedAreaMonitor_vftable_IMovementPath
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class BSPathingRequest;
+class BSPathingSolution;
 struct MovementPathManagerAgentLoadedAreaMonitor {
     void* vtbl0;
     uint8_t unk08[0x10];
     void* vtbl18;
     uint8_t unk20[8];
-    void* spRequest;
-    void* spPath;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spPath;
 };
 
 struct RefCounted {

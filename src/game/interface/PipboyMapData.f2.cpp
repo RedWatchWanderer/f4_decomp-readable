@@ -483,8 +483,9 @@ void PipboyMapData::UpdateMarkerPosition(PipboyObject& marker, const NiPoint3& p
 
 // @f4 0x140c27de0
 namespace ns_PipboyMapData_UpdateMapExtents {
+class _RTL_CRITICAL_SECTION_DEBUG;
 struct BSCriticalSection {
-    void* CriticalSection_DebugInfo;
+    _RTL_CRITICAL_SECTION_DEBUG* CriticalSection_DebugInfo;
     long lockCount, recursionCount;
     void* CriticalSection_OwningThread;
     void* CriticalSection_LockSemaphore;

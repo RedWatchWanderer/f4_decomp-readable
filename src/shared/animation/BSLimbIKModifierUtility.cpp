@@ -113,6 +113,7 @@ struct Description
     uint16_t value;
 };
 
+class bhkWorld;
 struct BSLimbIKModifierUtilityCastInfo
 {
     uint8_t unk00[8];

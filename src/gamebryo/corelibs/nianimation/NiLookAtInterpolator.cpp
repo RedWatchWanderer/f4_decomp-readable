@@ -241,6 +241,8 @@ bool NiLookAtInterpolator::NiLookAtInterpolator_RegisterStreamables(NiStream& st
 namespace ns_NiLookAtInterpolator_SaveBinary {
 // Reference: saved FNV nilookatinterpolator.cpp SaveToStream; binary stream and virtual link ABI independently checked, local helper family task0849.
 struct NiBinaryStream {virtual void slot0();virtual void slot1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual unsigned __int64 Write(const void*,unsigned __int64);unsigned __int64 position;void BinaryWrite(const void* p,unsigned __int64 bytes){position+=Write(p,bytes);}};
+class NiSearchPath;
+class BSFixedString;
 struct NiStream {
 virtual void slot0();
 virtual void slot1();
@@ -351,7 +353,7 @@ void* field2f0;
 void* field2f8;
 void* field300;
 void* field308;
-void* m_pkSearchPath;
+NiSearchPath* m_pkSearchPath;
 void* field318;
 void* m_kObjects_m_pBase;
 void* field328;
@@ -365,10 +367,10 @@ void* m_kTopObjects_m_pBase;
 void* field368;
 void* field370;
 void* field378;
-void* m_kFixedStrings_m_pBase;
+BSFixedString* m_kFixedStrings_m_pBase;
 void* field388;
 void* field390;
-void* m_pkIstr;
+NiBinaryStream* m_pkIstr;
 NiBinaryStream* m_pkOstr;void NiStream_SaveFixedString(const void*);};
 struct Name {void* data;};struct Transform {void* field0;void* field8;void* field10;void* field18;void NiQuatTransform_SaveBinary(NiStream*);};
 struct NiLookAtInterpolator {void* field0;void* field8;void* field10;unsigned short flags,field1a;unsigned field1c;void* target;Name name;Transform transform;void* children[3];void NiInterpolator_SaveBinary(NiStream*);void NiLookAtInterpolator_SaveBinary(NiStream*);};
@@ -637,6 +639,7 @@ public:
     virtual void* GetAVObject(void* name);
 };
 
+class NiAVObject;
 struct NiLookAtInterpolator {
     char unk00[0x20];
     void* m_pkLookAt;    // 20
@@ -782,10 +785,11 @@ virtual void Collapse();
 virtual void GuaranteeTimeRange();
 virtual NiInterpolator* GetInterval(float,float);long references;};
 struct Ptr {NiInterpolator* data;Ptr& operator=(NiInterpolator* replacement){NiInterpolator* old=data;if(old!=replacement){if(replacement)_InterlockedIncrement(&replacement->references);data=replacement;if(old && !_InterlockedDecrement(&old->references))old->DeleteThis();}return *this;}};
+class NiAVObject;
 struct NiLookAtInterpolator:NiInterpolator {
 void* field10;
 void* field18;
-void* m_pkLookAt;
+NiAVObject* m_pkLookAt;
 void* m_kLookAtName;
 void* field30;
 void* field38;

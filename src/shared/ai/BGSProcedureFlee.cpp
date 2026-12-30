@@ -180,10 +180,11 @@ struct ProcedureArgumentList
     ProcedureFlag* BGSProcedureBase_ParameterArray_GetParam_2(uint32_t index, PackageData* package);
 };
 
+class TESQuest;
 struct BGSProcessParams
 {
     Actor* rProcessingActor;
-    void* pQuest;
+    TESQuest* pQuest;
     PackageData* package;
 };
 
@@ -951,9 +952,10 @@ struct BSTFactoryManager {
 extern BSTFactoryManager &BSTSingletonImplicit_QInstance_IProcedureTreeExecState() throw();
 extern BSFixedString BGSTypedItem_TypeName_BGSProcedureTravelExecState;
 
+class TESQuest;
 struct BGSProcessParams {
   Actor *rProcessingActor;
-  void *pQuest;
+  TESQuest* pQuest;
   BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
@@ -1074,9 +1076,10 @@ public:
 };
 
 // What runs the procedure: the actor at +0x00 and the package at +0x10.
+class TESQuest;
 struct BGSProcessParams {
     Actor* rProcessingActor;     // 00
-    void* pQuest;      // 08
+    TESQuest* pQuest;      // 08
     void* PackageData;    // 10
 };
 
@@ -1329,12 +1332,13 @@ public:
     }
 };
 
+class BSPathingRequest;
 struct BGSProcedureFleeExecState
 {
     void* m0;
     IAIWorldLocation* pLocation;
     BGSProcedureTravelExecState* pTravelExecState;
-    void* spRequest;
+    BSPathingRequest* spRequest;
     float pFleePoint_x;
     float pFleePoint_y;
     float pFleePoint_z;
@@ -1440,10 +1444,11 @@ void BGSProcedureFleeExecState_RecycleChildren(BGSProcedureFleeExecState* apArg1
 
 // @f4 0x1406d4f10
 namespace ns_BGSProcedureFleeExecState_CleanUp {
+class AIProcess;
 struct Actor
 {
     uint8_t unknown000[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 };
 
 void AIProcess_StopCurrentIdle(void* item, Actor* container, int index, bool flag);
@@ -2556,12 +2561,13 @@ struct QueryPoint {
 };
 
 // src: reasoned name for the spatial query operand. Its field names are provisional.
+class BSPathingCell;
 struct BSPathingLocation {
     double positionX;
     double positionY;
     double pNavMesh;
     void* pNavMeshes;
-    void* spCell;
+    BSPathingCell* spCell;
     uint64_t state;
 };
 
@@ -3791,11 +3797,13 @@ struct ObjectHandle
     uint32_t value;
 };
 
+class IAIWorldLocation;
+class BGSProcedureTravelExecState;
 struct BGSProcedureFleeExecState
 {
     void* dispatch;
-    void* pLocation;
-    void* pTravelExecState;
+    IAIWorldLocation* pLocation;
+    BGSProcedureTravelExecState* pTravelExecState;
     uint64_t spRequest;
     uint64_t stateAt20;
     uint64_t stateAt28;

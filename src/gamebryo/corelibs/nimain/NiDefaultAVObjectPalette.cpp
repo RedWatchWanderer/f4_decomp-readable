@@ -1780,6 +1780,7 @@ const NiRTTI* NiDefaultAVObjectPalette::GetRTTI() const
 
 // @f4 0x141bc2100
 namespace ns_NiDefaultAVObjectPalette_GetScene {
+class NiAVObject;
 struct NiDefaultAVObjectPalette {
     uint64_t unk00;
     uint64_t unk08;
@@ -1789,7 +1790,7 @@ struct NiDefaultAVObjectPalette {
     uint64_t m_kHash_pTerminator;
     uint64_t unk30;
     uint64_t m_kHash_pTable;
-    void* m_pkScene;
+    NiAVObject* m_pkScene;
 };
 
 void* NiDefaultAVObjectPalette_GetScene(NiDefaultAVObjectPalette* self) {
@@ -2532,6 +2533,7 @@ void BSTScatterTableBase_SetAtImpl_BSFixedString_char_BSTScatterTableHeapAllocat
 
 // @f4 0x141bc2a90
 namespace ns_NiDefaultAVObjectPalette_SetScene {
+class NiAVObject;
 struct NiDefaultAVObjectPalette {
     uint64_t unk00;
     uint64_t unk08;

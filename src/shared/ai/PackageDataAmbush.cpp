@@ -207,6 +207,7 @@ extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 // The object receiving the new element.  src: reasoned name
+class PackageLocation;
 struct TESAmbushPackageData
 {
     uint8_t m_auGap00[8];

@@ -53,6 +53,10 @@ bool CombatBehavior_lambda_4b841932_operator_call(void* context, ManagedObject* 
 
 // @f4 0x1410bf000
 namespace ns_CombatBehavior_CheckTargetChanged {
+class CombatGroup;
+class CombatState;
+class CombatInventory;
+class CombatBlackboard;
 struct CombatController
 {
 	void* m_unk00;
@@ -63,10 +67,10 @@ struct CombatController
 	void* Map_pTable;
 	void* Lock;
 	void* m_unk38;
-	void* pCombatGroup;
-	void* pCombatState;
-	void* pCombatInventory;
-	void* pCombatBlackboard;
+	CombatGroup* pCombatGroup;
+	CombatState* pCombatState;
+	CombatInventory* pCombatInventory;
+	CombatBlackboard* pCombatBlackboard;
 	void* pBehaviorController;
 	int hAttacker;
 	int hTarget;  // 6C
@@ -87,7 +91,7 @@ struct CombatBehaviorController
 	void* CurrentThreadStack_pBuffer;
 	void* m_unk50;
 	void* m_unk58;
-	void* pDefaultThread;
+	CombatBehaviorThread* pDefaultThread;
 	CombatController* pCombatController;  // 68
 };
 

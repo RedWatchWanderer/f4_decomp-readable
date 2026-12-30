@@ -906,9 +906,10 @@ struct FullName;
 struct NameMethods { void* methods[8]; const char* (*unk40)(FullName*); };
 struct FullName { NameMethods* methods; Object name; };
 struct TESCondition { void* head; };
+class TESFileArray;
 struct BGSPerk {
     PerkMethods* methods;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t flags, formID;
     uint64_t recordType;
     FullName name;

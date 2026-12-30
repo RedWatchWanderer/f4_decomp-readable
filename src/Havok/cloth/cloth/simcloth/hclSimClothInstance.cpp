@@ -51,13 +51,14 @@ struct hclSimClothData {
     bool m_doNormals;        // +0x14c
 };
 
+class hkVector4f;
 struct hclSimClothInstance {
     uint8_t unk00[0x10];
     hclSimClothData* setup;      // +0x10
-    void* positions;        // +0x18
+    hkVector4f* positions;        // +0x18
     int32_t m_particlePositions_m_size;         // +0x20
     uint8_t unk24[0x14];
-    void* normals;          // +0x38
+    hkVector4f* normals;          // +0x38
 };
 
 struct hclBuffer {
@@ -391,6 +392,7 @@ struct Settings
     uint8_t IsEnabled() const { return *(reinterpret_cast<const uint8_t*>(this) + 0x1d); }
 };
 
+class hclCollidable;
 struct hclSimClothInstance
 {
     void* vtable;
@@ -421,7 +423,7 @@ struct hclSimClothInstance
     uint64_t unkC8;
     ObjectArray<void*> slotObjects;
     ObjectArray<Member*> members;
-    void* target;
+    hclCollidable* target;
     Group* first;
     Group* second;
 
@@ -476,11 +478,13 @@ struct hclCollidable {
     };
 };
 
+class hclCollisionTriangles;
+class hclCollisionConvexes;
 struct hclSimClothInstance {
     uint8_t unk00[0xf0];
     hclCollidable* m_landscapePlanes;
-    void* m_landscapeTriangles;
-    void* m_landscapeConvexes;
+    hclCollisionTriangles* m_landscapeTriangles;
+    hclCollisionConvexes* m_landscapeConvexes;
     void removeLandscapeCollision();
 };
 
@@ -624,6 +628,7 @@ extern "C" void hkStringPtr_dtor(void* self);
 extern "C" void* hclCollidable_vftable;
 extern "C" void* hkBaseObject_vftable;
 
+class hclShape;
 struct hclCollidable {
     void* vtable;
     uint8_t unk08[0x80];

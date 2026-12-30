@@ -123,10 +123,11 @@ struct BSPathingLOSMap {
     volatile long refCount;
 };
 
+class PathingRequestLOS;
 struct NavMeshSearchLOS {
     void* vtable;
     uint8_t unk08[0x160];
-    void* spCurrentRequest;
+    PathingRequestLOS* spCurrentRequest;
     uint8_t unk170[0x20];
     BSPathingLOSMap* spLOSMap;
 };

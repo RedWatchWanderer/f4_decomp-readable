@@ -171,13 +171,14 @@ bool NiColorInterpolator::Update(float fTime, NiObjectNET* pkInterpTarget, NiCol
 
 // @f4 0x141c1f360
 namespace ns_NiColorInterpolator_GetChannelPosed {
+class NiColorData;
 struct NiColorInterpolator {
     char base[0x18];
     float m_kColorValue_r;
     float m_kColorValue_g;
     float m_kColorValue_b;
     float m_kColorValue_a;
-    void* m_spColorData;
+    NiColorData* m_spColorData;
 };
 
 extern float NiInterpolator_INVALID_COLORA;

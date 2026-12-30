@@ -112,6 +112,9 @@ public:
 
 extern Point3 NiPoint3_ZERO;
 
+class BGSDebris;
+class BGSExplosion;
+class BGSImpactDataSet;
 struct OLD_PART_DATA
 {
     OLD_PART_DATA()
@@ -123,16 +126,16 @@ struct OLD_PART_DATA
     }
 
     float   damageMult;          // +0x00
-    void*   unk08;
-    void*   unk10;
+    BGSDebris*   unk08;
+    BGSExplosion*   unk10;
     float   scale18;
-    void*   unk20;
-    void*   unk28;
+    BGSDebris*   unk20;
+    BGSExplosion*   unk28;
     float   scale30;             // +0x30
     Point3  translate;           // +0x34
     Point3  rotate;              // +0x40
-    void*   unk50;
-    void*   unk58;
+    BGSImpactDataSet*   unk50;
+    BGSImpactDataSet*   unk58;
     float   scale60;             // +0x60
     uint8_t flags;               // +0x64
     uint8_t partType;

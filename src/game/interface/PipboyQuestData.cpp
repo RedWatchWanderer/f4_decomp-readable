@@ -2659,8 +2659,9 @@ namespace ns_BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert {
 // BSTArray_BGSInstancedQuestObjective_BSTArrayHeapAllocator_Insert: inserts a 16-byte element at a given index of an engine array.
 // src: RTTI (?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@)
 
+class BGSQuestObjective;
 struct BGSInstancedQuestObjective {
-    void* pObjective;
+    BGSQuestObjective* pObjective;
     void* second;
 };
 

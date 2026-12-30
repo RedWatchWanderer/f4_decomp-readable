@@ -431,6 +431,7 @@ class hkStringMap
     uint64_t unknown010;
 };
 
+class hkStringPtr;
 class hkbSymbolLinker
 {
 public:
@@ -440,7 +441,7 @@ public:
     }
     ~hkbSymbolLinker();
 
-    void* unknown000;
+    hkStringPtr* unknown000;
     unsigned int unknown008;
     unsigned int unknown00c;
     hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> hashMap;
@@ -691,6 +692,7 @@ public:
     }* pEventData;
 };
 
+class hkCriticalSection;
 class hkbCharacterSetup : public hkReferencedObject
 {
 public:
@@ -708,7 +710,7 @@ public:
     hkRefPtr<hkaSkeleton const> m_unscaledAnimationSkeleton;
     hkRefPtr<hkaMirroredSkeleton> m_mirroredSkeleton;
     hkRefPtr<hkbSymbolIdMap> m_characterPropertyIdMap;
-    void* m_criticalSection;
+    hkCriticalSection* m_criticalSection;
 };
 
 class hkbRagdollInterface : public hkReferencedObject

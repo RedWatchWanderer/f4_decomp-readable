@@ -158,11 +158,12 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkcdPlanarEntity_dtor {
 struct hkcdPlanarEntity;
 
+class hkcdPlanarEntityDebugger;
 struct hkcdPlanarEntity
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_debugger; // +0x10
+    hkcdPlanarEntityDebugger* m_debugger; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];

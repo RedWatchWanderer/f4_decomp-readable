@@ -1029,11 +1029,12 @@ struct Event
     uint8_t unk10[0x70];
 };
 
+class BSPackedTaskQueue;
 struct TaskQueueInterface
 {
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
-    void* pActiveQueue;
+    BSPackedTaskQueue* pActiveQueue;
     void QueueActiveEffectStart(void* payload);
 };
 
@@ -2800,8 +2801,8 @@ inline bool IsOtherThread()
 
 struct TaskQueueInterface
 {
-	void* pQueue;
-	void* pSecondaryQueue;
+	BSPackedTaskQueue* pQueue;
+	BSPackedTaskQueue* pSecondaryQueue;
 	BSPackedTaskQueue* m_handler;
 
 	void TaskQueueInterface_QueueAttachTorch(EventSource* a_source, void* a_target, BGSEquipIndex a_value);
@@ -2907,8 +2908,8 @@ inline bool IsOtherThread()
 
 struct TaskQueueInterface
 {
-	void* pQueue;
-	void* pSecondaryQueue;
+	BSPackedTaskQueue* pQueue;
+	BSPackedTaskQueue* pSecondaryQueue;
 	BSPackedTaskQueue* m_handler;
 
 	void TaskQueueInterface_QueueAttachAmmo(EventSource* a_source, void* a_target, BGSEquipIndex a_value);
@@ -3472,8 +3473,8 @@ struct BSPackedTaskQueue {
 struct TaskQueueInterface {
     void TaskQueueInterface_QueueDispelSpell(const ObjectHandle& target, TaskArguments* arguments);
 
-    void* pQueue;
-    void* pSecondaryQueue;
+    BSPackedTaskQueue* pQueue;
+    BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* queue;
 };
 
@@ -4239,10 +4240,11 @@ struct Message {
     uint8_t unk10[0x70];
 };
 
+class BSPackedTaskQueue;
 struct TaskQueueInterface {
     uint64_t pQueue;
     uint64_t pSecondaryQueue;
-    void* pActiveQueue;
+    BSPackedTaskQueue* pActiveQueue;
     void QueueSendRaceSwitchComplete(Actor* payload);
 };
 
@@ -4494,8 +4496,8 @@ inline void UnlockSpinLock(BSSpinLock& lock)
 }
 
 struct TaskQueueInterface {
-    void* pQueue;
-    void* pSecondaryQueue;
+    BSPackedTaskQueue* pQueue;
+    BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* queue;
 
     void TaskQueueInterface_QueuePlayerPassTime(uint32_t value, bool flag);
@@ -4539,8 +4541,8 @@ public:
 };
 
 struct TaskQueueInterface {
-    void* pQueue;
-    void* pSecondaryQueue;
+    BSPackedTaskQueue* pQueue;
+    BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* listener;
 
     void TaskQueueInterface_QueueClosePipboy();
@@ -4669,8 +4671,8 @@ inline bool IsOwningThread()
 }
 
 struct TaskQueueInterface {
-    void* pQueue;
-    void* pSecondaryQueue;
+    BSPackedTaskQueue* pQueue;
+    BSPackedTaskQueue* pSecondaryQueue;
     BSPackedTaskQueue* sink;   // 0x10
 
     void TaskQueueInterface_QueueLooksMenuPick();
@@ -5874,9 +5876,10 @@ extern "C" uint32_t TaskQueueInterface_ThreadID;
 extern "C" uint32_t ActiveQueueLock;
 extern "C" volatile long ActiveQueueLock_uiLockCount;
 
+class BSPackedTaskQueue;
 struct TaskQueueInterface {
     uint8_t unk00[0x10];
-    void* pActiveQueue;
+    BSPackedTaskQueue* pActiveQueue;
 };
 
 extern "C" void TaskQueueInterface_QueueIfActive(TaskQueueInterface* self, void* arg)

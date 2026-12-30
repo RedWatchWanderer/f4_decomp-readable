@@ -71,11 +71,12 @@ struct NiPoint3 {
     uint32_t z;
 };
 
+class MovementMessage;
 struct BSPathingNode {
     uint8_t unk00[0x2B];
     uint8_t Location_uiClientData;
     uint8_t unk2c[0x04];
-    void* spActionAtNode;
+    MovementMessage* spActionAtNode;
     uint32_t Tangent_x;
     uint32_t Tangent_y;
     uint32_t Tangent_z;

@@ -594,13 +594,16 @@ bool NiMeshPSysData_IsEqual(const MeshParticleData* data, const MeshParticleData
 namespace ns_NiMeshPSysData_ResolveAddedParticles {
 
 // src: reasoned layout. The node holding the particle meshes (its child array storage at +0x128, NiNode's).
+class NiTimeController;
+class NiExtraDataContainer;
+class NiCollisionObject;
 struct NiNode {
     void* unk000;
     void* unk008;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -627,7 +630,7 @@ struct NiNode {
     void* unk0E8;
     void* unk0F0;
     void* unk0F8;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     void* m_uFlags;
     void* uiUserData;
     void* unk118;

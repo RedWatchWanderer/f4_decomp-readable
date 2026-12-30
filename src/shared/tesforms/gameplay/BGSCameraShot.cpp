@@ -1361,6 +1361,7 @@ struct BSFixedString {
 struct BGSCameraShotContext;
 extern void BGSCameraShotContext_ResetCamera(BGSCameraShotContext* state);
 
+class NiAVObject;
 struct BGSCameraShotContext {
     ColorBlendPair primaryBlend;
     ColorBlendPair secondaryBlend;
@@ -1375,9 +1376,9 @@ struct BGSCameraShotContext {
     NiColor RefrRelativeLocationPos;
     uint32_t colorFlags;
     NiPointer<NiAVObject> primaryObject;
-    void* pPrevLocationNode;
+    NiAVObject* pPrevLocationNode;
     NiPointer<NiAVObject> secondaryObject;
-    void* pPrevTargetNode;
+    NiAVObject* pPrevTargetNode;
     uint32_t hAttackerRef;
     uint32_t hTargetRef;
     NiPointer<NiAVObject> auxiliaryObject;
@@ -2043,6 +2044,7 @@ struct ShotMotion {
   }
 };
 
+class NiAVObject;
 struct BGSCameraShotContext {
   char cameraSettings[0x38];
   float time, timeRate, timeScale;
@@ -2051,9 +2053,9 @@ struct BGSCameraShotContext {
   char interpolation[0x28];
   NiPoint3 RefrRelativeLocationPos;
   CameraNodeRef spLocationNode;
-  void *pPrevLocationNode;
+  NiAVObject* pPrevLocationNode;
   CameraNodeRef spTargetNode;
-  void *pPrevTargetNode;
+  NiAVObject* pPrevTargetNode;
   unsigned sourceHandle, targetHandle;
   CameraNodeRef sourceNode, targetNode;
   CameraTask *hCameraHandle;
@@ -2127,6 +2129,7 @@ FixedString* BSFixedString_operator_assign(FixedString* destination, const Fixed
 void atexit_BSFixedString_QEmptyString_empty();
 int atexit_atonexit(void (*cleanup)());
 
+class NiAVObject;
 struct BGSCameraShotContext
 {
     Pose LocationSpring;
@@ -2139,9 +2142,9 @@ struct BGSCameraShotContext
     Vector3 linearVelocity;
     Vector3 RefrRelativeLocationPos;
     Vector3 localOffset;
-    void* pPrevLocationNode;
-    void* spTargetNode;
-    void* pPrevTargetNode;
+    NiAVObject* pPrevLocationNode;
+    NiAVObject* spTargetNode;
+    NiAVObject* pPrevTargetNode;
     Pose hAttackerRef;
     FixedString label;
     Vector3 labelOffset;

@@ -133,6 +133,7 @@ struct ClothAction {
     virtual void Apply(hclSimClothInstance* instance, float timeStep, __m128* forces);
 };
 
+class hkVector4f;
 struct hclSimClothInstance {
     void* vtable;
     unsigned m_memSizeAndRefCount;
@@ -144,7 +145,7 @@ struct hclSimClothInstance {
     float m_lastTimeStepUsed;
     float m_effectiveGlobalDampingInv;
     Array<void*> constraintStates[5];   // not read here; purpose unconfirmed
-    void* m_forceAccumulator;
+    hkVector4f* m_forceAccumulator;
     Array<ClothAction*> actions;
 };
 

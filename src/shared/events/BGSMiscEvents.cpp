@@ -54,6 +54,8 @@ struct TESObjectREFR
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t*,Reference*);
 
+class BGSKeyword;
+class BGSLocation;
 struct BGSScriptEvent
 {
     void* pKeyword;
@@ -120,6 +122,7 @@ struct TESObjectREFR {
 
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(uint32_t* out, TESObjectREFR* source);
 
+class BGSLocation;
 struct BGSDialogueEvent {
     void*       pLocation;   // +0x00
     PairOfUInt32  hActor1;      // +0x08
@@ -360,6 +363,7 @@ struct TESObjectREFR
     uint32_t m_uiRefCount;
 };
 
+class BGSLocation;
 struct BGSRemoveFromPlayerEvent
 {
     uint32_t hOwnerRef;
@@ -502,6 +506,7 @@ struct TESObjectREFR
     uint32_t m_uiRefCount;
 };
 
+class TESForm;
 struct BGSInfectionEvent
 {
     uint32_t hTransmittingActor;
@@ -573,6 +578,7 @@ struct TESObjectREFR
 };
 
 // The result written to the caller.
+class BGSLocation;
 struct BGSDiscoverDeadBodyEvent
 {
     int32_t hActor;           // 0x00
@@ -974,6 +980,7 @@ struct TESObjectREFR
 };
 
 // A pair of handles with the pointer and flag that travel with them.
+class BGSLocation;
 struct BGSTrespassEvent
 {
     uint32_t hVictim;       // 0x00
@@ -1023,6 +1030,7 @@ struct TESObjectREFR
     uint32_t m_uiRefCount;
 };
 
+class TESForm;
 struct BGSCrimeGoldEvent
 {
     uint32_t hVictim;
@@ -1069,6 +1077,7 @@ struct TESObjectREFR
     uint32_t m_uiRefCount;
 };
 
+class BGSLocation;
 struct BGSArrestEvent
 {
     uint32_t hArrestingGuard;
@@ -1122,6 +1131,7 @@ struct TESObjectREFR
     uint32_t m_uiRefCount;
 };
 
+class BGSLocation;
 struct BGSCastMagicEvent
 {
     uint32_t hCastingActor;
@@ -1171,6 +1181,7 @@ namespace ns_BGSOnActorAttachEvent_ctor {
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* out, void* in);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
+class BGSLocation;
 struct BGSOnActorAttachEvent {
     void* pLocation;
     uint32_t hActor;
@@ -1273,6 +1284,7 @@ struct TESObjectREFR
     uint32_t m_uiRefCount;
 };
 
+class TESObjectWEAP;
 struct BGSIronSights
 {
     uint32_t hActor;

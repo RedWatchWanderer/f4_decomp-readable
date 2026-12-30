@@ -487,10 +487,11 @@ public:
 
 void BGSProcedureDialogueActivateExecState_Process(BGSProcedureDialogueActivateExecState* pState, BGSProcessContext& arContext);
 
+class AIProcess;
 struct Actor
 {
     char pad00[0x300];
-    void* pCurrentProcess;  // 0x300
+    AIProcess* pCurrentProcess;  // 0x300
 };
 
 struct BGSProcessParams

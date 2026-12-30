@@ -263,9 +263,10 @@ struct BGSProcedureHoverExecState {
     BSTSmartPointer<BSIntrusiveRefCounted> spPath;
 };
 
+class TESQuest;
 struct BGSProcessParams {
     Actor *rProcessingActor;
-    void *pQuest;
+    TESQuest* pQuest;
     BGSPackageDataList *PackageData;
 };
 class BGSProcessContext {
@@ -402,10 +403,11 @@ bool BGSProcedureHover_GetContinueWhenDone(const BGSProcedureHover*)
 // @f4 0x1406e5450
 namespace ns_BGSProcedureHover_Process {
 // The target object, with the state word far into it.
+class AIProcess;
 struct Actor
 {
     unsigned char pad300[0x300];
-    void* pCurrentProcess;              // 0x300
+    AIProcess* pCurrentProcess;              // 0x300
 };
 
 // A helper object exposing a virtual test.
@@ -645,9 +647,10 @@ namespace ns_BGSProcedureHoverExecState_RecycleChildren {
 extern "C" void* BSTSingletonImplicit_QInstance_IAIWorldLocation();
 extern "C" void* BSTFactoryManager_GetFactory_IAIWorldLocation(void* a, void* b);
 
+class IAIWorldLocation;
 struct BGSProcedureHoverExecState {
     uint64_t unk00;
-    void* pTargetLocation;
+    IAIWorldLocation* pTargetLocation;
 };
 
 extern "C" void BGSProcedureHoverExecState_RecycleChildren(BGSProcedureHoverExecState* self)

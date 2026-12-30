@@ -675,12 +675,13 @@ struct PathSpaceRef {
 };
 
 // A position on a path together with the space it lies in.
+class BSNavmeshInfo;
 struct BSPathingLocation {
     float x;
     float y;
     float z;
     float unk0C;
-    void* pNavMesh;
+    BSNavmeshInfo* pNavMesh;
     void* pNavMeshes;
     PathSpaceRef spCell;
 

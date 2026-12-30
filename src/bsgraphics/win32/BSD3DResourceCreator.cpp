@@ -877,6 +877,7 @@ extern "C" int (__stdcall *imp_SetEvent)(void*);
 void* BSTLocklessQueue_PtrMultiProdCons_Add_Request(void*, Object2*);
 Object2* BSTLocklessQueue_PtrMultiProdCons_Next_Request(void*);
 
+class BSEventFlag;
 struct BSD3DResourceCreator
 {
     uint8_t pad0[0x38100];
@@ -884,7 +885,7 @@ struct BSD3DResourceCreator
     uint8_t pad38101[0x101ff];
     unsigned char m48300;
     uint8_t pad48301[0x50e27];
-    void* pEventFlagsA;
+    BSEventFlag* pEventFlagsA;
     uint8_t pad99130[0x18];
     void* RequestAvailable;
     void* RequestAdded;
@@ -1022,6 +1023,7 @@ struct BSD3DResourceCreator;
 struct Object2;
 struct Texture;
 
+class BSEventFlag;
 struct BSD3DResourceCreator
 {
     uint8_t pad0[0x38100];
@@ -1029,7 +1031,7 @@ struct BSD3DResourceCreator
     uint8_t pad38101[0x101ff];
     unsigned char m48300;
     uint8_t pad48301[0x50e27];
-    void* pEventFlagsA;
+    BSEventFlag* pEventFlagsA;
     uint8_t pad99130[0x18];
     void* RequestAvailable;
     void* RequestAdded;

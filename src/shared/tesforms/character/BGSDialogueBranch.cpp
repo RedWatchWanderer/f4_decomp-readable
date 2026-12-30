@@ -737,6 +737,7 @@ void BGSDialogueBranch::SetQuest(unsigned __int64 auiArg1)
 
 // @f4 0x140560870
 namespace ns_BGSDialogueBranch_SetStartingTopic {
+class TESTopic;
 struct BGSDialogueBranch {
     uint64_t unk00;
     uint64_t SourceFiles;
@@ -1038,13 +1039,14 @@ void *ConcreteFormFactory_BGSDialogueBranch_119_GetFormName(ObjectWithPointer8 *
 
 // @f4 0x140560bd0
 namespace ns_BGSDialogueBranch_QQuest {
+class TESQuest;
 struct BGSDialogueBranch {
     uint64_t unk00;
     uint64_t SourceFiles;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    void* pQuest;
+    TESQuest* pQuest;
     void* QQuest();
 };
 

@@ -361,9 +361,10 @@ unsigned int TESEnchantableForm::QBaseCharge() {
 
 // @f4 0x140150920
 namespace ns_TESEnchantableForm_QBaseEnchanting {
+class EnchantmentItem;
 struct TESEnchantableForm {
     uint64_t unk00;
-    void* pFormEnchanting;
+    EnchantmentItem* pFormEnchanting;
     void* QBaseEnchanting();
 };
 
@@ -389,6 +390,7 @@ void TESEnchantableForm::SetBaseCharge(uint16_t value) {
 
 // @f4 0x140150940
 namespace ns_TESEnchantableForm_SetBaseEnchanting {
+class EnchantmentItem;
 struct TESEnchantableForm {
     uint64_t unk00;
     void* pFormEnchanting;

@@ -116,15 +116,17 @@ extern "C" uint8_t MovementPlannerAgentWarp_vftable_IMovementPlannerAgent[];
 extern "C" uint8_t MovementPlannerAgentWarp_vftable[];
 extern "C" uint8_t IMovementSetWarp_vftable[];
 
+class BSActorPathingMessageQueue;
+class IMovementControllerRegisterInterface;
 struct MovementPlannerAgentWarp {
     void* vtbl00;
     uint8_t unk08[0x10];
     void* vtbl18;
     void* vtbl20;
     uint8_t unk28[0x70];
-    void* spBackwardPathQueue;
-    void* spForwardPathQueue;
-    void* pRegisterInterface;
+    BSActorPathingMessageQueue* spBackwardPathQueue;
+    BSActorPathingMessageQueue* spForwardPathQueue;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 struct RefCounted {

@@ -2748,9 +2748,10 @@ uint8_t TESRace::GetExplosionDecalCount(BGSBodyPart* part)
 // @f4 0x140603ea0
 namespace ns_TESRace_GetSubsegmentExplosion {
 // An object with a pointer-sized member at offset 0x268.
+class BGSExplosion;
 struct TESRace {
     uint8_t unk000[0x268];
-    void* Data_pSubsegmentExplosion;
+    BGSExplosion* Data_pSubsegmentExplosion;
 
     void* TESRace_GetSubsegmentExplosion();
 };
@@ -13336,9 +13337,10 @@ void* FixedStrings_QAttackWinStart()
 
 // @f4 0x14060fc30
 namespace ns_BGSBodyPart_QBloodImpactMaterial {
+class BGSMaterialType;
 struct BGSBodyPart {
     char m_pad_0x0[0x130];
-    void* pBloodImpactMaterial;
+    BGSMaterialType* pBloodImpactMaterial;
     void* QBloodImpactMaterial();
 };
 
@@ -13384,9 +13386,10 @@ void* BGSMovementType::QDefaultMaxSpeeds() {
 
 // @f4 0x14060fc60
 namespace ns_BGSBodyPart_QDismemberBloodArt {
+class BGSArtObject;
 struct BGSBodyPart {
     char m_pad_0x0[0x128];
-    void* pDismemberBlood;
+    BGSArtObject* pDismemberBlood;
     void* QDismemberBloodArt();
 };
 

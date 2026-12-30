@@ -20,6 +20,7 @@ __m128 hkMath_quadReciprocalSquareRoot_BSPassByTargetTriggerModifier(const Vecto
 namespace ns_BSPassByTargetTriggerModifier_ctor {
 struct BSPassByTargetTriggerModifier;
 
+class hkbEventPayload;
 struct BSPassByTargetTriggerModifier
 {
     void* m0; // +0x0
@@ -34,7 +35,7 @@ struct BSPassByTargetTriggerModifier
     __m128 m80; // +0x80
     unsigned int m_triggerEvent_m_id; // +0x90
     uint8_t pad94[0x4];
-    void* m_triggerEvent_m_payload; // +0x98
+    hkbEventPayload* m_triggerEvent_m_payload; // +0x98
     unsigned char m_targetPassed; // +0xa0
 };
 

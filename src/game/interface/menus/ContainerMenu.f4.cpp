@@ -222,10 +222,11 @@ public:
     void* data;
 };
 
+class BGSMessage;
 struct TutorialEvent {
     TutorialEvent(const BSFixedString& text) : name(text), arg(0) {}
     BSFixedString name;
-    void* arg;
+    BGSMessage* arg;
 };
 
 struct Value;

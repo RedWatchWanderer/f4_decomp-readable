@@ -71,13 +71,17 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVNiSpotLight@@); the fields this function streams
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 struct NiSpotLight {
     void* vtable;
     void* unk08;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -104,7 +108,7 @@ struct NiSpotLight {
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     void* m_uFlags;
     void* uiUserData;
     void* unk118;
@@ -199,13 +203,17 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVNiSpotLight@@); the fields this function streams
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 struct NiSpotLight {
     void* vtable;
     void* unk08;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk30;
     void* unk38;
     void* unk40;
@@ -232,7 +240,7 @@ struct NiSpotLight {
     void* unkE8;
     void* unkF0;
     void* unkF8;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     void* m_uFlags;
     void* uiUserData;
     void* unk118;

@@ -6504,10 +6504,11 @@ void MagicTarget::ForEachActiveEffect(Arg* arg)
 
 // @f4 0x14137a050
 namespace ns_GridCellArray_ForEachAttachedCell_ForEachReferenceFunc_lambda_d9281a0a {
+class TESFileArray;
 struct TESObjectCELL
 {
     void* vtable_00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* field_10;
     void* field_18;
     void* field_20;
@@ -6625,9 +6626,10 @@ struct ForEachReferenceFunc {
     void* pLambda;
 };
 
+class GridCellArray;
 struct TES {
     char pad[0x18];
-    void* pGridCellA;
+    GridCellArray* pGridCellA;
     int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
 };
 

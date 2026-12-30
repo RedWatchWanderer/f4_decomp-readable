@@ -14,6 +14,7 @@
 namespace ns_hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedReferenceFrame {
 struct hkaAngularReferenceFrame;
 
+class hkVector4f;
 struct hkaAngularReferenceFrame
 {
     void* m0;
@@ -21,7 +22,7 @@ struct hkaAngularReferenceFrame
     uint8_t padc[0x4];
     unsigned char m_frameType;
     int8_t pad11[0x37];
-    void* m_referenceFrameSamples_m_data;
+    hkVector4f* m_referenceFrameSamples_m_data;
     uint32_t m_referenceFrameSamples_m_size;
     unsigned int m_referenceFrameSamples_m_capacityAndFlags;
 };
@@ -244,11 +245,12 @@ namespace ns_hkaAngularReferenceFrame_dtor {
 struct hkaAngularReferenceFrame;
 struct Object2;
 
+class hkVector4f;
 struct hkaAngularReferenceFrame
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    void* m_referenceFrameSamples_m_data; // +0x48
+    hkVector4f* m_referenceFrameSamples_m_data; // +0x48
     int m_referenceFrameSamples_m_size; // +0x50
     int m_referenceFrameSamples_m_capacityAndFlags; // +0x54
 };

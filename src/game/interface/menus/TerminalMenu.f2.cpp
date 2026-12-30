@@ -124,12 +124,13 @@ extern float fTerminalHoldButtonClose_uValue_str;
 void BSFixedString_ctor_char(void* target, const char* text);
 void atexit_atonexit(void* object);
 
+class InputEvent;
 struct ButtonEvent
 {
     void* unk00;
     void* unk08;
     void* unk10;
-    void* pNext;
+    InputEvent* pNext;
     void* unk20;
     void* strUserEvent;
     float iIDCode;

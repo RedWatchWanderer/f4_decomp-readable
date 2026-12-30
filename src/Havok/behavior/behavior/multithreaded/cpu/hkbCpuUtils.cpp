@@ -245,17 +245,19 @@ struct Object
     int mc;
 };
 
+class hkbNodeChildInfo;
 struct hkbNodeInfo
 {
     uint8_t pad0[0x28];
-    void* m_activeChildren_m_data;
+    hkbNodeChildInfo* m_activeChildren_m_data;
     int32_t m_activeChildren_m_size;
 };
 
+class hkbVariableBindingSet;
 struct hkbModifier
 {
     uint8_t pad0[0x10];
-    void* m_variableBindingSet;
+    hkbVariableBindingSet* m_variableBindingSet;
     uint8_t pad18[0x2b];
     uint8_t m_type;
     uint8_t pad44[0x4];

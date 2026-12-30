@@ -234,6 +234,8 @@ virtual void SetUpDependencies();
 virtual bool IsReady();
 };
 
+class NiObjectNET;
+class NiExtraData;
 struct NiColorExtraDataController
 {
     char pad00[0x10];
@@ -241,11 +243,11 @@ struct NiColorExtraDataController
     char pad12[0x1e];
     float time;
     char pad34[4];
-    void* shape;
+    NiObjectNET* shape;
     char pad40[8];
     NiInterpolator* query;
     char pad50[8];
-    void* listener;
+    NiExtraData* listener;
 
     void NiColorExtraDataController_Update(const float* delta);
     bool IsForced() const { return ((m_uFlags >> 5) & 1) != 0; }
@@ -308,6 +310,8 @@ struct ColorExtraDataView {
 };
 
 // src: RTTI (.?AVNiColorExtraDataController@@); fields from this function
+class NiObjectNET;
+class NiTimeController;
 struct NiColorExtraDataController {
     void* vtable;
     void* unk08;
@@ -316,9 +320,9 @@ struct NiColorExtraDataController {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext;
-    void* m_spInterpolator;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext;
+    NiInterpolator* m_spInterpolator;
     void* m_kExtraDataName;
     ColorExtraDataView* m_spExtraData;  // 58
 };

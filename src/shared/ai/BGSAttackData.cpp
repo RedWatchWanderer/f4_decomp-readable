@@ -174,14 +174,15 @@ namespace ns_BGSAttackData_Copy {
 
 void BSFixedString_operator_assign(FixedString* destination, const FixedString* source);
 
+class BGSEquipSlot;
 struct BGSAttackData
 {
     const void* dispatch;
     uint64_t recordHeader;
     FixedString name;
     uint8_t properties[0x38];
-    void* pWeaponEquipSlot;
-    void* pRequiredEquipSlot;
+    BGSEquipSlot* pWeaponEquipSlot;
+    BGSEquipSlot* pRequiredEquipSlot;
 
     void BGSAttackData_Copy(const BGSAttackData& source);
 };
@@ -397,6 +398,7 @@ struct Map_1406a3dd0
 #pragma pack(pop)
 
 // src: RTTI (BGSAttackDataMap : NiRefObject)
+class TESRace;
 struct BGSAttackDataMap
 {
     BGSAttackDataMap* BGSAttackDataMap_ctor(); // constructor
@@ -405,7 +407,7 @@ struct BGSAttackDataMap
     volatile long refCount; // 0x08
     uint32_t      unk0C;
     Map_1406a3dd0 map;      // 0x10
-    void*         pDefaultDataRace;    // 0x40
+    TESRace*         pDefaultDataRace;    // 0x40
 };
 
 BGSAttackDataMap* BGSAttackDataMap::BGSAttackDataMap_ctor()
@@ -1978,12 +1980,13 @@ int BGSAttackDataMap::QAttackDataCount() { return AttackDataMap_uiSize - AttackD
 
 // @f4 0x1406a64c0
 namespace ns_BGSAttackData_QAttackSpell {
+class SpellItem;
 struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t Event;
     uint64_t unk18;
-    void* Data_pAttackSpell;
+    SpellItem* Data_pAttackSpell;
     void* QAttackSpell();
 };
 
@@ -2091,6 +2094,7 @@ uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFE(const uint64_t* fields) {
 
 // @f4 0x1406a6560
 namespace ns_BGSAttackData_QRequiredEquipSlot {
+class BGSEquipSlot;
 struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
@@ -2103,7 +2107,7 @@ struct BGSAttackData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t pWeaponEquipSlot;
-    void* pRequiredEquipSlot;
+    BGSEquipSlot* pRequiredEquipSlot;
     void* QRequiredEquipSlot();
 };
 
@@ -2195,6 +2199,7 @@ void* BSTScatterTableEntry_QValue_BGSAttackData(UnkObject* self) {
 
 // @f4 0x1406a65e0
 namespace ns_BGSAttackData_QWeaponEquipSlot {
+class BGSEquipSlot;
 struct BGSAttackData {
     uint64_t unk00;
     uint64_t unk08;
@@ -2206,7 +2211,7 @@ struct BGSAttackData {
     uint64_t Data_pAttackType;
     uint64_t unk40;
     uint64_t unk48;
-    void* pWeaponEquipSlot;
+    BGSEquipSlot* pWeaponEquipSlot;
     void* QWeaponEquipSlot();
 };
 

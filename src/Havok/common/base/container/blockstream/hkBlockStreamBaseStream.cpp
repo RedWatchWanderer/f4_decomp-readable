@@ -17,10 +17,11 @@ namespace ns_hkBlockStreamBase_Stream_initBlockStream {
 struct hkThreadLocalBlockStreamAllocator;
 struct Stream;
 
+class hkBlockStreamAllocator;
 struct hkThreadLocalBlockStreamAllocator
 {
     uint8_t pad0[0x8];
-    void* m_blockStreamAllocator;
+    hkBlockStreamAllocator* m_blockStreamAllocator;
 };
 
 struct Stream

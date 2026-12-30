@@ -42,19 +42,23 @@ struct NiGeometryData
     const Point3* vertices;
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
+class NiCollisionObject;
 struct NiGeometry
 {
     const void* dispatch;
     uint32_t m_uiRefCount;
     const char* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     NiTransform m_kLocal;
     NiTransform world;
     NiBound m_kWorldBound;
     NiTransform m_kPreviousWorld;
-    void* m_spCollisionObject;
+    NiCollisionObject* m_spCollisionObject;
     uint64_t m_uFlags;
     void* uiUserData;
     uint64_t vertexDescription;

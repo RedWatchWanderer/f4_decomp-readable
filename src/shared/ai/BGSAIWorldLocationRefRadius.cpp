@@ -422,10 +422,11 @@ struct NiPoint3A
     }
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     const void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint64_t formRuntimeData;
@@ -700,10 +701,11 @@ struct NiPoint3 {
     float z;
 };
 
+class TESForm;
 struct BGSWorldLocation {
     NiPoint3 Point;
     uint8_t padc[0x4];
-    void* pSpace;
+    TESForm* pSpace;
 };
 
 struct Ptr {

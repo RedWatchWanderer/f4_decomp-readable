@@ -321,6 +321,8 @@ struct ShadowSceneState {
     NiCamera* camera;
 };
 
+class BSPortalGraphEntry;
+class BSCompoundFrustum;
 struct BSGeometryListCullingProcess {
     uint8_t data00[0x18];
     NiCamera* camera;
@@ -330,10 +332,10 @@ struct BSGeometryListCullingProcess {
     uint8_t data11d[2];
     bool hasClipPlanes;
     uint8_t data120[0x30];
-    void* pPortalGraphEntry;
+    BSPortalGraphEntry* pPortalGraphEntry;
     uint32_t mode;
     uint8_t data15c[0x2c];
-    void* pCompoundFrustum;
+    BSCompoundFrustum* pCompoundFrustum;
 };
 
 struct ShadowEntry {

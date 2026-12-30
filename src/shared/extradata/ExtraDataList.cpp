@@ -1326,11 +1326,12 @@ public:
     uint8_t type;
 };
 // ownership payload of ExtraOwnership (neutral stand-in name)
+class TESForm;
 struct OWNERSHIP_DATA
 {
     OWNERSHIP_DATA() throw() : pOwner(0), uiOwner(0), bNoCrime(false) {}
 
-    void* pOwner;       // 0x18
+    TESForm* pOwner;       // 0x18
     uint32_t uiOwner;   // 0x20
     bool bNoCrime;      // 0x24
 };
@@ -2280,6 +2281,7 @@ extern void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 
+class RagDollData;
 struct ExtraRagDollData
 {
     char pad[0x18];
@@ -2796,12 +2798,13 @@ extern "C" BSFixedStringCS BSFixedStringCS_QEmptyString_empty;
 class TESQuest;
 
 
+class BGSMessage;
 struct ExtraTextDisplayData {
     void* vtable;
     char pad[0x10];
     BSFixedStringCS name;   // +0x18
-    void* message;          // +0x20
-    void* quest;            // +0x28
+    BGSMessage* message;          // +0x20
+    TESQuest* quest;            // +0x28
     unsigned int instance;  // +0x30
 };
 
@@ -12135,6 +12138,7 @@ namespace ns_ExtraDataList_SetCombatStyle {
 struct BSExtraDataVtbl;
 
 class BSExtraData;
+class TESCombatStyle;
 struct ExtraCombatStyle
 {
     BSExtraDataVtbl* __vftable; // 0x00

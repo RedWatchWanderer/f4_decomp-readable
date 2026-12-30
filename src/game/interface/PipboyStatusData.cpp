@@ -574,9 +574,10 @@ void PipboyObject_AddMember(PipboyObject* object, BSFixedString* name, PipboyArr
 void PipboyArray_CreateElement_unsigned_int(PipboyArray* array, uint32_t value);
 
 // The block of a BSScrapArray.
+class ScrapHeap;
 struct BSScrapArrayAllocator
 {
-    void*     pScrapHeap;
+    ScrapHeap*     pScrapHeap;
     uint32_t* pBuffer;              // +0x08
     uint32_t  uiAllocSize;          // +0x10
 };

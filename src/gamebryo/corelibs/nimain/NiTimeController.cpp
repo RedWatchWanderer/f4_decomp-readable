@@ -655,7 +655,7 @@ struct NiTimeController
 struct NiObjectNET
 {
     uint8_t pad0[0x18];
-    void* m_spControllers; // +0x18
+    NiTimeController* m_spControllers; // +0x18
 };
 
 struct Object3

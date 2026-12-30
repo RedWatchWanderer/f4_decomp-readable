@@ -187,9 +187,10 @@ void MovementHandlerAgentStairsHelper_RegisterWithController(UnkObject* self, vo
 
 // @f4 0x140f3a9e0
 namespace ns_MovementHandlerAgentStairsHelper_UnregisterWithController {
+class IMovementControllerRegisterInterface;
 struct MovementHandlerAgentStairsHelper {
     void* f000; void* f008; void* f010; void* f018; void* f020;
-    void* pRegisterInterface;
+    IMovementControllerRegisterInterface* pRegisterInterface;
 };
 
 // src: reasoned - field accessor at offset 0x28

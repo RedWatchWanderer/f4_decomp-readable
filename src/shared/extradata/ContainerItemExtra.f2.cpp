@@ -33,8 +33,9 @@ bool ContainerItemExtra::IsDefault()
 
 // @f4 0x14007eb10
 namespace ns_ContainerItemExtra_IsEmpty {
+class TESForm;
 struct ContainerItemExtra {
-    void* pOwnerForm;
+    TESForm* pOwnerForm;
     uint8_t unk08[8];
     float fHealthMult;
     bool IsEmpty() const;

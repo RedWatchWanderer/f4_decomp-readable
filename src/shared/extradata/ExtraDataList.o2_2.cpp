@@ -905,8 +905,9 @@ struct TBO_InstanceData {
     volatile long referenceCount;
 };
 
+class TESForm;
 struct BGSObjectInstance {
-    const void* pObject;
+    const TESForm* pObject;
     TBO_InstanceData* spInstanceData;
 
     BGSObjectInstance* BGSObjectInstance_scalar_deleting_dtor(uint32_t flags);
@@ -1060,11 +1061,12 @@ BSExtraData* ExtraActivateText_scalar_deleting_dtor(BSExtraData* object, unsigne
 namespace ns_ExtraActorCause_scalar_deleting_dtor {
 struct ExtraActorCause;
 
+class ActorCause;
 struct ExtraActorCause
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    void* spActorCause; // +0x18
+    ActorCause* spActorCause; // +0x18
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -4806,9 +4808,10 @@ struct ItemArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 // Stand-in: the item array sits at +0x18.
+class BSExtraData;
 struct ExtraLargeRefOwnerCells {
     void* unk00;
-    void* pNext;
+    BSExtraData* pNext;
     void* unk10;
     ItemArray items;
 
@@ -6890,10 +6893,11 @@ Result2cc0* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_32_End(Source2cc0
 namespace ns_ExtraInitActions_FinishLoadGame {
 class InitActionI;
 
+class BSExtraData;
 struct ExtraInitActions
 {
     void* unk00;
-    void* pNext;
+    BSExtraData* pNext;
     void* unk10;
     InitActionI* upHead;
     void FinishLoadGame(void* context);
@@ -7281,7 +7285,7 @@ void* BSSimpleList_GetNext(UnkObject* self) {
 namespace ns_BSExtraData_GetNext {
 struct BSExtraData {
     uint64_t unk00;
-    void* pNext;
+    BSExtraData* pNext;
     void* GetNext();
 };
 
@@ -7372,9 +7376,10 @@ bool BGSSaveLoadGame_GetReconstructingForms()
 
 // @f4 0x1400b31e0
 namespace ns_TESDataHandler_GetRegionList {
+class TESRegionList;
 struct TESDataHandler {
     char m_pad_0x0[0xf50];
-    void* pRegionList;
+    TESRegionList* pRegionList;
     void* GetRegionList();
 };
 
@@ -8203,10 +8208,12 @@ void* Cls::BSTSmallArrayHeapAllocator_112_QBuffer_ExtraDataList_2()
 
 // @f4 0x1400b3930
 namespace ns_ExtraTextDisplayData_QCanHaveCustomName {
+class BGSMessage;
+class TESQuest;
 struct ExtraTextDisplayData {
     unsigned char unk00[0x20];
-    void* pDisplayNameText;   // 0x20
-    void* pOwnerQuest;   // 0x28
+    BGSMessage* pDisplayNameText;   // 0x20
+    TESQuest* pOwnerQuest;   // 0x28
     bool QCanHaveCustomName();
 };
 
@@ -8257,6 +8264,7 @@ int ActionArray::QCount() { return uiCount; }
 
 // @f4 0x1400b3970
 namespace ns_ExtraFactionChanges_QCrimeFaction {
+class TESFaction;
 struct ExtraFactionChanges {
     uint64_t unk00;
     uint64_t pNext;
@@ -8265,7 +8273,7 @@ struct ExtraFactionChanges {
     uint64_t FactionChangesA_pBuffer;
     uint64_t unk28;
     uint64_t unk30;
-    void* pCrimeFaction;
+    TESFaction* pCrimeFaction;
     void* QCrimeFaction();
 };
 

@@ -52,9 +52,10 @@ struct hkbBehaviorGraph {
     uint8_t m_isLinked;
 };
 
+class hkbCharacterStringData;
 struct hkbCharacterData {
     uint8_t pad[0xb0];
-    void* m_stringData;
+    hkbCharacterStringData* m_stringData;
 };
 
 struct hkbCharacterSetup {
@@ -128,9 +129,10 @@ void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(void* 
 // @f4 0x1418b1e00
 namespace ns_hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors {
 // src: reasoned layout: an item pointer at +0x80
+class hkbBehaviorGraph;
 struct hkbCharacter {
     char unk00[0x80];
-    void* m_behaviorGraph;  // 80
+    hkbBehaviorGraph* m_behaviorGraph;  // 80
 };
 
 void hkbBehaviorLinkingUtils_unlinkCharacterAndBehaviors_hkbBehaviorGraph(void* unused, void* item);
@@ -185,10 +187,11 @@ struct Source;
 
 Referenced* hkbSymbolLinker_link(Source* source, void* items, uint32_t count);
 
+class hkStringPtr;
 struct hkbBehaviorGraphStringData
 {
     uint8_t  unk00[0x30];
-    void*    m_variableNames_m_data; // 0x30
+    hkStringPtr*    m_variableNames_m_data; // 0x30
     uint32_t m_variableNames_m_size; // 0x38
 };
 
@@ -227,9 +230,10 @@ namespace ns_hkbBehaviorLinkingUtils_linkBehaviorEvents {
 extern "C" void* hkbSymbolLinker_link(void* self, void* a, uint32_t b);
 extern "C" void hkbBehaviorGraph_setEventIdMap(void* self, void* p);
 
+class hkbBehaviorGraphData;
 struct hkbBehaviorGraph {
     uint8_t unk00[0xc8];
-    void* m_data;
+    hkbBehaviorGraphData* m_data;
 };
 
 struct Cls_ref {
@@ -317,53 +321,63 @@ public:
     uint16_t referenceCount;
 };
 
+class hkStringPtr;
 struct hkbBehaviorGraphStringData {
     void* field00;
     void* field08;
-    void* m_eventNames_m_data;
+    hkStringPtr* m_eventNames_m_data;
     void* field18;
-    void* m_attributeNames_m_data;
+    hkStringPtr* m_attributeNames_m_data;
     void* field28;
-    void* m_variableNames_m_data;
+    hkStringPtr* m_variableNames_m_data;
     void* field38;
-    void* m_characterPropertyNames_m_data;
+    hkStringPtr* m_characterPropertyNames_m_data;
     uint32_t m_characterPropertyNames_m_size;
 };
 
+class hkbVariableInfo;
+class hkbEventInfo;
+class hkbVariableBounds;
+class hkbVariableValueSet;
 struct hkbBehaviorGraphData {
     void* field00;
     void* field08;
     void* m_attributeDefaults_m_data;
     void* field18;
-    void* m_variableInfos_m_data;
+    hkbVariableInfo* m_variableInfos_m_data;
     void* field28;
-    void* m_characterPropertyInfos_m_data;
+    hkbVariableInfo* m_characterPropertyInfos_m_data;
     void* field38;
-    void* m_eventInfos_m_data;
+    hkbEventInfo* m_eventInfos_m_data;
     void* field48;
-    void* m_variableBounds_m_data;
+    hkbVariableBounds* m_variableBounds_m_data;
     void* field58;
-    void* m_variableInitialValues;
+    hkbVariableValueSet* m_variableInitialValues;
     hkbBehaviorGraphStringData* m_stringData;
 };
 
+class hkbVariableBindingSet;
+class hkbNodeInfo;
+class hkbGeneratorSyncInfo;
+class hkPseudoRandomGenerator;
+class hkbGenerator;
 struct hkbBehaviorGraph {
     void* field00;
     void* field08;
-    void* m_variableBindingSet;
+    hkbVariableBindingSet* m_variableBindingSet;
     void* m_cachedBindables_m_data;
     void* field20;
     void* field28;
     void* m_userData;
     void* m_name;
     void* field40;
-    void* m_nodeInfo;
+    hkbNodeInfo* m_nodeInfo;
     void* field50;
     void* field58;
     void* field60;
     void* field68;
     void* field70;
-    void* m_syncInfo;
+    hkbGeneratorSyncInfo* m_syncInfo;
     void* field80;
     void* field88;
     void* m_uniqueIdPool_m_data;
@@ -371,8 +385,8 @@ struct hkbBehaviorGraph {
     void* m_idToStateMachineTemplateMap;
     void* m_mirroredExternalIdMap_m_data;
     void* fieldb0;
-    void* m_pseudoRandomGenerator;
-    void* m_rootGenerator;
+    hkPseudoRandomGenerator* m_pseudoRandomGenerator;
+    hkbGenerator* m_rootGenerator;
     hkbBehaviorGraphData* m_data;
 };
 
@@ -692,9 +706,10 @@ namespace ns_hkbBehaviorLinkingUtils_compileExpressions {
 // Layouts this function needs; include/ does not declare these types yet.
 // Field names are offsets, not meanings: only what this function reads is known.
 
+class hkbGenerator;
 struct hkbBehaviorGraph {
     char unknown_00[0xc0];
-    void* m_rootGenerator;
+    hkbGenerator* m_rootGenerator;
 };
 
 // One result of the enumeration: a record, and a value kept beside it.
@@ -839,10 +854,11 @@ struct hkbContext
 };
 
 // src: reasoned name
+class hkbGenerator;
 struct hkbBehaviorGraph
 {
     uint8_t m_auGap000[0xc0];
-    void*   m_rootGenerator;  // 0xc0
+    hkbGenerator*   m_rootGenerator;  // 0xc0
 };
 
 // The object's vtable slot 0x70.  src: reasoned name

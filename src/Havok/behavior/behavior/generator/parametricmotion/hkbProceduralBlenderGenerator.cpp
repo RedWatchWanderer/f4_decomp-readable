@@ -347,9 +347,10 @@ void hkbProceduralBlenderGenerator_precompute(int64_t *self,uint64_t context)
 
 // @f4 0x141a66600
 namespace ns_hkbProceduralBlenderGenerator_generate {
+class hkbBlenderGenerator;
 struct hkbProceduralBlenderGenerator {
     uint8_t unk00[0x88];
-    void* m_blender;
+    hkbBlenderGenerator* m_blender;
 };
 
 struct Inner {
@@ -532,10 +533,11 @@ void hkbProceduralBlenderGenerator_cleanup(void)
 namespace ns_hkbProceduralBlenderGenerator_getBlender {
 struct hkbProceduralBlenderGenerator;
 
+class hkbBlenderGenerator;
 struct hkbProceduralBlenderGenerator
 {
     uint8_t pad0[0x88];
-    void* m_blender; // +0x88
+    hkbBlenderGenerator* m_blender; // +0x88
     void* getBlender();
 };
 
@@ -550,6 +552,7 @@ void* hkbProceduralBlenderGenerator::getBlender()
 namespace ns_hkbProceduralBlenderGenerator_setBlender {
 struct hkbProceduralBlenderGenerator;
 
+class hkbBlenderGenerator;
 struct hkbProceduralBlenderGenerator
 {
     uint8_t pad0[136];

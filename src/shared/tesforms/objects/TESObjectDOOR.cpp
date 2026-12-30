@@ -374,14 +374,16 @@ void TESObjectDOOR::InitializeData()
 namespace ns_TESObjectDOOR_Load {
 extern void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
+class BSFile;
+class TESObjectCELL;
 struct TESFile
 {
     int32_t m_lastError;
     TESFile* pThreadSafeParent;
     unsigned char threadFileMap[0x30];
     void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
@@ -391,7 +393,7 @@ struct TESFile
     uint32_t m_uiBufferAllocSize;
     uint32_t m_firstCellOffset;
     uint32_t m_currCellOffset;
-    void* m_pCurrCell;
+    TESObjectCELL* m_pCurrCell;
     uint32_t m_currRefOffset;
     uint32_t m_currentform_form;
     uint32_t m_currentform_length;
@@ -675,9 +677,10 @@ struct TESObjectDOOR {
     uint8_t cFlags;
 };
 
+class ExtraDataList;
 struct TESObjectREFR {
     uint8_t unk00[0x100];
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 };
 
 struct DoorTeleport {
@@ -1430,9 +1433,10 @@ extern "C" bool PlayerCharacter_IsSleepingorResting(void* self);
 extern "C" void TESObjectREFR_PlayOneShotSoundAtRef(void* self, void* arg);
 extern "C" void* pPlayer_2;
 
+class BGSTransform;
 struct TESObjectDOOR {
     uint8_t unk00[0x58];
-    void* PreviewTransform_pTransform;
+    BGSTransform* PreviewTransform_pTransform;
 };
 
 extern "C" void TESObjectDOOR_HandleCloseStart(TESObjectDOOR* self, void* arg, uint8_t flag, uint8_t flag2)

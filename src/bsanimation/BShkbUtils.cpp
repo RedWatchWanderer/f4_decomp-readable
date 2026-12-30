@@ -292,11 +292,12 @@ public:
 };
 
 // The setup's animation database holder.
+class hkbCharacterStringData;
 class hkbCharacterData
 {
 public:
     char   m_pad00[0xb0];
-    void*  m_stringData;   // 0xb0
+    hkbCharacterStringData*  m_stringData;   // 0xb0
 };
 
 // The character setup: the generator output/behavior graph pointers and the database holder.
@@ -993,6 +994,7 @@ hkbVariableValueSet* GetCurrentVariableSetFromGraph(hkbBehaviorGraph* graph)
 
 // @f4 0x141704c20
 namespace ns_BShkbUtils_GetActiveClips {
+class hkbBehaviorGraph;
 struct hkbCharacter
 {
     uint64_t unk00;
@@ -1011,7 +1013,7 @@ struct hkbCharacter
     uint64_t m_dockingDriver;
     uint64_t m_aiControlDriver;
     uint64_t m_setup;
-    void* m_behaviorGraph;
+    hkbBehaviorGraph* m_behaviorGraph;
 };
 
 struct ClipAddingFunctor
@@ -5137,6 +5139,7 @@ hkbEventProperty* hkbEventProperty_ctor_BShkbUtils(hkbEventProperty* self, const
 namespace ns_hkbEventProperty_ctor_int {
 struct hkbEventProperty;
 
+class hkbEventPayload;
 struct hkbEventProperty
 {
     int m_id; // +0x0
@@ -5866,10 +5869,11 @@ struct Trailer
     uint8_t unk10;
 };
 
+class hkbBehaviorGraph;
 struct hkbContext
 {
     uint8_t unk00[0x10];
-    void* m_behavior;
+    hkbBehaviorGraph* m_behavior;
 };
 
 struct CapView

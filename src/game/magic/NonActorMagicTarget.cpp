@@ -24,6 +24,7 @@ void* NonActorMagicTarget_GetTargetStatsObject(NonActorMagicTarget* self) {
 
 // @f4 0x140c783e0
 namespace ns_NonActorMagicTarget_SetTargetStatsObject {
+class TESObjectREFR;
 struct NonActorMagicTarget {
     uint64_t unk00;
     uint64_t pNext;

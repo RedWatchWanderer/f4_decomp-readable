@@ -689,10 +689,11 @@ struct hkMemoryMeshBody
     hkIndexedTransformSet* m_transformSet_m_pntr; // +0x50
 };
 
+class hkMeshBoneIndexMapping;
 struct hkIndexedTransformSet
 {
     uint8_t pad0[0x50];
-    void* m_indexMappings_m_data; // +0x50
+    hkMeshBoneIndexMapping* m_indexMappings_m_data; // +0x50
 };
 
 
@@ -726,10 +727,11 @@ struct hkMemoryMeshBody
     hkIndexedTransformSet* m_transformSet; // +0x50
 };
 
+class hkStringPtr;
 struct hkIndexedTransformSet
 {
     uint8_t pad0[0x40];
-    void* m_matricesNames_m_data; // +0x40
+    hkStringPtr* m_matricesNames_m_data; // +0x40
 };
 
 
@@ -793,10 +795,11 @@ int BGSActionData::hkMeshBody_getIndexTransformsOrder() {
 namespace ns_hkMemoryMeshBody_getIndexedInverseTransforms {
 struct hkMemoryMeshBody;
 
+class hkIndexedTransformSet;
 struct hkMemoryMeshBody
 {
     uint8_t pad0[0x50];
-    void* m_transformSet; // +0x50
+    hkIndexedTransformSet* m_transformSet; // +0x50
 };
 
 void hkIndexedTransformSet_getInverseMatrices(void*);
@@ -811,10 +814,11 @@ void hkMemoryMeshBody_getIndexedInverseTransforms(hkMemoryMeshBody* apArg1)
 namespace ns_hkMemoryMeshBody_getIndexedTransforms {
 struct hkMemoryMeshBody;
 
+class hkIndexedTransformSet;
 struct hkMemoryMeshBody
 {
     uint8_t pad0[0x50];
-    void* m_transformSet; // +0x50
+    hkIndexedTransformSet* m_transformSet; // +0x50
 };
 
 void hkIndexedTransformSet_getMatrices(void*);
@@ -827,10 +831,11 @@ void hkMemoryMeshBody_getIndexedTransforms(hkMemoryMeshBody* apArg1)
 
 // @f4 0x141ac3020
 namespace ns_hkMemoryMeshBody_getMeshShape {
+class hkMeshShape;
 struct hkMemoryMeshBody
 {
     char pad[88];
-    void* m_shape;
+    hkMeshShape* m_shape;
     void* hkMemoryMeshBody_getMeshShape();
 };
 
@@ -1107,10 +1112,11 @@ template void hkArray<uint64_t>::pushBack(const uint64_t& t);
 namespace ns_hkMemoryMeshBody_setIndexedTransforms {
 struct hkMemoryMeshBody;
 
+class hkIndexedTransformSet;
 struct hkMemoryMeshBody
 {
     uint8_t pad0[0x50];
-    void* m_transformSet; // +0x50
+    hkIndexedTransformSet* m_transformSet; // +0x50
 };
 
 void hkIndexedTransformSet_setMatrices(void*);

@@ -140,10 +140,11 @@ protected:
     bool enabled;
 };
 
+class NiTexture;
 struct ImageSpaceTexture
 {
     bool enabled;
-    void* texture;
+    NiTexture* texture;
     int32_t target;
     int32_t source;
     int32_t sampler;

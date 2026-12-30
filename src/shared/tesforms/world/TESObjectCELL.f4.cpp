@@ -6960,12 +6960,17 @@ struct LOADED_CELL_DATA {
     NiPointer<NiNode> spTESObjectCELL_CombinedObjectNode;
 };
 
+class TESFileArray;
+class ExtraDataList;
+class INTERIOR_DATA;
+class TESObjectLAND;
+class NavMeshArray;
 class TESObjectCELL {
 public:
     NiNode* TESObjectCELL_CombinedObjectNode() const;
 
     void* pUnknown00;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* pUnknown10;
     void* pUnknown18;
     void* pUnknown20;
@@ -6973,11 +6978,11 @@ public:
     void* GrassCreateLock;
     void* GrassTaskLock;
     void* pUnknown40;
-    void* spExtraList;
-    void* pCellData;
-    void* pCellLand;
+    ExtraDataList* spExtraList;
+    INTERIOR_DATA* pCellData;
+    TESObjectLAND* pCellLand;
     void* pUnknown60;
-    void* pNavMeshes;
+    NavMeshArray* pNavMeshes;
     void* ReferencesA_pBuffer;
     void* pUnknown78;
     void* pUnknown80;
@@ -7159,6 +7164,7 @@ struct BGSLoadFormBuffer {
     bool GetBit30() const { return ((flags >> 30) & 1) != 0; }
 };
 
+class ExtraDataList;
 struct TESObjectCELL {
     virtual void v0();
     virtual void GetFormComponentType();
@@ -7179,7 +7185,7 @@ struct TESObjectCELL {
     uint8_t pad[0x3a];
     uint16_t flags;
     uint32_t pad2;
-    void* spExtraList;
+    ExtraDataList* spExtraList;
 
     void TESObjectCELL_Revert(BGSLoadFormBuffer* arg);
 };

@@ -2090,9 +2090,10 @@ struct NiPoint2 {
 };
 
 // The object holding the target pointer at +0x230.  src: reasoned name
+class PipboyObject;
 struct PipboyMapData {
     uint8_t pad000[0x230];
-    void*   pLocalMapExtents;  // +0x230
+    PipboyObject*   pLocalMapExtents;  // +0x230
 };
 
 extern "C" void nsPipboy_LocalMap_GetLocalMapCameraExtents(NiPoint3* c, NiPoint3* b, NiPoint3* a);
@@ -3151,6 +3152,7 @@ struct Elem {
 };
 
 // Copied element.  src: reasoned name
+class BGSLocationRefType;
 struct SpecialRefData {
     void* pType;           // +0
     uint32_t RefData_iRefID;        // +8

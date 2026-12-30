@@ -100,17 +100,21 @@ void SkinnedDecalCSData::SkinnedDecalCSData_DeleteBuffers()
 namespace ns_BSTempEffectGeometryDecal_ctor {
 struct BSTempEffectGeometryDecal;
 
+class SkinnedDecalCSData;
+class BSGeometry;
+class BSTriShape;
+class NiNode;
 struct BSTempEffectGeometryDecal
 {
     void* m0; // +0x0
     uint8_t pad8[0x28];
-    void* pCSData; // +0x30
+    SkinnedDecalCSData* pCSData; // +0x30
     void* hBaseTexture; // +0x38
-    void* spDecalGeometry; // +0x40
-    void* spGeometry; // +0x48
+    BSGeometry* spDecalGeometry; // +0x40
+    BSTriShape* spGeometry; // +0x48
     void* pOldIndex; // +0x50
-    void* spParent; // +0x58
-    void* spDecalParent; // +0x60
+    NiNode* spParent; // +0x58
+    NiNode* spDecalParent; // +0x60
     uint8_t pad68[0x50];
     __int64 mb8; // +0xb8
     int iBodyParts; // +0xc0

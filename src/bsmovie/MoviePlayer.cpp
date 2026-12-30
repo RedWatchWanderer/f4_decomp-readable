@@ -265,10 +265,12 @@ namespace ns_Movie_Stop {
 extern "C" __declspec(dllimport) int __stdcall BinkClose(void* bink);
 extern "C" void* pMoviePlayer;
 
+class BINK;
+class BINKTEXTURESET;
 struct Movie {
     uint8_t unk00[8];
-    void* pBink;
-    void* pTextureSet;
+    BINK* pBink;
+    BINKTEXTURESET* pTextureSet;
     void* unk18;
     uint32_t PreferredAudioTrack;
     uint32_t fScale;
@@ -444,12 +446,13 @@ extern float real_47000000; // the Bink volume scale (32768)
 float BSAudioUtil_AudioVolumeToSlider(float volume); // the curved volume
 
 // src: reasoned (a Bink movie player)
+class BINK;
 struct Movie
 {
     void Movie_SetSoundVolume(float volume);
 
     uint64_t unk00;
-    void*    pBink;    // 0x08
+    BINK*    pBink;    // 0x08
     uint8_t  unk10[0x10];
     uint32_t PreferredAudioTrack; // 0x20
 };
@@ -682,10 +685,11 @@ namespace ns_MoviePlayer_Pause {
 extern "C" __declspec(dllimport) int BinkPause(void* bink, int pause);
 
 // A Bink movie slot: the Bink handle sits after a leading field.
+class BINK;
 struct Movie
 {
     void* unk00;
-    void* pBink;    // 0x08
+    BINK* pBink;    // 0x08
 };
 
 // Owner of the current and previous Bink movie slots.
@@ -1048,6 +1052,7 @@ unsigned long MoviePlayer::MovieLoadingThreadWithSettings(void* apSettings)
 
 // @f4 0x1424848c0
 namespace ns_MoviePlayer_SetThreadLoadedMovie {
+class Movie;
 struct MoviePlayer
 {
     uint8_t unknown000[0x8];

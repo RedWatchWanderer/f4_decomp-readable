@@ -1716,10 +1716,14 @@ struct BGSInventoryList
 	BSSpinLock lock;
 };
 
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
 struct TESObjectREFR
 {
 	void* unk00;
-	void* SourceFiles;
+	TESFileArray* SourceFiles;
 	void* unk10;
 	void* unk18;
 	void* unk20;
@@ -1741,14 +1745,14 @@ struct TESObjectREFR
 	void* unkA0;
 	void* unkA8;
 	void* unkB0;
-	void* pParentCell;
+	TESObjectCELL* pParentCell;
 	void* unkC0;
 	void* unkC8;
 	void* unkD0;
 	void* unkD8;
-	void* data_pObjectReference;
+	TESBoundObject* data_pObjectReference;
 	void* unkE8;
-	void* pLoadedData;
+	LOADED_REF_DATA* pLoadedData;
 	BGSInventoryList* pInventoryList;
 
 	void TESObjectREFR_ForEachEquippedItem_lambda_5cbc311f(Item* a_item);

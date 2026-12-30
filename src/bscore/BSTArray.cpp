@@ -408,6 +408,7 @@ extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
+class ScrapHeap;
 struct BSTAlignedScrapArrayAllocatorBase {
     void* pScrapHeap;
     void* pBuffer;

@@ -39,6 +39,7 @@ namespace ns_BSShaderProperty_CopyMembers {
 extern "C" void NiShadeProperty_CopyMembers(void* self, void* other);
 extern "C" void BSShaderProperty_SetMaterial(void* self, void* src, bool flag);
 
+class BSShaderMaterial;
 struct BSShaderProperty {
     uint8_t unk00[0x18];
     uint64_t m_spControllers;
@@ -47,7 +48,7 @@ struct BSShaderProperty {
     uint8_t unk2c[4];
     uint64_t ulFlags;
     uint8_t unk38[0x20];
-    void* pMaterial;
+    BSShaderMaterial* pMaterial;
 };
 
 struct Cls_dst {
@@ -85,12 +86,13 @@ struct BSShaderProperty;
 
 void BSShaderProperty_LoadBinary_BSShaderMaterial(BSShaderProperty* object, void* argument, void* member);
 
+class BSShaderMaterial;
 struct BSShaderProperty
 {
     void BSShaderProperty_LoadBinary(void* argument);
 
     uint8_t unk00[0x58];
-    void* pMaterial; // 0x58
+    BSShaderMaterial* pMaterial; // 0x58
 };
 
 // Forwards with the member.
@@ -256,6 +258,8 @@ struct BSShaderMaterial {
     NiPoint2 secondCopy;    // +0x24
 };
 
+class NiTimeController;
+class NiExtraDataContainer;
 class BSShaderProperty {
 public:
     void NiShadeProperty_LoadBinary(NiStream& stream, BSShaderMaterial* data);
@@ -264,8 +268,8 @@ public:
     void* unk00;
     void* unk08;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
     uint32_t fAlpha;
     uint32_t iLastRenderPassState;  // +0x2C
     uint64_t flags;  // +0x30
@@ -313,13 +317,14 @@ struct BSEffectShaderData {
     volatile long refCount;
 };
 
+class BSShaderMaterial;
 struct BSShaderProperty {
     void* vtable;
     uint8_t unk08[0x30];
     uint8_t unk38[8];
     uint8_t unk40[0x10];
     BSEffectShaderData* pEffectData;
-    void* pMaterial;
+    BSShaderMaterial* pMaterial;
 };
 
 extern "C" void BSShaderProperty_dtor(BSShaderProperty* self)
@@ -655,13 +660,14 @@ CachedRecordPtr* RecordSource::BSShaderProperty_GetSilhouetteRenderPass(void* a_
 
 // @f4 0x1427bc3a0
 namespace ns_BSShaderProperty_CanMerge {
+class BSShaderMaterial;
 struct BSShaderProperty {
     char pad00[0x10];
     uint64_t m_kName;  // 10
     char pad18[0x18];
     uint64_t ulFlags;  // 30
     char pad38[0x20];
-    void* pMaterial;     // 58
+    BSShaderMaterial* pMaterial;     // 58
 };
 bool BSShaderMaterial_IsCopy(void* a, void* b);
 
@@ -940,6 +946,7 @@ extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 
 
+class BSShaderMaterial;
 struct BSShaderProperty {
     uint64_t unk00[11];
     void* pMaterial;
@@ -1575,6 +1582,7 @@ float BSShaderProperty_QMaterialAlpha()
 
 // @f4 0x1427bcd10
 namespace ns_BSLightingShaderMaterialBase_QRimLightingTexture {
+class NiTexture;
 struct BSLightingShaderMaterialBase {
     uint64_t unk00;
     uint64_t unk08;
@@ -1587,7 +1595,7 @@ struct BSLightingShaderMaterialBase {
     uint64_t unk40;
     uint64_t spDiffuseTexture;
     uint64_t spNormalTexture;
-    void* spRimSoftLightingTexture;
+    NiTexture* spRimSoftLightingTexture;
     void* QRimLightingTexture();
 };
 
@@ -1608,6 +1616,7 @@ int BSShaderProperty_QShader(const BSShaderProperty*)
 
 // @f4 0x1427bcd30
 namespace ns_BSLightingShaderMaterialBase_QSoftLightingTexture {
+class NiTexture;
 struct BSLightingShaderMaterialBase {
     uint64_t unk00;
     uint64_t unk08;
@@ -1620,7 +1629,7 @@ struct BSLightingShaderMaterialBase {
     uint64_t unk40;
     uint64_t spDiffuseTexture;
     uint64_t spNormalTexture;
-    void* spRimSoftLightingTexture;
+    NiTexture* spRimSoftLightingTexture;
     void* QSoftLightingTexture();
 };
 

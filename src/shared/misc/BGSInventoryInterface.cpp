@@ -282,10 +282,11 @@ struct InventoryEntry;
 struct InventoryHandle;
 struct InventoryItem;
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -1469,10 +1470,11 @@ struct Stack {
     TESForm* spExtra;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
     uint32_t BGSInventoryItem_ForEachStack_lambda_e2efda42(SearchContext* context);
 
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 

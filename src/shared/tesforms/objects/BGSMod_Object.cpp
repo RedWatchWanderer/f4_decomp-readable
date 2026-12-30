@@ -425,10 +425,11 @@ BGSMod::Attachment::Mod::Mod() throw()
 // @f4 0x1402f1920
 namespace ns_BGSMod_Attachment_Mod_ctor_Data {
 struct AttachmentConfig;
+class TESFileArray;
 struct TESForm
 {
     const void* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -1626,14 +1627,16 @@ void Mod::ClearData()
 
 // @f4 0x1402f23b0
 namespace ns_BGSMod_Attachment_Mod_Load {
+class BSFile;
+class TESObjectCELL;
 struct TESFile
 {
     int32_t m_lastError;
     TESFile* pThreadSafeParent;
     unsigned char threadFileMap[0x30];
     void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;
@@ -1643,7 +1646,7 @@ struct TESFile
     uint32_t m_uiBufferAllocSize;
     uint32_t m_firstCellOffset;
     uint32_t m_currCellOffset;
-    void* m_pCurrCell;
+    TESObjectCELL* m_pCurrCell;
     uint32_t m_currRefOffset;
     uint32_t m_currentform_form;
     uint32_t m_currentform_length;
@@ -4108,10 +4111,11 @@ struct PointerArray
 	ArrayElement** end() { if (!m_size) return 0; return static_cast<ArrayElement**>(m_block.data) + m_size; }
 };
 
+class TESFileArray;
 struct BGSListForm
 {
 	void* m_unk00;
-	void* SourceFiles;
+	TESFileArray* SourceFiles;
 	void* m_unk10;
 	void* m_unk18;
 	PointerArray m_elements;   // 20
@@ -6540,6 +6544,7 @@ Obj* BGSMod_Attachment_LoadDataT_100_QParent(Obj* self) { return (Obj*)(self + 0
 
 // @f4 0x1402f6fa0
 namespace ns_BSQueuedResourceCollectionBase_QParent {
+class QueuedFile;
 struct BSQueuedResourceCollectionBase {
     uint64_t unk00;
     uint64_t iKey;
@@ -6550,7 +6555,7 @@ struct BSQueuedResourceCollectionBase {
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
-    void* spParent;
+    QueuedFile* spParent;
     void* QParent();
 };
 

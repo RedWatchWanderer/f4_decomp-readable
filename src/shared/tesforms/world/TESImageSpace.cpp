@@ -62,6 +62,7 @@ struct ImageSpaceBaseData
     ImageSpaceDepthOfField dof;
 };
 
+class NiTexture;
 struct TESImageSpace
 {
     void** vtable;
@@ -70,7 +71,7 @@ struct TESImageSpace
     uint8_t pad1b[0x05];
     ImageSpaceBaseData Data;   // 20
     uint8_t lutTexture[0x10];            // 78 TESTexture
-    void* spLutTexture;                  // 88 NiPointer<NiTexture>
+    NiTexture* spLutTexture;                  // 88 NiPointer<NiTexture>
 };
 
 TESImageSpace* TESImageSpace_ctor(TESImageSpace* self)

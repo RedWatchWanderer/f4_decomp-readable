@@ -168,6 +168,7 @@ extern char BSTSingletonSDMOpStaticBuffer_BSInputEnableManager_QBuffer_cBuffer;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
 extern char BSTSingletonSDMOpStaticBuffer_ControlMap_QBuffer_cBuffer;
 
+class TESPageCache;
 struct Main {
     char unk00[0x28];
     bool bOnIdle;

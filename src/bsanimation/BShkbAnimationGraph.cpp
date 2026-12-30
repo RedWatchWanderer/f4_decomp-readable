@@ -878,9 +878,10 @@ struct hkbCharacter {
     uint8_t unk00[8];
 };
 
+class hkbnpPhysicsInterface;
 struct bhkWorld {
     uint8_t unk00[0x30];
-    void* spBehaviorInterface;
+    hkbnpPhysicsInterface* spBehaviorInterface;
 };
 
 struct BShkbAutoScrapTracks {
@@ -892,13 +893,15 @@ struct hkbContext {
     uint8_t unk00[0x60];
 };
 
+class hkbRagdollDriver;
+class hkbBehaviorGraph;
 struct BShkbAnimationGraph {
     uint8_t unk000[0x1c8];
     hkbCharacter CharacterInstance;
     uint8_t unk1d0[0x38];
-    void* CharacterInstance_m_ragdollDriver;
+    hkbRagdollDriver* CharacterInstance_m_ragdollDriver;
     uint8_t unk210[0x168];
-    void* sphkbBehaviorGraph;
+    hkbBehaviorGraph* sphkbBehaviorGraph;
     uint8_t unk380[0x10];
     hkbGeneratorOutput* pOutput;
     hkbGeneratorOutput* pLastOutput;
@@ -1356,12 +1359,14 @@ unsigned short BShkbAnimationGraph::BlendPoses(float afPercent,hkbGeneratorOutpu
 
 // @f4 0x14161eb00
 namespace ns_BShkbAnimationGraph_ResetGeneratingInternals {
+class hkaSkeleton;
 struct hkbCharacterSetup
 {
     char pad00[0x20];
-    void* handle;                     // 0x20
+    hkaSkeleton* handle;                     // 0x20
 };
 
+class hkbGeneratorOutput;
 struct BShkbAnimationGraph
 {
     char pad00[0x240];
@@ -1370,8 +1375,8 @@ struct BShkbAnimationGraph
     float minX;                       // 0x350
     float minY;                       // 0x354
     char pad358[0x390 - 0x358];
-    void* pOutput;                      // 0x390
-    void* pLastOutput;                     // 0x398
+    hkbGeneratorOutput* pOutput;                      // 0x390
+    hkbGeneratorOutput* pLastOutput;                     // 0x398
     char pad3a0[0x3ac - 0x3a0];
     uint32_t cleared[2];               // 0x3ac
 
@@ -2419,9 +2424,10 @@ void BShkbAnimationGraph::PublishChannelsImpl(ChannelArena& arChannelsA)
 
 // @f4 0x141622180
 namespace ns_BShkbAnimationGraph_GetTargetImpl {
+class NiAVObject;
 struct BShkbAnimationGraph {
     char m_pad_0x0[0x388];
-    void* spSkeletonRoot;
+    NiAVObject* spSkeletonRoot;
     void* GetTargetImpl();
 };
 
@@ -2634,11 +2640,12 @@ struct IndexData
 
 IndexData* BShkbUtils_GetCurrentVariableSetFromGraph(void* source) throw();
 
+class hkbBehaviorGraph;
 struct BShkbAnimationGraph
 {
     char pad000[0x370];
     ProjectDBData* data;       // 0x370
-    void* sphkbBehaviorGraph;                   // 0x378
+    hkbBehaviorGraph* sphkbBehaviorGraph;                   // 0x378
 
     bool BShkbAnimationGraph_GetStateImpl(BSFixedString* out);
 };
@@ -2902,9 +2909,10 @@ void BShkbAnimationGraph_GetVariableImpl_hkQuaternionf(void)
 
 // @f4 0x141626c20
 namespace ns_BShkbAnimationGraph_HasRagdollImpl {
+class hkbRagdollInterface;
 struct BShkbAnimationGraph {
     char m_pad_0x0[0x210];
-    void* CharacterInstance_m_ragdollInterface;
+    hkbRagdollInterface* CharacterInstance_m_ragdollInterface;
 };
 
 bool BShkbAnimationGraph_HasRagdollImpl(BShkbAnimationGraph* self) { return self->CharacterInstance_m_ragdollInterface != 0; }
@@ -2941,6 +2949,7 @@ bool BShkbAnimationGraph::GetWroteTransformToCharacterImpl() const
 
 // @f4 0x141627180
 namespace ns_BShkbAnimationGraph_SetPhysicsWorldImpl {
+class bhkWorld;
 struct BShkbAnimationGraph {
     char m_pad_0x0[0x3b8];
     void* pPhysicsWorld;
@@ -3347,10 +3356,11 @@ struct Interface
     char pad[0x18];
     RagdollData* data;
 };
+class hkbRagdollInterface;
 struct BShkbAnimationGraph
 {
     char pad[0x210];
-    void* CharacterInstance_m_ragdollInterface;
+    hkbRagdollInterface* CharacterInstance_m_ragdollInterface;
 };
 
 void BShkbAnimationGraph_GetRagdollPoseAABBImpl(BShkbAnimationGraph* self, hkAabb& out)
@@ -3394,11 +3404,12 @@ void BShkbAnimationGraph_GetRagdollPhysicsWorldImpl(const void* self, void** out
 // @f4 0x141627bb0
 namespace ns_BShkbAnimationGraph_RagdollInstanceCreatedImpl {
 // src: reasoned layout from this function's three offsets
+class NiAVObject;
 struct BShkbAnimationGraph {
     char unk000[0x1c8];
     char first[0xd8];    // 1c8
     char second[0xe8];   // 2a0
-    void* spSkeletonRoot;         // 388
+    NiAVObject* spSkeletonRoot;         // 388
 };
 
 void* ReplaceRagdoll(void* first, void* value, void* second);
@@ -3555,9 +3566,10 @@ namespace ns_BShkbAnimationGraph_SetRagdollInWorldCacheValueImpl {
 void* BSRagdollUtils_GetNPRagdollInterface(void* source);
 void hkbnpRagdollInterface_setAddedToWorld(void* item, bool flag);
 
+class hkbRagdollInterface;
 struct BShkbAnimationGraph {
     char unk000[0x210];
-    void* CharacterInstance_m_ragdollInterface;  // 210
+    hkbRagdollInterface* CharacterInstance_m_ragdollInterface;  // 210
 };
 
 // src: reasoned; hkbnpRagdollInterface_setAddedToWorld with the flag on what BSRagdollUtils_GetNPRagdollInterface finds for the +0x210 source. Name unknown.
@@ -6165,11 +6177,12 @@ struct ProjectDBData
 
 IndexData* BShkbUtils_GetCurrentVariableSetFromGraph(void* source) throw();
 
+class hkbBehaviorGraph;
 struct BShkbAnimationGraph
 {
     char pad000[0x370];
     ProjectDBData* data;             // 0x370
-    void* sphkbBehaviorGraph;                     // 0x378
+    hkbBehaviorGraph* sphkbBehaviorGraph;                     // 0x378
 
     bool BShkbAnimationGraph_GetQuadVariableImplHelper_hkQuaternionf(const uint64_t* key, __m128* out);
 };
@@ -9786,12 +9799,13 @@ inline bool GetNameIndex(NameIndexTable& names, const char* const& key, int32_t&
     return found;
 }
 
+class hkbBehaviorGraph;
 struct BShkbAnimationGraph {
     bool BShkbAnimationGraph_SetWordVariableImplHelper_bool(const char* const& name, bool value);
 
     uint8_t unk000[0x370];
     ProjectDBData* pProjectDBData;
-    void* sphkbBehaviorGraph;
+    hkbBehaviorGraph* sphkbBehaviorGraph;
 };
 
 IndexedValues* BShkbUtils_GetCurrentVariableSetFromGraph(void* source);
@@ -15237,6 +15251,7 @@ struct Ptr
     hkaSkeleton* ptr;
     Ptr& operator=(const Ref& src) { AddRef(src.ptr); ptr = src.ptr; return *this; }
 };
+class NiAVObject;
 struct NonTransControllerTargetFinder
 {
     Ptr object;       // 0x00
@@ -15818,8 +15833,9 @@ struct Tag {
 
 void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(void* object, Tag tag);
 
+class hkStringPtr;
 struct hkbSymbolLinker {
-    void* m_idToNameMap_m_data;          // 00
+    hkStringPtr* m_idToNameMap_m_data;          // 00
     unsigned int m_idToNameMap_m_size;   // 08
     unsigned int m_idToNameMap_m_capacityAndFlags;  // 0c
     char member[8];      // 10

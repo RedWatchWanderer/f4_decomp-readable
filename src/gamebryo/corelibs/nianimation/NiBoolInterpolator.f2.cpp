@@ -5,11 +5,12 @@
 extern unsigned char NiInterpolator_INVALID_BOOL;
 int __cdecl NiBoolKey_GenInterp(float fValue, void* uiArg1, unsigned int uiArg2, unsigned int uiArg3,
                                   void* pArg4, unsigned char ucArg5);
+class NiBoolKey;
 struct NiBoolData
 {
     unsigned char prefix[0x10];
     unsigned int m_uiNumKeys;
-    void* m_pkKeys;
+    NiBoolKey* m_pkKeys;
     unsigned int m_eType;
     unsigned char m_ucKeySize;
 };

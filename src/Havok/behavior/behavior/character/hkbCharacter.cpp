@@ -561,6 +561,7 @@ void hkbCharacter_optimizeCapabilities(int64_t self)
 namespace ns_hkbCharacter_setAssetManager {
 struct hkbCharacter;
 
+class hkbProjectAssetManager;
 struct hkbCharacter
 {
     uint8_t pad0[0xc8];
@@ -745,10 +746,12 @@ void hkbCharacter::setAnimationBindingSet(hkbAnimationBindingSet* animationBindi
 namespace ns_hkbCharacter_setRagdollInterface {
 struct hkbCharacter;
 
+class hkbRagdollDriver;
+class hkbRagdollInterface;
 struct hkbCharacter
 {
     uint8_t pad0[0x40];
-    void* m_ragdollDriver; // +0x40
+    hkbRagdollDriver* m_ragdollDriver; // +0x40
     void* m_ragdollInterface; // +0x48
     void setRagdollInterface(void* apArg2);
 };
@@ -1186,9 +1189,10 @@ void hkbCharacter::getOutputSetupInternal(hkbGeneratorOutput::OutputSetup& setup
 
 // @f4 0x14187f6e0
 namespace ns_hkbCharacter_refreshOutput {
+class hkbGeneratorOutput;
 struct hkbCharacter {
     char pad00[0x30];
-    void* m_generatorOutput;
+    hkbGeneratorOutput* m_generatorOutput;
 };
 
 void hkbCharacter_allocateOutput(hkbCharacter* object);
@@ -1927,11 +1931,12 @@ hkRefPtr::~hkRefPtr() {
 namespace ns_hkbDockingDriver_dtor {
 struct hkbDockingDriver;
 
+class hkbDockingTarget;
 struct hkbDockingDriver
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_dockingTarget; // +0x10
+    hkbDockingTarget* m_dockingTarget; // +0x10
 };
 
 extern unsigned char hkBaseObject_vftable[];

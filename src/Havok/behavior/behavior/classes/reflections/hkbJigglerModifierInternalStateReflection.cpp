@@ -73,14 +73,15 @@ namespace ns_hkbJigglerModifierInternalState_dtor {
 struct hkbJigglerModifierInternalState;
 struct Object2;
 
+class hkVector4f;
 struct hkbJigglerModifierInternalState
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m_currentVelocitiesWS_m_data; // +0x10
+    hkVector4f* m_currentVelocitiesWS_m_data; // +0x10
     int m_currentVelocitiesWS_m_size; // +0x18
     int m_currentVelocitiesWS_m_capacityAndFlags; // +0x1c
-    void* m_currentPositions_m_data; // +0x20
+    hkVector4f* m_currentPositions_m_data; // +0x20
     int m_currentPositions_m_size; // +0x28
     int m_currentPositions_m_capacityAndFlags; // +0x2c
 };

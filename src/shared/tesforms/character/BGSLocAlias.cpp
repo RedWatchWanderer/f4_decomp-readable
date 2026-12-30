@@ -306,9 +306,10 @@ struct BSTScatterTable
 
 typedef BSTScatterTable<uint64_t, uint64_t, WorldCellSecondaryMapTag> AliasRefTable;
 
+class TESConditionItem;
 struct TESCondition
 {
-    void* pHead;
+    TESConditionItem* pHead;
 };
 
 class BGSLocAlias
@@ -529,10 +530,11 @@ extern "C" void* TESQuest_GetAliasedLoc(void* self, uint32_t a);
 extern "C" void TESQuest_ForceLocIntoAlias(void* self, uint32_t a, void* b);
 extern "C" void TESQuest_ClearLocAlias(void* self, void* b);
 
+class TESQuest;
 struct BGSLocAlias {
     void** vtbl;
     uint8_t unk08[8];
-    void* pOwningQuest;
+    TESQuest* pOwningQuest;
     uint32_t uiAliasID;
     uint8_t unk1c[0x38];
     uint32_t uiExternalAlias;
@@ -1536,6 +1538,7 @@ void BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_MoveItems(CharPtrArray* array, 
 
 // @f4 0x14056c060
 namespace ns_BGSLocAlias_QExternalQuest {
+class TESQuest;
 struct BGSLocAlias {
     uint64_t unk00;
     uint64_t AliasName;
@@ -1544,7 +1547,7 @@ struct BGSLocAlias {
     uint64_t unk20;
     uint64_t pForcedLoc;
     uint64_t pForcedFromAliasFilter;
-    void* pExternalQuest;
+    TESQuest* pExternalQuest;
 };
 
 void* BGSLocAlias_QExternalQuest(BGSLocAlias* self) {

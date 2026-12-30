@@ -25,12 +25,13 @@
 namespace ns_hkbAttachmentSceneModifier_ctor {
 struct hkbAttachmentSceneModifier;
 
+class hkbAttachmentManager;
 struct hkbAttachmentSceneModifier
 {
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m_attachmentManager; // +0x10
+    hkbAttachmentManager* m_attachmentManager; // +0x10
 };
 
 extern unsigned char hkbAttachmentSceneModifier_vftable[];
@@ -90,12 +91,13 @@ void hkbAttachmentSceneModifier::modify(hkbSceneCharacters &sceneCharacters, flo
 namespace ns_hkbAttachmentFixupSceneModifier_ctor {
 struct hkbAttachmentFixupSceneModifier;
 
+class hkbAttachmentManager;
 struct hkbAttachmentFixupSceneModifier
 {
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m_attachmentManager; // +0x10
+    hkbAttachmentManager* m_attachmentManager; // +0x10
 };
 
 extern unsigned char hkbAttachmentFixupSceneModifier_vftable[];
@@ -155,12 +157,13 @@ void hkbAttachmentFixupSceneModifier::modify(hkbSceneCharacters &sceneCharacters
 namespace ns_hkbRagdollSceneModifier_ctor {
 struct hkbRagdollSceneModifier;
 
+class hkbPhysicsInterface;
 struct hkbRagdollSceneModifier
 {
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m_physicsInterface; // +0x10
+    hkbPhysicsInterface* m_physicsInterface; // +0x10
 };
 
 extern unsigned char hkbRagdollSceneModifier_vftable[];
@@ -331,12 +334,13 @@ void hkbRagdollSceneModifier_modify(hkbRagdollSceneModifier* apArg1, hkbSceneCha
 namespace ns_hkbCharacterControllerSceneModifier_ctor {
 struct hkbCharacterControllerSceneModifier;
 
+class hkbPhysicsInterface;
 struct hkbCharacterControllerSceneModifier
 {
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    void* m_physicsInterface; // +0x10
+    hkbPhysicsInterface* m_physicsInterface; // +0x10
     unsigned char m_stepPhysicsOnlyIfNecessary; // +0x18
 };
 

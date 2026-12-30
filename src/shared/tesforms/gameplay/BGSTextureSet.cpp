@@ -653,10 +653,11 @@ struct TexturePath
     uint64_t pathState;
 };
 
+class TESFileArray;
 struct BGSTextureSet
 {
     void* dispatch;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* editorState;
     void* textureState;
     TexturePath BoundData;

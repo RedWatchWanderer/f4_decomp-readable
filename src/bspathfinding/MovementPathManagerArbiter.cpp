@@ -498,6 +498,7 @@ struct VTable {
     void (*func08)(void* self, void* key, void* out);
 };
 
+class IMovementControllerRegisterInterface;
 struct MovementPathManagerArbiter {
     uint64_t unk00;
     uint64_t unk08;
@@ -1267,13 +1268,15 @@ struct BSActorPathingMessageQueue
     int uiRefCount;
 };
 
+class BSPathingRequest;
+class BSPathingSolution;
 struct MovementPathManagerArbiter
 {
     uint8_t pad0[0x48];
     int eState;
     uint8_t pad4c[0x4];
-    void* spRequest;
-    void* spPath;
+    BSPathingRequest* spRequest;
+    BSPathingSolution* spPath;
     BSActorPathingMessageQueue* spMessageQueue;
 };
 

@@ -216,7 +216,7 @@ struct PathFollowerStateUpdateData {
 // src: RTTI (.?AVPathFollowerStatePlayIdle@@); fields from this function
 struct PathFollowerStatePlayIdle {
     void* vtable;
-    void* spIdleData;
+    PathIdleData* spIdleData;
     int eState;  // 10
 };
 

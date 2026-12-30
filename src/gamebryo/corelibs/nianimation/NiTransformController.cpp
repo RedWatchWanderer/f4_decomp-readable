@@ -812,6 +812,7 @@ namespace ns_NiTransformInterpolator_SetPoseRotate {
 extern "C" void NiTransformData_ReplaceRotAnim(void* self, void* a, int32_t b, int32_t c);
 
 // A four-word vector stored at 0x24 and a target pointer at 0x38.  src: reasoned name
+class NiTransformData;
 struct NiTransformInterpolator {
     uint8_t pad000[0x24];
     uint32_t m_kTransformValue_m_kRotate_m_fW;      // 0x24
@@ -819,7 +820,7 @@ struct NiTransformInterpolator {
     uint32_t m_kTransformValue_m_kRotate_m_fY;      // 0x2c
     uint32_t m_kTransformValue_m_kRotate_m_fZ;      // 0x30
     uint32_t m_kTransformValue_m_fScale;  // 0x34
-    void* m_spData;    // 0x38
+    NiTransformData* m_spData;    // 0x38
     void SetPoseRotate(const uint32_t* words);
 };
 

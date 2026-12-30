@@ -43,11 +43,12 @@ ConstructedObject* hknpDynamicCompoundShape_ctor_hkFinishLoadedObjectFlag(Constr
 namespace ns_hknpDynamicCompoundShape_dtor {
 struct hknpDynamicCompoundShape;
 
+class hknpDynamicCompoundShapeData;
 struct hknpDynamicCompoundShape
 {
     void* m0; // +0x0
     uint8_t pad8[0xb8];
-    void* m_boundingVolumeData; // +0xc0
+    hknpDynamicCompoundShapeData* m_boundingVolumeData; // +0xc0
 };
 
 extern unsigned char hknpDynamicCompoundShape_vftable[];

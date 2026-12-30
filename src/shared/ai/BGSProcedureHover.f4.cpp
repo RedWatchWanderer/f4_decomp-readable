@@ -251,9 +251,10 @@ public:
     BSTSmartPointer<PathingRequest> activeRequest;
 };
 
+class TESQuest;
 struct BGSProcessParams {
     Actor* rProcessingActor;
-    void* pQuest;
+    TESQuest* pQuest;
     BGSPackageDataList* PackageData;
 };
 
@@ -633,9 +634,10 @@ public:
     BSTSmartPointer<PathingRequest> activeRequest;
 };
 
+class TESQuest;
 struct BGSProcessParams {
     Actor* rProcessingActor;
-    void* pQuest;
+    TESQuest* pQuest;
     CustomActorPackageData* PackageData;
 };
 

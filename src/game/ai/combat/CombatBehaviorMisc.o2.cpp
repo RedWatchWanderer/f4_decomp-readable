@@ -2831,9 +2831,10 @@ bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindValidLocation_Co
 
 // @f4 0x141180510
 namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindValidLocation_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 struct CombatNavmeshSearchNode
 {
-    const void* pNavMesh;
+    const BSNavmesh* pNavMesh;
 };
 
 struct SearchVisit
@@ -3236,9 +3237,10 @@ namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyReturnToCo
 struct LoadSource;
 
 
+class CombatNavmeshSearch;
 struct CombatPathingSearchPolicyStandard
 {
-	void* pSearch;  // 00
+	CombatNavmeshSearch* pSearch;  // 00
 };
 
 NiRefObject* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(LoadSource* a_source);

@@ -2375,10 +2375,11 @@ bool Actor::CombatUtilities_IsActorFightingTarget(Reference* target)
 
 // @f4 0x1410b21b0
 namespace ns_CombatUtilities_IsActorEngagingTarget {
+class CombatState;
 struct CombatController
 {
     char pad00[0x48];
-    void* pCombatState;           // 0x48
+    CombatState* pCombatState;           // 0x48
 };
 
 struct Actor

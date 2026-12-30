@@ -291,11 +291,12 @@ struct AITimer
 };
 
 // The member at +8, read from a source by BGSWorldLocation_LoadGame (its contents are not used here).
+class TESForm;
 struct BGSWorldLocation
 {
 	void* unk00;  // 00
 	void* unk08;  // 08
-	void* pSpace;  // 10
+	TESForm* pSpace;  // 10
 };
 
 // The four-byte member at +0x28, read from a source by AITimeStamp_LoadGame (its contents are not used here).
@@ -658,8 +659,9 @@ extern "C" void AITimer_SaveGame(void* self, void* arg);
 extern "C" void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void* out, void* in);
 extern "C" void BGSSaveGameBuffer_SaveFormID_TESForm(void* self, void* arg, uint32_t flags);
 
+class CombatPath;
 struct CombatBehaviorSearchInvestigateDoor {
-    void* spPath;
+    CombatPath* spPath;
     uint32_t hSearchDoor;
     uint8_t unk0c[0x14];
 };
@@ -4384,9 +4386,10 @@ public:
     volatile long refCount;
 };
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyInvestigateLocation
 {
-    void* p0;                       // 0x00
+    CombatNavmeshSearch* p0;                       // 0x00
     CombatCoverSearch* spCoverSearch;         // 0x08
     uint64_t p10;
     uint64_t p18;
@@ -4538,9 +4541,11 @@ struct RefPtr {
 };
 
 // Three words passed by value.  src: reasoned name
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard {
-    void* pSearch;
-    void* pRequest;
+    CombatNavmeshSearch* pSearch;
+    CombatPathingRequest* pRequest;
     void* c;
 };
 
@@ -9793,7 +9798,7 @@ struct CombatPathingRequest
 struct CombatNavmeshSearch
 {
     char pad0[0x170];
-    void* spRequest;
+    CombatPathingRequest* spRequest;
 };
 
 struct Object5
@@ -12003,10 +12008,12 @@ struct CombatPathingGoalPolicyInvestigateLocation
     }
 };
 
+class CombatNavmeshSearch;
+class CombatPathingRequest;
 struct CombatPathingSearchPolicyStandard
 {
-    void* pSearch;
-    void* pRequest;
+    CombatNavmeshSearch* pSearch;
+    CombatPathingRequest* pRequest;
     void* context;
 };
 
@@ -15190,11 +15197,13 @@ extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 
+class BSPathingLOSGridMap;
+class BSPathingLOSMap;
 struct CombatPathingGoalPolicySearchWander {
     uint8_t unk00[0x10];
-    void* spLOSGridMap;
+    BSPathingLOSGridMap* spLOSGridMap;
     uint8_t unk18[0x10];
-    void* spLOSMap;
+    BSPathingLOSMap* spLOSMap;
 };
 
 struct RefCounted {

@@ -2215,9 +2215,10 @@ BSCompoundFrustum* ShadowSceneNode::BuildSharedCompoundFrustum(BSCullingProcess*
 // @f4 0x142812a10
 namespace ns_ShadowSceneNode_UpdateMultiboundVisibility_BSMultiBoundNode {
 extern float BSShaderManager_St_fTimerValues_4;
+class BSMultiBoundShape;
 struct BSMultiBound {
     char pad00[0x18];
-    void* spShape;  // 18
+    BSMultiBoundShape* spShape;  // 18
 };
 struct BSMultiBoundNode {
     char pad00[0x140];

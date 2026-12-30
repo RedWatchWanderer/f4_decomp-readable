@@ -160,8 +160,9 @@ struct Unknown_Set {
 };
 
 // A navmesh edge.  src: PC_PDB_2019 (BSNavmeshEdgeHandle, 24 bytes)
+class BSNavmeshInfo;
 struct BSNavmeshEdgeHandle {
-    void* pNavMeshInfo;
+    BSNavmeshInfo* pNavMeshInfo;
     void* spNavmesh;
     uint16_t usTriangle;
     uint8_t ucEdge;

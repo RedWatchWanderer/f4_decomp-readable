@@ -548,10 +548,11 @@ void CombatBehaviorContextMelee::LoadGame(BGSLoadFormBuffer* apBuffer)
 // @f4 0x141166d60
 namespace ns_CombatBehaviorAttack_ctor {
 // src: reasoned layout from this function: the initialized object (a part at +1, a pointer at +8, two floats)
+class CombatAttackData;
 struct CombatBehaviorAttack {
     uint8_t unk00;
     uint8_t part[7];   // 01
-    void* pAttackData;       // 08
+    CombatAttackData* pAttackData;       // 08
     float Timer_fStartTime;       // 10
     float Timer_fTargetTime;      // 14
 };
@@ -3154,10 +3155,11 @@ void* CombatMeleeDebugData_AttackData_ctor(void* apThis)
 // @f4 0x14116a750
 namespace ns_CombatBehaviorRetargetAttack_ctor {
 // src: reasoned layout from this function: the initialized object (a part at +1, a pointer at +8, two floats)
+class CombatAttackData;
 struct CombatBehaviorRetargetAttack {
     uint8_t unk00;
     uint8_t part[7];   // 01
-    void* pAttackData;       // 08
+    CombatAttackData* pAttackData;       // 08
     float Timer_fStartTime;       // 10
     float Timer_fTargetTime;      // 14
 };
@@ -5180,8 +5182,9 @@ void CombatBehaviorTreeCreateContextNode<CombatBehaviorContextMelee>::EnterConte
 namespace ns_CombatBehaviorEventSink_EvalBehaviorFunction_CombatBehaviorAttack {
 // src: reasoned name. A guard taken on the object's first word for the duration of a call (constructed by
 // 0x1409b3c40, released by 0x1409b3c70).
+class CombatBehaviorThread;
 struct AutoSetCurrentCombatBehaviorThread {
-    void* pPreviousThread;
+    CombatBehaviorThread* pPreviousThread;
 };
 
 void AutoSetCurrentCombatBehaviorThread_ctor(AutoSetCurrentCombatBehaviorThread* guard, void* target);  // takes the guard

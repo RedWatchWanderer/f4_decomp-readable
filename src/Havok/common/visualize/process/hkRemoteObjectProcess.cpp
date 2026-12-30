@@ -135,16 +135,20 @@ struct Array
 };
 
 // The listener owner: its listener array at +0x40.
+class hkDisplaySerializeIStream;
+class hkDisplaySerializeOStream;
+class hkDebugDisplayHandler;
+class hkProcessHandler;
 struct hkRemoteObjectProcess
 {
     void* unk00;
     void* unk08;
     void* unk10;
     void* unk18;
-    void* m_inStream;
-    void* m_outStream;
-    void* m_displayHandler;
-    void* m_processHandler;
+    hkDisplaySerializeIStream* m_inStream;
+    hkDisplaySerializeOStream* m_outStream;
+    hkDebugDisplayHandler* m_displayHandler;
+    hkProcessHandler* m_processHandler;
     Array m_listeners;  // 40
     void addListener(void* listener);
 };

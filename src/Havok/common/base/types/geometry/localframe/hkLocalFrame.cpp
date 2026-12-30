@@ -304,6 +304,7 @@ hkLocalFrame* hkSimpleLocalFrame::getChildFrame(int i) const
 namespace ns_hkSimpleLocalFrame_setGroup {
 struct hkSimpleLocalFrame;
 
+class hkLocalFrameGroup;
 struct hkSimpleLocalFrame
 {
     uint8_t pad0[0x68];

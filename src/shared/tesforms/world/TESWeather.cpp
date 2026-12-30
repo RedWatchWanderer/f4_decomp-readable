@@ -204,10 +204,11 @@ struct TESModel
     const char* cModel;
 };
 
+class TESFileArray;
 struct TESWeather
 {
     void* const* vtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -419,12 +420,13 @@ float TESWeather::GetCloudAlpha(uint32_t index, int32_t offset)
 // @f4 0x14048d330
 namespace ns_TESWeather_InitItemImpl {
 class TESFile;
+class TESFileArray;
 class TESForm {
 public:
   virtual ~TESForm();
   TESFile *GetFile(int);
   static void AddCompileIndex(unsigned &, TESFile *);
-  const void *sourceFiles;
+  const TESFileArray* sourceFiles;
   unsigned flags, formID;
   unsigned short changeFlags;
   unsigned char formType;

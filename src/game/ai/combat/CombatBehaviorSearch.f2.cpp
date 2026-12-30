@@ -3011,11 +3011,12 @@ struct NavState {
     BSNavmesh* q00; uint16_t w08, pad0a; uint32_t pad0c;
     NiPoint3 pos; uint32_t pad1c; float f20; uint16_t w24; uint8_t b26; uint8_t b27;
 };
+class CombatPathingSearchArea;
 struct CombatPathingRequest {
     uint8_t pad00[0xc0];
     float ActorAttributes_fRadius;
     uint8_t padc4[0x94];
-    void* spSearchArea;
+    CombatPathingSearchArea* spSearchArea;
 };
 struct CombatCoverSearch {
     uint8_t pad00[0x1c];
@@ -3088,11 +3089,12 @@ struct NavState {
     BSNavmesh* q00; uint16_t w08, pad0a; uint32_t pad0c;
     NiPoint3 pos; uint32_t pad1c; float f20; uint16_t w24; uint8_t b26; uint8_t b27;
 };
+class CombatPathingSearchArea;
 struct CombatPathingRequest {
     uint8_t pad00[0xc0];
     float ActorAttributes_fRadius;
     uint8_t padc4[0x94];
-    void* spSearchArea;
+    CombatPathingSearchArea* spSearchArea;
 };
 struct CombatCoverSearch {
     uint8_t pad00[0x1c];

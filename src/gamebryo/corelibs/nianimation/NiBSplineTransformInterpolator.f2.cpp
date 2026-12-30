@@ -36,12 +36,13 @@ struct NiBSplineData
 {
     void NiBSplineData_GetValueDegree3(float, float*, unsigned, void*, unsigned);
 };
+class NiBSplineBasisData;
 struct NiBSplineTransformInterpolator
 {
     unsigned char prefix[0x10];
     float lastTime, reserved, startTime, endTime;
     NiBSplineData* data;
-    void* basis;
+    NiBSplineBasisData* basis;
     NiQuatTransform transform;
     unsigned translationHandle, rotationHandle, scaleHandle;
     bool NiBSplineTransformInterpolator_Update_NiQuatTransform(float, void*, NiQuatTransform&);

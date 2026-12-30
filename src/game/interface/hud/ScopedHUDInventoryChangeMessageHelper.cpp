@@ -210,9 +210,10 @@ struct Array
     }
 };
 
+class TESBoundObject;
 struct ScopedHUDInventoryChangeMessageHelper
 {
-    void* pBoundObject;
+    TESBoundObject* pBoundObject;
     Array RemoveItemDataA;
 };
 

@@ -120,6 +120,7 @@ void AIProcess::RespondToSmallBump(void* a, void* b)
 // @f4 0x140e44b80
 namespace ns_AIProcess_FadeOut {
 // The object that owns the actor.  src: reasoned name
+class HighProcessData;
 struct AIProcess {
     char pad00[0x10];
     void* pHigh;  // +0x10
@@ -195,6 +196,7 @@ namespace ns_AIProcess_FadeAndDelete {
 extern "C" void Actor_StopMoving(void* self, float value);
 extern "C" float real_3f800000;
 
+class HighProcessData;
 struct AIProcess {
     uint8_t unk00[0x10];
     void* pHigh;

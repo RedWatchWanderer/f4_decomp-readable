@@ -2353,6 +2353,8 @@ struct NiPoint3 {
 
 // src: RTTI (.?AVBSLightingShaderMaterialEye@@, a BSLightingShaderMaterialBase); fields from these functions, names
 // from the modding community
+class NiTexture;
+class BSTextureSet;
 struct BSLightingShaderMaterialEye {
     void* vtable;
     void* unk008;
@@ -2363,13 +2365,13 @@ struct BSLightingShaderMaterialEye {
     void* unk030;
     void* unk038;
     void* unk040;
-    void* spDiffuseTexture;
-    void* spNormalTexture;
-    void* spRimSoftLightingTexture;
-    void* spSmoothnessSpecMaskTexture;
-    void* spLookupTexture;
+    NiTexture* spDiffuseTexture;
+    NiTexture* spNormalTexture;
+    NiTexture* spRimSoftLightingTexture;
+    NiTexture* spSmoothnessSpecMaskTexture;
+    NiTexture* spLookupTexture;
     void* unk070;
-    void* spTextureSet;
+    BSTextureSet* spTextureSet;
     void* unk080;
     void* unk088;
     void* unk090;
@@ -2378,8 +2380,8 @@ struct BSLightingShaderMaterialEye {
     void* unk0A8;
     void* unk0B0;
     void* unk0B8;
-    void* spEnvTexture;
-    void* spEnvMaskTexture;
+    NiTexture* spEnvTexture;
+    NiTexture* spEnvMaskTexture;
     NiPoint3 leftEyeReflectionCenter;   // D0
     NiPoint3 rightEyeReflectionCenter;  // DC
     float fEnvmapScale;                        // E8
@@ -2446,6 +2448,8 @@ struct NiPoint3 {
 
 // src: RTTI (.?AVBSLightingShaderMaterialEye@@, a BSLightingShaderMaterialBase); fields from these functions, names
 // from the modding community
+class NiTexture;
+class BSTextureSet;
 struct BSLightingShaderMaterialEye {
     void* vtable;
     void* unk008;
@@ -2456,13 +2460,13 @@ struct BSLightingShaderMaterialEye {
     void* unk030;
     void* unk038;
     void* unk040;
-    void* spDiffuseTexture;
-    void* spNormalTexture;
-    void* spRimSoftLightingTexture;
-    void* spSmoothnessSpecMaskTexture;
-    void* spLookupTexture;
+    NiTexture* spDiffuseTexture;
+    NiTexture* spNormalTexture;
+    NiTexture* spRimSoftLightingTexture;
+    NiTexture* spSmoothnessSpecMaskTexture;
+    NiTexture* spLookupTexture;
     void* unk070;
-    void* spTextureSet;
+    BSTextureSet* spTextureSet;
     void* unk080;
     void* unk088;
     void* unk090;
@@ -2471,8 +2475,8 @@ struct BSLightingShaderMaterialEye {
     void* unk0A8;
     void* unk0B0;
     void* unk0B8;
-    void* spEnvTexture;
-    void* spEnvMaskTexture;
+    NiTexture* spEnvTexture;
+    NiTexture* spEnvMaskTexture;
     NiPoint3 leftEyeReflectionCenter;   // D0
     NiPoint3 rightEyeReflectionCenter;  // DC
     float fEnvmapScale;                        // E8
@@ -5257,6 +5261,8 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVBSLightingShaderMaterialParallaxOcc@@); the fields this function streams
+class NiTexture;
+class BSTextureSet;
 struct BSLightingShaderMaterialParallaxOcc {
     void* vtable;
     void* unk08;
@@ -5267,13 +5273,13 @@ struct BSLightingShaderMaterialParallaxOcc {
     void* unk30;
     void* unk38;
     void* unk40;
-    void* spDiffuseTexture;
-    void* spNormalTexture;
-    void* spRimSoftLightingTexture;
-    void* spSmoothnessSpecMaskTexture;
-    void* spLookupTexture;
+    NiTexture* spDiffuseTexture;
+    NiTexture* spNormalTexture;
+    NiTexture* spRimSoftLightingTexture;
+    NiTexture* spSmoothnessSpecMaskTexture;
+    NiTexture* spLookupTexture;
     void* unk70;
-    void* spTextureSet;
+    BSTextureSet* spTextureSet;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -5282,7 +5288,7 @@ struct BSLightingShaderMaterialParallaxOcc {
     void* unkA8;
     void* unkB0;
     void* unkB8;
-    void* spHeightTexture;
+    NiTexture* spHeightTexture;
     uint32_t fParallaxOccMaxPasses;  // C8
     uint32_t fParallaxOccScale;  // CC
 };
@@ -5338,6 +5344,8 @@ inline void PairSaveBinary(NiStream& stream, const T& value)
 }
 
 // src: RTTI (.?AVBSLightingShaderMaterialParallaxOcc@@); the fields this function streams
+class NiTexture;
+class BSTextureSet;
 struct BSLightingShaderMaterialParallaxOcc {
     void* vtable;
     void* unk08;
@@ -5348,13 +5356,13 @@ struct BSLightingShaderMaterialParallaxOcc {
     void* unk30;
     void* unk38;
     void* unk40;
-    void* spDiffuseTexture;
-    void* spNormalTexture;
-    void* spRimSoftLightingTexture;
-    void* spSmoothnessSpecMaskTexture;
-    void* spLookupTexture;
+    NiTexture* spDiffuseTexture;
+    NiTexture* spNormalTexture;
+    NiTexture* spRimSoftLightingTexture;
+    NiTexture* spSmoothnessSpecMaskTexture;
+    NiTexture* spLookupTexture;
     void* unk70;
-    void* spTextureSet;
+    BSTextureSet* spTextureSet;
     void* unk80;
     void* unk88;
     void* unk90;
@@ -5363,7 +5371,7 @@ struct BSLightingShaderMaterialParallaxOcc {
     void* unkA8;
     void* unkB0;
     void* unkB8;
-    void* spHeightTexture;
+    NiTexture* spHeightTexture;
     uint32_t fParallaxOccMaxPasses;  // C8
     uint32_t fParallaxOccScale;  // CC
 };
@@ -9947,13 +9955,13 @@ struct BSLightingShaderMaterialMultiLayerParallax {
     void* unk030;
     void* unk038;
     void* unk040;
-    void* spDiffuseTexture;
-    void* spNormalTexture;
-    void* spRimSoftLightingTexture;
-    void* spSmoothnessSpecMaskTexture;
-    void* spLookupTexture;
+    NiTexture* spDiffuseTexture;
+    NiTexture* spNormalTexture;
+    NiTexture* spRimSoftLightingTexture;
+    NiTexture* spSmoothnessSpecMaskTexture;
+    NiTexture* spLookupTexture;
     void* unk070;
-    void* spTextureSet;
+    BSTextureSet* spTextureSet;
     void* unk080;
     void* unk088;
     void* unk090;

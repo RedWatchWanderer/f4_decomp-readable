@@ -900,6 +900,7 @@ struct SetEntry {
     SetEntry* next;
 };
 
+class BGSStoryManagerBranchNode;
 struct BGSStoryManager {
     uint8_t unk00[0x10];
     void* pRoot;

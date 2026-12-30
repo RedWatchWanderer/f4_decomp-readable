@@ -1837,8 +1837,9 @@ extern "C" int CountInventoryFunctor_operator_call_TESObjectREFR(void* self, voi
 
 // @f4 0x140428020
 namespace ns_CountInventoryFunctor_operator_call_Stack {
+class TESBoundObject;
 struct CountInventoryFunctor {
-    void* pObject;
+    TESBoundObject* pObject;
     uint32_t uiCount;
     uint8_t bOnlyCountPlayable;
     uint8_t bOnlyCountEquipped;
@@ -6067,7 +6068,7 @@ public:
 
     uint32_t InventoryScoringFunctor_EvaluateObject(void* source, const RangeCandidate* candidate);
 
-    void* pUser;
+    TESForm* pUser;
     BGSObjectInstance BestCandidate;
     uint32_t uiBestCandidateCount;
     float fBestScore;
@@ -6783,9 +6784,10 @@ void PlayerCharacter_GetCurrentAmmo(void* apArg1)
 
 // @f4 0x14042b0c0
 namespace ns_PlayerCharacter_GetCurrentCommandTarget {
+class TESObjectREFR;
 struct PlayerCharacter {
     char m_pad_0x0[0xd28];
-    void* pCommandTarget;
+    TESObjectREFR* pCommandTarget;
     void* GetCurrentCommandTarget();
 };
 
@@ -6794,12 +6796,13 @@ void* PlayerCharacter::GetCurrentCommandTarget() { return pCommandTarget; }
 
 // @f4 0x14042b0d0
 namespace ns_AIProcess_GetCurrentPackage {
+class TESPackage;
 struct AIProcess {
     uint64_t pMiddleLow;
     uint64_t pMiddleHigh;
     uint64_t pHigh;
     uint64_t CurrentPackage_PackageLock;
-    void* CurrentPackage_pPackage;
+    TESPackage* CurrentPackage_pPackage;
     void* GetCurrentPackage();
 };
 
@@ -7171,9 +7174,10 @@ float NiControllerSequence::GetLength()
 
 // @f4 0x14042b340
 namespace ns_BGSMovableStatic_GetLoopingSound {
+class BGSSoundDescriptorForm;
 struct BGSMovableStatic {
     uint8_t pad0[0x118];
-    void* pSoundLoop;
+    BGSSoundDescriptorForm* pSoundLoop;
     void* GetLoopingSound();
 };
 
@@ -7185,9 +7189,10 @@ void* BGSMovableStatic::GetLoopingSound()
 
 // @f4 0x14042b350
 namespace ns_TESObjectACTI_GetLoopingSound {
+class BGSSoundDescriptorForm;
 struct TESObjectACTI {
     char m_pad_0x0[0x128];
-    void* pSoundLoop;
+    BGSSoundDescriptorForm* pSoundLoop;
     void* GetLoopingSound();
 };
 
@@ -7428,13 +7433,14 @@ uint64_t GetPtr_BShkbAnimationGraph(Owner* p) { return p->value; }
 
 // @f4 0x14042b500
 namespace ns_DialogueItem_GetQuest {
+class TESQuest;
 struct DialogueItem {
     uint64_t lResponses_pBuffer;
     uint64_t unk08;
     uint64_t unk10;
     uint64_t pInfo;
     uint64_t pTopic;
-    void* pQuest;
+    TESQuest* pQuest;
     void* GetQuest();
 };
 
@@ -7750,9 +7756,10 @@ unsigned long long TESTopic_GetSceneforTopic(unsigned long long key)
 
 // @f4 0x14042b600
 namespace ns_InitWornFunctor_GetShouldAttemptVisitFavorite {
+class TESForm;
 struct BIPOBJECT
 {
-    void* Parent_pObject;
+    TESForm* Parent_pObject;
     uint8_t unknown008[0x50];
 };
 
@@ -7815,9 +7822,10 @@ int NiTSet_GetSize_NiControllerSequence_NiTMallocInterface(Owner* p) { return p-
 
 // @f4 0x14042b660
 namespace ns_BGSAddonNode_GetSound {
+class BGSSoundDescriptorForm;
 struct BGSAddonNode {
     char m_pad_0x0[0xb0];
-    void* pSound;
+    BGSSoundDescriptorForm* pSound;
     void* GetSound();
 };
 
@@ -7826,9 +7834,10 @@ void* BGSAddonNode::GetSound() { return pSound; }
 
 // @f4 0x14042b670
 namespace ns_TESObjectLIGH_GetSound {
+class BGSSoundDescriptorForm;
 struct TESObjectLIGH {
     char m_pad_0x0[0x188];
-    void* pSound;
+    BGSSoundDescriptorForm* pSound;
     void* GetSound();
 };
 
@@ -7837,9 +7846,10 @@ void* TESObjectLIGH::GetSound() { return pSound; }
 
 // @f4 0x14042b680
 namespace ns_ActorPackage_GetTESPackage {
+class TESPackage;
 struct ActorPackage {
     uint64_t PackageLock;
-    void* pPackage;
+    TESPackage* pPackage;
     void* GetTESPackage();
 };
 
@@ -7969,6 +7979,7 @@ void* DialogueResponse::GetVoice() {
 
 // @f4 0x14042b720
 namespace ns_DialogueResponse_GetVoiceSound {
+class BGSSoundDescriptorForm;
 struct DialogueResponse {
     uint64_t cText;
     uint64_t pAnimFaceArchType;
@@ -7976,7 +7987,7 @@ struct DialogueResponse {
     uint64_t strVoice;
     uint64_t pSpeakerIdle;
     uint64_t pListenIdle;
-    void* pVoiceSound;
+    BGSSoundDescriptorForm* pVoiceSound;
     void* GetVoiceSound();
 };
 
@@ -8048,9 +8059,10 @@ TargetEntry* ZoneEntry_GetZoneEntry_BSPointerHandle(TargetEntry* entry, TargetHa
 
 // @f4 0x14042b780
 namespace ns_BGSTextureSet_HasDecalData {
+class DecalData;
 struct BGSTextureSet {
     char m_pad_0x0[0x100];
-    void* pDecalData;
+    DecalData* pDecalData;
     bool HasDecalData();
 };
 
@@ -9568,10 +9580,12 @@ struct ExtraDataList
     ReadWriteLock lock;
 };
 
+class TESFileArray;
+class TESObjectCELL;
 struct TESObjectREFR
 {
     void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
@@ -9585,7 +9599,7 @@ struct TESObjectREFR
     void* keywordInterface;
     void* actorValueInterface;
     EventSource mLock;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     float pitch, roll, yaw;
     uint32_t angleAlignment;
     float x, y, z;
@@ -11181,6 +11195,7 @@ void ExtraDismemberedLimbs::SetCauseofDeath(int value) { eCauseofDeath = value; 
 
 // @f4 0x14042edc0
 namespace ns_ExtraDismemberedLimbs_SetDeathObject {
+class TESForm;
 struct ExtraDismemberedLimbs {
     uint64_t unk00;
     uint64_t pNext;
@@ -11287,6 +11302,7 @@ void MultiBoundMarkerData_SetHalfExtents(S* dst, S* src) {
 
 // @f4 0x14042ee90
 namespace ns_PlayerCharacter_SetHolotape {
+class BGSNote;
 struct PlayerCharacter {
     char m_pad_0x0[0xa40];
     void* pCurrHolotape;
@@ -12044,8 +12060,9 @@ uint64_t ClearOriginalReferenceFunctor_WriteDataImpl(uint64_t self, uint64_t arg
 
 // @f4 0x14042f980
 namespace ns_hkSignal2_GlobalSlot_void_cdecl_hknpEventHandlerInput_hknpEvent_call {
+class hknpWorld;
 struct hknpEventHandlerInput {
-    void* m_world;
+    hknpWorld* m_world;
     uint8_t unk08[8];
     uint32_t count;
     uint8_t unk14[4];

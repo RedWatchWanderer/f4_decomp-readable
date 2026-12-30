@@ -617,10 +617,12 @@ struct RefCounted_141bc6e80 {
     volatile long refCount;
 };
 
+class NiGeometryData;
+class NiSkinInstance;
 struct NiGeometry {
     uint8_t unk00[0x130];
     void* m_spModelData;
-    void* m_spSkinInstance;
+    NiSkinInstance* m_spSkinInstance;
 };
 
 static inline void DecRef_141bc6e80(void* ptr)
@@ -970,13 +972,16 @@ public:
 
 // src: RTTI (.?AVNiGeometry@@) seen through the members this function sets; a separate stand-in name because another
 // function of this file declares NiGeometry for its comparison.
+class NiTimeController;
+class NiExtraDataContainer;
+class NiNode;
 struct NiGeometry {
     void* unk000;
     void* unk008;
     void* m_kName;
-    void* m_spControllers;
-    void* pExtra;
-    void* m_pkParent;
+    NiTimeController* m_spControllers;
+    NiExtraDataContainer* pExtra;
+    NiNode* m_pkParent;
     void* unk030;
     void* unk038;
     void* unk040;
@@ -1292,12 +1297,13 @@ struct NiTimeController : EntryBase
     NiTimeController* m_spNext;
 };
 
+class NiGeometryData;
 struct NiGeometry
 {
     uint8_t unknown000[0x18];
     NiTimeController* m_spControllers;
     uint8_t unknown020[0x110];
-    void* m_spModelData;
+    NiGeometryData* m_spModelData;
 };
 
 void NiGeometryData_SetConsistency(void* target, int value);

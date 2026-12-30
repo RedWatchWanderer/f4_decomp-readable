@@ -1478,9 +1478,10 @@ HUDDataBase::HUDDataBase(int32_t type)
 // @f4 0x140ae3ae0
 namespace ns_HUDPerkVaultBoyData_ctor_SendHUDMessage {
 // HUDPerkVaultBoyData::HUDPerkVaultBoyData — src: PC_PDB_2019 0x140ae3ae0
+class BGSSoundDescriptorForm;
 struct HUDPerkVaultBoyData {
     void* SwfName;
-    void* pSoundForm;
+    BGSSoundDescriptorForm* pSoundForm;
     bool VATSCritAppliedAnim;
     bool VATSCritFilledAnim;
     bool DialogueSpeechChallengeAnim;

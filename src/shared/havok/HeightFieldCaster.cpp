@@ -513,18 +513,23 @@ struct hknpShapeKeyPath
 };
 
 // The query being run (0x38 bytes).
+class hknpCollisionFilter;
+class hknpShape;
+class hknpBody;
 struct hknpClosestPointsQuery
 {
-    void* unk00;                // 0x00
+    hknpCollisionFilter* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
     void* unk18;                // 0x18
     void* shape;                // 0x20
     void* unk28;                // 0x28
-    void* unk30;                // 0x30
+    hknpBody* unk30;                // 0x30
 };
 
 // The per-shape context of the query (0x60 bytes).
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -535,12 +540,12 @@ struct hknpShapeQueryInfo
         unk30 = other.unk30;
     }
 
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    hknpBody* unk00;                // 0x00
+    hknpShape* unk08;                // 0x08
+    hknpShape* unk10;                // 0x10
     hknpShapeKeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
+    hkTransformf* unk20;                // 0x20
+    hknpShapeKeyMask* unk28;                // 0x28
     int unk30;                  // 0x30
     int unk34;                  // 0x34
     int unk38;                  // 0x38
@@ -3220,6 +3225,7 @@ namespace ns_bhkAutoWorldMark_ctor_bhkWorld {
 struct bhkAutoWorldMark;
 struct bhkWorld;
 
+class hknpBSWorld;
 struct bhkAutoWorldMark
 {
     void* pWorld; // +0x0
@@ -3229,7 +3235,7 @@ struct bhkAutoWorldMark
 struct bhkWorld
 {
     uint8_t pad0[0x60];
-    void* spWorldNP; // +0x60
+    hknpBSWorld* spWorldNP; // +0x60
 };
 
 extern __declspec(thread) unsigned char bhkAutoWorldMark_UseEmptyMarks;
@@ -6412,10 +6418,11 @@ hknpShape::ScaleMode hknpShapeInstance::getScaleMode() const
 
 // @f4 0x140068ff0
 namespace ns_hknpShapeInstance_getShape {
+class hknpShape;
 struct hknpShapeInstance
 {
     char pad[80];
-    void* m_shape;
+    hknpShape* m_shape;
     void* hknpShapeInstance_getShape();
 };
 

@@ -294,13 +294,14 @@ struct NiColorA {
 };
 
 // Stand-in: a cached object at +0x20, a rectangle at +0x30 and an index at +0x40.
+class NiBSplineBasisData;
 struct NiBSplineColorInterpolator {
     void* unk00;
     void* unk08;
     void* unk10;
     void* unk18;
     NiRefObject* m_spData;
-    void* m_spBasisData;
+    NiBSplineBasisData* m_spBasisData;
     NiColorA m_kColorAValue;
     uint32_t m_kColorACPHandle;
 

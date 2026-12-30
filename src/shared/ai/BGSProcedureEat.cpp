@@ -1374,9 +1374,10 @@ bool BGSProcedureEat::GetCanSucceed()
 
 // @f4 0x1406cd240
 namespace ns_AIProcess_GetItemBeingUsed {
+class TESBoundObject;
 struct AIProcess {
     char m_pad_0x0[0xa8];
-    void* pItemBeingUsed;
+    TESBoundObject* pItemBeingUsed;
     void* GetItemBeingUsed();
 };
 

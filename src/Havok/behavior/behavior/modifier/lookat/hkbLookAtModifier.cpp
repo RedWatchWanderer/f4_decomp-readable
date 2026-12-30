@@ -239,10 +239,11 @@ void hkbLookAtModifier::activate(const hkbContext& context)
 
 // @f4 0x141eec8b0
 namespace ns_hkbLookAtModifier_isValid {
+class hkbVariableBindingSet;
 struct hkbLookAtModifier
 {
     uint8_t unk00[0x10];
-    void* m_variableBindingSet;
+    hkbVariableBindingSet* m_variableBindingSet;
     uint8_t unk18[0xb8];
     int16_t m_headIndex;
     int16_t m_neckIndex;
@@ -325,9 +326,10 @@ static inline void PushProfile(ProfileBuffer* buffer, const void* name)
     }
 }
 
+class hkaSkeleton;
 struct hkbCharacterSetup {
     uint8_t unk00[0x20];
-    void* m_animationSkeleton_m_pntr;
+    hkaSkeleton* m_animationSkeleton_m_pntr;
 };
 
 struct hkbCharacter {
@@ -386,10 +388,11 @@ struct hkbCharacter
     hkbCharacterSetup* m_setup_m_pntr; // +0x78
 };
 
+class hkaSkeleton;
 struct hkbCharacterSetup
 {
     uint8_t pad0[0x20];
-    void* m_animationSkeleton_m_pntr; // +0x20
+    hkaSkeleton* m_animationSkeleton_m_pntr; // +0x20
 };
 
 

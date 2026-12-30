@@ -481,11 +481,12 @@ void BGSLoadGameBuffer_LoadDataFromBuffer(ByteStream* self, void* destination, u
 namespace ns_BGSLoadGameBuffer_scalar_deleting_dtor {
 struct BGSLoadGameBuffer;
 
+class ScrapHeap;
 struct BGSLoadGameBuffer
 {
     void* m0; // +0x0
     void* Buffer_pBuffer; // +0x8
-    void* Buffer_pScrapHeap; // +0x10
+    ScrapHeap* Buffer_pScrapHeap; // +0x10
     int Buffer_uiSize; // +0x18
 };
 

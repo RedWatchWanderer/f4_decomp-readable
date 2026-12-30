@@ -283,6 +283,7 @@ struct PointArray {
     float* data;
 };
 
+class NiObjectNET;
 struct NiFloatsExtraDataPoint3Controller {
     void* vtable;
     void* unk08;
@@ -297,7 +298,7 @@ struct NiFloatsExtraDataPoint3Controller {
     uint32_t m_fWeightedLastTime;
     float m_fScaledTime;
     uint32_t unk34;
-    void* m_pkTarget;
+    NiObjectNET* m_pkTarget;
     uint32_t unk40;
     uint32_t unk44;
     NiInterpolator* m_spInterpolator;
@@ -413,6 +414,8 @@ public:
 struct FloatsExtraDataView;
 
 // src: RTTI (.?AVNiFloatsExtraDataController@@); fields from this function, names from the modding community
+class NiObjectNET;
+class NiTimeController;
 struct NiFloatsExtraDataPoint3Controller {
     void* vtable;
     void* unk08;
@@ -421,9 +424,9 @@ struct NiFloatsExtraDataPoint3Controller {
     void* unk20;
     void* unk28;
     void* unk30;
-    void* m_pkTarget;
-    void* m_spNext;
-    void* m_spInterpolator;
+    NiObjectNET* m_pkTarget;
+    NiTimeController* m_spNext;
+    NiInterpolator* m_spInterpolator;
     void* m_kExtraDataName;
     FloatsExtraDataView* m_spExtraData;  // 58
     int m_iFloatsExtraDataIndex;        // 60

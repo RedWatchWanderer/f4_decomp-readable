@@ -3124,9 +3124,10 @@ void BGSTypedFormValuePair_ForEachPairFloat_lambda_c6672402(Context* context, Pa
 // @f4 0x140663060
 namespace ns_BGSBodyPartData_ForEachPart_lambda_057807cb {
 // An entry in the owner's tracked-reference table.  The interesting handle is kept at +0x100.
+class ActorValueInfo;
 struct BGSBodyPart {
     char beforeHandle[0x100];
-    void* Data_pActorValue; // +0x100
+    ActorValueInfo* Data_pActorValue; // +0x100
 };
 
 // The owner of the tracked-reference table.

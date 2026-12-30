@@ -22,9 +22,10 @@
 namespace ns_LoadedBehavior_scalar_deleting_dtor {
 struct LoadedBehavior;
 
+class hkbBehaviorGraph;
 struct LoadedBehavior
 {
-    void* spLoadedBehavior; // +0x0
+    hkbBehaviorGraph* spLoadedBehavior; // +0x0
 };
 
 extern int MemoryManager_Instance_uiinitFence;

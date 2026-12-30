@@ -491,7 +491,7 @@ struct BGSStoryManagerEventNode {
     uint64_t Children_pBuffer;
     uint64_t unk50;
     uint64_t unk58;
-    void* pEvent;
+    BGSRegisteredStoryEvent* pEvent;
     void* QEvent();
 };
 

@@ -1067,18 +1067,23 @@ struct hknpShapeKeyPath
 };
 
 // The query being run (0x38 bytes).
+class hknpCollisionFilter;
+class hknpShape;
+class hknpBody;
 struct hknpClosestPointsQuery
 {
-    void* unk00;                // 0x00
+    hknpCollisionFilter* unk00;                // 0x00
     void* unk08;                // 0x08
     void* unk10;                // 0x10
     void* unk18;                // 0x18
     void* shape;                // 0x20
     void* unk28;                // 0x28
-    void* unk30;                // 0x30
+    hknpBody* unk30;                // 0x30
 };
 
 // The per-shape context of the query (0x60 bytes).
+class hkTransformf;
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo
 {
     hknpShapeQueryInfo(const hknpShapeQueryInfo& other)
@@ -1089,12 +1094,12 @@ struct hknpShapeQueryInfo
         unk30 = other.unk30;
     }
 
-    void* unk00;                // 0x00
-    void* unk08;                // 0x08
-    void* unk10;                // 0x10
+    hknpBody* unk00;                // 0x00
+    hknpShape* unk08;                // 0x08
+    hknpShape* unk10;                // 0x10
     hknpShapeKeyPath path;     // 0x18
-    void* unk20;                // 0x20
-    void* unk28;                // 0x28
+    hkTransformf* unk20;                // 0x20
+    hknpShapeKeyMask* unk28;                // 0x28
     int unk30;                  // 0x30
     int unk34;                  // 0x34
     int unk38;                  // 0x38
@@ -4946,9 +4951,10 @@ int hkcdDynamicQueries64::IfProcessChildren<RayCastWrapperExt, hknpStaticCompoun
 namespace ns_hknpCompoundShapeInternals_castRayImpl_hknpStaticCompoundShapeInternals_1 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
     uint8_t field_00[8];
-    void* m_shapeTagCodec;
+    hknpShapeTagCodec* m_shapeTagCodec;
 };
 
 struct hknpRayCastQuery {
@@ -4956,9 +4962,10 @@ struct hknpRayCastQuery {
     uint8_t field_20[0x10];
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     uint8_t field_00[0x28];
-    void* m_shapeKeyMask;
+    hknpShapeKeyMask* m_shapeKeyMask;
 };
 
 struct Flagged {
@@ -5052,9 +5059,10 @@ void hknpCompoundShapeInternals_castRayImpl_hknpStaticCompoundShapeInternals_1(h
 namespace ns_hknpCompoundShapeInternals_castRayImpl_hknpStaticCompoundShapeInternals_0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
     uint8_t field_00[8];
-    void* m_shapeTagCodec;
+    hknpShapeTagCodec* m_shapeTagCodec;
 };
 
 struct hknpRayCastQuery {
@@ -5062,9 +5070,10 @@ struct hknpRayCastQuery {
     uint8_t field_20[0x10];
 };
 
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     uint8_t field_00[0x28];
-    void* m_shapeKeyMask;
+    hknpShapeKeyMask* m_shapeKeyMask;
 };
 
 struct Flagged {
@@ -54550,15 +54559,17 @@ uint32_t hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpStaticCo
 // @f4 0x1415731e0
 namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hkArray {
 // src: reasoned name
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
     char unknown000[0x8];
-    void* value;
+    hknpShapeTagCodec* value;
 };
 
 // src: reasoned name
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     char unknown000[0x28];
-    void* value;
+    hknpShapeKeyMask* value;
 };
 
 // A record of the arguments of one call.  src: reasoned name
@@ -54596,15 +54607,17 @@ void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hkArray(hk
 // @f4 0x141573220
 namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hknpCollisionQueryCollector {
 // src: reasoned name
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
     char unknown000[0x8];
-    void* value;
+    hknpShapeTagCodec* value;
 };
 
 // src: reasoned name
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     char unknown000[0x28];
-    void* value;
+    hknpShapeKeyMask* value;
 };
 
 // A record of the arguments of one call.  src: reasoned name
@@ -54642,15 +54655,17 @@ void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_1_hknpCollis
 // @f4 0x141573260
 namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_hkArray_uint {
 // src: reasoned name
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
     char unknown000[0x8];
-    void* value;
+    hknpShapeTagCodec* value;
 };
 
 // src: reasoned name
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     char unknown000[0x28];
-    void* value;
+    hknpShapeKeyMask* value;
 };
 
 // A record of the arguments of one call.  src: reasoned name
@@ -54688,15 +54703,17 @@ void CallRecord::hknpCompoundShapeInternals_AabbOverlaps_initialize_hkArray_uint
 // @f4 0x1415732a0
 namespace ns_hknpCompoundShapeInternals_AabbOverlaps_initialize_hknpStaticCompoundShapeInternals {
 // src: reasoned name
+class hknpShapeTagCodec;
 struct hknpCollisionQueryContext {
     char unknown000[0x8];
-    void* value;
+    hknpShapeTagCodec* value;
 };
 
 // src: reasoned name
+class hknpShapeKeyMask;
 struct hknpShapeQueryInfo {
     char unknown000[0x28];
-    void* value;
+    hknpShapeKeyMask* value;
 };
 
 // A record of the arguments of one call.  src: reasoned name

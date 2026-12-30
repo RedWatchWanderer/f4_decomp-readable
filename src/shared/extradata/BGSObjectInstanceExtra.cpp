@@ -337,10 +337,11 @@ struct TESObjectREFR
 };
 
 // The query: the object to inspect and the two values the visitor matches against.
+class QueuedReference;
 struct QueueData
 {
     TESObjectREFR* pRef;
-    void* firstKey;   // 0x08
+    QueuedReference* firstKey;   // 0x08
     void* secondKey;  // 0x10
 };
 
@@ -4841,9 +4842,10 @@ struct FormRecord {
     ExtObject ext;
 };
 
+class BSExtraData;
 struct BGSObjectInstanceExtra {
     void* unk00;
-    void* pNext;
+    BSExtraData* pNext;
     void* unk10;
     RecordTable* pValues;
 };
@@ -5870,9 +5872,10 @@ struct FlagUpdate {
     }
 };
 
+class BSExtraData;
 struct BGSObjectInstanceExtra {
     void* unk00;
-    void* pNext;
+    BSExtraData* pNext;
     void* unk10;
     SectionBlock* block;
 
@@ -6063,12 +6066,13 @@ struct EntryVisitor
 	EntryVisitorState* m_state;  // 00
 };
 
+class BSExtraData;
 struct BGSObjectInstanceExtra
 {
 	void BGSObjectInstanceExtra_ForEachModIndexData_lambda_32b5a689(EntryVisitor& a_visitor);
 
 	void* unk00;           // 00
-	void* pNext;           // 08
+	BSExtraData* pNext;           // 08
 	void* unk10;           // 10
 	ChunkBlock* pValues;  // 18
 };
@@ -8694,9 +8698,10 @@ void* BSTSmartPointer_TBO_InstanceData_BSTSmartPointerIntrusiveRefCount_GetPtr(v
 
 // @f4 0x140043850
 namespace ns_Actor_GetRace {
+class TESRace;
 struct Actor {
     char m_pad_0x0[0x418];
-    void* pRace;
+    TESRace* pRace;
     void* GetRace();
 };
 
@@ -8745,9 +8750,10 @@ void* NiAVObject::GetWorldTransform() {
 
 // @f4 0x140043880
 namespace ns_TESObjectREFR_Has3D {
+class LOADED_REF_DATA;
 struct TESObjectREFR {
     char m_pad_0x0[0xf0];
-    void* pLoadedData;
+    LOADED_REF_DATA* pLoadedData;
     bool Has3D();
 };
 
@@ -8919,9 +8925,10 @@ void BGSMod_Attachment_LoadDataT_100_Push(Holder* self, NiAVObject* obj)
 // @f4 0x140043ae0
 namespace ns_BGSBodyPart_QActorValue {
 // Object holding a pointer at +0x100.
+class ActorValueInfo;
 struct BGSBodyPart {
     uint8_t unk000[0x100];
-    void* Data_pActorValue;
+    ActorValueInfo* Data_pActorValue;
 
     void* BGSBodyPart_QActorValue();
 };

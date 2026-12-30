@@ -4908,10 +4908,11 @@ void BSTScatterTableKernel_NoOpFunctor_TESFurniture()
 
 // @f4 0x14031a0f0
 namespace ns_BSFurnitureMarker_QActorMustHaveKeyword {
+class BGSKeyword;
 struct BSFurnitureMarker {
     uint64_t unk00;
     uint64_t unk08;
-    void* pActorMustHaveKeyword;
+    BGSKeyword* pActorMustHaveKeyword;
     void* QActorMustHaveKeyword();
 };
 

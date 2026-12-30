@@ -103,6 +103,7 @@ BSShaderAccumulator::~BSShaderAccumulator() throw()
 
 // @f4 0x14282cec0
 namespace ns_BSShaderAccumulator_StartAccumulating {
+class NiCamera;
 struct BSShaderAccumulator {
     uint64_t unk00;
     uint64_t unk08;
@@ -2072,10 +2073,11 @@ struct BSBatchRenderer
     uint32_t idB;               // 0x330
 };
 
+class NiCamera;
 struct BSShaderAccumulator
 {
     uint8_t pad00[0x10];
-    void* m_pkCamera;               // 0x10
+    NiCamera* m_pkCamera;               // 0x10
     uint8_t pad18[0xc8 - 0x18];
     BSBatchRenderer BatchRenderer;          // 0xc8
 
@@ -2326,9 +2328,10 @@ void BSShaderAccumulator::BSShaderAccumulator_ClearGroupPasses(int32_t index, bo
 
 // @f4 0x14282eb00
 namespace ns_BSShaderAccumulator_StartGroupingAlphas {
+class NiCamera;
 struct BSShaderAccumulator {
     char pad00[0x10];
-    void* m_pkCamera;   // 10
+    NiCamera* m_pkCamera;   // 10
     char pad18[0x39];
     bool m_bSortByClosestPoint;      // 51
     char pad52[0x76];
@@ -2755,9 +2758,10 @@ void BSShaderAccumulator_RenderGeometryGroup(BSShaderAccumulator* object, unsign
 
 // @f4 0x14282f1a0
 namespace ns_BSShaderAccumulator_SortAlphaPasses {
+class NiCamera;
 struct BSShaderAccumulator {
     char pad00[0x10];
-    void* m_pkCamera;   // 10
+    NiCamera* m_pkCamera;   // 10
     char pad18[0x39];
     bool m_bSortByClosestPoint;      // 51
     char pad52[0x76];
@@ -3592,6 +3596,7 @@ uint32_t NiAVObject::QInInstanceGroup()
 
 // @f4 0x14282faa0
 namespace ns_ImageSpaceManager_QPartialScreenTriShape {
+class BSTriShape;
 struct ImageSpaceManager {
     uint64_t unk00;
     uint64_t unk08;
@@ -3601,7 +3606,7 @@ struct ImageSpaceManager {
     uint64_t spScreenTriShape;
     uint64_t spScreenTriShapeColors;
     uint64_t spDynamicScreenTriShape;
-    void* spPartialScreenTriShape;
+    BSTriShape* spPartialScreenTriShape;
     void* QPartialScreenTriShape();
 };
 

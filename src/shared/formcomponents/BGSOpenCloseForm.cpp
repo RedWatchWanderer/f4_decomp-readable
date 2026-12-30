@@ -241,6 +241,7 @@ public:
     virtual void OnSheatheDone(void* actor, ItemForm* item);             // +0x20
 };
 
+class ExtraDataList;
 class TESObjectREFR
 {
 public:
@@ -290,7 +291,7 @@ public:
     uint64_t      unke8;
     LOADED_REF_DATA* process;       // +0xf0
     uint64_t      pInventoryList;
-    void*         spExtraList;       // +0x100
+    ExtraDataList*         spExtraList;       // +0x100
 };
 
 uint32_t     BGSOpenCloseForm_GetOpenState(TESObjectREFR* actor);
@@ -911,9 +912,10 @@ extern "C" void* NiControllerManager_GetSequenceByName(void* owner, const uint64
 extern "C" uint64_t FixedStrings_strOpenString;
 extern "C" uint64_t FixedStrings_strCloseString;
 
+class TESBoundObject;
 struct TESObjectREFR {
     uint8_t unk00[0xe0];
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
 };
 
 struct Cls_vtbl {

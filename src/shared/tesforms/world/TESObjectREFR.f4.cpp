@@ -8946,10 +8946,11 @@ public:
     void*        combatGroup;    // +0x300
 };
 
+class NiCamera;
 struct NiUpdateData
 {
     float    fTime;
-    void*    pCamera;
+    NiCamera*    pCamera;
     uint64_t unk10;
     uint32_t FadeNodeDepth;
 };

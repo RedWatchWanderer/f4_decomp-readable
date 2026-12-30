@@ -435,6 +435,7 @@ public:
 };
 
 // The base of every form.  src: f4decomp_symbols.json (TESForm::CopyAllComponents)
+class TESFileArray;
 class TESForm {
 public:
     virtual void Unk00();
@@ -449,7 +450,7 @@ public:
 
     void CopyAllComponents(TESForm* apCopy);
 
-    void* sourceFiles;
+    TESFileArray* sourceFiles;
     uint32_t formFlags;
     uint32_t formID;
     uint16_t inGameFormFlags;
@@ -2504,10 +2505,11 @@ struct RuleSet
     uint32_t iSize;
 };
 
+class TESFileArray;
 struct BGSInstanceNamingRules
 {
     void* virtualFunctions;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint64_t unknown18;

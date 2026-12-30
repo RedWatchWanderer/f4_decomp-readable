@@ -582,10 +582,11 @@ namespace ns_NiAVObject_SetAppCulled {
 struct NiAVObject;
 struct Object2;
 
+class NiNode;
 struct NiAVObject
 {
     uint8_t pad0[0x28];
-    void* m_pkParent; // +0x28
+    NiNode* m_pkParent; // +0x28
     uint8_t pad30[0xd8];
     unsigned char m108; // +0x108
 };
@@ -892,11 +893,12 @@ void AVObject141ba3ea0::NiAVObject_UpdateDownwardPass(UpdateData141ba3ea0& data)
 
 // @f4 0x141ba3f30
 namespace ns_NiAVObject_UpdateSelectedDownwardPass {
+class NiCamera;
 struct NiUpdateData
 {
     float fTime;
     float deltaTime;
-    void* pCamera;
+    NiCamera* pCamera;
     uint32_t Flags;
 
     bool UpdateControllers() const { return (static_cast<uint8_t>(Flags) & 1) != 0; }

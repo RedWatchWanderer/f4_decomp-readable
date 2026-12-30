@@ -392,7 +392,7 @@ class MagicItem;
 // ActiveEffectReferenceEffectController: the hit effects of an active effect.  src: PC_PDB_2019 (32 bytes)
 struct ActiveEffectReferenceEffectController {
     void* vtable;
-    void* pEffect;
+    ActiveEffect* pEffect;
     void* unk10;
     void* unk18;
 };

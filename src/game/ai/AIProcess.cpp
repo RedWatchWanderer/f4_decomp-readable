@@ -325,10 +325,12 @@ extern "C" void AIProcess_UpdateMissedPackages(void* self, void* arg, bool flag)
 extern "C" void Actor_Process(void* self, float xmm1);
 extern "C" int iSecondsToSleepPerUpdate_uValue_str;
 
+class MiddleHighProcessData;
+class HighProcessData;
 struct AIProcess {
     uint8_t unk00[8];
-    void* pMiddleHigh;
-    void* pHigh;
+    MiddleHighProcessData* pMiddleHigh;
+    HighProcessData* pHigh;
 };
 
 extern "C" void AIProcess_Update_float(AIProcess* self, void* arg, float xmm2)
@@ -358,10 +360,11 @@ extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 
+class TESPackage;
 struct AIProcess
 {
     uint8_t unk00[0x20];
-    void* CurrentPackage_pPackage;
+    TESPackage* CurrentPackage_pPackage;
     Vector3* GetCurrentPackageLocation(Vector3* out);
 };
 
@@ -601,9 +604,11 @@ void AIProcess_SetLastTimeProcessed(FloatState* object, float value, uint8_t fla
 
 // @f4 0x140e29200
 namespace ns_AIProcess_GetProcessedDay {
+class MiddleLowProcessData;
+class ActorPackageData;
 struct AIProcess {
-    void* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
-    void* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
+    MiddleLowProcessData* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
+    ActorPackageData* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
     unsigned int iDateLastProcessed;
     unsigned int GetProcessedDay();
 };
@@ -684,10 +689,11 @@ struct TESObjectREFR
     uint32_t m_uiRefCount;
 };
 
+class TESPackage;
 struct AIProcess
 {
     uint8_t unk00[0x20];
-    void* CurrentPackage_pPackage;
+    TESPackage* CurrentPackage_pPackage;
     uint8_t unk28[0x98];
     uint32_t hGenericLocation;
     uint32_t hGenericSecondLocation;
@@ -1122,8 +1128,9 @@ void AIProcess_ModEssentialDownTimer(TimedState* timer)
 
 // @f4 0x140e2a1d0
 namespace ns_AIProcess_GetEssentialDownTimer {
+class MiddleLowProcessData;
 struct AIProcess {
-    void* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
+    MiddleLowProcessData* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
     float fEssentialDownTimer;
     float GetEssentialDownTimer();
 };
@@ -1137,8 +1144,9 @@ float AIProcess::GetEssentialDownTimer()
 
 // @f4 0x140e2a1e0
 namespace ns_AIProcess_SetEssentialDownTimer {
+class MiddleLowProcessData;
 struct AIProcess {
-    void* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
+    MiddleLowProcessData* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090;
     float fEssentialDownTimer;
     void SetEssentialDownTimer(float value);
 };
@@ -1336,13 +1344,17 @@ void AIProcess_SetTarget(AIProcess* self, void* apActor, unsigned int* ahRef)
 
 // @f4 0x140e2a2e0
 namespace ns_AIProcess_SetIdleTarget {
+class MiddleLowProcessData;
+class ActorPackageData;
+class TESObjectREFR;
+class BGSListForm;
 struct AIProcess {
-    void* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
-    void* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
+    MiddleLowProcessData* pMiddleLow; void* f08; void* f10; void* f18; void* f20;
+    ActorPackageData* CurrentPackage_pData; void* f30; void* f38; void* f40; void* f48;
     void* f50; void* f58; void* f60; void* f68; void* f70;
-    void* GenericLocationsList_m_item; void* f80; void* f88; void* f90; void* f98;
+    TESObjectREFR* GenericLocationsList_m_item; void* f80; void* f88; void* f90; void* f98;
     void* fa0; void* fa8; void* fb0; void* fb8; void* fc0;
-    void* pTargetFormList; void* fd0;
+    BGSListForm* pTargetFormList; void* fd0;
     int hIdleTarget;
     void SetIdleTarget(const int* src);
 };
@@ -1602,6 +1614,7 @@ void SetByteBitAtDEMask4(uint8_t* fields, bool enabled) {
 
 // @f4 0x140e2a510
 namespace ns_AIProcess_SetItemBeingUsed {
+class TESBoundObject;
 struct AIProcess {
     char m_pad_0x0[0xa8];
     void* pItemBeingUsed;
@@ -1844,10 +1857,11 @@ extern "C" {
     void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(void* param);
 }
 
+class HighProcessData;
 struct AIProcess {
     uint64_t pMiddleLow;
     uint64_t pMiddleHigh;
-    void* pHigh;
+    HighProcessData* pHigh;
     void* GetPackageThatIsRunning();
 };
 
@@ -1866,10 +1880,11 @@ extern "C" {
     void* AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(void* param);
 }
 
+class HighProcessData;
 struct AIProcess {
     uint64_t pMiddleLow;
     uint64_t pMiddleHigh;
-    void* pHigh;
+    HighProcessData* pHigh;
     void* GetPackageThatIsRunning();
 };
 
@@ -2800,10 +2815,12 @@ namespace ns_AIProcess_MoveRider {
 extern "C" void TESObjectREFR_ForEachInteraction_lambda_643ddb6f(void* aObject, void** aSlot);
 
 // The owner.  src: reasoned name
+class MiddleLowProcessData;
+class MiddleHighProcessData;
 struct AIProcess
 {
-    void* pMiddleLow;  // 0x00
-    void* pMiddleHigh;  // 0x08
+    MiddleLowProcessData* pMiddleLow;  // 0x00
+    MiddleHighProcessData* pMiddleHigh;  // 0x08
 };
 
 // The target's flags.  src: reasoned name
@@ -3241,8 +3258,9 @@ float AIProcess_GetDeathTime(const void* record)
 
 // @f4 0x140e2bad0
 namespace ns_AIProcess_SetDeathTime {
+class MiddleLowProcessData;
 struct AIProcess {
-    void* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; int f098;
+    MiddleLowProcessData* pMiddleLow; void* f008; void* f010; void* f018; void* f020; void* f028; void* f030; void* f038; void* f040; void* f048; void* f050; void* f058; void* f060; void* f068; void* f070; void* f078; void* f080; void* f088; void* f090; int f098;
     float fDeathTime;
     void SetDeathTime(float value);
 };
@@ -3696,11 +3714,12 @@ namespace ns_AIProcess_NotifyItemUnequipped {
 extern "C" void EquippedWeaponData_ReleaseSounds(void* self, int value);
 extern "C" void AIProcess_NotifyInventoryEvent(void* self, void* data);
 
+class EquippedItemData;
 struct EquippedItem {
     uint8_t unk00[0x18];
     uint32_t EquipIndex;
     uint8_t unk1c[0x04];
-    void* spData;
+    EquippedItemData* spData;
 };
 
 extern "C" void AIProcess_NotifyItemUnequipped(void* self, void* unused, EquippedItem* obj)
@@ -3826,12 +3845,14 @@ struct Object4;
 struct Object5;
 struct Object6;
 
+class MiddleHighProcessData;
+class TESPackage;
 struct AIProcess
 {
     uint8_t pad0[0x8];
-    void* pMiddleHigh;
+    MiddleHighProcessData* pMiddleHigh;
     uint8_t pad10[0x10];
-    void* CurrentPackage_pPackage;
+    TESPackage* CurrentPackage_pPackage;
     uint8_t pad28[0x94];
     int hTarget;
     void ResetTarget(void* apArg2);
@@ -4500,11 +4521,13 @@ struct Object4;
 struct Object5;
 struct Object6;
 
+class MiddleHighProcessData;
+class HighProcessData;
 struct AIProcess
 {
     uint8_t pad0[0x8];
-    void* pMiddleHigh; // +0x8
-    void* pHigh; // +0x10
+    MiddleHighProcessData* pMiddleHigh; // +0x8
+    HighProcessData* pHigh; // +0x10
     uint8_t pad18[0xa4];
     unsigned char mbc; // +0xbc
 };
@@ -6647,6 +6670,7 @@ struct Stack
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
     void* pObject;
@@ -6732,15 +6756,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -6790,15 +6815,16 @@ struct Stack {
     uint32_t uiCount;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
 struct ContainerObject {
     uint32_t i_count;
     uint32_t field_04;
-    void* pObj;
+    TESBoundObject* pObj;
 };
 
 struct TESContainer {
@@ -6989,9 +7015,12 @@ struct EquippedItemData {
 };
 
 // The holder.  src: reasoned name
+class TESForm;
+class TBO_InstanceData;
+class BGSEquipSlot;
 struct EquippedItem {
-    void* Item_pObject;         // +0x00
-    void* Item_spInstanceData;         // +0x08
+    TESForm* Item_pObject;         // +0x00
+    TBO_InstanceData* Item_spInstanceData;         // +0x08
     void* pEquipSlot;        // +0x10
     uint32_t EquipIndex;     // +0x18
     uint8_t m_pad1c[4];
@@ -7265,9 +7294,10 @@ struct Stack
     ExtraDataList* pRecord;
 };
 
+class TESBoundObject;
 struct BGSInventoryItem
 {
-    void* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
@@ -7275,7 +7305,7 @@ struct ObjectstoAcquire
 {
     uint32_t hRef;       // +0x00
     char pad0[4];
-    void* pObject;         // +0x08
+    TESBoundObject* pObject;         // +0x08
     uint32_t iamount;        // +0x10
     uint32_t iWantValue;     // +0x14
     ExtraDataList* spExtra;// +0x18
@@ -7574,9 +7604,10 @@ struct SharedPointer {
     ExtraDataList* object;
 };
 
+class TESBoundObject;
 struct ObjectstoAcquire {
     uint32_t hRef;
-    void* pObject;
+    TESBoundObject* pObject;
     uint32_t iamount;
     uint32_t iWantValue;
     SharedPointer spExtra;
@@ -7928,9 +7959,11 @@ struct EquippedItemData {
     long m_uiRefCount;
 };
 
+class TESForm;
+class TBO_InstanceData;
 struct EquippedItem {
-    void* Item_pObject;
-    void* Item_spInstanceData;
+    TESForm* Item_pObject;
+    TBO_InstanceData* Item_spInstanceData;
     uint64_t pEquipSlot;
     uint32_t EquipIndex;
     uint32_t unk1c;

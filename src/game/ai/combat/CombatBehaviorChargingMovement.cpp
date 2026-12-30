@@ -1821,15 +1821,20 @@ struct BGSSaveFormBuffer
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* writer, uint32_t newCapacity);
 void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* writer, void* ptr);
 
+class CombatPath;
+class CombatDisableAimController;
+class CombatTargetLocationSearch;
+class CombatTargetLocationSearchResult;
+class CombatChargingSearchData;
 struct CombatBehaviorSideswipe
 {
     uint32_t pad00;
     uint32_t pad04;
-    void* spPath;
-    void* spAimController;
-    void* spTargetLocationSearch;
-    void* spTargetLocationSearchResult;
-    void* spSearchData;
+    CombatPath* spPath;
+    CombatDisableAimController* spAimController;
+    CombatTargetLocationSearch* spTargetLocationSearch;
+    CombatTargetLocationSearchResult* spTargetLocationSearchResult;
+    CombatChargingSearchData* spSearchData;
     uint32_t uiConsecutiveSideswipePathFailures;
 
     void CombatBehaviorSideswipe_SaveGame(BGSSaveFormBuffer* writer);
@@ -2364,15 +2369,18 @@ void BGSSaveGameBuffer_SaveDataEndian(BGSSaveFormBuffer* writer, const void* src
 void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* writer, uint32_t newCapacity);
 void CombatObjectT_Save_CombatObject(BGSSaveFormBuffer* writer, void* ptr);
 
+class CombatPath;
+class CombatAimController;
+class CombatDisableActionController;
 struct CombatBehaviorWithdraw
 {
     uint32_t pad00;
     uint32_t eSpeed;
     uint32_t eGoalSpeed;
     uint32_t pad0c;
-    void* spPath;
-    void* spAimController;
-    void* spDisableActionController;
+    CombatPath* spPath;
+    CombatAimController* spAimController;
+    CombatDisableActionController* spDisableActionController;
     uint8_t bRelentMode;
 
     void CombatBehaviorWithdraw_SaveGame(BGSSaveFormBuffer* writer);
@@ -4005,10 +4013,12 @@ namespace ns_CombatBehaviorSprintAway_SaveGame {
 void CombatObjectT_Save_CombatObject(void* collector, void* value);
 
 // A lock-guarded holder of two tagged values.  src: xs
+class CombatPath;
+class CombatAimController;
 struct CombatBehaviorSprintAway {
     BSSpinLock lock;
-    void* spPath;
-    void* spAimController;
+    CombatPath* spPath;
+    CombatAimController* spAimController;
     void SaveGame(void* collector);
 };
 
@@ -4497,9 +4507,11 @@ namespace ns_CombatBehaviorAOEAttack_SaveGame {
 void CombatObjectT_Save_CombatObject(void* self, void* arg);
 void AITimer_SaveGame(void* self, void* arg);
 
+class CombatDisableAimController;
+class CombatPath;
 struct CombatBehaviorAOEAttack {
-    void* spAimController;
-    void* spPath;
+    CombatDisableAimController* spAimController;
+    CombatPath* spPath;
     void* fAOEAttackTimer;
     void SaveGame(void* rhs);
 };
@@ -4865,9 +4877,10 @@ extern "C" void CombatPathingGoalPolicyCharge_Setup(void* self)
 // @f4 0x140851d70
 namespace ns_CombatPathingGoalPolicyCharge_SaveGame {
 // src: reasoned name. The fields this function touches.
+class CombatChargingSearchData;
 struct CombatPathingGoalPolicyCharge {
     char unk0[0x30];
-    void* spSearchData;  // 30
+    CombatChargingSearchData* spSearchData;  // 30
     void SaveGame(void* target);
 };
 
@@ -4936,17 +4949,20 @@ class CombatPathingGoalPolicyCharge;
 void CombatPathingGoalPolicyFindTargetLocation_LoadGame(CombatPathingGoalPolicyCharge* a_object, LoadSource* a_source);
 
 // Loads the first part through CombatPathingGoalPolicyFindTargetLocation_LoadGame, then the object pointer at +0x30 from the source.
+class CombatNavmeshSearch;
+class BSNavmesh;
+class CombatTargetLocationSearch;
 class CombatPathingGoalPolicyCharge
 {
 public:
 	void CombatPathingGoalPolicyCharge_LoadGame(LoadSource* a_source);
 
-	void*                  pSearch;     // 00
-	void*                  Goal_pNavMesh;     // 08
+	CombatNavmeshSearch*                  pSearch;     // 00
+	BSNavmesh*                  Goal_pNavMesh;     // 08
 	void*                  unk10;     // 10
 	void*                  unk18;     // 18
 	void*                  unk20;     // 20
-	void*                  spTargetLocationSearch;     // 28
+	CombatTargetLocationSearch*                  spTargetLocationSearch;     // 28
 	NiPointer<NiRefObject> m_object;  // 30
 };
 
@@ -9408,8 +9424,9 @@ struct RefCounted {
     long refCount;
 };
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyCharge {
-    void* pSearch;
+    CombatNavmeshSearch* pSearch;
     Goal Goal;
     RefCounted* spTargetLocationSearch;
     RefCounted* spSearchData;
@@ -9511,8 +9528,9 @@ struct RefPtr {
     }
 };
 
+class CombatNavmeshSearch;
 struct CombatPathingGoalPolicyWithdraw {
-    void* handle;
+    CombatNavmeshSearch* handle;
     float a0, a1, a2, a3, a4, a5, a6;
 };
 
@@ -20908,10 +20926,11 @@ PairHolder* CombatStaticBlackboardMemberArray_ctor_CombatBehaviorContextCloseMov
 // @f4 0x140860690
 namespace ns_AcquirePartnerLock_ctor {
 // Actor; only the process data pointer at 0x328 is read here.
+class CombatController;
 struct Actor
 {
     uint8_t unknown000[0x328];
-    void* process;  // 0x328
+    CombatController* process;  // 0x328
 };
 
 // Reference handle (BSPointerHandle).
@@ -21147,10 +21166,12 @@ namespace ns_CombatBehaviorSprintAway_ctor {
 void CombatBehaviorEventSink_ctor_CombatBehaviorSprintAway(char* part);  // sets up the part
 
 // src: reasoned name. An object with a set-up part at +1 and two cleared pointers.
+class CombatPath;
+class CombatAimController;
 struct CombatBehaviorSprintAway {
     char unk00[8];
-    void* spPath;   // 08
-    void* spAimController;  // 10
+    CombatPath* spPath;   // 08
+    CombatAimController* spAimController;  // 10
 };
 
 // src: reasoned name (a constructor, written out). Sets up the part, clears both pointers and returns the object.

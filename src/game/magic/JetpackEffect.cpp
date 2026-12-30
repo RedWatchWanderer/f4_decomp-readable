@@ -145,9 +145,10 @@ extern "C" void BSTEventSource_MenuModeChangeEvent_RegisterSink(void* self, void
 extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
+class MagicTarget;
 struct JetpackEffect {
     uint8_t unk00[0x58];
-    void* pTarget;
+    MagicTarget* pTarget;
     uint8_t unk60[0x68];
     uint8_t unkC8;
 };
@@ -357,9 +358,10 @@ extern "C" void* TESObjectREFR_pPlayerRefr;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSInputEventQueue;
 
+class MagicTarget;
 struct JetpackEffect {
     uint8_t unk00[0x58];
-    void* pTarget;
+    MagicTarget* pTarget;
     uint8_t unk60[0x48];
     uint8_t unkA8[0x20];
     uint8_t unkC8[0x8];

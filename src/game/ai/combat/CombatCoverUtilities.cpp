@@ -434,6 +434,7 @@ public:
     }
 };
 
+class BSNavmesh;
 struct BSFastNavmeshEdgeHandle {
     void* pTri;
     unsigned short usTriIndex;
@@ -2049,10 +2050,11 @@ struct BSAutoLock
     BSSpinLock* lock;
 };
 
+class CombatCoverSearchResult;
 struct CombatCoverSearch
 {
     char pad00[0x130];
-    void* pCoverSearchResult;              // 0x130
+    CombatCoverSearchResult* pCoverSearchResult;              // 0x130
     char pad138[0x16c - 0x138];
     BSSpinLock lock;            // 0x16c
 
@@ -2142,7 +2144,7 @@ struct CombatPathingRequest
     uint8_t pad0[0xc0];
     float ActorAttributes_fRadius;
     uint8_t padc4[0x94];
-    void* spSearchArea;
+    CombatPathingSearchArea* spSearchArea;
 };
 
 struct StackObj20
@@ -2202,12 +2204,14 @@ extern "C" void CombatObjectT_Save_CombatObject(void* self, void* arg);
 extern "C" void BGSSaveGameBuffer_SaveDataEndian(void* self, void* src, uint32_t a, uint32_t b, uint32_t c);
 extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
+class CombatCoverSearchResult;
+class CombatPathingSearchArea;
 struct CombatCoverSearch {
     uint8_t unk00[0x10];
     uint8_t unk10[0x120];
-    void* pCoverSearchResult;
+    CombatCoverSearchResult* pCoverSearchResult;
     uint8_t unk138[8];
-    void* spSearchArea;
+    CombatPathingSearchArea* spSearchArea;
     uint8_t unk148[4];
     float CoverLocation_x;
     float CoverLocation_y;
@@ -2253,13 +2257,15 @@ struct CombatCoverSearch;
 struct Object2;
 struct CombatPathingSearchArea;
 
+class CombatCoverSearchResult;
+class CombatPathingRequest;
 struct CombatCoverSearch
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
     uint8_t pad11[0x11f];
     void* pCoverSearchResult; // +0x130
-    void* pRequest; // +0x138
+    CombatPathingRequest* pRequest; // +0x138
     CombatPathingSearchArea* spSearchArea; // +0x140
     unsigned char m148; // +0x148
     uint8_t pad149[0x3];
@@ -3867,9 +3873,29 @@ bool CheckCoverSafe(const Actor* apActor, const CombatCoverLocation* apCoverLoca
 
 // @f4 0x141011920
 namespace ns_CombatCoverActorUtilities_StartAttackFromCover {
+class TESFileArray;
+class TESObjectCELL;
+class TESBoundObject;
+class LOADED_REF_DATA;
+class BGSInventoryList;
+class ExtraDataList;
+class TESForm;
+class BGSLocation;
+class AIProcess;
+class ActorMover;
+class BGSKeyword;
+class MovementControllerNPC;
+class TESPackage;
+class CombatController;
+class TESFaction;
+class BGSDialogueBranch;
+class CastPowerItem;
+class TESRace;
+class Perks;
+class BipedAnim;
 struct Actor {
     void* unk000;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     void* unk010;
     void* unk018;
     void* unk020;
@@ -3891,16 +3917,16 @@ struct Actor {
     void* unk0a0;
     void* unk0a8;
     void* unk0b0;
-    void* pParentCell;
+    TESObjectCELL* pParentCell;
     void* unk0c0;
     void* unk0c8;
     void* unk0d0;
     void* unk0d8;
-    void* data_pObjectReference;
+    TESBoundObject* data_pObjectReference;
     void* unk0e8;
-    void* pLoadedData;
-    void* pInventoryList;
-    void* spExtraList;
+    LOADED_REF_DATA* pLoadedData;
+    BGSInventoryList* pInventoryList;
+    ExtraDataList* spExtraList;
     void* unk108;
     void* unk110;
     void* pPostUpdateDispelList;
@@ -3963,15 +3989,15 @@ struct Actor {
     void* unk2d8;
     void* unk2e0;
     void* unk2e8;
-    void* pEditorLocForm;
-    void* pEditorLocation;
-    void* pCurrentProcess;
-    void* pActorMover;
-    void* pSpeakingAnimArchType;
-    void* spMovementController;
-    void* pInitialPackage;
-    void* pCombatController;
-    void* pVendorFaction;
+    TESForm* pEditorLocForm;
+    BGSLocation* pEditorLocation;
+    AIProcess* pCurrentProcess;
+    ActorMover* pActorMover;
+    BGSKeyword* pSpeakingAnimArchType;
+    MovementControllerNPC* spMovementController;
+    TESPackage* pInitialPackage;
+    CombatController* pCombatController;
+    TESFaction* pVendorFaction;
     void* AVStorage_BaseValuesA_pBuffer;
     void* unk340;
     void* unk348;
@@ -3979,7 +4005,7 @@ struct Actor {
     void* unk358;
     void* unk360;
     void* AVStorage_AVLock;
-    void* pExclusiveBranch;
+    BGSDialogueBranch* pExclusiveBranch;
     void* unk378;
     void* unk380;
     void* unk388;
@@ -3998,11 +4024,11 @@ struct Actor {
     void* unk3f0;
     void* unk3f8;
     void* unk400;
-    void* pCastPowerItems;
-    void* pSelectedPower;
-    void* pRace;
-    void* pPerks;
-    void* spBiped;
+    CastPowerItem* pCastPowerItems;
+    TESForm* pSelectedPower;
+    TESRace* pRace;
+    Perks* pPerks;
+    BipedAnim* spBiped;
     void* unk430;
     uint32_t PerkArrayLock_uiLock;
     uint32_t uiFlags;
@@ -4554,9 +4580,10 @@ float CombatPathingGoalPolicyFindCover::GetGoalHeuristic(const CombatNavmeshSear
 
 // @f4 0x1410122a0
 namespace ns_CombatPathingGoalPolicyFindCover_SaveGame {
+class CombatCoverSearch;
 struct CombatPathingGoalPolicyFindCover {
     char m_pad_0[0x8];
-    void* spCoverSearch;
+    CombatCoverSearch* spCoverSearch;
     void SaveGame(unsigned __int64 a);
 };
 
@@ -4902,12 +4929,15 @@ static __forceinline void AppendFloat(BGSSaveGameBuffer* aBuffer, float aValue)
 
 // The record that is serialised: three pointers and four floats.
 // src: reasoned name
+class CombatCoverLocation;
+class CombatAimController;
+class CombatPathingTweener;
 struct CombatEnterCoverPathController
 {
     char pad0[0x18];
-    const void* spCoverLocation;  // +0x18
-    const void* spDisableAimController;  // +0x20
-    const void* spTweener;  // +0x28
+    const CombatCoverLocation* spCoverLocation;  // +0x18
+    const CombatAimController* spDisableAimController;  // +0x20
+    const CombatPathingTweener* spTweener;  // +0x28
     float fEnterCoverDistance;        // +0x30
     float fEnterCoverTweenTime;        // +0x34
     float fCoverSprintDistanceMin;        // +0x38
@@ -19648,13 +19678,14 @@ namespace ns_CombatPathingGoalPolicyFindCover_FinishPath {
 class PinnedArrayAllocator;
 void CombatCoverSearch_FinishedPath(PinnedArrayAllocator* allocator);
 
+class CombatNavmeshSearch;
 class CombatPathingGoalPolicyFindCover
 {
 public:
     void CombatPathingGoalPolicyFindCover_FinishPath();
 
 private:
-    const void* pSearch;
+    const CombatNavmeshSearch* pSearch;
     PinnedArrayAllocator* spCoverSearch;
 };
 

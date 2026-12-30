@@ -50,9 +50,10 @@ extern "C" void MovementMessageDoor_dtor(MovementMessageDoor* self)
 
 // @f4 0x142534b00
 namespace ns_MovementMessageDoor_Write {
+class BSPathingDoor;
 struct MovementMessageDoor {
     uint8_t unk00[0x10];
-    void* spDoor;
+    BSPathingDoor* spDoor;
 };
 
 extern "C" void MovementMessageDoor_Write(MovementMessageDoor* self, void* arg)

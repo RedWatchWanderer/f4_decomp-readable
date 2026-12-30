@@ -360,6 +360,7 @@ struct LocalId
     LocalId(const LocalId& o) : v(o.v) {}
 };
 
+class TESObjectREFR;
 struct TESHitEvent
 {
     char pad00[0x44];
@@ -2408,10 +2409,11 @@ struct ReferenceCount
     long countAndFlags;
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* vtable;
-    void* baseForm;
+    TESFileArray* baseForm;
     void* extraData;
     uint64_t state;
     ReferenceCount references;
@@ -2761,10 +2763,11 @@ struct ReferenceCounter
     }
 };
 
+class TESFileArray;
 struct TESObjectREFR
 {
     void* formVtable;
-    void* SourceFiles;
+    TESFileArray* SourceFiles;
     uint32_t iFormFlags;
     uint32_t iFormID;
     uint16_t sInGameFormFlags;

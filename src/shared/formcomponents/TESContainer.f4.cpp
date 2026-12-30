@@ -91,8 +91,9 @@ struct MemoryContextScope {
     ~MemoryContextScope() { etMemContextS = saved; }
 };
 
+class TESForm;
 struct ContainerItemExtra {
-    void* pOwnerForm;
+    TESForm* pOwnerForm;
     void* pOwnerGlobal;
     float fHealthMult;
 

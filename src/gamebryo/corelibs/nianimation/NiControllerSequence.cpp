@@ -1934,6 +1934,7 @@ namespace ns_NiControllerSequence_StartMorph {
 struct NiControllerSequence;
 struct Object2;
 
+class NiControllerManager;
 struct NiControllerSequence
 {
     virtual void vf0();
@@ -1978,7 +1979,7 @@ struct NiControllerSequence
     virtual void IsNiControllerManager();
     virtual void Deactivate(float, unsigned char, int);
     uint8_t pad8[0x58];
-    void* m_pkOwner;
+    NiControllerManager* m_pkOwner;
     int m_eState;
     bool StartMorph(Object2* apArg2, float apArg3, int apArg4, float apArg5, float apArg6);
 };
@@ -2054,7 +2055,7 @@ namespace ns_NiControllerSequence_CanSyncTo {
 struct NiControllerSequence
 {
     char pad00[0x80];
-    void* m_pkPartnerSequence;               // 0x80
+    NiControllerSequence* m_pkPartnerSequence;               // 0x80
 };
 
 struct Owner
@@ -2459,12 +2460,13 @@ void NiControllerSequence::ChangeBlendInterpolator(NiAVObject* apRoot)
 namespace ns_NiControllerSequence_SetupSequenceFromLoadedData {
 void NiControllerManager_NotifySequenceActivate(void* owner, void* self);
 
+class NiControllerManager;
 struct NiControllerSequence {
     char pad0[0x50];
     float m_fLastTime;
     float m_fWeightedLastTime;
     char pad58[8];
-    void* m_pkOwner;
+    NiControllerManager* m_pkOwner;
     unsigned int m_eState;
     float m_fOffset;
     float m_fStartTime;
@@ -2498,6 +2500,10 @@ void NiControllerSequence::NiControllerSequence_SetupSequenceFromLoadedData(floa
 namespace ns_NiControllerSequence_ctor {
 struct NiControllerSequence;
 
+class NiTextKeyExtraData;
+class NiControllerManager;
+class NiAVObject;
+class NiStringPalette;
 struct NiControllerSequence
 {
     void* m0;
@@ -4537,6 +4543,7 @@ int NiTSet_unsigned_int_NiTMallocInterface_unsigned_int_GetSize(const UnknownRec
 namespace ns_NiSequence_GetTextKeys {
 // Object read by the getter below; only the accessed field is known.
 // Fields are named placeholders at their offsets.
+class NiTextKeyExtraData;
 class NiSequence {
 public:
     void* NiSequence_GetTextKeys();
@@ -4550,7 +4557,7 @@ public:
     void* unk30;
     void* m_kCtrl_m_pBase;
     void* unk40;
-    void* m_spTextKeys;
+    NiTextKeyExtraData* m_spTextKeys;
 };
 
 static_assert(offsetof(NiSequence, m_spTextKeys) == 0x48, "field offset");
@@ -4772,6 +4779,7 @@ void NiTSet_Realloc_NiTMallocInterface(PointerArray* self, uint32_t size)
 
 // @f4 0x141c1a690
 namespace ns_NiControllerSequence_SetState {
+class NiControllerManager;
 struct NiControllerSequence
 {
     uint64_t unk00;
@@ -4786,7 +4794,7 @@ struct NiControllerSequence
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    void* m_pkOwner;
+    NiControllerManager* m_pkOwner;
     uint32_t m_eState;
     uint32_t m_fOffset;
     uint32_t m_fStartTime;

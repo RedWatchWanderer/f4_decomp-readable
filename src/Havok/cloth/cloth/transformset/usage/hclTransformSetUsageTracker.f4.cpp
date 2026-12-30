@@ -203,9 +203,10 @@ struct PartPairArray
     int capacityAndFlags;
 };
 
+class hclClothData;
 struct hclTransformSetUsageTracker
 {
-    void* m_clothData;
+    hclClothData* m_clothData;
     PartPairArray pairs;
 
     void hclTransformSetUsageTracker_dtor();

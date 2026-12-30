@@ -1263,12 +1263,14 @@ struct hknpBodyId
     int value;
 };
 
+class hknpBody;
+class hknpMotion;
 struct hknpWorld
 {
     uint8_t pad0[0x20];
-    void* m_bodyManager_m_bodies_m_data;
+    hknpBody* m_bodyManager_m_bodies_m_data;
     uint8_t pad28[0xb8];
-    void* m_motionManager_m_motions_m_data;
+    hknpMotion* m_motionManager_m_motions_m_data;
     uint8_t pade8[0x450];
     uint8_t m538;
     uint8_t pad539[0x157];

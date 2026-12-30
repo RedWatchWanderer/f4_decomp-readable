@@ -190,6 +190,7 @@ inline void MakeTempName(char* out, const char* dir, char* name)
     }
 }
 
+class FORM_GROUP;
 class TESFile
 {
 public:
@@ -207,7 +208,7 @@ public:
     char        folderName[0x104];   // +0x70
     char        fileName[0x104];     // +0x174
     uint8_t     unk278[0x2f0 - 0x278];
-    void*       m_grouplist_m_item;         // +0x2f0
+    FORM_GROUP*       m_grouplist_m_item;         // +0x2f0
     uint8_t     unk2f8[0x328 - 0x2f8];
     float       fileHeaderInfo_fVersion;         // +0x328
     uint8_t     unk32c[0x398 - 0x32c];
@@ -1067,11 +1068,13 @@ extern "C" void TESFile_OpenGroup(void* self, void* a);
 extern "C" void TESFile_EasyWrite(void* self, void* a, uint32_t b);
 extern "C" uint32_t NiFile_ms_iSeekEnd;
 
+class BSFile;
+class FORM_GROUP;
 struct TESFile {
     uint8_t unk00[0x50];
-    void* m_pFile;
+    BSFile* m_pFile;
     uint8_t unk58[0x2f0 - 0x58];
-    void* m_grouplist_m_item;
+    FORM_GROUP* m_grouplist_m_item;
     uint8_t unk2f8[0x32c - 0x2f8];
     uint32_t fileHeaderInfo_iFormCount;
 };
@@ -1671,10 +1674,11 @@ unsigned char TESFile::NextGroup()
 namespace ns_TESFile_CloseAllOpenGroups {
 struct TESFile;
 
+class FORM_GROUP;
 struct TESFile
 {
     uint8_t pad0[0x2f0];
-    void* m_grouplist_m_item; // +0x2f0
+    FORM_GROUP* m_grouplist_m_item; // +0x2f0
     void CloseAllOpenGroups();
 };
 
@@ -3778,13 +3782,14 @@ struct ThreadData {
     unsigned int m_uiThreadID;
 };
 
+class BSFile;
 struct TESFile {
     int m_lastError;
     TESFile* pThreadSafeParent;
     unsigned char m_threadSafeFileMap[0x30];
     void* spPageCache;
-    void* m_pLockedFile;
-    void* m_pFile;
+    BSFile* m_pLockedFile;
+    BSFile* m_pFile;
     void* pFormUserDataBitArray;
     void* pFormVersionBitArray;
     void* pFormIDBitArray;

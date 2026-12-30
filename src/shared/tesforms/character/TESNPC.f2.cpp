@@ -723,9 +723,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager single
 extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // The pending model data (+0x1B8): its node at +0xA0.
+class BGSAttackDataMap;
 struct TESRace {
     char unk00[0xA0];   // 00
-    void* spAttackDataMap;         // A0
+    BGSAttackDataMap* spAttackDataMap;         // A0
 };
 
 // The object being updated.

@@ -893,6 +893,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_TESFlora_41_21_3_GetObjectType(
 
 // @f4 0x140314130
 namespace ns_TESProduceForm_SetHarvestSound {
+class BGSSoundDescriptorForm;
 struct TESProduceForm {
     uint64_t unk00;
     void* pHarvestSound;

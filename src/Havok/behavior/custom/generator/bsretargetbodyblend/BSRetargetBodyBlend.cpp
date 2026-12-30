@@ -177,9 +177,9 @@ struct BSRetargetBodyBlend {
     uint64_t m_syncInfo;
     uint64_t unk80_;
     uint64_t unk88_;
-    void* m_pDefaultGenerator;
+    hkbGenerator* m_pDefaultGenerator;
     void* unk98;
-    void* m_pTargetGenerator;
+    hkbGenerator* m_pTargetGenerator;
 };
 
 void hkArrayUtil_reserve(HashSlot* slot, void* key, HashTable* table, int capacity, int mode);

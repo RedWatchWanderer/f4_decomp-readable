@@ -1378,12 +1378,14 @@ public:
 };
 
 // Cuts an obstacle out of a navmesh.  src: PC_PDB_2019 (BSNavmeshObstacleCutter layout)
+class BSNavmeshObstacleData;
+class BSNavmeshObstacleUndoData;
 class BSNavmeshObstacleCutter {
     // Collects the live triangles next to arTrianglesA that are in neither array.
     void BSNavmeshObstacleCutter_EnumerateBoundingTriangles(BSNavmesh& arNavmesh, const Unknown_IndexArray& arTrianglesA, Unknown_IndexArray& arOutBoundingTrianglesA);
 
-    void* spObstacle;
-    void* pUndoData;
+    BSNavmeshObstacleData* spObstacle;
+    BSNavmeshObstacleUndoData* pUndoData;
     Unknown_IndexArray OverlappedTriangles;
 };
 

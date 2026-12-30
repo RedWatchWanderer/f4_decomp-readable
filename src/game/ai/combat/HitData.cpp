@@ -103,11 +103,12 @@ struct LinkPair
     }
 };
 
+class BGSAttackData;
 struct HitData
 {
     uint8_t base[0x40];
     ObjectRef target;    // 0x40
-    void* spAttackData;        // 0x50
+    BGSAttackData* spAttackData;        // 0x50
     uint8_t timer[0x20]; // 0x58
     LinkPair links;      // 0x78
     uint8_t pad90[0x38];
@@ -134,16 +135,18 @@ HitData* HitData::HitData_ctor()
 namespace ns_HitData_ctor_2 {
 struct HitData;
 
+class BGSAttackData;
+class VATSCommand;
 struct HitData
 {
     uint8_t pad0[0x40];
     void* m40; // +0x40
     int hSourceRef; // +0x48
     uint8_t pad4c[0x4];
-    void* spAttackData; // +0x50
+    BGSAttackData* spAttackData; // +0x50
     unsigned char m58; // +0x58
     uint8_t pad59[0x1f];
-    void* spVATSCommand; // +0x78
+    VATSCommand* spVATSCommand; // +0x78
     uint8_t pad80[0x8];
     void* pDamageTypesA; // +0x88
     uint8_t pad90[0x38];
@@ -177,6 +180,7 @@ struct TBO_InstanceData;
 struct BGSAttackData;
 struct bhkNPCollisionObject;
 
+class VATSCommand;
 struct HitData
 {
     uint8_t pad0[0x30];
@@ -186,7 +190,7 @@ struct HitData
     uint8_t pad58[0x8];
     TBO_InstanceData* Weapon_spInstanceData; // +0x60
     uint8_t pad68[0x10];
-    void* spVATSCommand; // +0x78
+    VATSCommand* spVATSCommand; // +0x78
     uint8_t pad80[0x8];
     unsigned char m88; // +0x88
 };
@@ -283,14 +287,17 @@ void BGSObjectInstance_operator_assign(void* out, const Handle& handle) throw();
 void BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(void* p) throw();
 void BGSTypedFormValuePair_Clear(void* p) throw();
 
+class SpellItem;
+class VATSCommand;
+class TESAmmo;
 struct HitData
 {
     char pad00[0x58];
     char field58[0x10];
     void* pCriticalEffect;                      // 0x68
-    void* pHitEffect;                      // 0x70
-    void* spVATSCommand;                      // 0x78
-    void* pAmmo;                      // 0x80
+    SpellItem* pHitEffect;                      // 0x70
+    VATSCommand* spVATSCommand;                      // 0x78
+    TESAmmo* pAmmo;                      // 0x80
     char field88[0x8];              // 0x88
     void* p90;                      // 0x90
     void* p98;                      // 0x98

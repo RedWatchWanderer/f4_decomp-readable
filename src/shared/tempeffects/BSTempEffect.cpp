@@ -864,13 +864,14 @@ EffectFactory* ConcreteTempEffectFactory_BSTempEffect_7_scalar_deleting_dtor(Eff
 namespace ns_BSTempEffect_scalar_deleting_dtor {
 struct BSTempEffect;
 
+class TESObjectCELL;
 struct BSTempEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
     int fLifetime; // +0x10
     uint8_t pad14[0x4];
-    void* pCell; // +0x18
+    TESObjectCELL* pCell; // +0x18
     int fAge; // +0x20
     unsigned char bInitialized; // +0x24
 };

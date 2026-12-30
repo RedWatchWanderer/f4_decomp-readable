@@ -358,9 +358,10 @@ void TESObjectACTI::InitializeData()
 
 // @f4 0x140327e40
 namespace ns_TESObjectACTI_ClearData {
+class TESFileArray;
 struct TESObjectACTI {
   void *formMethods;
-  void *SourceFiles;
+  TESFileArray* SourceFiles;
   unsigned flags, formID;
 };
 struct ActivatorEntry {

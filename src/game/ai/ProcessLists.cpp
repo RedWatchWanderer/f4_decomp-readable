@@ -10596,10 +10596,11 @@ namespace ns_TESObjectREFR_ForEachInteraction_lambda_4ce17ca0 {
 struct Registry;
 struct RegistryEntry;
 
+class BSExtraData;
 struct ExtraInteraction
 {
     void* dispatch;
-    void* pNext;
+    BSExtraData* pNext;
     uint64_t recordFlags;
     Registry* InteractionsA_pBuffer;
 };

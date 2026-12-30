@@ -1140,9 +1140,11 @@ CopyState* CopyStateAndRetain(CopyState* destination, const CopyState* source)
 namespace ns_EquippedWeapon_ctor_BGSProcedureHeadtrack {
 extern "C" void BGSObjectInstance_ctor(void*);
 
+class BGSEquipSlot;
+class EquippedItemData;
 struct EquippedWeapon {
     char pad0[0x10];
-    void* pEquipSlot;
+    BGSEquipSlot* pEquipSlot;
     int EquipIndex;
     char pad1c[4];
     void* spData;
@@ -1398,11 +1400,13 @@ struct TBO_InstanceData {
 };
 
 // The owning object keeps two independently reference counted members.
+class TESForm;
+class BGSEquipSlot;
 class EquippedItem {
 public:
-    void* Item_pObject;
+    TESForm* Item_pObject;
     TBO_InstanceData* Item_spInstanceData;
-    void* pEquipSlot;
+    BGSEquipSlot* pEquipSlot;
     void* field18;
     EquippedItemData* spData;
 
@@ -1990,9 +1994,12 @@ namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_Add {
 
 
 
+class TESForm;
+class TBO_InstanceData;
+class EquippedItemData;
 struct EquippedItem {
-    void* Item_pObject;
-    void* Item_spInstanceData;
+    TESForm* Item_pObject;
+    TBO_InstanceData* Item_spInstanceData;
     uint64_t pEquipSlot;
     uint32_t EquipIndex;
     uint32_t pad;
@@ -2037,9 +2044,12 @@ namespace ns_BSTArray_EquippedWeapon_BSScrapArrayAllocator_Add {
 
 
 
+class TESForm;
+class TBO_InstanceData;
+class EquippedItemData;
 struct EquippedWeapon {
-    void* Item_pObject;
-    void* Item_spInstanceData;
+    TESForm* Item_pObject;
+    TBO_InstanceData* Item_spInstanceData;
     uint64_t pEquipSlot;
     uint32_t EquipIndex;
     uint32_t pad;
@@ -2591,9 +2601,10 @@ bool BGSProcedureBase_GetContinueWhenDone()
 // @f4 0x140011b60
 namespace ns_Actor_GetCurrentAIProcess {
 // Object with a pointer member at offset 0x300.
+class AIProcess;
 struct Actor {
     uint8_t unk000[0x300];
-    void* pCurrentProcess;
+    AIProcess* pCurrentProcess;
 
     void* Actor_GetCurrentAIProcess();
 };
@@ -2731,6 +2742,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& key)
 
 // @f4 0x140011c50
 namespace ns_BGSProcedureBase_GetFlagOverrides {
+class BGSPackageFlagOverrides;
 struct BGSProcedureBase {
     uint64_t unk00;
     uint64_t Parameters_ParametersA_pBuffer;
@@ -2738,7 +2750,7 @@ struct BGSProcedureBase {
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    void* pFlagOverrides;
+    BGSPackageFlagOverrides* pFlagOverrides;
 };
 
 void* BGSProcedureBase_GetFlagOverrides(BGSProcedureBase* self) {

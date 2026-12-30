@@ -3221,9 +3221,10 @@ struct IDArray
 {
     uint32_t* entries;
 };
+class CombatPathingRequest;
 struct CombatPathRequestWeightedMultiGoal
 {
-    void* spRequest;
+    CombatPathingRequest* spRequest;
     IDArray CostArray;
     void LoadGame(RecordReader* reader);
 };
@@ -3508,8 +3509,9 @@ namespace ns_CombatPathRequestLanding_ctor_TESObjectREFR {
 extern "C" void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(void* self);
 extern "C" uint32_t BSUntypedPointerHandle_21_5_hNull;
 
+class CombatPathingRequest;
 struct CombatPathRequestLanding {
-    void* spRequest;
+    CombatPathingRequest* spRequest;
     uint32_t hLandingRef;
     float fHeading;
     uint32_t eLandingType;
@@ -5038,10 +5040,11 @@ struct Object3
     int m0; // +0x0
 };
 
+class CombatGroup;
 struct CombatController
 {
     uint8_t pad0[0x40];
-    void* pCombatGroup; // +0x40
+    CombatGroup* pCombatGroup; // +0x40
     CombatState* pCombatState; // +0x48
 };
 
@@ -8607,9 +8610,10 @@ void* CombatPathRequestAdapter_PathingRequestFlyOrbit_GetAdaptedRequest(char** a
 
 // @f4 0x1411e19e0
 namespace ns_CombatPathingRequestAdapter_GetAdaptedRequest {
+class BSPathingRequest;
 struct CombatPathingRequestAdapter {
     char m_pad_0x0[0x168];
-    void* spRequest;
+    BSPathingRequest* spRequest;
     void* GetAdaptedRequest();
 };
 
@@ -8975,7 +8979,7 @@ namespace ns_CombatPathController_QNextController {
 struct CombatPathController {
     uint64_t unk00;
     uint64_t unk08;
-    void* spNextController;
+    CombatPathController* spNextController;
     void* QNextController();
 };
 
