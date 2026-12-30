@@ -873,7 +873,7 @@ public:
     uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78;
     uint64_t unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8;
     uint64_t unkC0, unkC8, unkD0;
-    ActorValueInfo* unkD8;
+    ActorValueInfo* pHEALTH;
 };
 
 
@@ -884,7 +884,7 @@ public:
     uint64_t unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40;
     MagicItem* spell;
     uint64_t unk50, unk58, unk60, unk68, unk70;
-    uint32_t unk78;
+    uint32_t fElapsedSeconds;
     float duration;
 };
 
@@ -900,7 +900,7 @@ int lambda_6aec5a6bf2d22970d151ad3a3efaefd2::operator()(ActiveEffect* const& ars
 {
     if (arspEffect && arspEffect->spell == spell) {
         ActorValueInfo* actorValue = arspEffect->QEffectSetting()->actorValue;
-        if (BSTSingletonImplicit<ActorValue>::QInstance().unkD8 != actorValue ||
+        if (BSTSingletonImplicit<ActorValue>::QInstance().pHEALTH != actorValue ||
             !(static_cast<uint8_t>(arspEffect->QEffectSetting()->flags >> 2) & 1) ||
             (static_cast<uint8_t>(arspEffect->QEffectSetting()->flags >> 1) & 1))
             return 1;

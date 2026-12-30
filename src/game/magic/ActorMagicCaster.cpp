@@ -291,7 +291,7 @@ template<class T,class P=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer{
 template<unsigned int A,unsigned int B>class BSUntypedPointerHandle{public:unsigned int value;};
 // src: modding community, CommonLibF4 MagicCaster virtual interface
 class MagicCaster{
-public:virtual ~MagicCaster();virtual void Unk01();virtual void CastSpellImmediate(MagicItem*,bool,TESObjectREFR*,float,bool,float,Actor*);virtual void Unk03();virtual void Unk04();virtual bool StartChargeImpl();virtual void Unk06();virtual void Unk07();virtual void Unk08();virtual void Unk09();virtual void Unk0A();virtual bool CheckCast(MagicItem*,bool,float*,MagicSystem::CannotCastReason*,bool);virtual TESObjectREFR* GetCasterStatsObject()const;virtual Actor* GetCasterAsActor()const;
+public:virtual ~MagicCaster();virtual void Update();virtual void CastSpellImmediate(MagicItem*,bool,TESObjectREFR*,float,bool,float,Actor*);virtual void FindTouchTarget();virtual void RequestCastImpl();virtual bool StartChargeImpl();virtual void StartReadyImpl();virtual void StartCastImpl();virtual void FinishCastImpl();virtual void InterruptCastImpl();virtual void SpellCast();virtual bool CheckCast(MagicItem*,bool,float*,MagicSystem::CannotCastReason*,bool);virtual TESObjectREFR* GetCasterStatsObject()const;virtual Actor* GetCasterAsActor()const;
  BSTArray<BSSoundHandle,BSTArrayHeapAllocator> hSounds;BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > hDesiredTarget;MagicItem* pCurrentSpell;unsigned int eState;float fCastingTimer,fCurrentSpellCost,fMagnitudeOverride,fNextTargetUpdate,fProjectileTimer;
  void FinishCast();void StartReady();void InterruptCast(bool);
 };
@@ -597,7 +597,7 @@ public:
     unsigned char unknown048[0x70];
     Actor* actor;           // 0B8
     unsigned char unknown0C0[0x30];
-    float unknown0F0;       // 0F0
+    float fCostCharged;       // 0F0
     uint32_t source;        // 0F4
     uint32_t flags;         // 0F8
 };
@@ -610,7 +610,7 @@ void ActorMagicCaster::FinishCastImpl()
         actor->SetDualCasting(false);
     }
     flags &= ~3u;
-    unknown0F0 = 0.0f;
+    fCostCharged = 0.0f;
 }
 }   // namespace ns_ActorMagicCaster_FinishCastImpl
 
@@ -895,27 +895,27 @@ class TESImageSpaceModifier;
 // src: RTTI
 class TESBoundObject {
 public:
-    virtual void v000(); virtual void v001(); virtual void v002(); virtual void v003(); virtual void v004();
-    virtual void v005(); virtual void v006(); virtual void v007(); virtual void v008(); virtual void v009();
-    virtual void v010(); virtual void v011(); virtual void v012(); virtual void v013(); virtual void v014();
-    virtual void v015(); virtual void v016(); virtual void v017(); virtual void v018(); virtual void v019();
-    virtual void v020(); virtual void v021(); virtual void v022(); virtual void v023(); virtual void v024();
-    virtual void v025(); virtual void v026(); virtual void v027(); virtual void v028(); virtual void v029();
-    virtual void v030(); virtual void v031(); virtual void v032(); virtual void v033(); virtual void v034();
-    virtual void v035(); virtual void v036(); virtual void v037(); virtual void v038(); virtual void v039();
-    virtual void v040(); virtual void v041(); virtual void v042(); virtual void v043(); virtual void v044();
-    virtual void v045(); virtual void v046(); virtual void v047(); virtual void v048(); virtual void v049();
-    virtual void v050(); virtual void v051(); virtual void v052(); virtual void v053(); virtual void v054();
-    virtual void v055(); virtual void v056(); virtual void v057(); virtual void v058(); virtual void v059();
-    virtual void v060(); virtual void v061(); virtual void v062(); virtual void v063(); virtual void v064();
-    virtual void v065(); virtual void v066(); virtual void v067(); virtual void v068(); virtual void v069();
-    virtual void v070(); virtual void v071(); virtual void v072(); virtual void v073(); virtual void v074();
-    virtual void v075(); virtual void v076(); virtual void v077(); virtual void v078(); virtual void v079();
-    virtual void v080(); virtual void v081(); virtual void v082(); virtual void v083(); virtual void v084();
-    virtual void v085(); virtual void v086(); virtual void v087(); virtual void v088(); virtual void v089();
-    virtual void v090(); virtual void v091(); virtual void v092(); virtual void v093(); virtual void v094();
-    virtual void v095(); virtual void v096(); virtual void v097(); virtual void v098(); virtual void v099();
-    virtual void v100(); virtual void v101(); virtual void v102();
+    virtual void v000(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent(); virtual void InitComponent();
+    virtual void v005(); virtual void v006(); virtual void InitializeData(); virtual void ClearData(); virtual void Load();
+    virtual void LoadPartial(); virtual void LoadEdit(); virtual void CreateDuplicateForm(); virtual void AddChange(); virtual void RemoveChange();
+    virtual void FindInFileFast(); virtual void CheckSaveGame(); virtual void SaveGame(); virtual void LoadGame(); virtual void InitLoadGame();
+    virtual void FinishLoadGame(); virtual void Revert(); virtual void InitItemImpl(); virtual void GetRevertFile(); virtual void GetDescriptionOwnerFile();
+    virtual void GetSavedFormType(); virtual void GetFormDetailedString(); virtual void GetKnown(); virtual void GetRandomAnim(); virtual void GetPlayable();
+    virtual void IsHeadingMarker(); virtual void IsHeadtrackMarker(); virtual void GetDangerous(); virtual void QHasCurrents(); virtual void GetObstacle();
+    virtual void QIsLODLandObject(); virtual void GetOnLocalMap(); virtual void GetMustUpdate(); virtual void SetOnLocalMap(); virtual void GetIgnoredBySandbox();
+    virtual void SetDelete(); virtual void SetAltered(); virtual void SaveObjectBound(); virtual void LoadObjectBound(); virtual void SavePreviewTransform();
+    virtual void LoadPreviewTransform(); virtual void IsBoundObject(); virtual void IsObject(); virtual void IsMagicItem(); virtual void IsWater();
+    virtual void v050(); virtual void v051(); virtual void GetRefCount(); virtual void GetTextForParsedSubTag(); virtual void Copy();
+    virtual void BelongsInGroup(); virtual void CreateGroupData(); virtual void GetFormEditorIDLength(); virtual void GetFormEditorID(); virtual void SetFormEditorID();
+    virtual void IsParentForm(); virtual void IsParentFormTree(); virtual void IsFormTypeChild(); virtual void LoopingActivate(); virtual void Activate();
+    virtual void SetFormID(); virtual void GetObjectTypeName(); virtual void QAvailableInGame(); virtual void GetObjectTemplate(); virtual void GetPreviewTransform();
+    virtual void GetSoundTagComponent(); virtual void GetFilledSlots(); virtual void GetFilledSlotsImpl(); virtual void GetDesirability(); virtual void IsBoundAnimObject();
+    virtual void GetWaterType(); virtual void IsAutoCalc(); virtual void SetAutoCalc(); virtual void v078(); virtual void UnClone3D();
+    virtual void IsMarker(); virtual void IsOcclusionMarker(); virtual void v082(); virtual void IncRef(); virtual void DecRef();
+    virtual void LoadGraphics(); virtual void CreateInstanceData(); virtual void GetBaseInstanceData(); virtual void GetAttachedMarkersVisible(); virtual void SetAttachedMarkersVisible();
+    virtual void QSupportsCountPerInstance(); virtual void SetObjectVoiceType(); virtual void GetObjectVoiceType(); virtual void GetSoundForTag(); virtual void v094();
+    virtual void v095(); virtual void GetActivateText(); virtual void CalculateDoFavor(); virtual void HandleRemoveItemFromContainer(); virtual void OnRemove3D();
+    virtual void OnCheckModels(); virtual void OnCopyReference(); virtual void OnFinishScale();
     virtual int GetSpellType() const;
     virtual void v104(); virtual void v105(); virtual void v106();
     virtual int GetCastingType() const;
@@ -948,11 +948,11 @@ public:
 class ActorValueOwner {
 public:
     virtual void slot0();
-    virtual void slot1();
-    virtual void slot2();
-    virtual void slot3();
-    virtual void slot4();
-    virtual void slot5();
+    virtual void GetActorValue();
+    virtual void GetPermanentActorValue();
+    virtual void GetBaseActorValue();
+    virtual void SetBaseActorValue();
+    virtual void ModBaseActorValue();
     virtual void ModActorValue(int modifier, const ActorValueInfo& info, float delta);
 };
 
@@ -1034,12 +1034,12 @@ extern Actor* TESObjectREFR_pPlayerRefr;
 // src: RTTI
 class MagicCaster {
 public:
-    virtual void slot0(); virtual void slot1(); virtual void slot2(); virtual void slot3(); virtual void slot4();
-    virtual void slot5(); virtual void slot6(); virtual void slot7(); virtual void slot8(); virtual void slot9();
+    virtual void slot0(); virtual void Update(); virtual void CastSpellImmediate(); virtual void FindTouchTarget(); virtual void RequestCastImpl();
+    virtual void StartChargeImpl(); virtual void StartReadyImpl(); virtual void StartCastImpl(); virtual void FinishCastImpl(); virtual void InterruptCastImpl();
     virtual void SpellCast(bool abSuccess, unsigned int auiTargetCount, MagicItem* apSpell);
-    virtual void slot11(); virtual void slot12(); virtual void slot13(); virtual void slot14(); virtual void slot15();
-    virtual void slot16(); virtual void slot17(); virtual void slot18(); virtual void slot19(); virtual void slot20();
-    virtual void slot21(); virtual void slot22();
+    virtual void CheckCast(); virtual void GetCasterStatsObject(); virtual void GetCasterAsActor(); virtual void GetCasterObjectReference(); virtual void GetMagicNode();
+    virtual void ClearMagicNode(); virtual void SetCurrentSpellImpl(); virtual void SelectSpellImpl(); virtual void DeselectSpellImpl(); virtual void SetSkipCheckCast();
+    virtual void SetCastingTimerForCharge(); virtual void GetCastingSource();
     virtual bool IsDualCasting() const;
 
     char pad08[0x20];
@@ -2073,35 +2073,35 @@ class ActorMagicCaster {
 public:
     virtual void SetSkipCheckCast();
 
-    uint64_t unk08;
+    uint64_t hSounds_pBuffer;
     uint64_t unk10;
     uint64_t unk18;
     uint64_t unk20;
-    uint64_t unk28;
+    uint64_t pCurrentSpell;
     uint64_t unk30;
     uint64_t unk38;
     uint64_t unk40;
     uint64_t unk48;
-    uint64_t unk50;
-    uint64_t unk58;
+    uint64_t spAnimationGraphManager_pPtr;
+    uint64_t spLoadingTask_m_pObject;
     uint64_t unk60;
     uint64_t unk68;
-    uint64_t unk70;
-    uint64_t unk78;
+    uint64_t CastingArtData_spRoot_m_pObject;
+    uint64_t CastingArtData_spAttaching_m_pObject;
     uint64_t unk80;
-    uint64_t unk88;
-    uint64_t unk90;
-    uint64_t unk98;
+    uint64_t CastingArtData_pObject;
+    uint64_t CastingArtData_pRace;
+    uint64_t CastingArtData_pHavokWorld;
     uint64_t unkA0;
-    uint64_t unkA8;
-    uint64_t unkB0;
-    uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
-    uint64_t unkD8;
-    uint64_t unkE0;
-    uint64_t unkE8;
+    uint64_t CastingArtData_TechniqueSuffix_pData;
+    uint64_t spCloneTask_m_pObject;
+    uint64_t pCasterActor;
+    uint64_t pMagicNode;
+    uint64_t spLight_m_pObject;
+    uint64_t pfInterruptHandler;
+    uint64_t LoadGameSubBuffer_Buffer_pBuffer;
+    uint64_t pWaitingForCastingArt;
+    uint64_t pWeaponEnchantmentController;
     uint64_t unkF0;
     unsigned int flags;  // 0xF8
 };
@@ -2629,11 +2629,11 @@ struct Object2;
 struct ActorMagicCaster
 {
     uint8_t pad0[0x28];
-    void* m28;
+    void* pCurrentSpell;
     uint8_t pad30[0x88];
     Object2* pCasterActor;
     uint8_t padc0[0x34];
-    int mf4;
+    int eCastingSource;
     unsigned int uiFlags;
 };
 
@@ -2652,12 +2652,12 @@ void UISaveLoadStaticData_Revert(void* apLoadGameBuffer);
 void ActorMagicCaster_FinishLoadGame(ActorMagicCaster* apThis)
 {
     MagicCaster_FinishLoadGame(apThis);
-    if (apThis->m28 == 0)
+    if (apThis->pCurrentSpell == 0)
     {
-        MagicCaster_PrepareCastingSounds(apThis, ((void**)apThis->pCasterActor)[(__int64)apThis->mf4 + 125]);
+        MagicCaster_PrepareCastingSounds(apThis, ((void**)apThis->pCasterActor)[(__int64)apThis->eCastingSource + 125]);
     }
     apThis->uiFlags &= -9;
-    Actor_HandleCastingAudioVisuals(apThis->pCasterActor, apThis->mf4, ((int)((unsigned int)apThis->pCasterActor->m134 >> 1) & 7) >= 3, 1);
+    Actor_HandleCastingAudioVisuals(apThis->pCasterActor, apThis->eCastingSource, ((int)((unsigned int)apThis->pCasterActor->m134 >> 1) & 7) >= 3, 1);
 }
 }   // namespace ns_ActorMagicCaster_FinishLoadGame
 
@@ -2804,18 +2804,18 @@ bool SourceActionMap_DoAction(LocalActor* pActor, int iEvent);
 struct MagicCaster
 {
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
-    virtual void v3();
-    virtual void v4();
-    virtual void v5();
-    virtual void v6();
-    virtual void v7();
-    virtual void v8();
-    virtual void v9();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
+    virtual void Update();
+    virtual void CastSpellImmediate();
+    virtual void FindTouchTarget();
+    virtual void RequestCastImpl();
+    virtual void StartChargeImpl();
+    virtual void StartReadyImpl();
+    virtual void StartCastImpl();
+    virtual void FinishCastImpl();
+    virtual void InterruptCastImpl();
+    virtual void SpellCast();
+    virtual void CheckCast();
+    virtual void GetCasterStatsObject();
     virtual LocalActor* GetCasterAsActor();
 
 
@@ -3511,8 +3511,8 @@ class ActorMagicCaster
 {
 public:
     virtual void v0();
-    virtual void v1();
-    virtual void v2();
+    virtual void Update();
+    virtual void CastSpellImmediate();
     virtual void ModifyInitialAnimationStateImpl();
 
     char pad08[0x90 - 0x08];
